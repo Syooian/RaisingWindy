@@ -130,6 +130,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 225921421757868890, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_text
+      value: "\u5370\u5EA6\u6D0B"
+      objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
       value: RiceCooker (5)
@@ -177,7 +181,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1001 &215773088
 PrefabInstance:
@@ -187,6 +194,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 225921421757868890, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_text
+      value: "\u897F\u5317\u592A\u5E73\u6D0B"
+      objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
       value: RiceCooker (6)
@@ -234,7 +245,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1 &519420028
 GameObject:
@@ -463,6 +477,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 225921421757868890, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_text
+      value: "\u6771\u5357\u592A\u5E73\u6D0B"
+      objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
       value: RiceCooker (7)
@@ -510,7 +528,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1001 &897445384
 PrefabInstance:
@@ -520,6 +541,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 225921421757868890, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_text
+      value: "\u8D64\u9053\u5340"
+      objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
       value: RiceCooker (1)
@@ -567,7 +592,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1001 &965064102
 PrefabInstance:
@@ -577,6 +605,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 225921421757868890, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_text
+      value: "\u5317\u5927\u897F\u6D0B"
+      objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
       value: RiceCooker (2)
@@ -624,7 +656,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1001 &1447780768
 PrefabInstance:
@@ -634,6 +669,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 225921421757868890, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_text
+      value: "\u5357\u5927\u897F\u6D0B"
+      objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
       value: RiceCooker (3)
@@ -681,7 +720,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1001 &1481134170
 PrefabInstance:
@@ -738,7 +780,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1001 &6049547237097449259
 PrefabInstance:
@@ -795,7 +840,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6737412860269064025, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
