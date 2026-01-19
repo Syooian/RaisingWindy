@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class RiceCooker : MonoBehaviour
 {
+    [SerializeField]
+    [Header("¥´¶}Áç»\")]
+    bool OpenLid;
+
     // Start is called before the first frame update
     void Start()
     {
