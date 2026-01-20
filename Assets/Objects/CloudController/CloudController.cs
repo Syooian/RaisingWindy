@@ -23,6 +23,11 @@ public class CloudController : MonoBehaviour
     [Header("所有雲的物件")]
     Cloud[] Clouds;
     /// <summary>
+    /// 雲的原始位置
+    /// </summary>
+    Vector3[] CloudsOriginalPosition;
+
+    /// <summary>
     /// 判斷畫圈的閾值
     /// </summary>
     [SerializeField]
@@ -49,7 +54,13 @@ public class CloudController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        #region 紀錄雲的原始位置
+        CloudsOriginalPosition = new Vector3[Clouds.Length];
+        for (int a = 0; a < Clouds.Length; a++)
+        {
+            CloudsOriginalPosition[a] = Clouds[a].transform.position;
+        }
+        #endregion
     }
 
     // Update is called once per frame
@@ -137,8 +148,13 @@ public class CloudController : MonoBehaviour
     /// <summary>
     /// 重設雲的位置
     /// </summary>
-    void ResetCloud()
+    public void ResetCloud()
     {
-
+        for (int a = 0; a < Clouds.Length; a++)
+        {
+            Clouds[a].SetTargetPosition(CloudsOriginalPosition[a], 0);
+            Clouds[a].transform.position = CloudsOriginalPosition[a];
+        }
     }
 }
+
