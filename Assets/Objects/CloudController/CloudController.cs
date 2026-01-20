@@ -102,27 +102,45 @@ public class CloudController : MonoBehaviour
         //判斷第一個點與最後一個點的距離是否小於閾值
         if (Vector2.Distance(FirstPoint, LastPoint) < CircleThrehold)
         {
-            // 確認軌跡是否大致形成圓形
+            //============確認軌跡是否大致形成圓形============
+
+            //計算滑鼠軌跡的中心點
             Vector2 Center = Vector2.zero;
             foreach (var Point in MousePositions)
             {
                 Center += Point;
             }
             Center /= MousePositions.Count;
+            /*
+                •  計算滑鼠軌跡的中心點。
+                •	MousePositions 是一個 List<Vector2>，用來記錄滑鼠移動時的每一個點的螢幕座標。
+                •	透過將所有點的座標相加，然後除以點的數量，計算出這些點的平均值，這個平均值可以視為滑鼠軌跡的中心點。
+             */
 
+            //計算滑鼠軌跡的平均半徑
             float AverageRadius = 0;
             foreach (var Point in MousePositions)
             {
                 AverageRadius += Vector2.Distance(Center, Point);
             }
             AverageRadius /= MousePositions.Count;
+            /*
+                •	這段程式碼的目的是計算滑鼠軌跡中每個點到中心點的距離的平均值，這個值可以視為滑鼠軌跡的平均半徑。
+                •	Vector2.Distance(Center, Point) 計算每個點到中心點的距離，然後將所有距離相加，最後除以點的數量，得到平均半徑。
+             */
 
+            //計算滑鼠軌跡的半徑變異數
             float Variance = 0;
             foreach (var Point in MousePositions)
             {
                 Variance += Mathf.Abs(Vector2.Distance(Center, Point) - AverageRadius);
             }
             Variance /= MousePositions.Count;
+            /*
+                •	這段程式碼的目的是計算滑鼠軌跡的半徑變異數，用來判斷滑鼠軌跡是否接近圓形。
+                •	Vector2.Distance(Center, Point) 計算每個點到中心點的距離，然後與平均半徑 AverageRadius 的差值取絕對值，表示該點的半徑偏差。
+                •	將所有點的偏差值相加，然後除以點的數量，得到平均偏差（變異數）。
+             */
 
             //return Variance < CircleThrehold;
             bool IsCircle = Variance < CircleThrehold;
