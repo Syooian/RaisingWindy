@@ -1,18 +1,144 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CloudController : MonoBehaviour
 {
+    /*
+     * 1. 偵測畫圈動作
+        •	使用滑鼠或觸控輸入來偵測玩家在畫面上的畫圈動作。
+        •	可以透過記錄滑鼠或觸控點的軌跡，判斷是否形成圓形。
+        2. 計算雲物件的移動方向
+        •	當偵測到畫圈動作後，計算每個雲物件到畫面中心的方向向量。
+        •	使用插值（Lerp）或平滑移動的方式，讓雲物件逐漸移動到畫面中心。
+        3. 實現雲物件的移動
+        •	在每個雲物件的 Update 方法中，根據計算出的方向向量，逐步更新雲物件的位置，讓它們逐漸靠近中心點。
+     * */
+
+    /// <summary>
+    /// 所有雲的物件
+    /// </summary>
+    [SerializeField]
+    [Header("所有雲的物件")]
+    Cloud[] Clouds;
+    /// <summary>
+    /// 判斷畫圈的閾值
+    /// </summary>
+    [SerializeField]
+    [Header("判斷畫圈的閾值")]
+    float CircleThrehold = 0.5f;
+    /// <summary>
+    /// 雲移動的速度
+    /// </summary>
+    [SerializeField]
+    [Header("雲移動的速度")]
+    float AttractionSpeed = 1.0f;
+
+    /// <summary>
+    /// 記錄滑鼠軌跡
+    /// </summary>
+    [SerializeField]
+    List<Vector2> MousePositions = new List<Vector2>();
+    /// <summary>
+    /// 是否正在畫圈
+    /// </summary>
+    [SerializeField]
+    bool IsDrawingCircle = false;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        //偵測滑鼠按下與移動
+        if (Input.GetMouseButtonDown(0))
+        {
+            IsDrawingCircle = true;
+            MousePositions.Clear();
+        }
+        else if (Input.GetMouseButton(0) && IsDrawingCircle)
+        {
+            MousePositions.Add(Input.mousePosition);
+            if (IsCircleDrawn())
+            {
+                IsDrawingCircle = false;
+                AttractCloudsToCenter();
+            }
+        }
+        else if (Input.GetMouseButtonUp(0))
+        {
+            IsDrawingCircle = false;
+        }
+    }
+
+    /// <summary>
+    /// 判斷是否畫圓
+    /// </summary>
+    /// <returns></returns>
+    bool IsCircleDrawn()
+    {
+        if (MousePositions.Count < 10)
+            return false;
+
+        Vector2 FirstPoint = MousePositions[0];
+        Vector2 LastPoint = MousePositions[MousePositions.Count - 1];
+
+        //判斷第一個點與最後一個點的距離是否小於閾值
+        if (Vector2.Distance(FirstPoint, LastPoint) < CircleThrehold)
+        {
+            // 確認軌跡是否大致形成圓形
+            Vector2 Center = Vector2.zero;
+            foreach (var Point in MousePositions)
+            {
+                Center += Point;
+            }
+            Center /= MousePositions.Count;
+
+            float AverageRadius = 0;
+            foreach (var Point in MousePositions)
+            {
+                AverageRadius += Vector2.Distance(Center, Point);
+            }
+            AverageRadius /= MousePositions.Count;
+
+            float Variance = 0;
+            foreach (var Point in MousePositions)
+            {
+                Variance += Mathf.Abs(Vector2.Distance(Center, Point) - AverageRadius);
+            }
+            Variance /= MousePositions.Count;
+
+            //return Variance < CircleThrehold;
+            bool IsCircle = Variance < CircleThrehold;
+            Debug.Log("IsCircle : " + IsCircle);
+            return IsCircle;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// 吸引所有雲到中心點
+    /// </summary>
+    void AttractCloudsToCenter()
+    {
+        Debug.Log("AttractCloudsToCenter");
+        foreach (var Cloud in Clouds)
+        {
+            Cloud.SetTargetPosition(transform.position, AttractionSpeed);
+        }
+    }
+
+    /// <summary>
+    /// 重設雲的位置
+    /// </summary>
+    void ResetCloud()
+    {
+
     }
 }
