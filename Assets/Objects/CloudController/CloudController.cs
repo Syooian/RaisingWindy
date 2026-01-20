@@ -51,6 +51,21 @@ public class CloudController : MonoBehaviour
     [SerializeField]
     bool IsDrawingCircle = false;
 
+    /// <summary>
+    /// 最小半徑
+    /// </summary>
+    [SerializeField]
+    [Header("最小半徑")]
+    float MinRadius = 10;
+
+    #region 測試
+    [SerializeField]
+    GameObject Prb_Dot;
+    [SerializeField]
+    GameObject CircleCenter;
+    List<GameObject> Dots = new List<GameObject>();
+    #endregion
+
     // Start is called before the first frame update
     void Start()
     {
@@ -61,6 +76,8 @@ public class CloudController : MonoBehaviour
             CloudsOriginalPosition[a] = Clouds[a].transform.position;
         }
         #endregion
+
+        CircleCenter.SetActive(false);
     }
 
     // Update is called once per frame
@@ -75,6 +92,9 @@ public class CloudController : MonoBehaviour
         else if (Input.GetMouseButton(0) && IsDrawingCircle)
         {
             MousePositions.Add(Input.mousePosition);
+
+            SetDot(Input.mousePosition);
+
             if (IsCircleDrawn())
             {
                 IsDrawingCircle = false;
@@ -85,6 +105,37 @@ public class CloudController : MonoBehaviour
         {
             IsDrawingCircle = false;
         }
+    }
+
+    /// <summary>
+    /// 生成一個點
+    /// </summary>
+    /// <param name="DotPosition"></param>
+    void SetDot(Vector2 DotPosition)
+    {
+        GameObject GetDot = null;
+
+        //找出有沒有空的點
+        for (int a = 0; a < Dots.Count; a++)
+        {
+            if (!Dots[a].activeSelf)
+            {
+                GetDot = Dots[a];
+
+                break;
+            }
+        }
+
+        if (GetDot == null)
+        {
+            //沒有空的點，生成一個新的
+            GetDot = Instantiate(Prb_Dot, Vector3.zero, Quaternion.identity);
+            Dots.Add(GetDot);
+        }
+
+        Vector2 DotPositionToWorldPoint = Camera.main.ScreenToWorldPoint(new Vector3(DotPosition.x, DotPosition.y, 0));
+        GetDot.transform.position = DotPositionToWorldPoint;
+        GetDot.SetActive(true);
     }
 
     /// <summary>
@@ -116,6 +167,9 @@ public class CloudController : MonoBehaviour
                 •	MousePositions 是一個 List<Vector2>，用來記錄滑鼠移動時的每一個點的螢幕座標。
                 •	透過將所有點的座標相加，然後除以點的數量，計算出這些點的平均值，這個平均值可以視為滑鼠軌跡的中心點。
              */
+            CircleCenter.SetActive(true);
+            Vector2 CenterToWorldPoint = Camera.main.ScreenToWorldPoint(Center);
+            CircleCenter.transform.position = CenterToWorldPoint;
 
             //計算滑鼠軌跡的平均半徑
             float AverageRadius = 0;
@@ -128,6 +182,9 @@ public class CloudController : MonoBehaviour
                 •	這段程式碼的目的是計算滑鼠軌跡中每個點到中心點的距離的平均值，這個值可以視為滑鼠軌跡的平均半徑。
                 •	Vector2.Distance(Center, Point) 計算每個點到中心點的距離，然後將所有距離相加，最後除以點的數量，得到平均半徑。
              */
+
+            if (AverageRadius < MinRadius)
+                return false;
 
             //計算滑鼠軌跡的半徑變異數
             float Variance = 0;
@@ -173,6 +230,10 @@ public class CloudController : MonoBehaviour
             Clouds[a].SetTargetPosition(CloudsOriginalPosition[a], 0);
             Clouds[a].transform.position = CloudsOriginalPosition[a];
         }
+
+        CircleCenter.SetActive(false);
+        for (int a = 0; a < Dots.Count; a++)
+            Dots[a].SetActive(false);
     }
 }
 
