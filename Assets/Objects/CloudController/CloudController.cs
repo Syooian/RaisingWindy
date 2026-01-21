@@ -105,7 +105,7 @@ public class CloudController : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             IsDrawingCircle = true;
-            MousePositions.Clear();
+            ResetDot();
         }
         else if (Input.GetMouseButton(0) && IsDrawingCircle)
         {
@@ -275,6 +275,8 @@ public class CloudController : MonoBehaviour
     {
         for (int a = 0; a < Dots.Count; a++)
             Dots[a].SetActive(false);
+
+        MousePositions.Clear();
     }
 
     /// <summary>
