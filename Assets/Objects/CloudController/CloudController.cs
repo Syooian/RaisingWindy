@@ -183,8 +183,12 @@ public class CloudController : MonoBehaviour
                 •	Vector2.Distance(Center, Point) 計算每個點到中心點的距離，然後將所有距離相加，最後除以點的數量，得到平均半徑。
              */
 
+            Debug.Log($"Avg : {AverageRadius}, Min : {MinRadius}");
             if (AverageRadius < MinRadius)
+            {
+                Debug.LogWarning($"半徑過小 (Avg {AverageRadius} < Min {MinRadius}");
                 return false;
+            }
 
             //計算滑鼠軌跡的半徑變異數
             float Variance = 0;
