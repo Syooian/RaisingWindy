@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CloudController : MonoBehaviour
 {
@@ -58,12 +59,21 @@ public class CloudController : MonoBehaviour
     [Header("最小半徑")]
     float MinRadius = 10;
 
+    /// <summary>
+    /// 畫圓的圈數
+    /// </summary>
+    [SerializeField]
+    [Header("畫圓的圈數")]
+    int CircleTime;
+
     #region 測試
     [SerializeField]
     GameObject Prb_Dot;
     [SerializeField]
     GameObject CircleCenter;
     List<GameObject> Dots = new List<GameObject>();
+    [SerializeField]
+    Text Txt_CircleTime;
     #endregion
 
     // Start is called before the first frame update
@@ -80,9 +90,17 @@ public class CloudController : MonoBehaviour
         CircleCenter.SetActive(false);
     }
 
+    /// <summary>
+    /// 上一個點擊位置
+    /// </summary>
+    Vector3 LastMousePoint;
+
     // Update is called once per frame
     void Update()
     {
+        if (Txt_CircleTime)
+            Txt_CircleTime.text = CircleTime.ToString();
+
         //偵測滑鼠按下與移動
         if (Input.GetMouseButtonDown(0))
         {
@@ -91,14 +109,28 @@ public class CloudController : MonoBehaviour
         }
         else if (Input.GetMouseButton(0) && IsDrawingCircle)
         {
+            if (Vector3.Distance(LastMousePoint, Input.mousePosition) < 10)
+            {
+                //如果點擊位置一直停留在原點則跳出不計算
+                Debug.LogWarning("滑鼠停留在原點不動");
+                return;
+            }
+
+            LastMousePoint = Input.mousePosition;
+
+
             MousePositions.Add(Input.mousePosition);
 
             SetDot(Input.mousePosition);
 
             if (IsCircleDrawn())
             {
-                IsDrawingCircle = false;
-                AttractCloudsToCenter();
+                //IsDrawingCircle = false;
+                //AttractCloudsToCenter();
+
+                ResetDot();
+
+                CircleTime++;
             }
         }
         else if (Input.GetMouseButtonUp(0))
@@ -225,19 +257,36 @@ public class CloudController : MonoBehaviour
     }
 
     /// <summary>
+    /// 
+    /// </summary>
+    public void ResetController()
+    {
+        ResetDot();
+        ResetCloud();
+
+        CircleTime = 0;
+        CircleCenter.SetActive(false);
+    }
+
+    /// <summary>
+    /// 重設觸碰點
+    /// </summary>
+    void ResetDot()
+    {
+        for (int a = 0; a < Dots.Count; a++)
+            Dots[a].SetActive(false);
+    }
+
+    /// <summary>
     /// 重設雲的位置
     /// </summary>
-    public void ResetCloud()
+    void ResetCloud()
     {
         for (int a = 0; a < Clouds.Length; a++)
         {
             Clouds[a].SetTargetPosition(CloudsOriginalPosition[a], 0);
             Clouds[a].transform.position = CloudsOriginalPosition[a];
         }
-
-        CircleCenter.SetActive(false);
-        for (int a = 0; a < Dots.Count; a++)
-            Dots[a].SetActive(false);
     }
 }
 
