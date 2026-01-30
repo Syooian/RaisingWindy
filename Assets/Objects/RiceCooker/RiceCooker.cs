@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class RiceCooker : MonoBehaviour
 {
-    [SerializeField]
-    [Header("打開鍋蓋")]
-    bool OpenLid;
+    /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField, Header("文本Key")]
+    string Key;
 
     // Start is called before the first frame update
     void Start()
@@ -22,6 +24,13 @@ public class RiceCooker : MonoBehaviour
 
     private void OnMouseUp()
     {
+        if (string.IsNullOrEmpty(Key))//選錯海域
+        {
 
+        }
+        else
+        {
+
+        }
     }
 }
