@@ -19,7 +19,7 @@ public class LanguageControl : MonoBehaviour
     /// 
     /// <para>Key : Identifier.Code(zh-TW, en-US...etc)</para>
     /// </summary>
-    Dictionary<string, Locale> LanguageLocales;
+    static Dictionary<string, Locale> LanguageLocales;
 
     // Start is called before the first frame update
     void Start()
@@ -68,7 +68,7 @@ public class LanguageControl : MonoBehaviour
     /// 選擇語言並切換場景
     /// </summary>
     /// <param name="LanguageIdentifierCode"></param>
-    public void SetLanguageAndChangeScene(string LanguageIdentifierCode)
+    public static void SetLanguageAndChangeScene(string LanguageIdentifierCode)
     {
         LocalizationSettings.Instance.SetSelectedLocale(LanguageLocales[LanguageIdentifierCode]);
 
