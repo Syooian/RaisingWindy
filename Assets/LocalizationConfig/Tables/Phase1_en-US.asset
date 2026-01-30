@@ -40,6 +40,30 @@ MonoBehaviour:
       form\u2014many of them end up moving toward Taiwan!"
     m_Metadata:
       m_Items: []
+  - m_Id: 157913200066560
+    m_Localized: Asia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 158279346028544
+    m_Localized: Europe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159378354339840
+    m_Localized: Africa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159487251054592
+    m_Localized: North America
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159489213988864
+    m_Localized: South America
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159662765899776
+    m_Localized: Australia
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
