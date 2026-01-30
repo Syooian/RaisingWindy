@@ -17,8 +17,20 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: f7632681710f39a46bc158656601f775
   m_SerializeEntries:
+  - m_GUID: 31be3cd5d53340244865288e938381a1
+    m_Address: Phase3_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6d8b1db4757aa244e8568e0ff18b1eb2
-    m_Address: TextTable_zh-TW
+    m_Address: Phase1_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7ad307b5a9b9c44f9295feca9cc9890
+    m_Address: Phase2_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW

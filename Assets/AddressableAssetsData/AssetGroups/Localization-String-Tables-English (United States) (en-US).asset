@@ -16,7 +16,25 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: ecce898dbad9c914cadf386172d7a31e
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 4b3eaa20644a1da43af926820d4f17dd
+    m_Address: Phase3_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 51abf6e8150fa7944a02f542eb51b639
+    m_Address: Phase1_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78a0e147f667dba4e981e08bfb61379f
+    m_Address: Phase2_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: b6fe6e2246d61954ab1ee4e7a46c6f61, type: 2}
   m_SchemaSet:

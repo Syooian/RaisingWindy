@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Phase1_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: e372d0a2d071844469d47a09e97ad782, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6922165157888
+    m_Localized: "In a rice cooker sitting on a tropical ocean surface, there are
+      countless cloud clusters growing.\nPick the ocean basin you like, and let\u2019s
+      raise a little typhoon / hurricane / cyclone together\u2014a tropical cyclone!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7255272587264
+    m_Localized: 'Wow~ the seawater here is so warm!
+
+      Moisture keeps evaporating,
+      the winds start to turn and form rotating airflows, and the cloud clusters
+      quickly grow into a typhoon.
+
+      This is a perfect place for typhoons to
+      develop!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7856425402368
+    m_Localized: "This is one of the easiest places in the world for typhoons to
+      form\u2014many of them end up moving toward Taiwan!"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
