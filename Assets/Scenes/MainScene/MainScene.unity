@@ -136,7 +136,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
-      value: RiceCooker (5)
+      value: "RiceCooker_\u5370\u5EA6\u6D0B"
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -178,6 +178,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Key
+      value: Map_Indian
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: a420d574425168640a40527593851fae, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 17163fc8317ab794894e255599855a4d, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: d2399d8ce84dfbf44b3a5cd99f6e1669, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -284,7 +304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
-      value: RiceCooker (6)
+      value: "RiceCooker_\u897F\u5317\u592A\u5E73\u6D0B"
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -326,6 +346,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Key
+      value: Map_NorthWestPacific
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 236ab8bd442f2224b97139a77b4205b3, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: e2ede9845d04e334c92f6a9278f33963, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: 04f6a002e2b4ee34ab5694a55a39fa7a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -485,6 +525,181 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 316498581}
+  m_CullTransparentMesh: 1
+--- !u!1 &400326744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400326745}
+  - component: {fileID: 400326748}
+  - component: {fileID: 400326747}
+  - component: {fileID: 400326746}
+  m_Layer: 5
+  m_Name: "Txt_\u4E0B\u65B9\u6307\u793A\u8AAA\u660E"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &400326745
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400326744}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 574908655}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -465}
+  m_SizeDelta: {x: -720, y: -930}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &400326746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400326744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:e372d0a2d071844469d47a09e97ad782
+    m_TableEntryReference:
+      m_KeyId: 6922165157888
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 400326747}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &400326747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400326744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: New Text
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 3b7a96328dbc35b46bb1b6d7e78c19fc, type: 2}
+  m_sharedMaterial: {fileID: -5711948445212391036, guid: 3b7a96328dbc35b46bb1b6d7e78c19fc, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &400326748
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400326744}
   m_CullTransparentMesh: 1
 --- !u!1001 &500891592
 PrefabInstance:
@@ -773,7 +988,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -793,6 +1008,7 @@ RectTransform:
   - {fileID: 1285739983}
   - {fileID: 2129640550}
   - {fileID: 316498582}
+  - {fileID: 400326745}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -964,7 +1180,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
-      value: RiceCooker (7)
+      value: "RiceCooker_\u6771\u5357\u592A\u5E73\u6D0B"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903958781511788540, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.x
+      value: 16.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903958781511788540, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.y
+      value: 15.116719
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903958781511788540, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1006,6 +1234,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 16.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 15.116719
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 16.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 15.116719
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.adaptiveTilingThreshold
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Key
+      value: Map_SouthEastPacific
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: b2d5edca6705f6c47b4e1521c170b0bd, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: c0a0567099301cf4e8b8d1ba822a4061, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: 482043abc0490d94cb96ecf9d7f98df4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1028,7 +1304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
-      value: RiceCooker (1)
+      value: "RiceCooker_\u8D64\u9053\u5340"
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1070,6 +1346,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Key
+      value: Map_Equator
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 4bd6a718d8749534dae7e0aa59e4d3fa, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: f05b98e4d15dec8439e0112b30061499, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: 215c3dc59fb7fdf44b24e4c3a5f98513, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1165,7 +1461,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
-      value: RiceCooker (2)
+      value: "RiceCooker_\u5317\u5927\u897F\u6D0B"
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1207,6 +1503,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Key
+      value: Map_NorthAtlantic
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 5f7dced4ea4d96b45bfb9b4b79a14558, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: ca27e24d1c4f94149b9505a428256031, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: be90929cd5547df42b1038381b7835a7, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1494,6 +1810,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1285739982}
   m_CullTransparentMesh: 1
+--- !u!1 &1394136066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1394136067}
+  - component: {fileID: 1394136069}
+  - component: {fileID: 1394136068}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1394136067
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394136066}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2035765383}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1394136068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394136066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 1e8599260d0aed247877d5d1d3c680e9, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1394136069
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394136066}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1447780768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1508,7 +1899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2527708719252038638, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Name
-      value: RiceCooker (3)
+      value: "RiceCooker_\u5357\u5927\u897F\u6D0B"
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1550,6 +1941,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Key
+      value: Map_SouthAtlantic
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: e300527bff36dfd4080b9e42e9c98241, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: e9e05ffb3258b8a479fce81e5bc9ebc8, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: bcb8c9049a2514e4da60209a48c48c86, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1610,6 +2021,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: cb801a03b78ce6c4ea4a11d052ac2584, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 704e7b0f118fac046b86bc11c000c7bd, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: e29dbfe8231382844839d0cbadf7a09b, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[3]
+      value: 
+      objectReference: {fileID: 21300000, guid: c0b6f51e9e584b7468c68319c034f9b0, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1781,6 +2212,108 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1571255930}
   m_CullTransparentMesh: 1
+--- !u!1 &2035765379
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2035765383}
+  - component: {fileID: 2035765382}
+  - component: {fileID: 2035765381}
+  - component: {fileID: 2035765380}
+  m_Layer: 5
+  m_Name: Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2035765380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035765379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2035765381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035765379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &2035765382
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035765379}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 1
+  m_Camera: {fileID: 519420031}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &2035765383
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035765379}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1394136067}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &2129640549
 GameObject:
   m_ObjectHideFlags: 0
@@ -1872,6 +2405,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: RiceCooker
       objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.x
+      value: 17.664654
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.y
+      value: 13.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.98
@@ -1912,6 +2457,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: f99503bfe9319c84dbc7cfd33fc49740, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 3f8a400f8756d4a4baec994849be8ebd, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: a78ac94412df74247adf8877b07776fe, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[3]
+      value: 
+      objectReference: {fileID: 21300000, guid: ec4854d5f04088d48bc704ec82891b60, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2094,3 +2659,4 @@ SceneRoots:
   - {fileID: 6662999837654366901}
   - {fileID: 574908655}
   - {fileID: 679862541}
+  - {fileID: 2035765383}

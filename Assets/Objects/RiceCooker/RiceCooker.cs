@@ -1,17 +1,50 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class RiceCooker : MonoBehaviour
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField, Header("文本Key")]
+    string Key;
+
+    /// <summary>
+    /// 電鍋圖
+    /// </summary>
+    [SerializeField, Header("電鍋圖")]
+    Sprite[] Sp_RiceCooker;
+
+    /// <summary>
+    /// 電鍋圖物件
+    /// </summary>
     [SerializeField]
-    [Header("打開鍋蓋")]
-    bool OpenLid;
+    SpriteRenderer SR;
 
     // Start is called before the first frame update
-    void Start()
+    IEnumerator Start()
     {
+        #region 電鍋圖循環
+        int ID = 0;
 
+        while (true)
+        {
+            SR.sprite = Sp_RiceCooker[ID];
+
+            yield return new WaitForSeconds(0.5f);
+
+            if (ID + 1 == Sp_RiceCooker.Length)
+            {
+                ID = 0;
+            }
+            else
+            {
+                ID++;
+            }
+        }
+        #endregion
     }
 
     // Update is called once per frame
@@ -22,6 +55,13 @@ public class RiceCooker : MonoBehaviour
 
     private void OnMouseUp()
     {
+        if (string.IsNullOrEmpty(Key))//選錯海域
+        {
 
+        }
+        else
+        {
+
+        }
     }
 }
