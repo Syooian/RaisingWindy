@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_TableCollectionName: Phase2
   m_TableCollectionNameGuidString: cf2540c434d0c3e42ac0a6db081cc32f
-  m_Entries: []
+  m_Entries:
+  - m_Id: 219108510662656
+    m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219110788169728
+    m_Key: New Entry 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219113107619840
+    m_Key: New Entry 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219253541306368
+    m_Key: New Entry 3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
