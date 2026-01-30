@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Phase1 Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Phase1
+  m_TableCollectionNameGuidString: e372d0a2d071844469d47a09e97ad782
+  m_Entries:
+  - m_Id: 6922165157888
+    m_Key: Map_Caption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7255272587264
+    m_Key: Map_NorthWestPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7856425402368
+    m_Key: Map_NorthWestPacific_Below
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14314999250944
+    m_Key: Map_Indian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14532016734208
+    m_Key: Map_NorthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17402715832320
+    m_Key: Map_SouthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19529743859712
+    m_Key: Map_Equator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19583867158528
+    m_Key: Map_SouthEastPacific
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7066907159751557168
+  references:
+    version: 2
+    RefIds:
+    - rid: 7066907159751557168
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1769739134908
