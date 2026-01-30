@@ -182,6 +182,22 @@ PrefabInstance:
       propertyPath: Key
       value: Map_Indian
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: a420d574425168640a40527593851fae, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 17163fc8317ab794894e255599855a4d, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: d2399d8ce84dfbf44b3a5cd99f6e1669, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -334,6 +350,22 @@ PrefabInstance:
       propertyPath: Key
       value: Map_NorthWestPacific
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 236ab8bd442f2224b97139a77b4205b3, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: e2ede9845d04e334c92f6a9278f33963, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: 04f6a002e2b4ee34ab5694a55a39fa7a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1150,6 +1182,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: "RiceCooker_\u6771\u5357\u592A\u5E73\u6D0B"
       objectReference: {fileID: 0}
+    - target: {fileID: 6903958781511788540, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.x
+      value: 16.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903958781511788540, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.y
+      value: 15.116719
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903958781511788540, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.08
@@ -1190,10 +1234,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 16.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 15.116719
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 16.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 15.116719
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935778618219534894, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_SpriteTilingProperty.adaptiveTilingThreshold
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: Key
       value: Map_SouthEastPacific
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: b2d5edca6705f6c47b4e1521c170b0bd, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: c0a0567099301cf4e8b8d1ba822a4061, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: 482043abc0490d94cb96ecf9d7f98df4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1262,6 +1350,22 @@ PrefabInstance:
       propertyPath: Key
       value: Map_Equator
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 4bd6a718d8749534dae7e0aa59e4d3fa, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: f05b98e4d15dec8439e0112b30061499, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: 215c3dc59fb7fdf44b24e4c3a5f98513, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1403,6 +1507,22 @@ PrefabInstance:
       propertyPath: Key
       value: Map_NorthAtlantic
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 5f7dced4ea4d96b45bfb9b4b79a14558, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: ca27e24d1c4f94149b9505a428256031, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: be90929cd5547df42b1038381b7835a7, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1750,6 +1870,22 @@ PrefabInstance:
       propertyPath: Key
       value: Map_SouthAtlantic
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: e300527bff36dfd4080b9e42e9c98241, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: e9e05ffb3258b8a479fce81e5bc9ebc8, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: bcb8c9049a2514e4da60209a48c48c86, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1810,6 +1946,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: cb801a03b78ce6c4ea4a11d052ac2584, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 704e7b0f118fac046b86bc11c000c7bd, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: e29dbfe8231382844839d0cbadf7a09b, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[3]
+      value: 
+      objectReference: {fileID: 21300000, guid: c0b6f51e9e584b7468c68319c034f9b0, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2072,6 +2228,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: RiceCooker
       objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.x
+      value: 17.664654
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.y
+      value: 13.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.98
@@ -2112,6 +2280,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: f99503bfe9319c84dbc7cfd33fc49740, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 3f8a400f8756d4a4baec994849be8ebd, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: a78ac94412df74247adf8877b07776fe, type: 3}
+    - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: Sp_RiceCooker.Array.data[3]
+      value: 
+      objectReference: {fileID: 21300000, guid: ec4854d5f04088d48bc704ec82891b60, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
