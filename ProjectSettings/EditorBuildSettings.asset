@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/LanguageScene.unity
+    path: Assets/Scenes/LanguageScene/LanguageScene.unity
     guid: b583ab40ba268a6459023e37297386e7
   - enabled: 1
     path: Assets/Scenes/MainScene/MainScene.unity
