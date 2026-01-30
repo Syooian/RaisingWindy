@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.SceneManagement;
 
 public class LanguageControl : MonoBehaviour
 {
@@ -76,11 +77,13 @@ public class LanguageControl : MonoBehaviour
     }
 
     /// <summary>
-    /// 切換語言
+    /// 選擇語言並切換場景
     /// </summary>
     /// <param name="LanguageIdentifierCode"></param>
-    public void SwitchLanguage(string LanguageIdentifierCode)
+    public void SetLanguageAndChangeScene(string LanguageIdentifierCode)
     {
         LocalizationSettings.Instance.SetSelectedLocale(LanguageLocales[LanguageIdentifierCode]);
+
+        SceneManager.LoadScene("LocaleTest");
     }
 }
