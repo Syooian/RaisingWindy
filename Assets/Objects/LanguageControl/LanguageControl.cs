@@ -21,19 +21,6 @@ public class LanguageControl : MonoBehaviour
     /// </summary>
     Dictionary<string, Locale> LanguageLocales;
 
-    private void Awake()
-    {
-        if (Main)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            Main = this;
-            DontDestroyOnLoad(gameObject);
-        }
-    }
-
     // Start is called before the first frame update
     void Start()
     {
@@ -44,6 +31,7 @@ public class LanguageControl : MonoBehaviour
         else
         {
             Main = this;
+            DontDestroyOnLoad(gameObject);
 
             InitOperation = LocalizationSettings.SelectedLocaleAsync;
             if (InitOperation.IsDone)
