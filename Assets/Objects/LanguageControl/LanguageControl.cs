@@ -72,6 +72,6 @@ public class LanguageControl : MonoBehaviour
     {
         LocalizationSettings.Instance.SetSelectedLocale(LanguageLocales[LanguageIdentifierCode]);
 
-        SceneManager.LoadScene("LocaleTest");
+        SceneManager.LoadScene("MainScene");
     }
 }
