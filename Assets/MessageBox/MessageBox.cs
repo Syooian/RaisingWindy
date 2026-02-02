@@ -5,7 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class MessageBox : MonoBehaviour
+public abstract class MessageBox : MonoBehaviour
 {
     /// <summary>
     /// 
@@ -22,12 +22,6 @@ public class MessageBox : MonoBehaviour
     /// </summary>
     [SerializeField, Header("訊息框文字")]
     TextMeshProUGUI Text;
-
-    /// <summary>
-    /// 按鈕
-    /// </summary>
-    [SerializeField, Header("按鈕")]
-    GameObject Btn_Confirm, Btn_Cancel;
 
     private void Awake()
     {
@@ -47,11 +41,17 @@ public class MessageBox : MonoBehaviour
     /// <summary>
     /// 
     /// </summary>
-    MessageMode MessageMode;
+    protected MessageMode MessageMode { get; private set; }
     /// <summary>
     /// 結束動作
     /// </summary>
     UnityAction<bool> EndAction;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    protected abstract void ShowMessageAction();
+
     /// <summary>
     /// 
     /// </summary>
@@ -63,19 +63,7 @@ public class MessageBox : MonoBehaviour
         this.MessageMode = MessageMode;
         this.EndAction = EndAction;
 
-        Btn_Confirm.SetActive(false);
-        Btn_Cancel.SetActive(false);
-
-        switch (MessageMode)
-        {
-            case MessageMode.Both:
-                Btn_Confirm.SetActive(true);
-                Btn_Cancel.SetActive(true);
-                break;
-            case MessageMode.OnlyConfirm:
-                Btn_Confirm.SetActive(true);
-                break;
-        }
+        ShowMessageAction();
 
         MainObject.SetActive(true);
     }
