@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -35,6 +36,18 @@ public class MessageBox : MonoBehaviour
         MainObject.SetActive(false);
     }
 
+    void Update()
+    {
+        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0))
+        {
+            MainObject.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    MessageMode MessageMode;
     /// <summary>
     /// µ²§ô°Ê§@
     /// </summary>
@@ -44,9 +57,10 @@ public class MessageBox : MonoBehaviour
     /// </summary>
     /// <param name="Message"></param>
     /// <param name="EndAction"></param>
-    public void ShowMessage(string Message, MessageMode MessageMode, UnityAction<bool> EndAction)
+    public void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null)
     {
         Text.text = Message;
+        this.MessageMode = MessageMode;
         this.EndAction = EndAction;
 
         Btn_Confirm.SetActive(false);
@@ -72,7 +86,7 @@ public class MessageBox : MonoBehaviour
     /// <param name="Mode"></param>
     public void CallEndAction(bool Mode)
     {
-        EndAction.Invoke(Mode);
+        EndAction?.Invoke(Mode);
 
         MainObject.SetActive(false);
     }
