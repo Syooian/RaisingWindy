@@ -48,7 +48,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1194146411970560
-    m_Key: Map_RiceCooker_Equator_Unable
+    m_Key: Map_RiceCooker_Equator_Note
     m_Metadata:
       m_Items: []
   - m_Id: 14314999250944
@@ -72,7 +72,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1193530360987648
-    m_Key: Map_RiceCooker_SouthAtlantic_Unable
+    m_Key: Map_RiceCooker_SouthAtlantic_Note
     m_Metadata:
       m_Items: []
   - m_Id: 19583867158528
@@ -80,7 +80,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1194063217950720
-    m_Key: Map_RiceCooker_SouthEastPacific_Unable
+    m_Key: Map_RiceCooker_SouthEastPacific_Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267338551885824
+    m_Key: Map_RiceCooker_SouthPacific
     m_Metadata:
       m_Items: []
   m_Metadata:
