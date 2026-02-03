@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MessageBox_Standard : MessageBox
+public class MessageBox_Standard : MessageBox<MessageBox_Standard>
 {
     /// <summary>
     /// «ö¶s

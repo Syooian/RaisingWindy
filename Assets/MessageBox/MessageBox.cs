@@ -5,12 +5,12 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
-public abstract class MessageBox : MonoBehaviour
+public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 {
     /// <summary>
     /// 
     /// </summary>
-    public static MessageBox Main;
+    public static T Main { get; private set; }
 
     /// <summary>
     /// 訊息框主物件
@@ -23,9 +23,9 @@ public abstract class MessageBox : MonoBehaviour
     [SerializeField, Header("訊息框文字")]
     TextMeshProUGUI Text;
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        Main = this;
+        Main = (T)this;
 
         MainObject.SetActive(false);
     }

@@ -6,10 +6,15 @@ using UnityEngine;
 public class RiceCooker : MonoBehaviour
 {
     /// <summary>
-    /// 
+    /// 文本Key
     /// </summary>
     [SerializeField, Header("文本Key")]
     string Key;
+    /// <summary>
+    /// 熱帶氣旋生成區域
+    /// </summary>
+    [SerializeField, Header("熱帶氣旋生成區域")]
+    TropicalCycloneArea TropicalCycloneArea;
 
     /// <summary>
     /// 電鍋圖
@@ -55,13 +60,6 @@ public class RiceCooker : MonoBehaviour
 
     private void OnMouseUp()
     {
-        if (string.IsNullOrEmpty(Key))//選錯海域
-        {
-
-        }
-        else
-        {
-
-        }
+        RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
     }
 }
