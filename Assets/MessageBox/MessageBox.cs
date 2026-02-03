@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -30,11 +31,17 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
         MainObject.SetActive(false);
     }
 
+    /// <summary>
+    /// 允許關閉訊息框
+    /// </summary>
+    bool EnableClose;
+
     void Update()
     {
-        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0))
+        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
         {
             MainObject.SetActive(false);
+            EnableClose = false;
         }
     }
 
@@ -57,7 +64,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// </summary>
     /// <param name="Message"></param>
     /// <param name="EndAction"></param>
-    public void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null)
+    public async void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null)
     {
         Text.text = Message;
         this.MessageMode = MessageMode;
@@ -66,6 +73,11 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
         ShowMessageAction();
 
         MainObject.SetActive(true);
+
+        //延遲半秒鐘，避免一開啟訊息框就馬上關閉
+        await Task.Delay(500);
+
+        EnableClose = true;
     }
 
     /// <summary>

@@ -38,14 +38,20 @@ public class RiceCookerController : MonoBehaviour
             case TropicalCycloneArea.SouthAtlantic:
                 {
                     Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
-                    EndAction = null;
+                    EndAction = new UnityAction<bool>(Result =>
+                    {
+
+                    });
                     break;
                 }
             default:
                 {
                     //形成熱帶氣旋，進入第二階段
                     Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
-                    EndAction = null;
+                    EndAction = new UnityAction<bool>(Result =>
+                    {
+
+                    });
                     break;
                 }
         }
