@@ -30,17 +30,26 @@ public class RiceCookerController : MonoBehaviour
         var NoteMessage = GetLocalizedString(Key + "_Note");
 
         UnityAction<bool> EndAction;
-        if (!string.IsNullOrEmpty(NoteMessage))//形成熱帶氣旋，進入第二階段
+        switch (TropicalCycloneArea)
         {
-            EndAction = (bool Result) =>
-            {
-                SceneManager.LoadScene("CreateTropicalCyclone");
-            };
+            //赤道區, 東南太平洋, 南大西洋無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
+            case TropicalCycloneArea.Equator:
+            case TropicalCycloneArea.SouthEastPacific:
+            case TropicalCycloneArea.SouthAtlantic:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
+                    EndAction = null;
+                    break;
+                }
+            default:
+                {
+                    //形成熱帶氣旋，進入第二階段
+                    Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
+                    EndAction = null;
+                    break;
+                }
         }
-        else//無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
-        {
-            EndAction = null;
-        }
+
 
         MessageBox_RiceCooker.Main.ShowMessage(Message, NoteMessage, EndAction);
     }
