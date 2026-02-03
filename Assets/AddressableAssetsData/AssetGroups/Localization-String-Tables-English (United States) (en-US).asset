@@ -28,6 +28,7 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78a0e147f667dba4e981e08bfb61379f
     m_Address: Phase2_en-US
