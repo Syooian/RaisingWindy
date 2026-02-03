@@ -2,8 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class RiceCooker : MonoBehaviour
+public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     /// <summary>
     /// 文本Key
@@ -58,7 +59,12 @@ public class RiceCooker : MonoBehaviour
 
     }
 
-    private void OnMouseUp()
+    public void OnPointerDown(PointerEventData EventData)
+    {
+        //需保留此Function，不然OnPointerUp不會被觸發
+    }
+
+    public void OnPointerUp(PointerEventData EventData)
     {
         RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
     }
