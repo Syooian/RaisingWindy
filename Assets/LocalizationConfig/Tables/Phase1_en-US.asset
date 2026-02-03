@@ -21,7 +21,7 @@ MonoBehaviour:
   - m_Id: 6922165157888
     m_Localized: "In a rice cooker sitting on a tropical ocean surface, there are
       countless cloud clusters growing.\nPick the ocean basin you like, and let\u2019s
-      raise a little typhoon / hurricane / cyclone together\u2014a tropical cyclone!"
+      raise a little tropical cyclone!"
     m_Metadata:
       m_Items: []
   - m_Id: 7255272587264
@@ -38,6 +38,30 @@ MonoBehaviour:
   - m_Id: 7856425402368
     m_Localized: "This is one of the easiest places in the world for typhoons to
       form\u2014many of them end up moving toward Taiwan!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 157913200066560
+    m_Localized: Asia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 158279346028544
+    m_Localized: Europe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159378354339840
+    m_Localized: Africa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159487251054592
+    m_Localized: North America
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159489213988864
+    m_Localized: South America
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159662765899776
+    m_Localized: Australia
     m_Metadata:
       m_Items: []
   references:
