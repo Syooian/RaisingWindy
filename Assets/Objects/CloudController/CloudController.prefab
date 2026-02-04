@@ -45,6 +45,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 032b257877057bb489ac4b0cc695cd7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Clouds: []
+  CircleThrehold: 0.5
+  AttractionSpeed: 1
+  MousePositions: []
+  IsDrawingCircle: 0
+  MinRadius: 10
+  CircleTime: 0
+  Prb_Dot: {fileID: 0}
+  CircleCenter: {fileID: 0}
+  Txt_CircleTime: {fileID: 0}
 --- !u!1001 &7786241632155749999
 PrefabInstance:
   m_ObjectHideFlags: 0

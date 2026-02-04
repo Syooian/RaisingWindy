@@ -19,32 +19,72 @@ MonoBehaviour:
     m_Key: Map_Caption
     m_Metadata:
       m_Items: []
-  - m_Id: 7255272587264
-    m_Key: Map_NorthWestPacific
+  - m_Id: 159378354339840
+    m_Key: Map_Continent_Africa
     m_Metadata:
       m_Items: []
-  - m_Id: 7856425402368
-    m_Key: Map_NorthWestPacific_Below
+  - m_Id: 157913200066560
+    m_Key: Map_Continent_Asia
     m_Metadata:
       m_Items: []
-  - m_Id: 14314999250944
-    m_Key: Map_Indian
+  - m_Id: 159662765899776
+    m_Key: Map_Continent_Australia
     m_Metadata:
       m_Items: []
-  - m_Id: 14532016734208
-    m_Key: Map_NorthAtlantic
+  - m_Id: 158279346028544
+    m_Key: Map_Continent_Europe
     m_Metadata:
       m_Items: []
-  - m_Id: 17402715832320
-    m_Key: Map_SouthAtlantic
+  - m_Id: 159487251054592
+    m_Key: Map_Continent_NorthAmerica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159489213988864
+    m_Key: Map_Continent_SouthAmerica
     m_Metadata:
       m_Items: []
   - m_Id: 19529743859712
-    m_Key: Map_Equator
+    m_Key: Map_RiceCooker_Equator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194146411970560
+    m_Key: Map_RiceCooker_Equator_Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14314999250944
+    m_Key: Map_RiceCooker_Indian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14532016734208
+    m_Key: Map_RiceCooker_NorthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7255272587264
+    m_Key: Map_RiceCooker_NorthWestPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7856425402368
+    m_Key: Map_RiceCooker_NorthWestPacific_Below
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17402715832320
+    m_Key: Map_RiceCooker_SouthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193530360987648
+    m_Key: Map_RiceCooker_SouthAtlantic_Note
     m_Metadata:
       m_Items: []
   - m_Id: 19583867158528
-    m_Key: Map_SouthEastPacific
+    m_Key: Map_RiceCooker_SouthEastPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194063217950720
+    m_Key: Map_RiceCooker_SouthEastPacific_Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267338551885824
+    m_Key: Map_RiceCooker_SouthPacific
     m_Metadata:
       m_Items: []
   m_Metadata:

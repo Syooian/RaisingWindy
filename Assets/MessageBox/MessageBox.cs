@@ -1,0 +1,112 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Events;
+
+public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public static T Main { get; private set; }
+
+    /// <summary>
+    /// 訊息框主物件
+    /// </summary>
+    [SerializeField, Header("訊息框主物件")]
+    GameObject MainObject;
+    /// <summary>
+    /// 訊息框文字
+    /// </summary>
+    [SerializeField, Header("訊息框文字")]
+    TextMeshProUGUI Text;
+
+    protected virtual void Awake()
+    {
+        Main = (T)this;
+
+        MainObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// 允許關閉訊息框
+    /// </summary>
+    bool EnableClose;
+
+    void Update()
+    {
+        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
+        {
+            MainObject.SetActive(false);
+            EnableClose = false;
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    protected MessageMode MessageMode { get; private set; }
+    /// <summary>
+    /// 結束動作
+    /// </summary>
+    UnityAction<bool> EndAction;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    protected abstract void ShowMessageAction();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Message"></param>
+    /// <param name="EndAction"></param>
+    public async void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null)
+    {
+        Text.text = Message;
+        this.MessageMode = MessageMode;
+        this.EndAction = EndAction;
+
+        ShowMessageAction();
+
+        MainObject.SetActive(true);
+
+        //延遲半秒鐘，避免一開啟訊息框就馬上關閉
+        await Task.Delay(500);
+
+        EnableClose = true;
+    }
+
+    /// <summary>
+    /// 按鈕呼叫結束動作
+    /// </summary>
+    /// <param name="Mode"></param>
+    public void CallEndAction(bool Mode)
+    {
+        EndAction?.Invoke(Mode);
+
+        MainObject.SetActive(false);
+    }
+}
+
+/// <summary>
+/// 訊息框模式
+/// </summary>
+public enum MessageMode
+{
+    /// <summary>
+    /// 無按鈕
+    /// </summary>
+    None,
+    /// <summary>
+    /// 確認&取消
+    /// </summary>
+    Both,
+    /// <summary>
+    /// 只有確認
+    /// </summary>
+    OnlyConfirm
+}

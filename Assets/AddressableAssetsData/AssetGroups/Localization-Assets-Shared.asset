@@ -17,6 +17,16 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 65cf4e7cf7842b94bb28e1988822d74b
   m_SerializeEntries:
+  - m_GUID: 7b58fb9826d13e249b3cc655586522ea
+    m_Address: Assets/LocalizationConfig/Tables/Public Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd9de4551ca0be04c91d36d6f47dd54f
+    m_Address: Assets/LocalizationConfig/Tables/Phase1_Voice Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cf2540c434d0c3e42ac0a6db081cc32f
     m_Address: Assets/LocalizationConfig/Tables/Phase2 Shared Data.asset
     m_ReadOnly: 1

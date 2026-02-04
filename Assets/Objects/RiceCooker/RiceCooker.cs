@@ -2,14 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class RiceCooker : MonoBehaviour
+public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     /// <summary>
-    /// 
+    /// 文本Key
     /// </summary>
     [SerializeField, Header("文本Key")]
     string Key;
+    /// <summary>
+    /// 熱帶氣旋生成區域
+    /// </summary>
+    [SerializeField, Header("熱帶氣旋生成區域")]
+    TropicalCycloneArea TropicalCycloneArea;
 
     /// <summary>
     /// 電鍋圖
@@ -53,15 +59,13 @@ public class RiceCooker : MonoBehaviour
 
     }
 
-    private void OnMouseUp()
+    public void OnPointerDown(PointerEventData EventData)
     {
-        if (string.IsNullOrEmpty(Key))//選錯海域
-        {
+        //需保留此Function，不然OnPointerUp不會被觸發
+    }
 
-        }
-        else
-        {
-
-        }
+    public void OnPointerUp(PointerEventData EventData)
+    {
+        RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
     }
 }
