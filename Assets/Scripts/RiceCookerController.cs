@@ -12,9 +12,21 @@ public class RiceCookerController : MonoBehaviour
     /// </summary>
     public static RiceCookerController Main;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    AudioSource AudioPlayer;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    const string VoiceTable = "Phase1_Voice";
+
     private void Awake()
     {
         Main = this;
+
+        AudioPlayer = GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -27,9 +39,8 @@ public class RiceCookerController : MonoBehaviour
     /// </summary>
     void PlayCaptionVoice()
     {
-        var AS = GetComponent<AudioSource>();
-        AS.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>("Phase1_Voice", "Map_Caption");
-        AS.Play();
+        AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, "Map_Caption");
+        AudioPlayer.Play();
     }
 
     /// <summary>
@@ -38,7 +49,7 @@ public class RiceCookerController : MonoBehaviour
     /// <param name="TropicalCycloneArea">熱帶氣旋生成區域</param>
     public void ShowMessage(TropicalCycloneArea TropicalCycloneArea)
     {
-        var Key = "Map_RiceCooker_" + TropicalCycloneArea.ToString();
+        var Key = GetVoiceKey(TropicalCycloneArea);
 
         var Message = GetLocalizedString(Key);
 
@@ -73,6 +84,29 @@ public class RiceCookerController : MonoBehaviour
 
 
         MessageBox_RiceCooker.Main.ShowMessage(Message, NoteMessage, EndAction);
+
+        //播放電鍋語音
+        PlayRiceCookerVoice(TropicalCycloneArea);
+    }
+
+    /// <summary>
+    /// 播放電鍋語音
+    /// </summary>
+    /// <param name="TropicalCycloneArea"></param>
+    void PlayRiceCookerVoice(TropicalCycloneArea TropicalCycloneArea)
+    {
+        AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, GetVoiceKey(TropicalCycloneArea));
+        AudioPlayer.Play();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="TropicalCycloneArea"></param>
+    /// <returns></returns>
+    string GetVoiceKey(TropicalCycloneArea TropicalCycloneArea)
+    {
+        return "Map_RiceCooker_" + TropicalCycloneArea.ToString();
     }
 
     /// <summary>
