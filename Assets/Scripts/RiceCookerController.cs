@@ -28,7 +28,7 @@ public class RiceCookerController : MonoBehaviour
     void PlayCaptionVoice()
     {
         var AS = GetComponent<AudioSource>();
-        AS.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>("Phase1_Voice", "Map_Caption_Voice");
+        AS.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>("Phase1_Voice", "Map_Caption");
         AS.Play();
     }
 

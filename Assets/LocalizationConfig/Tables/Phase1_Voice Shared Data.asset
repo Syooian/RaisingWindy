@@ -16,7 +16,35 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: cd9de4551ca0be04c91d36d6f47dd54f
   m_Entries:
   - m_Id: 246372499456
-    m_Key: Map_Caption_Voice
+    m_Key: Map_Caption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54621870620672
+    m_Key: Map_RiceCooker_Indian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54977107197952
+    m_Key: Map_RiceCooker_Equator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55056664756224
+    m_Key: Map_RiceCooker_NorthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55084951142400
+    m_Key: Map_RiceCooker_NorthWestPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55169973878784
+    m_Key: Map_RiceCooker_SouthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55188458176512
+    m_Key: Map_RiceCooker_SouthEastPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55206564986880
+    m_Key: Map_RiceCooker_SouthPacific
     m_Metadata:
       m_Items: []
   m_Metadata:
@@ -39,5 +67,26 @@ MonoBehaviour:
           m_TableCodes:
           - zh-TW
           - en-US
+        - m_KeyId: 55056664756224
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 55169973878784
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 55206564986880
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 54621870620672
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 55188458176512
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 55084951142400
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 54977107197952
+          m_TableCodes:
+          - zh-TW
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
