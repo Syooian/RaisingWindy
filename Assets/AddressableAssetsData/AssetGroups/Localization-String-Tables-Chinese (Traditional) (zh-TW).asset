@@ -34,6 +34,7 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e7ad307b5a9b9c44f9295feca9cc9890
     m_Address: Phase2_zh-TW

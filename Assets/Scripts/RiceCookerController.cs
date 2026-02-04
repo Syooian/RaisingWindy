@@ -17,6 +17,21 @@ public class RiceCookerController : MonoBehaviour
         Main = this;
     }
 
+    private void Start()
+    {
+        PlayCaptionVoice();
+    }
+
+    /// <summary>
+    /// ¼½©ñ¤f¥Õ
+    /// </summary>
+    void PlayCaptionVoice()
+    {
+        var AS = GetComponent<AudioSource>();
+        AS.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>("Phase1_Voice", "Map_Caption_Voice");
+        AS.Play();
+    }
+
     /// <summary>
     /// 
     /// </summary>
