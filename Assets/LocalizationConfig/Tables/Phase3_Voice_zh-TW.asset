@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: Phase3_Voice_zh-TW
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: zh-TW
+  m_SharedData: {fileID: 11400000, guid: 73f4ab37121f2dc468f20c722e18301a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 9550626422784
+    m_Localized: 9a92bf91f43fe3e4cb514ced2f4ac4f4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10151091372032
+    m_Localized: 7249e75a8dfc60248946e2028ef84ed0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10320801300480
+    m_Localized: 1183fccf2c9447c478264933ea42c2c7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10311372505088
+    m_Localized: acc6b5f834a873844a0b3fb7c41312a6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10327646404608
+    m_Localized: 5dab33d9d2beab9449943338cadcc0a4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10390087008256
+    m_Localized: b8ffd8fdf6ea0004eb3552129a3cf7c9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10396529459200
+    m_Localized: 6026663f48799cd418b1ac79063b168f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15292163031040
+    m_Localized: 3af1ee907f4d68b46aad37c34a899ece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15403324669952
+    m_Localized: 371b1a0ff9c1fc44097371c1574e8548
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15515530690560
+    m_Localized: f70c5f23e73568b4192f16e54c0c1d0b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15561135357952
+    m_Localized: 9b0b383bf924c194896b982a01ff4f3d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15615590006784
+    m_Localized: c78d60307f9a8104b90d7011f1a60a73
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15693058801664
+    m_Localized: 8f030538ab3ec3d43ab456e779fcb452
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15764299055104
+    m_Localized: 7c066300d89fcd04887bfece4df57b3c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15898386759680
+    m_Localized: f16fb0ab72079114f97c75003eee29d9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17641065545728
+    m_Localized: ec42f3331fe14324d90f896da96619cb
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

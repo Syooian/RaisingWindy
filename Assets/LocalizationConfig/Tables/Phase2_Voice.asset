@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db626ad063b13545924a9839ac5fa83, type: 3}
+  m_Name: Phase2_Voice
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: f83729811f434b745b41f725a3a0142e, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 11b055a4fa239884e86838c8a572ea6f, type: 2}
+  - {fileID: 11400000, guid: b9de866d6e255e64eba0236287846895, type: 2}
+  m_Extensions: []
+  m_Group: Asset Table
+  references:
+    version: 2
+    RefIds: []
