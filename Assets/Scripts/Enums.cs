@@ -35,9 +35,13 @@ public enum TropicalCycloneArea
     /// </summary>
     SouthEastPacific,
     /// <summary>
-    /// 印度洋
+    /// 南印度洋
     /// </summary>
-    Indian,
+    SouthIndian,
+    /// <summary>
+    /// 北印度洋
+    /// </summary>
+    NorthIndian,
     /// <summary>
     /// 北大西洋
     /// </summary>

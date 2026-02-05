@@ -20,7 +20,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 54621870620672
-    m_Key: Map_RiceCooker_Indian
+    m_Key: Map_RiceCooker_SouthIndian
     m_Metadata:
       m_Items: []
   - m_Id: 54977107197952
@@ -45,6 +45,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 55206564986880
     m_Key: Map_RiceCooker_SouthPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 329866800136192
+    m_Key: Map_RiceCooker_NorthIndian
     m_Metadata:
       m_Items: []
   m_Metadata:
@@ -86,6 +90,9 @@ MonoBehaviour:
           m_TableCodes:
           - zh-TW
         - m_KeyId: 54977107197952
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 329866800136192
           m_TableCodes:
           - zh-TW
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
