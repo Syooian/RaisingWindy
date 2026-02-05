@@ -70,8 +70,11 @@ public class CloudController : MonoBehaviour
     #region 測試
     [SerializeField]
     GameObject Prb_Dot;
+    /// <summary>
+    /// 圓的中心點物件
+    /// </summary>
     [SerializeField]
-    GameObject CircleCenter;
+    GameObject Obj_CircleCenter;
     List<GameObject> Dots = new List<GameObject>();
     [SerializeField]
     Text Txt_CircleTime;
@@ -88,7 +91,7 @@ public class CloudController : MonoBehaviour
         }
         #endregion
 
-        CircleCenter.SetActive(false);
+        Obj_CircleCenter.SetActive(false);
     }
 
     /// <summary>
@@ -173,12 +176,13 @@ public class CloudController : MonoBehaviour
 
             if (IsCircleDrawn())
             {
-                //IsDrawingCircle = false;
-                //AttractCloudsToCenter();
+                var CircleDirection = DetermineCircleDirection();
+                if (CircleDirection == RotationDirection)
+                {
+                    CircleTime++;
+                }
 
                 ResetDot();
-
-                CircleTime++;
             }
         }
         else if (Input.GetMouseButtonUp(0))
@@ -219,12 +223,21 @@ public class CloudController : MonoBehaviour
     }
 
     /// <summary>
+    /// 成圓的點數最小限制
+    /// </summary>
+    const int MousePositionsMinimum = 10;
+
+    /// <summary>
+    /// 圓的中心點
+    /// </summary>
+    Vector2 CircleCenter;
+    /// <summary>
     /// 判斷是否畫圓
     /// </summary>
     /// <returns></returns>
     bool IsCircleDrawn()
     {
-        if (MousePositions.Count < 10)
+        if (MousePositions.Count < MousePositionsMinimum)
             return false;
 
         Vector2 FirstPoint = MousePositions[0];
@@ -247,9 +260,9 @@ public class CloudController : MonoBehaviour
                 •	MousePositions 是一個 List<Vector2>，用來記錄滑鼠移動時的每一個點的螢幕座標。
                 •	透過將所有點的座標相加，然後除以點的數量，計算出這些點的平均值，這個平均值可以視為滑鼠軌跡的中心點。
              */
-            CircleCenter.SetActive(true);
+            Obj_CircleCenter.SetActive(true);
             Vector2 CenterToWorldPoint = Camera.main.ScreenToWorldPoint(Center);
-            CircleCenter.transform.position = CenterToWorldPoint;
+            Obj_CircleCenter.transform.position = CenterToWorldPoint;
 
             //計算滑鼠軌跡的平均半徑
             float AverageRadius = 0;
@@ -293,6 +306,57 @@ public class CloudController : MonoBehaviour
     }
 
     /// <summary>
+    /// 判斷劃出的圓是順時針還是逆時針
+    /// </summary>
+    /// <returns></returns>
+    RotationDirection DetermineCircleDirection()
+    {
+        /*
+            1.	計算滑鼠軌跡的中心點：
+                •	先計算所有點的平均值，作為圓的中心點。
+            2.	計算每個點的相對向量：
+                •	將每個點的座標減去中心點，得到相對向量。
+            3.	計算相鄰向量的叉積：
+                •	使用兩個相鄰向量的叉積來判斷旋轉方向：
+                •	如果叉積為正，表示逆時針。
+                •	如果叉積為負，表示順時針。
+            4.	統計方向：
+                •	統計所有相鄰向量的叉積，根據結果判斷整體方向。
+         */
+
+        if (MousePositions.Count < MousePositionsMinimum)//點數不足，無法判斷
+            return RotationDirection.None;
+
+        // 計算相鄰向量的叉積
+        float TotalCrossProduct = 0;
+        for (int a = 0; a < MousePositions.Count - 1; a++)
+        {
+            Vector2 Current = MousePositions[a] - CircleCenter;
+            Vector2 Next = MousePositions[a + 1] - CircleCenter;
+
+            //計算叉積
+            TotalCrossProduct += (Current.x * Next.y - Current.y * Next.x);
+        }
+
+        //判斷方向
+        if (TotalCrossProduct > 0)
+        {
+            Debug.Log("逆時針");
+            return RotationDirection.CounterClockwise;
+        }
+        else if (TotalCrossProduct < 0)
+        {
+            Debug.Log("順時針");
+            return RotationDirection.Clockwise;
+        }
+        else
+        {
+            Debug.Log("無法判斷方向");
+            return RotationDirection.None;
+        }
+    }
+
+    /// <summary>
     /// 吸引所有雲到中心點
     /// </summary>
     void AttractCloudsToCenter()
@@ -313,7 +377,7 @@ public class CloudController : MonoBehaviour
         ResetCloud();
 
         CircleTime = 0;
-        CircleCenter.SetActive(false);
+        Obj_CircleCenter.SetActive(false);
     }
 
     /// <summary>
