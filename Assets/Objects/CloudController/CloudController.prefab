@@ -52,8 +52,14 @@ MonoBehaviour:
   IsDrawingCircle: 0
   MinRadius: 10
   CircleTime: 0
+  Sp_CloudSprites:
+  - {fileID: 21300000, guid: 79842721acef9714abd819f5e267ff16, type: 3}
+  - {fileID: 21300000, guid: 05e9d9bb873a6ae4f80e65d08386f068, type: 3}
+  - {fileID: 21300000, guid: 379586dff20b781408520ccf887abdbe, type: 3}
+  - {fileID: 21300000, guid: 0475b82054a765d439a28f491021b8c2, type: 3}
+  PlayingTime: 0
   Prb_Dot: {fileID: 0}
-  CircleCenter: {fileID: 0}
+  Obj_CircleCenter: {fileID: 0}
   Txt_CircleTime: {fileID: 0}
 --- !u!1001 &7786241632155749999
 PrefabInstance:

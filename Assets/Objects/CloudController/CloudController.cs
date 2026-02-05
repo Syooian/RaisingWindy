@@ -67,7 +67,22 @@ public class CloudController : MonoBehaviour
     [Header("畫圓的圈數")]
     int CircleTime;
 
+    /// <summary>
+    /// 雲的圖
+    /// </summary>
+    [SerializeField, Header("雲的圖")]
+    Sprite[] Sp_CloudSprites;
+
+    /// <summary>
+    /// 遊玩時數
+    /// <para>秒</para>
+    /// </summary>
+    public int PlayingTime;
+
     #region 測試
+    /// <summary>
+    /// 
+    /// </summary>
     [SerializeField]
     GameObject Prb_Dot;
     /// <summary>
@@ -75,7 +90,13 @@ public class CloudController : MonoBehaviour
     /// </summary>
     [SerializeField]
     GameObject Obj_CircleCenter;
+    /// <summary>
+    /// 
+    /// </summary>
     List<GameObject> Dots = new List<GameObject>();
+    /// <summary>
+    /// 
+    /// </summary>
     [SerializeField]
     Text Txt_CircleTime;
     #endregion

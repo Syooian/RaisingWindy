@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MoveSpeed: 1
+  Obj_CloudSprite: {fileID: 6888531365846559845}
 --- !u!1 &6332258398946833549
 GameObject:
   m_ObjectHideFlags: 0
@@ -57,7 +58,7 @@ GameObject:
   - component: {fileID: 4635388435621839636}
   - component: {fileID: 6888531365846559845}
   m_Layer: 0
-  m_Name: Sprite
+  m_Name: Obj_CloudSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -16,6 +16,12 @@ public class Cloud : MonoBehaviour
     /// </summary>
     Vector3 TargetPosition;
 
+    /// <summary>
+    /// 雲的圖的物件
+    /// </summary>
+    [SerializeField, Header("雲的圖的物件")]
+    SpriteRenderer Obj_CloudSprite;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -39,5 +45,14 @@ public class Cloud : MonoBehaviour
     {
         this.TargetPosition = TargetPosition;
         this.MoveSpeed = MoveSpeed;
+    }
+
+    /// <summary>
+    /// 設置雲
+    /// </summary>
+    /// <param name="CloudSprite"></param>
+    public void SetCloud(Sprite CloudSprite)
+    {
+        Obj_CloudSprite.sprite = CloudSprite;
     }
 }
