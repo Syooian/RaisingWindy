@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class CloudController : MonoBehaviour
@@ -94,6 +95,53 @@ public class CloudController : MonoBehaviour
     /// 上一個點擊位置
     /// </summary>
     Vector3 LastMousePoint;
+
+    /// <summary>
+    /// 熱帶氣旋的生成區域
+    /// </summary>
+    static TropicalCycloneArea TropicalCycloneArea;
+    /// <summary>
+    /// 旋轉方向
+    /// <para>-1：逆時針, 0 : 無, 1 : 順時針</para>
+    /// </summary>
+    static RotationDirection RotationDirection;
+    /// <summary>
+    /// 設置熱帶氣旋的生成區域以判斷旋轉方向
+    /// </summary>
+    /// <param name="TropicalCycloneArea"></param>
+    public static void SetTropicalCycloneArea(TropicalCycloneArea TropicalCycloneArea)
+    {
+        CloudController.TropicalCycloneArea = TropicalCycloneArea;
+
+        switch (TropicalCycloneArea)
+        {
+            //北半球
+            case TropicalCycloneArea.NorthIndian:
+            case TropicalCycloneArea.NorthWestPacific:
+            case TropicalCycloneArea.NorthAtlantic:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為逆時針方向");
+                    RotationDirection = RotationDirection.CounterClockwise;
+                    break;
+                }
+            //南半球
+            case TropicalCycloneArea.SouthIndian:
+            case TropicalCycloneArea.SouthPacific:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為順時針方向");
+                    RotationDirection = RotationDirection.Clockwise;
+                    break;
+                }
+            case TropicalCycloneArea.Equator:
+            case TropicalCycloneArea.SouthEastPacific:
+            case TropicalCycloneArea.SouthAtlantic:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
+                    RotationDirection = RotationDirection.None;
+                    break;
+                }
+        }
+    }
 
     // Update is called once per frame
     void Update()

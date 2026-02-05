@@ -55,3 +55,22 @@ public enum TropicalCycloneArea
     /// </summary>
     Equator
 }
+
+/// <summary>
+/// 旋轉方向
+/// </summary>
+public enum RotationDirection
+{
+    /// <summary>
+    /// 逆時針
+    /// </summary>
+    CounterClockwise = -1,
+    /// <summary>
+    /// 無
+    /// </summary>
+    None,
+    /// <summary>
+    /// 順時針
+    /// </summary>
+    Clockwise = 1
+}
