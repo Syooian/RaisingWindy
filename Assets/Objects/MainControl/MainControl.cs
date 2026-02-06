@@ -10,6 +10,11 @@ public class MainControl : MonoBehaviour
     public static MainControl Main;
 
     /// <summary>
+    /// 攝影機原始大小
+    /// </summary>
+    public float CameraOriginalSize;
+
+    /// <summary>
     /// 
     /// </summary>
     private void Awake()
@@ -28,7 +33,7 @@ public class MainControl : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        CameraOriginalSize = Camera.main.orthographicSize;
     }
 
     // Update is called once per frame
