@@ -35,9 +35,13 @@ public enum TropicalCycloneArea
     /// </summary>
     SouthEastPacific,
     /// <summary>
-    /// 印度洋
+    /// 南印度洋
     /// </summary>
-    Indian,
+    SouthIndian,
+    /// <summary>
+    /// 北印度洋
+    /// </summary>
+    NorthIndian,
     /// <summary>
     /// 北大西洋
     /// </summary>
@@ -50,4 +54,69 @@ public enum TropicalCycloneArea
     /// 赤道區
     /// </summary>
     Equator
+}
+
+#region
+/// <summary>
+/// 旋轉方向
+/// </summary>
+public enum RotationDirection
+{
+    /// <summary>
+    /// 逆時針
+    /// </summary>
+    CounterClockwise = -1,
+    /// <summary>
+    /// 無
+    /// </summary>
+    None,
+    /// <summary>
+    /// 順時針
+    /// </summary>
+    Clockwise = 1
+}
+/// <summary>
+/// 
+/// </summary>
+public static class RotationDirectionExtensions
+{
+    /// <summary>
+    /// 旋轉方向名稱
+    /// </summary>
+    /// <param name="Direction"></param>
+    /// <returns></returns>
+    public static string ToRotationDirectionString(this RotationDirection Direction)
+    {
+        return Direction switch
+        {
+            RotationDirection.CounterClockwise => "逆時針",
+            RotationDirection.None => "無",
+            RotationDirection.Clockwise => "順時針",
+            _ => "未知"
+        };
+    }
+}
+#endregion
+
+/// <summary>
+/// 需求
+/// </summary>
+public enum Requirement
+{
+    /// <summary>
+    /// 飢餓
+    /// </summary>
+    Hungry,
+    /// <summary>
+    /// 洗澡
+    /// </summary>
+    Bath,
+    /// <summary>
+    /// 陪玩
+    /// </summary>
+    PlayWith,
+    /// <summary>
+    /// 垂直風切怪
+    /// </summary>
+    VerticalWindShear
 }
