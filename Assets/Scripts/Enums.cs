@@ -56,6 +56,7 @@ public enum TropicalCycloneArea
     Equator
 }
 
+#region
 /// <summary>
 /// 旋轉方向
 /// </summary>
@@ -94,4 +95,28 @@ public static class RotationDirectionExtensions
             _ => "未知"
         };
     }
+}
+#endregion
+
+/// <summary>
+/// 需求
+/// </summary>
+public enum Requirement
+{
+    /// <summary>
+    /// 飢餓
+    /// </summary>
+    Hungry,
+    /// <summary>
+    /// 洗澡
+    /// </summary>
+    Bath,
+    /// <summary>
+    /// 陪玩
+    /// </summary>
+    PlayWith,
+    /// <summary>
+    /// 垂直風切怪
+    /// </summary>
+    VerticalWindShear
 }
