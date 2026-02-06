@@ -7,6 +7,11 @@ using UnityEngine.UI;
 
 public class CloudController : MonoBehaviour
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    public static CloudController Main { get; private set; }
+
     /*
      * 1. 偵測畫圈動作
         •	使用滑鼠或觸控輸入來偵測玩家在畫面上的畫圈動作。
@@ -64,8 +69,7 @@ public class CloudController : MonoBehaviour
     /// 畫圓的圈數
     /// </summary>
     [SerializeField]
-    [Header("畫圓的圈數")]
-    int CircleTime;
+    public int CircleTime { get; private set; }
 
     /// <summary>
     /// 雲的圖
@@ -86,27 +90,20 @@ public class CloudController : MonoBehaviour
     [SerializeField]
     GameObject Prb_Dot;
     /// <summary>
-    /// 圓的中心點物件
-    /// </summary>
-    [SerializeField]
-    GameObject Obj_CircleCenter;
-    /// <summary>
     /// 
     /// </summary>
     List<GameObject> Dots = new List<GameObject>();
-    /// <summary>
-    /// 
-    /// </summary>
-    [SerializeField]
-    Text Txt_CircleTime;
     #endregion
+
+    private void Awake()
+    {
+        Main = this;
+    }
 
     // Start is called before the first frame update
     void Start()
     {
         SetCloud();
-
-        Obj_CircleCenter.SetActive(false);
     }
 
     /// <summary>
@@ -114,6 +111,12 @@ public class CloudController : MonoBehaviour
     /// </summary>
     [SerializeField, Header("雲初始距離圓心的距離")]
     Range CloudRange;
+    /// <summary>
+    /// 雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段
+    /// <para>需小於<see cref="CloudRange.Min"/></para>
+    /// </summary>
+    [SerializeField, Header("雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段")]
+    float CloudMinimumRange;
     /// <summary>
     /// 雲的設置
     /// </summary>
@@ -128,8 +131,6 @@ public class CloudController : MonoBehaviour
 
             //紀錄雲的原始位置
             CloudsOriginalPosition[a] = Clouds[a].transform.position;
-
-
         }
     }
 
@@ -144,9 +145,8 @@ public class CloudController : MonoBehaviour
     static TropicalCycloneArea TropicalCycloneArea;
     /// <summary>
     /// 旋轉方向
-    /// <para>-1：逆時針, 0 : 無, 1 : 順時針</para>
     /// </summary>
-    static RotationDirection RotationDirection;
+    public static RotationDirection RotationDirection { get; private set; }
     /// <summary>
     /// 設置熱帶氣旋的生成區域以判斷旋轉方向
     /// </summary>
@@ -188,9 +188,6 @@ public class CloudController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Txt_CircleTime)
-            Txt_CircleTime.text = CircleTime.ToString();
-
         //偵測滑鼠按下與移動
         if (Input.GetMouseButtonDown(0))
         {
@@ -219,6 +216,10 @@ public class CloudController : MonoBehaviour
                 if (CircleDirection == RotationDirection)
                 {
                     CircleTime++;
+                    foreach (var Cloud in Clouds)
+                    {
+                        Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
+                    }
                 }
 
                 ResetDot();
@@ -227,6 +228,15 @@ public class CloudController : MonoBehaviour
         else if (Input.GetMouseButtonUp(0))
         {
             IsDrawingCircle = false;
+        }
+
+        //任一雲是否已小於最小距離
+        foreach (var Cloud in Clouds)
+        {
+            if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
+            {
+                Debug.LogWarning("進入下一階段");
+            }
         }
     }
 
@@ -271,6 +281,11 @@ public class CloudController : MonoBehaviour
     /// </summary>
     Vector2 CircleCenter;
     /// <summary>
+    /// 滑鼠軌跡的中心點
+    /// <para>已轉換為世界座標</para>
+    /// </summary>
+    public static Vector2 MouseCenter { get; private set; }
+    /// <summary>
     /// 判斷是否畫圓
     /// </summary>
     /// <returns></returns>
@@ -299,9 +314,7 @@ public class CloudController : MonoBehaviour
                 •	MousePositions 是一個 List<Vector2>，用來記錄滑鼠移動時的每一個點的螢幕座標。
                 •	透過將所有點的座標相加，然後除以點的數量，計算出這些點的平均值，這個平均值可以視為滑鼠軌跡的中心點。
              */
-            Obj_CircleCenter.SetActive(true);
-            Vector2 CenterToWorldPoint = Camera.main.ScreenToWorldPoint(Center);
-            Obj_CircleCenter.transform.position = CenterToWorldPoint;
+            MouseCenter = Camera.main.ScreenToWorldPoint(Center);
 
             //計算滑鼠軌跡的平均半徑
             float AverageRadius = 0;
@@ -416,7 +429,6 @@ public class CloudController : MonoBehaviour
         ResetCloud();
 
         CircleTime = 0;
-        Obj_CircleCenter.SetActive(false);
     }
 
     /// <summary>

@@ -74,3 +74,24 @@ public enum RotationDirection
     /// </summary>
     Clockwise = 1
 }
+/// <summary>
+/// 
+/// </summary>
+public static class RotationDirectionExtensions
+{
+    /// <summary>
+    /// 旋轉方向名稱
+    /// </summary>
+    /// <param name="Direction"></param>
+    /// <returns></returns>
+    public static string ToRotationDirectionString(this RotationDirection Direction)
+    {
+        return Direction switch
+        {
+            RotationDirection.CounterClockwise => "逆時針",
+            RotationDirection.None => "無",
+            RotationDirection.Clockwise => "順時針",
+            _ => "未知"
+        };
+    }
+}
