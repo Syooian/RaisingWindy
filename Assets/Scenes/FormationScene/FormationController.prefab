@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 285332b5748469f4ba76349c5226d218, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  RequireAmount: 5
