@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>
 /// 負責颱風的培育
 /// </summary>
-public class FormationController : MonoBehaviour
+public class FormationController : ControllerBase<FormationController>
 {
     /// <summary>
     /// 需求次數

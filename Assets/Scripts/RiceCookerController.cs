@@ -5,13 +5,8 @@ using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 
-public class RiceCookerController : MonoBehaviour
+public class RiceCookerController : ControllerBase<RiceCookerController>
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    public static RiceCookerController Main;
-
     /// <summary>
     /// 
     /// </summary>
@@ -22,9 +17,9 @@ public class RiceCookerController : MonoBehaviour
     /// </summary>
     const string VoiceTable = "Phase1_Voice";
 
-    private void Awake()
+    protected override void Awake()
     {
-        Main = this;
+        base.Awake();
 
         AudioPlayer = GetComponent<AudioSource>();
     }

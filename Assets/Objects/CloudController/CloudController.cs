@@ -5,13 +5,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class CloudController : MonoBehaviour
+public class CloudController : ControllerBase<CloudController>
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    public static CloudController Main { get; private set; }
-
     /*
      * 1. 偵測畫圈動作
         •	使用滑鼠或觸控輸入來偵測玩家在畫面上的畫圈動作。
@@ -94,11 +89,6 @@ public class CloudController : MonoBehaviour
     /// </summary>
     List<GameObject> Dots = new List<GameObject>();
     #endregion
-
-    private void Awake()
-    {
-        Main = this;
-    }
 
     // Start is called before the first frame update
     void Start()
