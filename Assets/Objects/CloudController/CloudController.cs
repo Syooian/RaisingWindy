@@ -104,15 +104,33 @@ public class CloudController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        #region 紀錄雲的原始位置
-        CloudsOriginalPosition = new Vector3[Clouds.Length];
-        for (int a = 0; a < Clouds.Length; a++)
-        {
-            CloudsOriginalPosition[a] = Clouds[a].transform.position;
-        }
-        #endregion
+        SetCloud();
 
         Obj_CircleCenter.SetActive(false);
+    }
+
+    /// <summary>
+    /// 雲初始距離圓心的距離
+    /// </summary>
+    [SerializeField, Header("雲初始距離圓心的距離")]
+    Range CloudRange;
+    /// <summary>
+    /// 雲的設置
+    /// </summary>
+    void SetCloud()
+    {
+        CloudsOriginalPosition = new Vector3[Clouds.Length];
+
+        for (int a = 0; a < Clouds.Length; a++)
+        {
+            //設雲的圖
+            Clouds[a].SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)], CloudRange);
+
+            //紀錄雲的原始位置
+            CloudsOriginalPosition[a] = Clouds[a].transform.position;
+
+
+        }
     }
 
     /// <summary>

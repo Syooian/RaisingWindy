@@ -61,6 +61,9 @@ MonoBehaviour:
   Prb_Dot: {fileID: 0}
   Obj_CircleCenter: {fileID: 0}
   Txt_CircleTime: {fileID: 0}
+  CloudRange:
+    Min: 2
+    Max: 5
 --- !u!1001 &7786241632155749999
 PrefabInstance:
   m_ObjectHideFlags: 0
