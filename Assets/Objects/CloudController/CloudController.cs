@@ -2,10 +2,16 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class CloudController : MonoBehaviour
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    public static CloudController Main { get; private set; }
+
     /*
      * 1. 偵測畫圈動作
         •	使用滑鼠或觸控輸入來偵測玩家在畫面上的畫圈動作。
@@ -63,31 +69,69 @@ public class CloudController : MonoBehaviour
     /// 畫圓的圈數
     /// </summary>
     [SerializeField]
-    [Header("畫圓的圈數")]
-    int CircleTime;
+    public int CircleTime { get; private set; }
+
+    /// <summary>
+    /// 雲的圖
+    /// </summary>
+    [SerializeField, Header("雲的圖")]
+    Sprite[] Sp_CloudSprites;
+
+    /// <summary>
+    /// 遊玩時數
+    /// <para>秒</para>
+    /// </summary>
+    public int PlayingTime;
 
     #region 測試
+    /// <summary>
+    /// 
+    /// </summary>
     [SerializeField]
     GameObject Prb_Dot;
-    [SerializeField]
-    GameObject CircleCenter;
+    /// <summary>
+    /// 
+    /// </summary>
     List<GameObject> Dots = new List<GameObject>();
-    [SerializeField]
-    Text Txt_CircleTime;
     #endregion
+
+    private void Awake()
+    {
+        Main = this;
+    }
 
     // Start is called before the first frame update
     void Start()
     {
-        #region 紀錄雲的原始位置
+        SetCloud();
+    }
+
+    /// <summary>
+    /// 雲初始距離圓心的距離
+    /// </summary>
+    [SerializeField, Header("雲初始距離圓心的距離")]
+    Range CloudRange;
+    /// <summary>
+    /// 雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段
+    /// <para>需小於<see cref="CloudRange.Min"/></para>
+    /// </summary>
+    [SerializeField, Header("雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段")]
+    float CloudMinimumRange;
+    /// <summary>
+    /// 雲的設置
+    /// </summary>
+    void SetCloud()
+    {
         CloudsOriginalPosition = new Vector3[Clouds.Length];
+
         for (int a = 0; a < Clouds.Length; a++)
         {
+            //設雲的圖
+            Clouds[a].SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)], CloudRange);
+
+            //紀錄雲的原始位置
             CloudsOriginalPosition[a] = Clouds[a].transform.position;
         }
-        #endregion
-
-        CircleCenter.SetActive(false);
     }
 
     /// <summary>
@@ -95,12 +139,55 @@ public class CloudController : MonoBehaviour
     /// </summary>
     Vector3 LastMousePoint;
 
+    /// <summary>
+    /// 熱帶氣旋的生成區域
+    /// </summary>
+    static TropicalCycloneArea TropicalCycloneArea;
+    /// <summary>
+    /// 旋轉方向
+    /// </summary>
+    public static RotationDirection RotationDirection { get; private set; }
+    /// <summary>
+    /// 設置熱帶氣旋的生成區域以判斷旋轉方向
+    /// </summary>
+    /// <param name="TropicalCycloneArea"></param>
+    public static void SetTropicalCycloneArea(TropicalCycloneArea TropicalCycloneArea)
+    {
+        CloudController.TropicalCycloneArea = TropicalCycloneArea;
+
+        switch (TropicalCycloneArea)
+        {
+            //北半球
+            case TropicalCycloneArea.NorthIndian:
+            case TropicalCycloneArea.NorthWestPacific:
+            case TropicalCycloneArea.NorthAtlantic:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為逆時針方向");
+                    RotationDirection = RotationDirection.CounterClockwise;
+                    break;
+                }
+            //南半球
+            case TropicalCycloneArea.SouthIndian:
+            case TropicalCycloneArea.SouthPacific:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為順時針方向");
+                    RotationDirection = RotationDirection.Clockwise;
+                    break;
+                }
+            case TropicalCycloneArea.Equator:
+            case TropicalCycloneArea.SouthEastPacific:
+            case TropicalCycloneArea.SouthAtlantic:
+                {
+                    Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
+                    RotationDirection = RotationDirection.None;
+                    break;
+                }
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (Txt_CircleTime)
-            Txt_CircleTime.text = CircleTime.ToString();
-
         //偵測滑鼠按下與移動
         if (Input.GetMouseButtonDown(0))
         {
@@ -125,17 +212,31 @@ public class CloudController : MonoBehaviour
 
             if (IsCircleDrawn())
             {
-                //IsDrawingCircle = false;
-                //AttractCloudsToCenter();
+                var CircleDirection = DetermineCircleDirection();
+                if (CircleDirection == RotationDirection)
+                {
+                    CircleTime++;
+                    foreach (var Cloud in Clouds)
+                    {
+                        Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
+                    }
+                }
 
                 ResetDot();
-
-                CircleTime++;
             }
         }
         else if (Input.GetMouseButtonUp(0))
         {
             IsDrawingCircle = false;
+        }
+
+        //任一雲是否已小於最小距離
+        foreach (var Cloud in Clouds)
+        {
+            if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
+            {
+                Debug.LogWarning("進入下一階段");
+            }
         }
     }
 
@@ -171,12 +272,26 @@ public class CloudController : MonoBehaviour
     }
 
     /// <summary>
+    /// 成圓的點數最小限制
+    /// </summary>
+    const int MousePositionsMinimum = 10;
+
+    /// <summary>
+    /// 圓的中心點
+    /// </summary>
+    Vector2 CircleCenter;
+    /// <summary>
+    /// 滑鼠軌跡的中心點
+    /// <para>已轉換為世界座標</para>
+    /// </summary>
+    public static Vector2 MouseCenter { get; private set; }
+    /// <summary>
     /// 判斷是否畫圓
     /// </summary>
     /// <returns></returns>
     bool IsCircleDrawn()
     {
-        if (MousePositions.Count < 10)
+        if (MousePositions.Count < MousePositionsMinimum)
             return false;
 
         Vector2 FirstPoint = MousePositions[0];
@@ -199,9 +314,7 @@ public class CloudController : MonoBehaviour
                 •	MousePositions 是一個 List<Vector2>，用來記錄滑鼠移動時的每一個點的螢幕座標。
                 •	透過將所有點的座標相加，然後除以點的數量，計算出這些點的平均值，這個平均值可以視為滑鼠軌跡的中心點。
              */
-            CircleCenter.SetActive(true);
-            Vector2 CenterToWorldPoint = Camera.main.ScreenToWorldPoint(Center);
-            CircleCenter.transform.position = CenterToWorldPoint;
+            MouseCenter = Camera.main.ScreenToWorldPoint(Center);
 
             //計算滑鼠軌跡的平均半徑
             float AverageRadius = 0;
@@ -245,6 +358,57 @@ public class CloudController : MonoBehaviour
     }
 
     /// <summary>
+    /// 判斷劃出的圓是順時針還是逆時針
+    /// </summary>
+    /// <returns></returns>
+    RotationDirection DetermineCircleDirection()
+    {
+        /*
+            1.	計算滑鼠軌跡的中心點：
+                •	先計算所有點的平均值，作為圓的中心點。
+            2.	計算每個點的相對向量：
+                •	將每個點的座標減去中心點，得到相對向量。
+            3.	計算相鄰向量的叉積：
+                •	使用兩個相鄰向量的叉積來判斷旋轉方向：
+                •	如果叉積為正，表示逆時針。
+                •	如果叉積為負，表示順時針。
+            4.	統計方向：
+                •	統計所有相鄰向量的叉積，根據結果判斷整體方向。
+         */
+
+        if (MousePositions.Count < MousePositionsMinimum)//點數不足，無法判斷
+            return RotationDirection.None;
+
+        // 計算相鄰向量的叉積
+        float TotalCrossProduct = 0;
+        for (int a = 0; a < MousePositions.Count - 1; a++)
+        {
+            Vector2 Current = MousePositions[a] - CircleCenter;
+            Vector2 Next = MousePositions[a + 1] - CircleCenter;
+
+            //計算叉積
+            TotalCrossProduct += (Current.x * Next.y - Current.y * Next.x);
+        }
+
+        //判斷方向
+        if (TotalCrossProduct > 0)
+        {
+            Debug.Log("逆時針");
+            return RotationDirection.CounterClockwise;
+        }
+        else if (TotalCrossProduct < 0)
+        {
+            Debug.Log("順時針");
+            return RotationDirection.Clockwise;
+        }
+        else
+        {
+            Debug.Log("無法判斷方向");
+            return RotationDirection.None;
+        }
+    }
+
+    /// <summary>
     /// 吸引所有雲到中心點
     /// </summary>
     void AttractCloudsToCenter()
@@ -265,7 +429,6 @@ public class CloudController : MonoBehaviour
         ResetCloud();
 
         CircleTime = 0;
-        CircleCenter.SetActive(false);
     }
 
     /// <summary>

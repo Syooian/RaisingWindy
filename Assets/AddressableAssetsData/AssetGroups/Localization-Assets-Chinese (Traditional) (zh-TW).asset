@@ -23,8 +23,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1183fccf2c9447c478264933ea42c2c7
+    m_Address: "Sota_\u963F\u76AE_\u591A\u559D\u5E7E\u53E3"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2234609199b5f3f47acba42239fce970
     m_Address: "Sota_\u5B50\u777F_\u8D64\u9053\u5340"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 371b1a0ff9c1fc44097371c1574e8548
+    m_Address: "Sota_\u963F\u76AE_\u54C7~\u5728\u71B1\u547C\u547C"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3af1ee907f4d68b46aad37c34a899ece
+    m_Address: "Sota_\u963F\u76AE_\u53EF\u4EE5\u5E6B\u6211\u6D17\u6FA1"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -35,14 +53,86 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dab33d9d2beab9449943338cadcc0a4
+    m_Address: "Sota_\u963F\u76AE_\u53C8\u4E7E\u53C8\u96E3\u5403\u7684"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6026663f48799cd418b1ac79063b168f
+    m_Address: "Sota_\u963F\u76AE_\u9019\u7A2E\u4E7E\u7A7A\u6C23\u662F\u6211\u7684\u5929\u6575"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7249e75a8dfc60248946e2028ef84ed0
+    m_Address: "Sota_\u963F\u76AE_\u559D\u71B1\u71B1\u7684\u6C34\u6C23"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c066300d89fcd04887bfece4df57b3c
+    m_Address: "Sota_\u963F\u76AE_\u4E0D\u8981\uFF0C\u9019\u6D77\u6C34"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f030538ab3ec3d43ab456e779fcb452
+    m_Address: "Sota_\u963F\u76AE_\u597D\u51B7\u5594\uFF0C\u6C92\u6709"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 912e721bed7e19e429d34be0ab0f6499
     m_Address: "Sota_\u5B50\u777F_\u5357\u592A\u5E73\u6D0B\u53CA\u5370\u5EA6\u6D0B"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a92bf91f43fe3e4cb514ced2f4ac4f4
+    m_Address: "Sota_\u963F\u76AE_\u6211\u809A\u5B50\u597D\u9913\u5594"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b0b383bf924c194896b982a01ff4f3d
+    m_Address: "Sota_\u963F\u76AE_\u547C\u9019\u6EAB\u71B1\u7684\u6D77\u6C34"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a124aba2bd110cd41a7ee24fdd4ff3d2
+    m_Address: "Sota_\u963F\u76AE_\u6210\u529F_\u6211\u8F49\u8D77\u4F86\u4E86"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acc6b5f834a873844a0b3fb7c41312a6
+    m_Address: "Sota_\u963F\u76AE_\u547C\u5695\u547C\u5695_\u9019\u7897\u71B1\u9A30\u9A30\u7684"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4f1020d0521a934696f42b6f9f29e06
     m_Address: "Sota_\u5B50\u777F_\u5317\u5927\u897F\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b8ffd8fdf6ea0004eb3552129a3cf7c9
+    m_Address: "Sota_\u963F\u76AE_\u9019\u5768\u7A7A\u6C23\u4E7E\u5DF4"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c1be5843a6e650e40be92e660d9fe950
+    m_Address: "Sota_\u963F\u76AE_\u5E95\u5716\u7E2E\u6210\u8A72\u5340\u57DF\u4F4D\u7F6E_\u958B\u5834\u767D"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c78d60307f9a8104b90d7011f1a60a73
+    m_Address: "Sota_\u963F\u76AE_\u9019\u500B\u6D77\u6C34\u6C34\u6EAB\u4E0D\u5920"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -55,6 +145,24 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eae7932d6773bff4a93474b4ce48eafa
     m_Address: "Sota_\u5B50\u777F_\u6771\u5357\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec42f3331fe14324d90f896da96619cb
+    m_Address: "Sota_\u963F\u76AE_\u5782\u76F4\u98A8\u5207\u602A"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f16fb0ab72079114f97c75003eee29d9
+    m_Address: "Sota_\u963F\u76AE_\u6211\u597D\u7121\u804A\u54E6"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f70c5f23e73568b4192f16e54c0c1d0b
+    m_Address: "Sota_\u963F\u76AE_\u9019\u6C34\u6EAB\u592A\u68D2\u4E86"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW

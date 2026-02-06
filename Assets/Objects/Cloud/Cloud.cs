@@ -16,6 +16,12 @@ public class Cloud : MonoBehaviour
     /// </summary>
     Vector3 TargetPosition;
 
+    /// <summary>
+    /// 雲的圖的物件
+    /// </summary>
+    [SerializeField, Header("雲的圖的物件")]
+    SpriteRenderer Obj_CloudSprite;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -39,5 +45,29 @@ public class Cloud : MonoBehaviour
     {
         this.TargetPosition = TargetPosition;
         this.MoveSpeed = MoveSpeed;
+    }
+
+    /// <summary>
+    /// 設置雲
+    /// </summary>
+    /// <param name="CloudSprite">雲的圖</param>
+    /// <param name="Range">距離圓心的距離</param>
+    public void SetCloud(Sprite CloudSprite, Range Range)
+    {
+        Obj_CloudSprite.sprite = CloudSprite;
+
+        //隨機指定與圓心的距離
+        float RandomDistance = Random.Range(Range.Min, Range.Max);
+
+        //隨機指定一個角度
+        float RandomAngle = Random.Range(0, 360);
+
+        //將距離和角度轉換為世界座標
+        float Radians = RandomAngle * Mathf.Deg2Rad;
+        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * RandomDistance, Mathf.Sin(Radians) * RandomDistance, transform.position.z);
+
+        //指定位置
+        transform.position = RandomPosition;
+        TargetPosition = RandomPosition;
     }
 }
