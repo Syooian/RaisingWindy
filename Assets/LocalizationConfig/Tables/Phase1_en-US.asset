@@ -25,14 +25,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7255272587264
-    m_Localized: 'Wow~ the seawater here is so warm!
-
-      Moisture keeps evaporating,
-      the winds start to turn and form rotating airflows, and the cloud clusters
-      quickly grow into a typhoon.
-
-      This is a perfect place for typhoons to
-      develop!'
+    m_Localized: "\u201CWow~ the ocean water here is really warm! Moisture keeps
+      rising, the winds start to turn and form rotating air currents, and clusters
+      of clouds quickly grow into a typhoon. This is a perfect place for typhoons
+      to develop!"
     m_Metadata:
       m_Items: []
   - m_Id: 7856425402368
@@ -62,6 +58,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 159662765899776
     m_Localized: Australia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19529743859712
+    m_Localized: "Wow, it\u2019s so hot! But\u2026 why won\u2019t the fan turn on?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194146411970560
+    m_Localized: "Because it\u2019s near the equator, the force from Earth\u2019s
+      rotation is too weak to make the wind spin into a tropical cyclone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14314999250944
+    m_Localized: As the sun shines on the ocean for a long time, warm, moist air
+      begins to slowly rotate. This is a place where cyclones can form!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14532016734208
+    m_Localized: "The ocean water here is warm enough\u2014this is a suitable place
+      for hurricanes to form!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17402715832320
+    m_Localized: "This area looks really calm\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193530360987648
+    m_Localized: "The ocean water isn\u2019t warm enough, and the winds are too chaotic,
+      making it hard for one to form here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19583867158528
+    m_Localized: The ocean water here is a bit cold.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194063217950720
+    m_Localized: "Cold ocean currents pass through here, like pouring cold water
+      on a stove. With insufficient heat, a tropical cyclone can\u2019t grow very
+      large."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267338551885824
+    m_Localized: With the sun shining on the ocean for a long time, warm, moist air
+      begins to slowly rotate. This is a place where cyclones can grow!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2182679905828864
+    m_Localized: With the sun shining on the ocean for a long time, warm, moist air
+      begins to slowly rotate. This is a place where cyclones can grow!
     m_Metadata:
       m_Items: []
   references:
