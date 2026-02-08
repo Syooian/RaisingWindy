@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -135}
-  m_SizeDelta: {x: -60, y: -330}
+  m_AnchoredPosition: {x: 0, y: -75.36139}
+  m_SizeDelta: {x: -60, y: -406.4443}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2401326461986241843
 CanvasRenderer:
@@ -144,11 +144,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 710310167289357181, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -330
+      value: -341.1484
       objectReference: {fileID: 0}
     - target: {fileID: 710310167289357181, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 135
+      value: 140.57422
       objectReference: {fileID: 0}
     - target: {fileID: 961356131406831864, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_Name
