@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,17 +18,6 @@ public class CloudController : ControllerBase<CloudController>
         3. 實現雲物件的移動
         •	在每個雲物件的 Update 方法中，根據計算出的方向向量，逐步更新雲物件的位置，讓它們逐漸靠近中心點。
      * */
-
-    /// <summary>
-    /// 所有雲的物件
-    /// </summary>
-    [SerializeField]
-    [Header("所有雲的物件")]
-    Cloud[] Clouds;
-    /// <summary>
-    /// 雲的原始位置
-    /// </summary>
-    Vector3[] CloudsOriginalPosition;
 
     /// <summary>
     /// 判斷畫圈的閾值
@@ -93,14 +83,24 @@ public class CloudController : ControllerBase<CloudController>
     // Start is called before the first frame update
     void Start()
     {
-
+        Ary_Clouds = new List<Cloud>();
     }
 
     /// <summary>
-    /// 雲初始距離圓心的距離
+    /// 雲生成數量範圍
+    /// </summary>
+    [SerializeField, Header("雲生成數量")]
+    Range CloudAmountRange;
+    /// <summary>
+    /// 雲初始距離圓心的距離範圍
     /// </summary>
     [SerializeField, Header("雲初始距離圓心的距離")]
-    Range CloudRange;
+    Range CloudToCenterRange;
+    /// <summary>
+    /// 雲生成大小的範圍
+    /// </summary>
+    [SerializeField, Header("雲生成大小的範圍")]
+    Range CloudSizeRange;
     /// <summary>
     /// 雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段
     /// <para>需小於<see cref="CloudRange.Min"/></para>
@@ -113,15 +113,61 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     public void SetCloud()
     {
-        CloudsOriginalPosition = new Vector3[Clouds.Length];
+        CreateCloud();
 
-        for (int a = 0; a < Clouds.Length; a++)
+
+    }
+
+    /// <summary>
+    /// 雲的預製物
+    /// </summary>
+    [SerializeField, Header("雲的預製物")]
+    GameObject Prb_Cloud;
+    /// <summary>
+    /// 記錄雲的物件的陣列
+    /// </summary>
+    List<Cloud> Ary_Clouds;
+    /// <summary>
+    /// 生成雲物件
+    /// </summary>
+    void CreateCloud()
+    {
+        var CreateAmount = Random.Range(CloudAmountRange.Min, CloudAmountRange.Max + 1);
+
+        for (int a = 0; a < CreateAmount; a++)
         {
-            //設雲的圖
-            Clouds[a].SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)], CloudRange);
+            Cloud Cloud;
 
-            //紀錄雲的原始位置
-            CloudsOriginalPosition[a] = Clouds[a].transform.position;
+            if (Ary_Clouds.Count > a)
+            {
+                Cloud = Ary_Clouds[a];
+            }
+            else
+            {
+                Cloud = Instantiate(Prb_Cloud, Vector3.zero, Quaternion.identity).GetComponent<Cloud>();
+                Ary_Clouds.Add(Cloud);
+            }
+
+            #region 設定出現位置
+            //隨機指定與圓心的距離
+            float RandomDistance = Random.Range(CloudToCenterRange.Min, CloudToCenterRange.Max);
+
+            //隨機指定一個角度
+            float RandomAngle = Random.Range(0, 360);
+
+            //將距離和角度轉換為世界座標
+            float Radians = RandomAngle * Mathf.Deg2Rad;
+            Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * RandomDistance, Mathf.Sin(Radians) * RandomDistance, transform.position.z);
+
+            //指定位置
+            Cloud.transform.localPosition = RandomPosition;
+            #endregion
+
+            //設定雲的圖
+            Cloud.SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)]);
+
+            //顯示雲的物件
+            Cloud.gameObject.SetActive(true);
         }
     }
 
@@ -207,10 +253,10 @@ public class CloudController : ControllerBase<CloudController>
                 if (CircleDirection == RotationDirection)
                 {
                     CircleTime++;
-                    foreach (var Cloud in Clouds)
-                    {
-                        Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
-                    }
+                    //foreach (var Cloud in Clouds)
+                    //{
+                    //    Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
+                    //}
                 }
 
                 ResetDot();
@@ -222,7 +268,7 @@ public class CloudController : ControllerBase<CloudController>
         }
 
         //任一雲是否已小於最小距離
-        foreach (var Cloud in Clouds)
+        foreach (var Cloud in Ary_Clouds)
         {
             if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
             {
@@ -405,10 +451,6 @@ public class CloudController : ControllerBase<CloudController>
     void AttractCloudsToCenter()
     {
         Debug.Log("AttractCloudsToCenter");
-        foreach (var Cloud in Clouds)
-        {
-            Cloud.SetTargetPosition(transform.position, AttractionSpeed);
-        }
     }
 
     /// <summary>
@@ -434,14 +476,13 @@ public class CloudController : ControllerBase<CloudController>
     }
 
     /// <summary>
-    /// 重設雲的位置
+    /// 重設
     /// </summary>
     void ResetCloud()
     {
-        for (int a = 0; a < Clouds.Length; a++)
+        for (int a = 0; a < Ary_Clouds.Count; a++)
         {
-            Clouds[a].SetTargetPosition(CloudsOriginalPosition[a], 0);
-            Clouds[a].transform.position = CloudsOriginalPosition[a];
+            Ary_Clouds[a].gameObject.SetActive(false);
         }
     }
 }
