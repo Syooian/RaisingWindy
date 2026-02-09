@@ -93,7 +93,7 @@ public class CloudController : ControllerBase<CloudController>
     // Start is called before the first frame update
     void Start()
     {
-        SetCloud();
+
     }
 
     /// <summary>
@@ -109,8 +109,9 @@ public class CloudController : ControllerBase<CloudController>
     float CloudMinimumRange;
     /// <summary>
     /// 雲的設置
+    /// <para>需先呼叫<see cref="SetTropicalCycloneArea"/>以確認旋轉方向</para>
     /// </summary>
-    void SetCloud()
+    public void SetCloud()
     {
         CloudsOriginalPosition = new Vector3[Clouds.Length];
 
