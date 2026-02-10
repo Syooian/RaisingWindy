@@ -102,6 +102,11 @@ public class CloudController : ControllerBase<CloudController>
     [SerializeField, Header("雲生成大小的範圍")]
     Range CloudSizeRange;
     /// <summary>
+    /// 雲照著中心旋轉的速度範圍
+    /// </summary>
+    [SerializeField, Header("雲照著中心旋轉的速度範圍")]
+    Range CloudSpeedRange;
+    /// <summary>
     /// 雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段
     /// <para>需小於<see cref="CloudRange.Min"/></para>
     /// </summary>
@@ -148,26 +153,8 @@ public class CloudController : ControllerBase<CloudController>
                 Ary_Clouds.Add(Cloud);
             }
 
-            #region 設定出現位置
-            //隨機指定與圓心的距離
-            float RandomDistance = Random.Range(CloudToCenterRange.Min, CloudToCenterRange.Max);
-
-            //隨機指定一個角度
-            float RandomAngle = Random.Range(0, 360);
-
-            //將距離和角度轉換為世界座標
-            float Radians = RandomAngle * Mathf.Deg2Rad;
-            Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * RandomDistance, Mathf.Sin(Radians) * RandomDistance, transform.position.z);
-
-            //指定位置
-            Cloud.transform.localPosition = RandomPosition;
-            #endregion
-
-            //設定雲的圖
-            Cloud.SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)]);
-
-            //設定雲的尺寸
-            Cloud.transform.localScale = Vector3.one * Random.Range(CloudSizeRange.Min, CloudSizeRange.Max);
+            //設定雲
+            Cloud.SetCloud(Sp_CloudSprites, CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
 
             //顯示雲的物件
             Cloud.gameObject.SetActive(true);

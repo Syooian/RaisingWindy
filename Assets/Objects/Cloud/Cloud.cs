@@ -50,11 +50,30 @@ public class Cloud : MonoBehaviour
     /// <summary>
     /// 設置雲
     /// </summary>
-    /// <param name="CloudSprite">雲的圖</param>
-    /// <param name="Range">距離圓心的距離</param>
-    public void SetCloud(Sprite CloudSprite)
+    /// <param name="CloudSprites">雲的圖</param>
+    /// <param name="DistanceRange">距離圓心的距離</param>
+    /// <param name="SizeRange">生成大小的範圍</param>
+    /// <param name="SpeedRange">照著中心旋轉的速度</param>
+    public void SetCloud(Sprite[] CloudSprites, Range DistanceRange, Range SizeRange, Range SpeedRange)
     {
-        Obj_CloudSprite.sprite = CloudSprite;
+        Obj_CloudSprite.sprite = CloudSprites[Random.Range(0, CloudSprites.Length)];
 
+        #region 設定出現位置
+        //隨機指定與圓心的距離
+        float RandomDistance = Random.Range(DistanceRange.Min, DistanceRange.Max);
+
+        //隨機指定一個角度
+        float RandomAngle = Random.Range(0, 360);
+
+        //將距離和角度轉換為世界座標
+        float Radians = RandomAngle * Mathf.Deg2Rad;
+        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * RandomDistance, Mathf.Sin(Radians) * RandomDistance, transform.position.z);
+
+        //指定位置
+        transform.localPosition = RandomPosition;
+        #endregion
+
+        //設定尺寸
+        transform.localScale = Vector3.one * Random.Range(SizeRange.Min, SizeRange.Max);
     }
 }
