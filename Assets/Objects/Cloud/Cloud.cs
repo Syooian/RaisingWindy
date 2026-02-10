@@ -38,14 +38,17 @@ public class Cloud : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // 平滑移動到目標位置
-        //transform.position = Vector3.Lerp(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
-
         CountNewTargetPosition();
 
         //移動到目標位置
         transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
         //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
+
+        //使用 MoveTowards 平滑移動改變距離圓心的距離，因為如果直接改動DistanceToCenter的話，會導致雲的位置瞬間改變，造成不協調的移動
+        if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f)
+        {
+            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * 0.01f);
+        }
     }
 
     Vector3 VC = Vector3.zero;
@@ -79,6 +82,7 @@ public class Cloud : MonoBehaviour
         #region 設定出現位置
         //隨機指定與圓心的距離
         DistanceToCenter = Random.Range(DistanceRange.Min, DistanceRange.Max);
+        NewDistanceToCenter = DistanceToCenter;
 
         //隨機指定一個角度
         CurrentAngle = Random.Range(0, 360);
@@ -118,10 +122,6 @@ public class Cloud : MonoBehaviour
 
         CurrentAngle += AngleDelta;
 
-        // 計算新的距離，隨著 CircleTime 增加逐漸靠近中心
-        //float TargetDistance = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
-        //DistanceToCenter = Mathf.Lerp(DistanceToCenter, TargetDistance, Time.deltaTime * MoveSpeed);
-
         //計算新的位置
         float Radians = CurrentAngle * Mathf.Deg2Rad;
         TargetPosition = new Vector3(
@@ -132,11 +132,15 @@ public class Cloud : MonoBehaviour
     }
 
     /// <summary>
+    /// 新的距離圓心的距離
+    /// </summary>
+    float NewDistanceToCenter;
+    /// <summary>
     /// 計算與圓心的新距離，隨著 CircleTime 增加逐漸靠近中心
     /// </summary>
     public void SetNewDistanceToCenter()
     {
-        float NewDistance = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
-        DistanceToCenter = Mathf.Lerp(DistanceToCenter, NewDistance, Time.deltaTime * MoveSpeed);
+        //新的目標距離
+        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
     }
 }
