@@ -53,8 +53,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <summary>
     /// 畫圓的圈數
     /// </summary>
-    [SerializeField]
-    public int CircleTime { get; private set; }
+    public static int CircleTime { get; private set; }
 
     /// <summary>
     /// 雲的圖
@@ -149,7 +148,7 @@ public class CloudController : ControllerBase<CloudController>
             }
             else
             {
-                Cloud = Instantiate(Prb_Cloud, Vector3.zero, Quaternion.identity).GetComponent<Cloud>();
+                Cloud = Instantiate(Prb_Cloud, Vector3.zero, Quaternion.identity, transform).GetComponent<Cloud>();
                 Ary_Clouds.Add(Cloud);
             }
 

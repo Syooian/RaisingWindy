@@ -6,13 +6,13 @@ using UnityEngine;
 public class Cloud : MonoBehaviour
 {
     /// <summary>
-    /// 移動速度
+    /// 照著中心旋轉的速度
     /// </summary>
-    [SerializeField]
-    [Header("移動速度")]
-    public float MoveSpeed = 1.0f;
+    [SerializeField, Header("照著中心旋轉的速度")]
+    float MoveSpeed = 1.0f;
     /// <summary>
     /// 目標位置
+    /// <para>世界座標</para>
     /// </summary>
     Vector3 TargetPosition;
 
@@ -26,15 +26,23 @@ public class Cloud : MonoBehaviour
     void Start()
     {
         // 預設目標位置為當前位置
-        TargetPosition = transform.position;
+        //TargetPosition = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
         // 平滑移動到目標位置
-        transform.position = Vector3.Lerp(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+        //transform.position = Vector3.Lerp(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+
+        CountNewTargetPosition();
+
+        //移動到目標位置
+        //transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+        transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, Time.deltaTime * MoveSpeed);
     }
+
+    Vector3 VC = Vector3.zero;
 
     /// <summary>
     /// 設定目標位置和速度
@@ -48,6 +56,10 @@ public class Cloud : MonoBehaviour
     }
 
     /// <summary>
+    /// 距離圓心的距離
+    /// </summary>
+    float DistanceToCenter;
+    /// <summary>
     /// 設置雲
     /// </summary>
     /// <param name="CloudSprites">雲的圖</param>
@@ -60,14 +72,14 @@ public class Cloud : MonoBehaviour
 
         #region 設定出現位置
         //隨機指定與圓心的距離
-        float RandomDistance = Random.Range(DistanceRange.Min, DistanceRange.Max);
+        DistanceToCenter = Random.Range(DistanceRange.Min, DistanceRange.Max);
 
         //隨機指定一個角度
-        float RandomAngle = Random.Range(0, 360);
+        CurrentAngle = Random.Range(0, 360);
 
         //將距離和角度轉換為世界座標
-        float Radians = RandomAngle * Mathf.Deg2Rad;
-        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * RandomDistance, Mathf.Sin(Radians) * RandomDistance, transform.position.z);
+        float Radians = CurrentAngle * Mathf.Deg2Rad;
+        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * DistanceToCenter, Mathf.Sin(Radians) * DistanceToCenter, transform.position.z);
 
         //指定位置
         transform.localPosition = RandomPosition;
@@ -75,5 +87,41 @@ public class Cloud : MonoBehaviour
 
         //設定尺寸
         transform.localScale = Vector3.one * Random.Range(SizeRange.Min, SizeRange.Max);
+
+        //設定移動速度
+        MoveSpeed = Random.Range(SpeedRange.Min, SpeedRange.Max);
+    }
+
+    /// <summary>
+    /// 當前角度
+    /// </summary>
+    float CurrentAngle;
+    /// <summary>
+    /// 計算新的移動位置
+    /// </summary>
+    void CountNewTargetPosition()
+    {
+        //計算旋轉角度
+        float AngleDelta = MoveSpeed * Time.deltaTime;
+        switch (CloudController.RotationDirection)
+        {
+            case RotationDirection.Clockwise://順時針旋轉
+                AngleDelta = -AngleDelta;
+                break;
+        }
+
+        CurrentAngle += AngleDelta;
+
+        // 計算新的距離，隨著 CircleTime 增加逐漸靠近中心
+        float TargetDistance = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
+        DistanceToCenter = Mathf.Lerp(DistanceToCenter, TargetDistance, Time.deltaTime * MoveSpeed);
+
+        //計算新的位置
+        float Radians = CurrentAngle * Mathf.Deg2Rad;
+        TargetPosition = new Vector3(
+            transform.parent.position.x + Mathf.Cos(Radians) * DistanceToCenter,
+            transform.parent.position.y + Mathf.Sin(Radians) * DistanceToCenter,
+            transform.position.z
+        );
     }
 }
