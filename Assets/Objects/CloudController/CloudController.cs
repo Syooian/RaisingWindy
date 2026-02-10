@@ -166,6 +166,9 @@ public class CloudController : ControllerBase<CloudController>
             //設定雲的圖
             Cloud.SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)]);
 
+            //設定雲的尺寸
+            Cloud.transform.localScale = Vector3.one * Random.Range(CloudSizeRange.Min, CloudSizeRange.Max);
+
             //顯示雲的物件
             Cloud.gameObject.SetActive(true);
         }
