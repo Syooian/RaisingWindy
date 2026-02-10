@@ -29,6 +29,12 @@ public class Cloud : MonoBehaviour
         //TargetPosition = transform.position;
     }
 
+    private void OnEnable()
+    {
+        //物件開啟時設置一次當前位置，避免因為TargetPosition殘留上次的位置而發生不協調的移動
+        TargetPosition = transform.position;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -38,8 +44,8 @@ public class Cloud : MonoBehaviour
         CountNewTargetPosition();
 
         //移動到目標位置
-        //transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
-        transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, Time.deltaTime * MoveSpeed);
+        transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+        //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
     }
 
     Vector3 VC = Vector3.zero;
@@ -113,8 +119,8 @@ public class Cloud : MonoBehaviour
         CurrentAngle += AngleDelta;
 
         // 計算新的距離，隨著 CircleTime 增加逐漸靠近中心
-        float TargetDistance = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
-        DistanceToCenter = Mathf.Lerp(DistanceToCenter, TargetDistance, Time.deltaTime * MoveSpeed);
+        //float TargetDistance = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
+        //DistanceToCenter = Mathf.Lerp(DistanceToCenter, TargetDistance, Time.deltaTime * MoveSpeed);
 
         //計算新的位置
         float Radians = CurrentAngle * Mathf.Deg2Rad;
@@ -123,5 +129,14 @@ public class Cloud : MonoBehaviour
             transform.parent.position.y + Mathf.Sin(Radians) * DistanceToCenter,
             transform.position.z
         );
+    }
+
+    /// <summary>
+    /// 計算與圓心的新距離，隨著 CircleTime 增加逐漸靠近中心
+    /// </summary>
+    public void SetNewDistanceToCenter()
+    {
+        float NewDistance = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
+        DistanceToCenter = Mathf.Lerp(DistanceToCenter, NewDistance, Time.deltaTime * MoveSpeed);
     }
 }

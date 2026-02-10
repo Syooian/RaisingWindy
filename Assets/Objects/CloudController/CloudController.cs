@@ -246,6 +246,11 @@ public class CloudController : ControllerBase<CloudController>
                     //{
                     //    Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
                     //}
+
+                    foreach (var Cloud in Ary_Clouds)
+                    {
+                        Cloud.SetNewDistanceToCenter();
+                    }
                 }
 
                 ResetDot();
