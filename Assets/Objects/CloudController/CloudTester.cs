@@ -33,7 +33,7 @@ public class CloudTester : MonoBehaviour
     [SerializeField, Header("點的預製物")]
     GameObject Prb_Dot;
     /// <summary>
-    /// 
+    /// 點擊路徑的點的物件
     /// </summary>
     List<GameObject> Dots = new List<GameObject>();
 
@@ -60,6 +60,37 @@ public class CloudTester : MonoBehaviour
     }
 
     /// <summary>
+    /// 生成一個路徑點物件
+    /// </summary>
+    /// <param name="DotPosition">點的座標<para>須為ScreenPosition</para></param>
+    public void SetDot(Vector2 DotPosition)
+    {
+        GameObject GetDot = null;
+
+        //找出有沒有空的點
+        for (int a = 0; a < Dots.Count; a++)
+        {
+            if (!Dots[a].activeSelf)
+            {
+                GetDot = Dots[a];
+
+                break;
+            }
+        }
+
+        if (GetDot == null)
+        {
+            //沒有空的點，生成一個新的
+            GetDot = Instantiate(Prb_Dot, Vector3.zero, Quaternion.identity, transform);
+            Dots.Add(GetDot);
+        }
+
+        Vector2 DotPositionToWorldPoint = Camera.main.ScreenToWorldPoint(new Vector3(DotPosition.x, DotPosition.y, 0));
+        GetDot.transform.position = DotPositionToWorldPoint;
+        GetDot.SetActive(true);
+    }
+
+    /// <summary>
     /// 設置熱帶氣旋的生成區域
     /// </summary>
     public void SetTropicalCycloneArea()
@@ -67,5 +98,14 @@ public class CloudTester : MonoBehaviour
         CloudController.SetTropicalCycloneArea((TropicalCycloneArea)Dd_TropicalCycloneArea.value);
 
         Txt_RotationDirection.text = CloudController.RotationDirection.ToRotationDirectionString();
+    }
+
+    /// <summary>
+    /// 重設路徑點
+    /// </summary>
+    public void ResetDot()
+    {
+        for (int a = 0; a < Dots.Count; a++)
+            Dots[a].SetActive(false);
     }
 }

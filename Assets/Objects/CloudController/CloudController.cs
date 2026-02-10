@@ -67,18 +67,6 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     public int PlayingTime;
 
-    #region 測試
-    /// <summary>
-    /// 
-    /// </summary>
-    [SerializeField]
-    GameObject Prb_Dot;
-    /// <summary>
-    /// 
-    /// </summary>
-    List<GameObject> Dots = new List<GameObject>();
-    #endregion
-
     // Start is called before the first frame update
     void Start()
     {
@@ -211,6 +199,18 @@ public class CloudController : ControllerBase<CloudController>
         }
     }
 
+    /// <summary>
+    /// 生成路徑點事件觸發
+    /// <para>生成一個路徑點時觸發此Event</para>
+    /// </summary>
+    [SerializeField, Header("生成路徑點事件觸發")]
+    UnityEvent<Vector2> SetDotAction;
+    /// <summary>
+    /// 清空路徑點事件觸發
+    /// </summary>
+    [SerializeField, Header("清空路徑點事件觸發")]
+    UnityEvent CleanDotAction;
+
     // Update is called once per frame
     void Update()
     {
@@ -234,7 +234,7 @@ public class CloudController : ControllerBase<CloudController>
 
             MousePositions.Add(Input.mousePosition);
 
-            SetDot(Input.mousePosition);
+            SetDotAction.Invoke(Input.mousePosition);
 
             if (IsCircleDrawn())
             {
@@ -269,37 +269,6 @@ public class CloudController : ControllerBase<CloudController>
                 Debug.LogWarning("進入下一階段");
             }
         }
-    }
-
-    /// <summary>
-    /// 生成一個點
-    /// </summary>
-    /// <param name="DotPosition"></param>
-    void SetDot(Vector2 DotPosition)
-    {
-        GameObject GetDot = null;
-
-        //找出有沒有空的點
-        for (int a = 0; a < Dots.Count; a++)
-        {
-            if (!Dots[a].activeSelf)
-            {
-                GetDot = Dots[a];
-
-                break;
-            }
-        }
-
-        if (GetDot == null)
-        {
-            //沒有空的點，生成一個新的
-            GetDot = Instantiate(Prb_Dot, Vector3.zero, Quaternion.identity);
-            Dots.Add(GetDot);
-        }
-
-        Vector2 DotPositionToWorldPoint = Camera.main.ScreenToWorldPoint(new Vector3(DotPosition.x, DotPosition.y, 0));
-        GetDot.transform.position = DotPositionToWorldPoint;
-        GetDot.SetActive(true);
     }
 
     /// <summary>
@@ -463,8 +432,7 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     void ResetDot()
     {
-        for (int a = 0; a < Dots.Count; a++)
-            Dots[a].SetActive(false);
+        CleanDotAction.Invoke();
 
         MousePositions.Clear();
     }

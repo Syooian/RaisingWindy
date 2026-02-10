@@ -1102,6 +1102,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 42c58485877d4f749b99b59a7a0ab18d, type: 3}
+--- !u!114 &1285237147712994539 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9012973373321268505, guid: 42c58485877d4f749b99b59a7a0ab18d, type: 3}
+  m_PrefabInstance: {fileID: 1285237147712994538}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7312c1cfce80f64cbce356ba4371b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &6662999837654366901
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1233,6 +1244,58 @@ PrefabInstance:
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Clouds.Array.data[5]
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: SetDotAction.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: SetDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1285237147712994539}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1285237147712994539}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: SetDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: SetDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetDot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ResetDot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: SetDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CloudTester, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CloudTester, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: SetDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CleanDotAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
