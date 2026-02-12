@@ -1,4 +1,4 @@
-# 風子養成記 (Raising the Child of the Wind)
+# 風子養成記 (Raising Windy : The Journey of a Tropical Cyclone)
 
 # 使用套件
 ## 多語言
