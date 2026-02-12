@@ -1666,36 +1666,28 @@ MonoBehaviour:
   RiceCookerMessageBoxTransformData:
   - TropicalCycloneArea: 0
     ScreenPosition: {x: 288.69, y: 258.4}
-    FlipX: 0
-    FlipY: 0
+    FlipType: 0
   - TropicalCycloneArea: 1
     ScreenPosition: {x: 415.13, y: 158.06}
-    FlipX: 0
-    FlipY: 0
+    FlipType: 0
   - TropicalCycloneArea: 2
-    ScreenPosition: {x: 0, y: 0}
-    FlipX: 1
-    FlipY: 0
+    ScreenPosition: {x: 54.69, y: 154.84}
+    FlipType: 1
   - TropicalCycloneArea: 3
     ScreenPosition: {x: 8.7, y: 170}
-    FlipX: 0
-    FlipY: 0
+    FlipType: 0
   - TropicalCycloneArea: 4
     ScreenPosition: {x: -40.4, y: 260.8}
-    FlipX: 0
-    FlipY: 0
+    FlipType: 0
   - TropicalCycloneArea: 5
-    ScreenPosition: {x: 0, y: 0}
-    FlipX: 1
-    FlipY: 1
+    ScreenPosition: {x: 213.5, y: -246.31}
+    FlipType: 3
   - TropicalCycloneArea: 6
-    ScreenPosition: {x: 0, y: 0}
-    FlipX: 1
-    FlipY: 0
+    ScreenPosition: {x: 399.16, y: 175.73}
+    FlipType: 1
   - TropicalCycloneArea: 7
-    ScreenPosition: {x: 0, y: 0}
-    FlipX: 1
-    FlipY: 0
+    ScreenPosition: {x: -214.9, y: 234.99}
+    FlipType: 1
 --- !u!82 &1000003141
 AudioSource:
   m_ObjectHideFlags: 0

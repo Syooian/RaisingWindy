@@ -132,6 +132,5 @@ public struct RiceCookerMessageBoxTransformData
 {
     public TropicalCycloneArea TropicalCycloneArea;
     public Vector2 ScreenPosition;
-    public bool FlipX;
-    public bool FlipY;
+    public FlipType FlipType;
 }
