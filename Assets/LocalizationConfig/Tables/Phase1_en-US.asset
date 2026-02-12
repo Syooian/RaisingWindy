@@ -32,8 +32,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7856425402368
-    m_Localized: "This is one of the easiest places in the world for typhoons to
-      form\u2014many of them end up moving toward Taiwan!"
+    m_Localized: This is one of the places in the world where typhoons are most likely
+      to form, and many of them end up moving toward Taiwan!
     m_Metadata:
       m_Items: []
   - m_Id: 157913200066560
@@ -65,8 +65,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1194146411970560
-    m_Localized: "Because it\u2019s near the equator, the force from Earth\u2019s
-      rotation is too weak to make the wind spin into a tropical cyclone."
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 14314999250944
@@ -84,8 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1193530360987648
-    m_Localized: "The ocean water isn\u2019t warm enough, and the winds are too chaotic,
-      making it hard for one to form here."
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 19583867158528
@@ -93,9 +91,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1194063217950720
-    m_Localized: "Cold ocean currents pass through here, like pouring cold water
-      on a stove. With insufficient heat, a tropical cyclone can\u2019t grow very
-      large."
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 1267338551885824
