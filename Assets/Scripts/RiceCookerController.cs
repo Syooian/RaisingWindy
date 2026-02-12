@@ -9,6 +9,11 @@ using UnityEngine.SceneManagement;
 public class RiceCookerController : ControllerBase<RiceCookerController>
 {
     /// <summary>
+    /// 允許電鍋點擊
+    /// </summary>
+    public static bool EnableRiceCookerClick;
+
+    /// <summary>
     /// 
     /// </summary>
     AudioSource AudioPlayer;
@@ -32,16 +37,23 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
     private void Start()
     {
-        PlayCaptionVoice();
+        EnableRiceCookerClick = false;
+
+        StartCoroutine(IE_PlayCaptionVoice());
     }
 
     /// <summary>
     /// 播放口白
     /// </summary>
-    void PlayCaptionVoice()
+    IEnumerator IE_PlayCaptionVoice()
     {
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, "Map_Caption");
         AudioPlayer.Play();
+
+        //等待口白播完
+        yield return new WaitWhile(() => AudioPlayer.isPlaying);
+
+        EnableRiceCookerClick = true;
     }
 
     /// <summary>
