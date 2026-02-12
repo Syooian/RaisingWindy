@@ -11,6 +11,11 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// 
     /// </summary>
     AudioSource AudioPlayer;
+    /// <summary>
+    /// 點擊電鍋時的音效撥放器
+    /// </summary>
+    [SerializeField, Header("點擊電鍋時的音效撥放器")]
+    AudioSource ClickRiceCookerSoundPlayer;
 
     /// <summary>
     /// 
@@ -49,6 +54,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         var Message = GetLocalizedString(Key);
 
         var NoteMessage = GetLocalizedString(Key + "_Note");
+
+        //撥放一次點擊電鍋時的音效
+        ClickRiceCookerSoundPlayer.Play();
 
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
