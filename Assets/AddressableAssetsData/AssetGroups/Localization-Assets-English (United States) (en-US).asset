@@ -17,8 +17,38 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 53728e7cbc80d154593275bb9da2d071
   m_SerializeEntries:
+  - m_GUID: 1b2f873ff981e9546b9fd67f13825a28
+    m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u6771\u5357\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6f8302bddb9c06645a55e9d09596894d
     m_Address: "\u82F1\u6587\u6574\u53E5"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 766a0b7c5d78f674092cba837b03803b
+    m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5357\u592A\u5E73\u6D0B \u5370\u5EA6\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f6b49c45a295b047bfaa908caf36bff
+    m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u897F\u5317\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e05aeef144678c04bb580fc11c3501fe
+    m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5357\u5927\u897F\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eade38bdbdd8feb4ab811dedfd935ee8
+    m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5317\u5927\u897F\u6D0B"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

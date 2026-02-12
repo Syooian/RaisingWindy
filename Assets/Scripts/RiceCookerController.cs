@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,9 +9,19 @@ using UnityEngine.SceneManagement;
 public class RiceCookerController : ControllerBase<RiceCookerController>
 {
     /// <summary>
+    /// 允許電鍋點擊
+    /// </summary>
+    public static bool EnableRiceCookerClick;
+
+    /// <summary>
     /// 
     /// </summary>
     AudioSource AudioPlayer;
+    /// <summary>
+    /// 點擊電鍋時的音效撥放器
+    /// </summary>
+    [SerializeField, Header("點擊電鍋時的音效撥放器")]
+    AudioSource ClickRiceCookerSoundPlayer;
 
     /// <summary>
     /// 
@@ -26,16 +37,23 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
     private void Start()
     {
-        PlayCaptionVoice();
+        EnableRiceCookerClick = false;
+
+        StartCoroutine(IE_PlayCaptionVoice());
     }
 
     /// <summary>
     /// 播放口白
     /// </summary>
-    void PlayCaptionVoice()
+    IEnumerator IE_PlayCaptionVoice()
     {
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, "Map_Caption");
         AudioPlayer.Play();
+
+        //等待口白播完
+        yield return new WaitWhile(() => AudioPlayer.isPlaying);
+
+        EnableRiceCookerClick = true;
     }
 
     /// <summary>
@@ -49,6 +67,11 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         var Message = GetLocalizedString(Key);
 
         var NoteMessage = GetLocalizedString(Key + "_Note");
+
+        //撥放一次點擊電鍋時的音效
+        ClickRiceCookerSoundPlayer.Play();
+
+        SetMessageBoxPosition(TropicalCycloneArea);
 
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
@@ -82,6 +105,23 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
         //播放電鍋語音
         PlayRiceCookerVoice(TropicalCycloneArea);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField, Header("電鍋訊息框位置資料"), Tooltip("設定順序必須依照TropicalCycloneArea Enum的順序設置，不可任意調整，否則會造成取到錯誤的資料")]
+    RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="TropicalCycloneArea"></param>
+    void SetMessageBoxPosition(TropicalCycloneArea TropicalCycloneArea)
+    {
+        var ID = (int)TropicalCycloneArea;
+
+        //依照有無設定翻轉來決定訊息框的Pivot
+        MessageBox_RiceCooker.Main.SetMessageBox(RiceCookerMessageBoxTransformData[ID]);
     }
 
     /// <summary>
