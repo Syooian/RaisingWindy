@@ -20,20 +20,53 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     TextMeshProUGUI NoteText;
 
     /// <summary>
-    /// 訊息框主體
+    /// 訊息框主體物件
     /// </summary>
-    [SerializeField]
+    [SerializeField, Header("訊息框主體物件")]
     RectTransform MessageBody;
+    /// <summary>
+    /// 訊息框主體背景物件
+    /// </summary>
+    [SerializeField, Header("訊息框主體背景物件")]
+    RectTransform MessageBodyBG;
     /// <summary>
     /// 
     /// </summary>
-    /// <param name=""></param>
+    /// <param name="Data"></param>
     public void SetMessageBox(RiceCookerMessageBoxTransformData Data)
     {
         //Debug.Log($"FlipX : {Data.FlipX}, FlipY : {Data.FlipY}");
 
-        //設定圖片翻轉
-        MessageBody.GetComponent<ImageFlip>().FlipType = Data.FlipType;
+        #region 設定圖片翻轉
+        //上下翻轉
+        switch (Data.FlipType)
+        {
+            case FlipType.Nothing:
+            case FlipType.Horizontal:
+                {
+                    // 設置錨點為 Top Center
+                    MessageBodyBG.anchorMin = new Vector2(0.5f, 1);
+                    MessageBodyBG.anchorMax = new Vector2(0.5f, 1);
+                    // 設置 Pivot 為 Top Center
+                    MessageBodyBG.pivot = new Vector2(0.5f, 1);
+                    break;
+                }
+            case FlipType.Vertical:
+            case FlipType.Both:
+                {
+                    // 設置錨點為 Bottom Center
+                    MessageBodyBG.anchorMin = new Vector2(0.5f, 0);
+                    MessageBodyBG.anchorMax = new Vector2(0.5f, 0);
+                    // 設置 Pivot 為 Bottom Center
+                    MessageBodyBG.pivot = new Vector2(0.5f, 0);
+                    break;
+                }
+        }
+        // 設置偏移，確保位置正確
+        MessageBodyBG.anchoredPosition = Vector2.zero;
+
+        MessageBodyBG.GetComponent<ImageFlip>().FlipType = Data.FlipType;
+        #endregion
 
         MessageBody.anchoredPosition = Data.ScreenPosition;
     }
