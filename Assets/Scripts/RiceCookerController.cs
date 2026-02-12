@@ -93,6 +93,10 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField, Header("電鍋訊息框位置資料"), Tooltip("設定順序必須依照TropicalCycloneArea Enum的順序設置，不可任意調整，否則會造成取到錯誤的資料")]
+    RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
     /// 播放電鍋語音
     /// </summary>
     /// <param name="TropicalCycloneArea"></param>

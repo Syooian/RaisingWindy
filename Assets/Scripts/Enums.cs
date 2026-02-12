@@ -1,3 +1,6 @@
+using System;
+using UnityEngine;
+
 /// <summary>
 /// 熱帶氣旋種類名稱
 /// </summary>
@@ -119,4 +122,16 @@ public enum Requirement
     /// 垂直風切怪
     /// </summary>
     VerticalWindShear
+}
+
+/// <summary>
+/// 電鍋訊息框位置資料
+/// </summary>
+[Serializable]
+public struct RiceCookerMessageBoxTransformData
+{
+    public TropicalCycloneArea TropicalCycloneArea;
+    public Vector2 ScreenPosition;
+    public bool FlipX;
+    public bool FlipY;
 }
