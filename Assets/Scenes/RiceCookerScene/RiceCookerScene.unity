@@ -184,7 +184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: TropicalCycloneArea
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: Sp_RiceCooker.Array.size
@@ -1386,7 +1386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: TropicalCycloneArea
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: Sp_RiceCooker.Array.size
@@ -1593,7 +1593,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: TropicalCycloneArea
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: Sp_RiceCooker.Array.size
@@ -2146,7 +2146,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: TropicalCycloneArea
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8866440912420327956, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: Sp_RiceCooker.Array.size

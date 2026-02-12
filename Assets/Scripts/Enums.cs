@@ -25,35 +25,35 @@ public enum TropicalCycloneArea
     /// <summary>
     /// 西北太平洋
     /// </summary>
-    NorthWestPacific,
+    NorthWestPacific = 0,
     /// <summary>
     /// 南太平洋
     /// </summary>
-    SouthPacific,
+    SouthPacific = 1,
     /// <summary>
     /// 東南太平洋
     /// </summary>
-    SouthEastPacific,
+    SouthEastPacific = 2,
     /// <summary>
     /// 南印度洋
     /// </summary>
-    SouthIndian,
+    SouthIndian = 3,
     /// <summary>
     /// 北印度洋
     /// </summary>
-    NorthIndian,
+    NorthIndian = 4,
     /// <summary>
     /// 北大西洋
     /// </summary>
-    NorthAtlantic,
+    NorthAtlantic = 5,
     /// <summary>
     /// 南大西洋
     /// </summary>
-    SouthAtlantic,
+    SouthAtlantic = 6,
     /// <summary>
     /// 赤道區
     /// </summary>
-    Equator
+    Equator = 7
 }
 
 #region
