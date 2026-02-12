@@ -280,6 +280,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MainObject: {fileID: 2061347990204306476}
   Text: {fileID: 6168836279774909656}
+  TextSizeExtendedValue:
+    Min: 310
+    Max: 170
   NoteText: {fileID: 2441610004142306677}
 --- !u!114 &6168836279774909656 stripped
 MonoBehaviour:

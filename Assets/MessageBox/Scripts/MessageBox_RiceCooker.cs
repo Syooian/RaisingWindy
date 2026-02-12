@@ -7,6 +7,12 @@ using UnityEngine.Localization.Settings;
 public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
 {
     /// <summary>
+    /// 訊息框文字大小縮放時的範圍
+    /// </summary>
+    [SerializeField, Header("訊息框文字大小縮放時的範圍"),Tooltip("因為文字物件的RectTransform是設置成\"拉伸模式(Stretch)\"，所以會依據母物件的大小進行變動，當文字框要縮小時，畫面上呈現的是文字框物件的底部距離母物件底部的距離變長了，所以Min值會比較大，反之當文字框比較大時，距離母物件底部的值就小。")]
+    Range TextSizeExtendedValue;
+
+    /// <summary>
     /// 註記文字
     /// </summary>
     [SerializeField, Header("註記文字")]
@@ -21,48 +27,20 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     /// 
     /// </summary>
     /// <param name="Message"></param>
-    /// <param name="NoteMessage"></param>
+    /// <param name="NoteMessage">註記文字訊息</param>
     public void ShowMessage(string Message, string NoteMessage, UnityAction<bool> EndAction)
     {
-        //switch (TropicalCycloneArea)
-        //{
-        //    case TropicalCycloneArea.NorthWestPacific:
-        //        {
-
-        //            break;
-        //        }
-        //    case TropicalCycloneArea.SouthPacific:
-        //        {
-
-        //            break;
-        //        }
-        //    case TropicalCycloneArea.SouthEastPacific:
-        //        {
-
-        //            break;
-        //        }
-        //    case TropicalCycloneArea.Indian:
-        //        {
-
-        //            break;
-        //        }
-        //    case TropicalCycloneArea.NorthAtlantic:
-        //        {
-
-        //            break;
-        //        }
-        //    case TropicalCycloneArea.SouthAtlantic:
-        //        {
-
-        //            break;
-        //        }
-        //    case TropicalCycloneArea.Equator:
-        //        {
-        //            MainText = GetLocalizedString("Map_RiceCooker_Equator");
-        //            NoteText.text = GetLocalizedString("Map_RiceCooker_Equator_Note");
-        //            break;
-        //        }
-        //}
+        //依據註記文字是否為空來決定訊息框文字的大小
+        Vector2 OffsetMin = Text.rectTransform.offsetMin;
+        if (string.IsNullOrEmpty(NoteMessage))
+        {
+            OffsetMin.y = TextSizeExtendedValue.Max;
+        }
+        else
+        {
+            OffsetMin.y = TextSizeExtendedValue.Min;
+        }
+        Text.rectTransform.offsetMin = OffsetMin;
 
         NoteText.text = NoteMessage;
 
