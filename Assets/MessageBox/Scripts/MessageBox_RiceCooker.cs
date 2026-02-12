@@ -33,12 +33,12 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
         //Debug.Log($"FlipX : {Data.FlipX}, FlipY : {Data.FlipY}");
 
         //設定圖片翻轉
-        if (Data.FlipX)
+        if (Data.FlipX && Data.FlipY)
+            MessageBody.GetComponent<ImageFlip>().FlipType = FlipType.Both;
+        else if (Data.FlipX)
             MessageBody.GetComponent<ImageFlip>().FlipType = FlipType.Horizontal;
         else if (Data.FlipY)
             MessageBody.GetComponent<ImageFlip>().FlipType = FlipType.Vertical;
-        else if (Data.FlipX && Data.FlipY)
-            MessageBody.GetComponent<ImageFlip>().FlipType = FlipType.Both;
         else
             MessageBody.GetComponent<ImageFlip>().FlipType = FlipType.Nothing;
 
