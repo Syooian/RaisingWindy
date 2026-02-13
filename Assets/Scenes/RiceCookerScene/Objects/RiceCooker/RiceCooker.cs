@@ -91,8 +91,9 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
                         break;
                 }
             }
+
+            RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
         }
-        //RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
     }
 
     IEnumerator Wait(GameObject MB)

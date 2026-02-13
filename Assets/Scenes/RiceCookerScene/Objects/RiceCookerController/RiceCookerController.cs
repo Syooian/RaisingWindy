@@ -62,46 +62,46 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <param name="TropicalCycloneArea">熱帶氣旋生成區域</param>
     public void ShowMessage(TropicalCycloneArea TropicalCycloneArea)
     {
-        var Key = GetVoiceKey(TropicalCycloneArea);
+        //var Key = GetVoiceKey(TropicalCycloneArea);
 
-        var Message = GetLocalizedString(Key);
+        //var Message = GetLocalizedString(Key);
 
-        var NoteMessage = GetLocalizedString(Key + "_Note");
+        //var NoteMessage = GetLocalizedString(Key + "_Note");
 
         //撥放一次點擊電鍋時的音效
-        ClickRiceCookerSoundPlayer.Play();
+        //ClickRiceCookerSoundPlayer.Play();
 
-        SetMessageBoxPosition(TropicalCycloneArea);
+        //SetMessageBoxPosition(TropicalCycloneArea);
 
-        UnityAction<bool> EndAction;
-        switch (TropicalCycloneArea)
-        {
-            //赤道區, 東南太平洋, 南大西洋無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
-            case TropicalCycloneArea.Equator:
-            case TropicalCycloneArea.SouthEastPacific:
-            case TropicalCycloneArea.SouthAtlantic:
-                {
-                    Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
-                    EndAction = new UnityAction<bool>(Result =>
-                    {
+        //UnityAction<bool> EndAction;
+        //switch (TropicalCycloneArea)
+        //{
+        //    //赤道區, 東南太平洋, 南大西洋無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
+        //    case TropicalCycloneArea.Equator:
+        //    case TropicalCycloneArea.SouthEastPacific:
+        //    case TropicalCycloneArea.SouthAtlantic:
+        //        {
+        //            Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
+        //            EndAction = new UnityAction<bool>(Result =>
+        //            {
 
-                    });
-                    break;
-                }
-            default:
-                {
-                    //形成熱帶氣旋，進入第二階段
-                    Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
-                    EndAction = new UnityAction<bool>(Result =>
-                    {
+        //            });
+        //            break;
+        //        }
+        //    default:
+        //        {
+        //            //形成熱帶氣旋，進入第二階段
+        //            Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
+        //            EndAction = new UnityAction<bool>(Result =>
+        //            {
 
-                    });
-                    break;
-                }
-        }
+        //            });
+        //            break;
+        //        }
+        //}
 
 
-        MessageBox_RiceCooker.Main.ShowMessage(Message, NoteMessage, EndAction);
+        //MessageBox_RiceCooker.Main.ShowMessage(Message, NoteMessage, EndAction);
 
         //播放電鍋語音
         PlayRiceCookerVoice(TropicalCycloneArea);
