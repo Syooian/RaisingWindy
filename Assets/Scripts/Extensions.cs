@@ -8,6 +8,22 @@ public static class Extensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="LocalizationID"></param>
+    /// <returns></returns>
+    public static string ToLocalizedString(this LocalizationID LocalizationID)
+    {
+        /*
+         * zh_TW -> zh-TW
+         * en_US -> en-US
+         * 以此類推
+         */
+
+        return LocalizationID.ToString().Replace("_", "-");
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="Area"></param>
     /// <returns></returns>
     public static string ToLocalizedString(this TropicalCycloneArea Area)

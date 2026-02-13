@@ -6,12 +6,17 @@ using UnityEngine.Localization.Settings;
 public static class Functions
 {
     /// <summary>
-    /// 
+    /// 獲取當前語言的ID
     /// </summary>
     /// <returns></returns>
-    public static string GetLocalizationID()
+    public static string GetCurrentLocalizationID()
     {
-        //獲取當前語言
+        /*
+         * zh-TW
+         * en-US
+         * 以此類推
+         */
+
         var CurrentLocale = LocalizationSettings.SelectedLocale;
         if (CurrentLocale != null)
         {

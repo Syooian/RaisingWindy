@@ -129,11 +129,11 @@ public enum LocalizationID
     /// <summary>
     /// 中文(繁體)
     /// </summary>
-    zh_TW,
+    zh_TW = 0,
     /// <summary>
     /// 英文(美國)
     /// </summary>
-    en_US
+    en_US = 1
 }
 
 /// <summary>
@@ -151,6 +151,6 @@ public struct RiceCookerMessageBoxTransformData
 [Serializable]
 public struct RiceCookerMessageBoxTransformDataLocalizationScreenPosition
 {
-    public string Localization;
+    public LocalizationID Localization;
     public Vector2 ScreenPosition;
 }

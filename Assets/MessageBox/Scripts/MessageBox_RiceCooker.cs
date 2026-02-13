@@ -40,7 +40,7 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
         //Debug.Log($"FlipX : {Data.FlipX}, FlipY : {Data.FlipY}");
 
         //依據Localization取得指定的訊息框位置
-        var PositionData = Data.ScreenPosition.FirstOrDefault(D => D.Localization == Functions.GetLocalizationID());
+        var PositionData = Data.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
 
         MessageBody.anchoredPosition = PositionData.ScreenPosition;
     }
