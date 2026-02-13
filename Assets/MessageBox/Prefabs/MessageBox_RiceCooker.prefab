@@ -40,6 +40,10 @@ PrefabInstance:
       propertyPath: m_HorizontalAlignment
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 930278689009264490, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 961356131406831864, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_Name
       value: MessageBox_RiceCooker
