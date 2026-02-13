@@ -8,11 +8,6 @@ using UnityEngine.Localization.Settings;
 public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     /// <summary>
-    /// 文本Key
-    /// </summary>
-    [SerializeField, Header("文本Key")]
-    string Key;
-    /// <summary>
     /// 熱帶氣旋生成區域
     /// </summary>
     [SerializeField, Header("熱帶氣旋生成區域")]
