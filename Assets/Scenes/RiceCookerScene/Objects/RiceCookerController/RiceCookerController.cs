@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
@@ -105,7 +106,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <summary>
     /// 
     /// </summary>
-    [SerializeField, Header("電鍋訊息框位置資料"), Tooltip("設定順序必須依照TropicalCycloneArea Enum的順序設置，不可任意調整，否則會造成取到錯誤的資料")]
+    [SerializeField, Header("電鍋訊息框位置資料")]
     RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
     /// <summary>
     /// 
@@ -113,10 +114,10 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <param name="TropicalCycloneArea"></param>
     void SetMessageBoxPosition(TropicalCycloneArea TropicalCycloneArea)
     {
-        var ID = (int)TropicalCycloneArea;
+        var Data = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
 
         //依照有無設定翻轉來決定訊息框的Pivot
-        MessageBox_RiceCooker.Main.SetMessageBox(RiceCookerMessageBoxTransformData[ID]);
+        MessageBox_RiceCooker.Main.SetMessageBox(Data);
     }
 
     /// <summary>

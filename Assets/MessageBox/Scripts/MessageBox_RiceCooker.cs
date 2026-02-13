@@ -53,8 +53,8 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="Message"></param>
-    /// <param name="NoteMessage">註記文字訊息</param>
+    /// <param name="Key"></param>
+    /// <param name="EndAction"></param>
     public void ShowMessage(string Key, UnityAction<bool> EndAction)
     {
         //更換底圖
