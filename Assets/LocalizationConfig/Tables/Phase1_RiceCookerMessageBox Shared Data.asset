@@ -66,26 +66,34 @@ MonoBehaviour:
         - m_KeyId: 270833680384
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 272494624768
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 269055295488
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 274054905856
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 277297102848
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 267348213760
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 265234284544
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 279725604864
           m_TableCodes:
           - zh-TW
+          - en-US
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
