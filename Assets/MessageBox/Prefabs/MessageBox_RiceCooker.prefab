@@ -84,6 +84,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 348
       objectReference: {fileID: 0}
+    - target: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 4809352688220488432, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
