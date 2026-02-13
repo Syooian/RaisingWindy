@@ -1,0 +1,17 @@
+# Changelog
+
+## [1.0.1] - 2026-02-13
+### Added
+- 點擊電鍋時撥放一次音效 ([01927abe33b0db850e9448e782e9f38c2b39decc](https://github.com/Syooian/RaisingWindy/commit/01927abe33b0db850e9448e782e9f38c2b39decc))
+### Changed
+- BGM只在語言選單撥放 ([c997ef7c0658f84c8b2f8c48f572113529b3c875](https://github.com/Syooian/RaisingWindy/commit/c997ef7c0658f84c8b2f8c48f572113529b3c875))
+- 調整電鍋尺寸 ([da05964880695194bd595f9e5beecdf994a5c8a8](https://github.com/Syooian/RaisingWindy/commit/da05964880695194bd595f9e5beecdf994a5c8a8))
+- 更新對話框UI製作方法，使用九宮格方式調整對話框UI圖
+- 調整電鍋專用對話框的NoteText顏色 ([72be83d11916ae36d5c9528fc9c5dd9f99508804](https://github.com/Syooian/RaisingWindy/commit/72be83d11916ae36d5c9528fc9c5dd9f99508804))
+- 修改電鍋專用訊息框，可根據有無顯示註記文字來調整主文訊息框的大小
+- 點擊電鍋時移動訊息框的位置和訊息框底圖的方向
+- 在大地圖場景內等待撥放口白完畢後點擊電鍋才會有反應 ([afc96b57c5fa05e44c924b31d0ea61caea6625a3](https://github.com/Syooian/RaisingWindy/commit/afc96b57c5fa05e44c924b31d0ea61caea6625a3))
+- 語言選單的按鈕圖更換為較清晰版本(尺寸加大) ([b9bdabe3c0d0be817a8a552740336cfbd3f20917](https://github.com/Syooian/RaisingWindy/commit/b9bdabe3c0d0be817a8a552740336cfbd3f20917))
+### Fixed
+- 修正電鍋上所設定的熱帶氣旋生成區域錯誤問題 ([1c5d02f9f3691bdeb67f4727c7d7bfe65594c168](https://github.com/Syooian/RaisingWindy/commit/1c5d02f9f3691bdeb67f4727c7d7bfe65594c168))
+- 修正訊息框上下偏轉時造成文字框偏移的問題 ([2b91e40096e52d8ac6e5df46c3206695428ea927](https://github.com/Syooian/RaisingWindy/commit/2b91e40096e52d8ac6e5df46c3206695428ea927))

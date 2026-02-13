@@ -22,7 +22,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// 訊息框文字
     /// </summary>
     [SerializeField, Header("訊息框文字")]
-    TextMeshProUGUI Text;
+    protected TextMeshProUGUI Text;
 
     protected virtual void Awake()
     {

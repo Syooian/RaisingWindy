@@ -19,25 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6922165157888
-    m_Localized: "In a rice cooker sitting on a tropical ocean surface, there are
-      countless cloud clusters growing.\nPick the ocean basin you like, and let\u2019s
-      raise a little tropical cyclone!"
+    m_Localized: "Over the warm tropical oceans, many cloud clusters are growing.\r\nChoose
+      a sea region you like, and let\u2019s raise a baby tropical cyclone together!\r"
     m_Metadata:
       m_Items: []
   - m_Id: 7255272587264
-    m_Localized: 'Wow~ the seawater here is so warm!
-
-      Moisture keeps evaporating,
-      the winds start to turn and form rotating airflows, and the cloud clusters
-      quickly grow into a typhoon.
-
-      This is a perfect place for typhoons to
-      develop!'
+    m_Localized: "Wow! The ocean water here is so warm!\r\nMoist air keeps rising,
+      and the winds are spinning \u2014 this is the perfect place for typhoons to
+      grow!\r"
     m_Metadata:
       m_Items: []
   - m_Id: 7856425402368
-    m_Localized: "This is one of the easiest places in the world for typhoons to
-      form\u2014many of them end up moving toward Taiwan!"
+    m_Localized: This is the most active typhoon-forming region in the world. Many
+      storms here travel toward Taiwan!
     m_Metadata:
       m_Items: []
   - m_Id: 157913200066560
@@ -62,6 +56,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 159662765899776
     m_Localized: Australia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19529743859712
+    m_Localized: "Wow, it\u2019s really hot here!\r\nBut the winds can\u2019t spin
+      properly. Near the equator, the Earth\u2019s rotation is too weak to help winds
+      form a tropical cyclone.\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194146411970560
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14314999250944
+    m_Localized: "The sun shines on the ocean for long hours.\r\nWarm, moist air
+      begins to spin slowly \u2014 this is a great place for cyclones to grow!\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14532016734208
+    m_Localized: "The ocean water here is warm enough \u2014\r\na perfect place for
+      hurricanes to develop!\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17402715832320
+    m_Localized: "\u300C\u9019\u4E00\u5340\u770B\u8D77\u4F86\u597D\u5B89\u975C\u2026\u662F\u56E0\u70BA\u6D77\u6C34\u4E0D\u5920\u71B1\uFF0C\u800C\u4E14\u98A8\u5411\u592A\u4E82\u4E86\uFF0C\u71B1\u5E36\u6C23\u65CB\u5F88\u96E3\u5728\u9019\u88E1\u51FA\u73FE\u3002\u300D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193530360987648
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19583867158528
+    m_Localized: "The water here is a bit cold.\r\nCold ocean currents flow through,
+      like pouring cold water on a fire. Without enough heat energy, tropical cyclones
+      can\u2019t grow strong.\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194063217950720
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267338551885824
+    m_Localized: "The sun shines on the ocean for long hours.\r\nWarm, moist air
+      begins to spin slowly \u2014 this is a great place for cyclones to grow!\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2182679905828864
+    m_Localized: "The sun shines on the ocean for long hours.\r\nWarm, moist air
+      begins to spin slowly \u2014 this is a great place for cyclones to grow!\r"
     m_Metadata:
       m_Items: []
   references:
