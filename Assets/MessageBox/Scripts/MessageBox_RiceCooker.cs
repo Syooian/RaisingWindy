@@ -14,6 +14,12 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     Range TextSizeExtendedValue;
 
     /// <summary>
+    /// 熱帶氣旋生成區域文字
+    /// </summary>
+    [SerializeField, Header("熱帶氣旋生成區域文字")]
+    TextMeshProUGUI Txt_TropicalCycloneAreaName;
+
+    /// <summary>
     /// 註記文字
     /// </summary>
     [SerializeField, Header("註記文字")]
@@ -36,6 +42,8 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     public void SetMessageBox(RiceCookerMessageBoxTransformData Data)
     {
         //Debug.Log($"FlipX : {Data.FlipX}, FlipY : {Data.FlipY}");
+
+        Txt_TropicalCycloneAreaName.text = Data.TropicalCycloneArea.ToLocalizedString();
 
         #region 設定圖片翻轉
         //上下翻轉
