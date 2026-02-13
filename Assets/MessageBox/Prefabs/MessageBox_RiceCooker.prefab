@@ -53,6 +53,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3412285342269392884, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3412285342269392884, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1670558888, guid: af39767e2a5ba0e4cb20f325e24d0e7e, type: 3}
