@@ -30,11 +30,6 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField]
     SpriteRenderer SR;
 
-    [SerializeField]
-    GameObject MessageBox_zhTW;
-    [SerializeField]
-    GameObject MessageBox_enUS;
-
     // Start is called before the first frame update
     IEnumerator Start()
     {
@@ -74,32 +69,7 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         if (RiceCookerController.EnableRiceCookerClick)
         {
-            //依據目前語系顯示對應的訊息框
-            var CurrentLocale = LocalizationSettings.SelectedLocale;
-            if (CurrentLocale != null)
-            {
-                Debug.Log($"CurrentLocale: {CurrentLocale.Identifier.Code}");
-                switch (CurrentLocale.Identifier.Code)
-                {
-                    case "zh-TW":
-                        MessageBox_zhTW.SetActive(true);
-                        StartCoroutine(Wait(MessageBox_zhTW));
-                        break;
-                    case "en-US":
-                        MessageBox_enUS.SetActive(true);
-                        StartCoroutine(Wait(MessageBox_enUS));
-                        break;
-                }
-            }
-
             RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
         }
-    }
-
-    IEnumerator Wait(GameObject MB)
-    {
-        yield return new WaitForSeconds(0.5f);
-
-        MB.transform.parent.GetComponent<MessageBox_RiceCooker>().EnableClose = true;
     }
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using System.Linq;
 
 public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
 {
@@ -31,11 +32,6 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     [SerializeField, Header("訊息框主體物件")]
     RectTransform MessageBody;
     /// <summary>
-    /// 訊息框主體背景物件
-    /// </summary>
-    [SerializeField, Header("訊息框主體背景物件")]
-    RectTransform MessageBodyBG;
-    /// <summary>
     /// 
     /// </summary>
     /// <param name="Data"></param>
@@ -43,34 +39,10 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     {
         //Debug.Log($"FlipX : {Data.FlipX}, FlipY : {Data.FlipY}");
 
-        Txt_TropicalCycloneAreaName.text = Data.TropicalCycloneArea.ToLocalizedString();
+        //依據Localization取得指定的訊息框位置
+        var PositionData = Data.ScreenPosition.FirstOrDefault(D => D.Localization == Functions.GetLocalizationID());
 
-        #region 設定圖片翻轉
-        //上下翻轉
-        switch (Data.FlipType)
-        {
-            case FlipType.Nothing:
-            case FlipType.Horizontal:
-                {
-                    // 設置 Pivot 為 Top Center
-                    MessageBodyBG.pivot = new Vector2(0.5f, 1);
-                    break;
-                }
-            case FlipType.Vertical:
-            case FlipType.Both:
-                {
-                    // 設置 Pivot 為 Bottom Center
-                    MessageBodyBG.pivot = new Vector2(0.5f, 0);
-                    break;
-                }
-        }
-        // 設置偏移，確保位置正確
-        MessageBodyBG.anchoredPosition = Vector2.zero;
-
-        MessageBodyBG.GetComponent<ImageFlip>().FlipType = Data.FlipType;
-        #endregion
-
-        MessageBody.anchoredPosition = Data.ScreenPosition;
+        MessageBody.anchoredPosition = PositionData.ScreenPosition;
     }
 
     //private void Awake()
@@ -83,23 +55,16 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     /// </summary>
     /// <param name="Message"></param>
     /// <param name="NoteMessage">註記文字訊息</param>
-    public void ShowMessage(string Message, string NoteMessage, UnityAction<bool> EndAction)
+    public void ShowMessage(string Key, UnityAction<bool> EndAction)
     {
-        //依據註記文字是否為空來決定訊息框文字的大小
-        Vector2 OffsetMin = Text.rectTransform.offsetMin;
-        if (string.IsNullOrEmpty(NoteMessage))
-        {
-            OffsetMin.y = TextSizeExtendedValue.Max;
-        }
-        else
-        {
-            OffsetMin.y = TextSizeExtendedValue.Min;
-        }
-        Text.rectTransform.offsetMin = OffsetMin;
+        //更換底圖
+        var MessageBoxSprite = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>("Phase1_RiceCookerMessageBox", Key);
+        MessageBody.GetComponent<Image>().sprite = MessageBoxSprite;
 
-        NoteText.text = NoteMessage;
+        //重設一次尺寸
+        MessageBody.GetComponent<Image>().SetNativeSize();
 
-        ShowMessage(Message, EndAction: EndAction);
+        ShowMessage("", MessageMode.None, EndAction);
     }
 
     /// <summary>

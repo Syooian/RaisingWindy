@@ -17,6 +17,12 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: bd5a75f01cd16964ba565ca95dd4c2b3
   m_SerializeEntries:
+  - m_GUID: 23e33156243933946b220211d0269bb9
+    m_Address: Phase1_RiceCookerMessageBox_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a9d3dee982732648b0f24872d7a6862
     m_Address: Phase1_Voice_en-US
     m_ReadOnly: 1

@@ -177,29 +177,53 @@ MonoBehaviour:
   ClickRiceCookerSoundPlayer: {fileID: 8571121065469680927}
   RiceCookerMessageBoxTransformData:
   - TropicalCycloneArea: 0
-    ScreenPosition: {x: 178.5, y: 338.9}
-    FlipType: 0
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: 206.1, y: 300.6}
+    - Localization: en-US
+      ScreenPosition: {x: 206.1, y: 300.6}
   - TropicalCycloneArea: 1
-    ScreenPosition: {x: 295.5, y: 203.1}
-    FlipType: 0
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: 375.8, y: 53.7}
+    - Localization: en-US
+      ScreenPosition: {x: 375.8, y: 53.7}
   - TropicalCycloneArea: 2
-    ScreenPosition: {x: 171.9, y: 186}
-    FlipType: 1
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: 64.2, y: 70.8}
+    - Localization: en-US
+      ScreenPosition: {x: 64.2, y: 70.8}
   - TropicalCycloneArea: 3
-    ScreenPosition: {x: -97.8, y: 200.9}
-    FlipType: 0
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: -34.8, y: 66}
+    - Localization: en-US
+      ScreenPosition: {x: -34.8, y: 66}
   - TropicalCycloneArea: 4
-    ScreenPosition: {x: -152.74, y: 317.42}
-    FlipType: 0
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: -103.2, y: 203.32}
+    - Localization: en-US
+      ScreenPosition: {x: -103.2, y: 203.32}
   - TropicalCycloneArea: 5
-    ScreenPosition: {x: 327.5, y: -278}
-    FlipType: 3
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: 238.6, y: 274}
+    - Localization: en-US
+      ScreenPosition: {x: 238.6, y: 274}
   - TropicalCycloneArea: 6
-    ScreenPosition: {x: 514.2, y: 205.6}
-    FlipType: 1
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: 412.5, y: 70.6}
+    - Localization: en-US
+      ScreenPosition: {x: 412.5, y: 70.6}
   - TropicalCycloneArea: 7
-    ScreenPosition: {x: -96.7, y: 250.1}
-    FlipType: 1
+    ScreenPosition:
+    - Localization: zh-TW
+      ScreenPosition: {x: -207.9, y: 142.1}
+    - Localization: en-US
+      ScreenPosition: {x: -207.9, y: 142.1}
 --- !u!82 &6748903460048724548
 AudioSource:
   m_ObjectHideFlags: 0
