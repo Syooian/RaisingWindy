@@ -44,9 +44,6 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
             case FlipType.Nothing:
             case FlipType.Horizontal:
                 {
-                    // 設置錨點為 Top Center
-                    MessageBodyBG.anchorMin = new Vector2(0.5f, 1);
-                    MessageBodyBG.anchorMax = new Vector2(0.5f, 1);
                     // 設置 Pivot 為 Top Center
                     MessageBodyBG.pivot = new Vector2(0.5f, 1);
                     break;
@@ -54,9 +51,6 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
             case FlipType.Vertical:
             case FlipType.Both:
                 {
-                    // 設置錨點為 Bottom Center
-                    MessageBodyBG.anchorMin = new Vector2(0.5f, 0);
-                    MessageBodyBG.anchorMax = new Vector2(0.5f, 0);
                     // 設置 Pivot 為 Bottom Center
                     MessageBodyBG.pivot = new Vector2(0.5f, 0);
                     break;
