@@ -1665,28 +1665,28 @@ MonoBehaviour:
   ClickRiceCookerSoundPlayer: {fileID: 1221481281}
   RiceCookerMessageBoxTransformData:
   - TropicalCycloneArea: 0
-    ScreenPosition: {x: 288.69, y: 258.4}
+    ScreenPosition: {x: 288.69, y: 315.3}
     FlipType: 0
   - TropicalCycloneArea: 1
-    ScreenPosition: {x: 415.13, y: 158.06}
+    ScreenPosition: {x: 436.7, y: 203.1}
     FlipType: 0
   - TropicalCycloneArea: 2
-    ScreenPosition: {x: 54.69, y: 154.84}
+    ScreenPosition: {x: 54.69, y: 237.9}
     FlipType: 1
   - TropicalCycloneArea: 3
-    ScreenPosition: {x: 8.7, y: 170}
+    ScreenPosition: {x: 37.8, y: 214.36}
     FlipType: 0
   - TropicalCycloneArea: 4
-    ScreenPosition: {x: -40.4, y: 260.8}
+    ScreenPosition: {x: -40.4, y: 317.42}
     FlipType: 0
   - TropicalCycloneArea: 5
-    ScreenPosition: {x: 213.5, y: -246.31}
+    ScreenPosition: {x: 213.5, y: -302}
     FlipType: 3
   - TropicalCycloneArea: 6
-    ScreenPosition: {x: 399.16, y: 175.73}
+    ScreenPosition: {x: 399.16, y: 261.6}
     FlipType: 1
   - TropicalCycloneArea: 7
-    ScreenPosition: {x: -214.9, y: 234.99}
+    ScreenPosition: {x: -214.9, y: 304.9}
     FlipType: 1
 --- !u!82 &1000003141
 AudioSource:
