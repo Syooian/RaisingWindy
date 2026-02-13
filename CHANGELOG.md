@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.3] - 2026-02-13
+### Added
+- 電鍋場景內訊息框增加顯示熱帶氣旋的生成區域名稱
+### Changed
+- 調整電鍋場景內訊息框的樣式調整(外觀, 尺寸, 文字樣式)
+
 ## [1.0.2] - 2026-02-13
 ### Added
 - 赤道電鍋的英文語音 ([08480c0f461e9cc1b599cf76473fc7746b78fcff](https://github.com/Syooian/RaisingWindy/commit/08480c0f461e9cc1b599cf76473fc7746b78fcff))
