@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Settings;
 
 public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
@@ -72,6 +73,32 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public void OnPointerUp(PointerEventData EventData)
     {
         if (RiceCookerController.EnableRiceCookerClick)
-            RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
+        {
+            //依據目前語系顯示對應的訊息框
+            var CurrentLocale = LocalizationSettings.SelectedLocale;
+            if (CurrentLocale != null)
+            {
+                Debug.Log($"CurrentLocale: {CurrentLocale.Identifier.Code}");
+                switch (CurrentLocale.Identifier.Code)
+                {
+                    case "zh-TW":
+                        MessageBox_zhTW.SetActive(true);
+                        StartCoroutine(Wait(MessageBox_zhTW));
+                        break;
+                    case "en-US":
+                        MessageBox_enUS.SetActive(true);
+                        StartCoroutine(Wait(MessageBox_enUS));
+                        break;
+                }
+            }
+        }
+        //RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
+    }
+
+    IEnumerator Wait(GameObject MB)
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        MB.transform.parent.GetComponent<MessageBox_RiceCooker>().EnableClose = true;
     }
 }

@@ -34,11 +34,12 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// <summary>
     /// ¤¹³\Ãö³¬°T®§®Ø
     /// </summary>
-    bool EnableClose;
+    public bool EnableClose;
 
     void Update()
     {
-        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
+        //if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
+        if (MainObject.activeSelf && Input.GetMouseButtonUp(0) && EnableClose)
         {
             MainObject.SetActive(false);
             EnableClose = false;
