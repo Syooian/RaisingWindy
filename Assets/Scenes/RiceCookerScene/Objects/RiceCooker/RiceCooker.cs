@@ -29,6 +29,11 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField]
     SpriteRenderer SR;
 
+    [SerializeField]
+    GameObject MessageBox_zhTW;
+    [SerializeField]
+    GameObject MessageBox_enUS;
+
     // Start is called before the first frame update
     IEnumerator Start()
     {
