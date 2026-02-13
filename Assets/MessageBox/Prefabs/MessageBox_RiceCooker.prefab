@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 1670558888, guid: af39767e2a5ba0e4cb20f325e24d0e7e, type: 3}
     - target: {fileID: 3412285342269392884, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_AnchorMax.x
@@ -222,7 +222,6 @@ MonoBehaviour:
   Txt_TropicalCycloneAreaName: {fileID: 0}
   NoteText: {fileID: 0}
   MessageBody: {fileID: 7768078363332324526}
-  MessageBodyBG: {fileID: 0}
 --- !u!114 &6168836279774909656 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 826287139119939422, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
