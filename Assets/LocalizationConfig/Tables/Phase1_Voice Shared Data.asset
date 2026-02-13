@@ -98,6 +98,7 @@ MonoBehaviour:
         - m_KeyId: 54977107197952
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 329866800136192
           m_TableCodes:
           - zh-TW
