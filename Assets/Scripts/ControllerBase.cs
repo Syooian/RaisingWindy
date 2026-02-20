@@ -13,4 +13,10 @@ public abstract class ControllerBase<T> : MonoBehaviour where T : ControllerBase
     {
         Main = (T)this;
     }
+
+    /// <summary>
+    /// 重設控制器
+    /// <para>恢復所有物件, 數值最初始的狀態</para>
+    /// </summary>
+    public abstract void ResetController();
 }

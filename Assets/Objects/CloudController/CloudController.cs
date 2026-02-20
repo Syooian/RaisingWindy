@@ -419,7 +419,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <summary>
     /// 
     /// </summary>
-    public void ResetController()
+    public override void ResetController()
     {
         ResetDot();
         ResetCloud();

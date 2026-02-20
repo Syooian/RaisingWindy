@@ -120,5 +120,13 @@ namespace FormationScene.BGSizing
                 5	3000,785
              */
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override void ResetController()
+        {
+
+        }
     }
 }

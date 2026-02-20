@@ -44,4 +44,12 @@ public class CameraController : ControllerBase<CameraController>
     {
         yield return null;
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public override void ResetController()
+    {
+
+    }
 }
