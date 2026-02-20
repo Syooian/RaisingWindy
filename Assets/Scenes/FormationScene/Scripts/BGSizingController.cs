@@ -17,10 +17,10 @@ namespace FormationScene.BGSizing
         Image BGImage;
 
         /// <summary>
-        /// 背景放大的速度
+        /// 動畫時間
         /// </summary>
-        [SerializeField, Header("背景放大的速度"), Min(1)]
-        float SizingSpeed = 1;
+        [SerializeField, Header("動畫時間")]
+        float Duration = 1;
         /// <summary>
         /// 背景放大的最大值
         /// </summary>
@@ -54,8 +54,6 @@ namespace FormationScene.BGSizing
             StartCoroutine(IE_Sizing(RiceCookerPosition));
         }
 
-        [SerializeField]
-        float Distance;
         /// <summary>
         /// 
         /// </summary>
@@ -64,18 +62,18 @@ namespace FormationScene.BGSizing
         IEnumerator IE_Sizing(Vector2 RiceCookerWorldPosition)
         {
             //紀錄背景物件的初始縮放和位置
-            //Vector3 InitialScale = BGImage.rectTransform.localScale;
+            Vector3 InitialScale = BGImage.rectTransform.localScale;
             //Debug.Log($"BGImage InitialScale : {InitialScale}");
-            //Vector3 InitialPosition = BGImage.rectTransform.position;
+            Vector3 InitialPosition = BGImage.rectTransform.anchoredPosition;
             //Debug.Log($"BGImage InitialPosition : {InitialPosition}");
 
             //將電鍋的座標轉換為螢幕座標
             Vector3 RiceCookerScreenPosition = Camera.main.WorldToScreenPoint(RiceCookerWorldPosition);
-            Debug.Log($"RiceCookerScreenPosition : {RiceCookerScreenPosition}");
+            //Debug.Log($"RiceCookerScreenPosition : {RiceCookerScreenPosition}");
 
             //計算背景物件的螢幕位置
             Vector3 BGImageScreenPosition = Camera.main.ScreenToWorldPoint(BGImage.rectTransform.position);
-            Debug.Log($"BGImageScreenPosition : {BGImageScreenPosition}");
+            //Debug.Log($"BGImageScreenPosition : {BGImageScreenPosition}");
 
             /*
              * 在Canvas設定為Screen Space - Camera下，RectTransform的position是世界座標
@@ -83,13 +81,27 @@ namespace FormationScene.BGSizing
 
             //計算背景物件的目標位置，讓電鍋的世界座標對應到螢幕中心
             Vector3 BGImageTargetPosition = new Vector3
-                (Screen.width / 2 - RiceCookerScreenPosition.x, Screen.height / 2 - RiceCookerScreenPosition.y, BGImageScreenPosition.z);
-            Debug.Log($"BGImageTargetPosition : {BGImageTargetPosition}");
+                (Screen.width / 2 - RiceCookerScreenPosition.x, Screen.height / 2 - RiceCookerScreenPosition.y, BGImageScreenPosition.z) * MaxiumSize;
+            //Debug.Log($"BGImageTargetPosition : {BGImageTargetPosition}");
 
-            while (Vector3.Distance(BGImage.rectTransform.anchoredPosition, BGImageTargetPosition) > 0.05f)
+            Vector3 BGImageTargetScale = new Vector3(MaxiumSize, MaxiumSize, BGImage.rectTransform.localScale.z);
+
+            // 設定動畫的持續時間
+            float ElapsedTime = 0f;
+            float T;//插值比例
+
+            while (ElapsedTime < Duration)
             {
+                //計算插值比例
+                T = ElapsedTime / Duration;
+
                 //線性插值計算位置
-                BGImage.rectTransform.anchoredPosition = Vector3.MoveTowards(BGImage.rectTransform.anchoredPosition, BGImageTargetPosition, Time.deltaTime * SizingSpeed);
+                BGImage.rectTransform.anchoredPosition = Vector3.Lerp(InitialPosition, BGImageTargetPosition, T);
+
+                //線性插值計算縮放
+                BGImage.rectTransform.localScale = Vector3.Lerp(InitialScale, BGImageTargetScale, T);
+
+                ElapsedTime += Time.deltaTime;
 
                 yield return null;
             }
