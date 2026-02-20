@@ -126,7 +126,12 @@ namespace FormationScene.BGSizing
         /// </summary>
         public override void ResetController()
         {
+            StopAllCoroutines();
 
+            BGImage.rectTransform.anchoredPosition = Vector2.zero;
+            BGImage.rectTransform.localScale = new Vector3(1, 1, BGImage.rectTransform.localScale.z);
+
+            IsSizing = false;
         }
     }
 }
