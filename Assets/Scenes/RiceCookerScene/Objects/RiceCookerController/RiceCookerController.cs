@@ -158,4 +158,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         else
             return "";
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public override void ResetController()
+    {
+
+    }
 }

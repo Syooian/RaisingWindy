@@ -81,4 +81,11 @@ public class FormationController : ControllerBase<FormationController>
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public override void ResetController()
+    {
+
+    }
 }
