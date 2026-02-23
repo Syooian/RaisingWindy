@@ -20,6 +20,11 @@ public class CloudController : ControllerBase<CloudController>
      * */
 
     /// <summary>
+    /// 功能啟用中
+    /// </summary>
+    public bool IsAttracting { get; private set; } = false;
+
+    /// <summary>
     /// 判斷畫圈的閾值
     /// </summary>
     [SerializeField]
@@ -65,6 +70,7 @@ public class CloudController : ControllerBase<CloudController>
     /// 遊玩時數
     /// <para>秒</para>
     /// </summary>
+    [Header("遊玩時數(秒)")]
     public int PlayingTime;
 
     // Start is called before the first frame update
@@ -105,9 +111,15 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     public void SetCloud()
     {
+        if (RotationDirection == RotationDirection.None)
+        {
+            Debug.LogWarning("該海域無法形成熱帶氣旋或是尚未呼叫SetTropicalCycloneArea以確認旋轉方向");
+            return;
+        }
+
         CreateCloud();
 
-
+        IsAttracting = true;
     }
 
     /// <summary>
@@ -214,6 +226,9 @@ public class CloudController : ControllerBase<CloudController>
     // Update is called once per frame
     void Update()
     {
+        if (!IsAttracting)
+            return;
+
         //偵測滑鼠按下與移動
         if (Input.GetMouseButtonDown(0))
         {
@@ -425,6 +440,8 @@ public class CloudController : ControllerBase<CloudController>
         ResetCloud();
 
         CircleTime = 0;
+
+        IsAttracting = false;
     }
 
     /// <summary>
