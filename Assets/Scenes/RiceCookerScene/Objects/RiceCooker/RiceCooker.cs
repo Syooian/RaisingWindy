@@ -3,14 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Settings;
 
 public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    /// <summary>
-    /// 文本Key
-    /// </summary>
-    [SerializeField, Header("文本Key")]
-    string Key;
     /// <summary>
     /// 熱帶氣旋生成區域
     /// </summary>
@@ -67,6 +63,8 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public void OnPointerUp(PointerEventData EventData)
     {
         if (RiceCookerController.EnableRiceCookerClick)
+        {
             RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
+        }
     }
 }
