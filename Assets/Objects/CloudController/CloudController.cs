@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -19,15 +20,9 @@ public class CloudController : ControllerBase<CloudController>
      * */
 
     /// <summary>
-    /// 所有雲的物件
+    /// 功能啟用中
     /// </summary>
-    [SerializeField]
-    [Header("所有雲的物件")]
-    Cloud[] Clouds;
-    /// <summary>
-    /// 雲的原始位置
-    /// </summary>
-    Vector3[] CloudsOriginalPosition;
+    public bool IsAttracting { get; private set; } = false;
 
     /// <summary>
     /// 判斷畫圈的閾值
@@ -63,8 +58,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <summary>
     /// 畫圓的圈數
     /// </summary>
-    [SerializeField]
-    public int CircleTime { get; private set; }
+    public static int CircleTime { get; private set; }
 
     /// <summary>
     /// 雲的圖
@@ -76,31 +70,35 @@ public class CloudController : ControllerBase<CloudController>
     /// 遊玩時數
     /// <para>秒</para>
     /// </summary>
+    [Header("遊玩時數(秒)")]
     public int PlayingTime;
-
-    #region 測試
-    /// <summary>
-    /// 
-    /// </summary>
-    [SerializeField]
-    GameObject Prb_Dot;
-    /// <summary>
-    /// 
-    /// </summary>
-    List<GameObject> Dots = new List<GameObject>();
-    #endregion
 
     // Start is called before the first frame update
     void Start()
     {
-        SetCloud();
+        Ary_Clouds = new List<Cloud>();
     }
 
     /// <summary>
-    /// 雲初始距離圓心的距離
+    /// 雲生成數量範圍
+    /// </summary>
+    [SerializeField, Header("雲生成數量")]
+    Range CloudAmountRange;
+    /// <summary>
+    /// 雲初始距離圓心的距離範圍
     /// </summary>
     [SerializeField, Header("雲初始距離圓心的距離")]
-    Range CloudRange;
+    Range CloudToCenterRange;
+    /// <summary>
+    /// 雲生成大小的範圍
+    /// </summary>
+    [SerializeField, Header("雲生成大小的範圍")]
+    Range CloudSizeRange;
+    /// <summary>
+    /// 雲照著中心旋轉的速度範圍
+    /// </summary>
+    [SerializeField, Header("雲照著中心旋轉的速度範圍")]
+    Range CloudSpeedRange;
     /// <summary>
     /// 雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段
     /// <para>需小於<see cref="CloudRange.Min"/></para>
@@ -109,18 +107,56 @@ public class CloudController : ControllerBase<CloudController>
     float CloudMinimumRange;
     /// <summary>
     /// 雲的設置
+    /// <para>需先呼叫<see cref="SetTropicalCycloneArea"/>以確認旋轉方向</para>
     /// </summary>
-    void SetCloud()
+    public void SetCloud()
     {
-        CloudsOriginalPosition = new Vector3[Clouds.Length];
-
-        for (int a = 0; a < Clouds.Length; a++)
+        if (RotationDirection == RotationDirection.None)
         {
-            //設雲的圖
-            Clouds[a].SetCloud(Sp_CloudSprites[Random.Range(0, Sp_CloudSprites.Length)], CloudRange);
+            Debug.LogWarning("該海域無法形成熱帶氣旋或是尚未呼叫SetTropicalCycloneArea以確認旋轉方向");
+            return;
+        }
 
-            //紀錄雲的原始位置
-            CloudsOriginalPosition[a] = Clouds[a].transform.position;
+        CreateCloud();
+
+        IsAttracting = true;
+    }
+
+    /// <summary>
+    /// 雲的預製物
+    /// </summary>
+    [SerializeField, Header("雲的預製物")]
+    GameObject Prb_Cloud;
+    /// <summary>
+    /// 記錄雲的物件的陣列
+    /// </summary>
+    List<Cloud> Ary_Clouds;
+    /// <summary>
+    /// 生成雲物件
+    /// </summary>
+    void CreateCloud()
+    {
+        var CreateAmount = Random.Range(CloudAmountRange.Min, CloudAmountRange.Max + 1);
+
+        for (int a = 0; a < CreateAmount; a++)
+        {
+            Cloud Cloud;
+
+            if (Ary_Clouds.Count > a)
+            {
+                Cloud = Ary_Clouds[a];
+            }
+            else
+            {
+                Cloud = Instantiate(Prb_Cloud, Vector3.zero, Quaternion.identity, transform).GetComponent<Cloud>();
+                Ary_Clouds.Add(Cloud);
+            }
+
+            //設定雲
+            Cloud.SetCloud(Sp_CloudSprites, CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
+
+            //顯示雲的物件
+            Cloud.gameObject.SetActive(true);
         }
     }
 
@@ -175,9 +211,24 @@ public class CloudController : ControllerBase<CloudController>
         }
     }
 
+    /// <summary>
+    /// 生成路徑點事件觸發
+    /// <para>生成一個路徑點時觸發此Event</para>
+    /// </summary>
+    [SerializeField, Header("生成路徑點事件觸發")]
+    UnityEvent<Vector2> SetDotAction;
+    /// <summary>
+    /// 清空路徑點事件觸發
+    /// </summary>
+    [SerializeField, Header("清空路徑點事件觸發")]
+    UnityEvent CleanDotAction;
+
     // Update is called once per frame
     void Update()
     {
+        if (!IsAttracting)
+            return;
+
         //偵測滑鼠按下與移動
         if (Input.GetMouseButtonDown(0))
         {
@@ -198,7 +249,7 @@ public class CloudController : ControllerBase<CloudController>
 
             MousePositions.Add(Input.mousePosition);
 
-            SetDot(Input.mousePosition);
+            SetDotAction.Invoke(Input.mousePosition);
 
             if (IsCircleDrawn())
             {
@@ -206,9 +257,14 @@ public class CloudController : ControllerBase<CloudController>
                 if (CircleDirection == RotationDirection)
                 {
                     CircleTime++;
-                    foreach (var Cloud in Clouds)
+                    //foreach (var Cloud in Clouds)
+                    //{
+                    //    Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
+                    //}
+
+                    foreach (var Cloud in Ary_Clouds)
                     {
-                        Cloud.SetTargetPosition(transform.position, AttractionSpeed * 0.01f * CircleTime);
+                        Cloud.SetNewDistanceToCenter();
                     }
                 }
 
@@ -221,44 +277,13 @@ public class CloudController : ControllerBase<CloudController>
         }
 
         //任一雲是否已小於最小距離
-        foreach (var Cloud in Clouds)
+        foreach (var Cloud in Ary_Clouds)
         {
             if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
             {
                 Debug.LogWarning("進入下一階段");
             }
         }
-    }
-
-    /// <summary>
-    /// 生成一個點
-    /// </summary>
-    /// <param name="DotPosition"></param>
-    void SetDot(Vector2 DotPosition)
-    {
-        GameObject GetDot = null;
-
-        //找出有沒有空的點
-        for (int a = 0; a < Dots.Count; a++)
-        {
-            if (!Dots[a].activeSelf)
-            {
-                GetDot = Dots[a];
-
-                break;
-            }
-        }
-
-        if (GetDot == null)
-        {
-            //沒有空的點，生成一個新的
-            GetDot = Instantiate(Prb_Dot, Vector3.zero, Quaternion.identity);
-            Dots.Add(GetDot);
-        }
-
-        Vector2 DotPositionToWorldPoint = Camera.main.ScreenToWorldPoint(new Vector3(DotPosition.x, DotPosition.y, 0));
-        GetDot.transform.position = DotPositionToWorldPoint;
-        GetDot.SetActive(true);
     }
 
     /// <summary>
@@ -404,21 +429,19 @@ public class CloudController : ControllerBase<CloudController>
     void AttractCloudsToCenter()
     {
         Debug.Log("AttractCloudsToCenter");
-        foreach (var Cloud in Clouds)
-        {
-            Cloud.SetTargetPosition(transform.position, AttractionSpeed);
-        }
     }
 
     /// <summary>
     /// 
     /// </summary>
-    public void ResetController()
+    public override void ResetController()
     {
         ResetDot();
         ResetCloud();
 
         CircleTime = 0;
+
+        IsAttracting = false;
     }
 
     /// <summary>
@@ -426,21 +449,19 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     void ResetDot()
     {
-        for (int a = 0; a < Dots.Count; a++)
-            Dots[a].SetActive(false);
+        CleanDotAction.Invoke();
 
         MousePositions.Clear();
     }
 
     /// <summary>
-    /// 重設雲的位置
+    /// 重設
     /// </summary>
     void ResetCloud()
     {
-        for (int a = 0; a < Clouds.Length; a++)
+        for (int a = 0; a < Ary_Clouds.Count; a++)
         {
-            Clouds[a].SetTargetPosition(CloudsOriginalPosition[a], 0);
-            Clouds[a].transform.position = CloudsOriginalPosition[a];
+            Ary_Clouds[a].gameObject.SetActive(false);
         }
     }
 }

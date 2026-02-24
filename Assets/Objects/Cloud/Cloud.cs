@@ -6,13 +6,13 @@ using UnityEngine;
 public class Cloud : MonoBehaviour
 {
     /// <summary>
-    /// 移動速度
+    /// 照著中心旋轉的速度
     /// </summary>
-    [SerializeField]
-    [Header("移動速度")]
-    public float MoveSpeed = 1.0f;
+    [SerializeField, Header("照著中心旋轉的速度")]
+    float MoveSpeed = 1.0f;
     /// <summary>
     /// 目標位置
+    /// <para>世界座標</para>
     /// </summary>
     Vector3 TargetPosition;
 
@@ -26,15 +26,32 @@ public class Cloud : MonoBehaviour
     void Start()
     {
         // 預設目標位置為當前位置
+        //TargetPosition = transform.position;
+    }
+
+    private void OnEnable()
+    {
+        //物件開啟時設置一次當前位置，避免因為TargetPosition殘留上次的位置而發生不協調的移動
         TargetPosition = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-        // 平滑移動到目標位置
-        transform.position = Vector3.Lerp(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+        CountNewTargetPosition();
+
+        //移動到目標位置
+        transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+        //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
+
+        //使用 MoveTowards 平滑移動改變距離圓心的距離，因為如果直接改動DistanceToCenter的話，會導致雲的位置瞬間改變，造成不協調的移動
+        if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f)
+        {
+            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * 0.01f);
+        }
     }
+
+    Vector3 VC = Vector3.zero;
 
     /// <summary>
     /// 設定目標位置和速度
@@ -48,26 +65,82 @@ public class Cloud : MonoBehaviour
     }
 
     /// <summary>
+    /// 距離圓心的距離
+    /// </summary>
+    float DistanceToCenter;
+    /// <summary>
     /// 設置雲
     /// </summary>
-    /// <param name="CloudSprite">雲的圖</param>
-    /// <param name="Range">距離圓心的距離</param>
-    public void SetCloud(Sprite CloudSprite, Range Range)
+    /// <param name="CloudSprites">雲的圖</param>
+    /// <param name="DistanceRange">距離圓心的距離</param>
+    /// <param name="SizeRange">生成大小的範圍</param>
+    /// <param name="SpeedRange">照著中心旋轉的速度</param>
+    public void SetCloud(Sprite[] CloudSprites, Range DistanceRange, Range SizeRange, Range SpeedRange)
     {
-        Obj_CloudSprite.sprite = CloudSprite;
+        Obj_CloudSprite.sprite = CloudSprites[Random.Range(0, CloudSprites.Length)];
 
+        #region 設定出現位置
         //隨機指定與圓心的距離
-        float RandomDistance = Random.Range(Range.Min, Range.Max);
+        DistanceToCenter = Random.Range(DistanceRange.Min, DistanceRange.Max);
+        NewDistanceToCenter = DistanceToCenter;
 
         //隨機指定一個角度
-        float RandomAngle = Random.Range(0, 360);
+        CurrentAngle = Random.Range(0, 360);
 
         //將距離和角度轉換為世界座標
-        float Radians = RandomAngle * Mathf.Deg2Rad;
-        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * RandomDistance, Mathf.Sin(Radians) * RandomDistance, transform.position.z);
+        float Radians = CurrentAngle * Mathf.Deg2Rad;
+        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * DistanceToCenter, Mathf.Sin(Radians) * DistanceToCenter, transform.position.z);
 
         //指定位置
-        transform.position = RandomPosition;
-        TargetPosition = RandomPosition;
+        transform.localPosition = RandomPosition;
+        #endregion
+
+        //設定尺寸
+        transform.localScale = Vector3.one * Random.Range(SizeRange.Min, SizeRange.Max);
+
+        //設定移動速度
+        MoveSpeed = Random.Range(SpeedRange.Min, SpeedRange.Max);
+    }
+
+    /// <summary>
+    /// 當前角度
+    /// </summary>
+    float CurrentAngle;
+    /// <summary>
+    /// 計算新的移動位置
+    /// </summary>
+    void CountNewTargetPosition()
+    {
+        //計算旋轉角度
+        float AngleDelta = MoveSpeed * Time.deltaTime;
+        switch (CloudController.RotationDirection)
+        {
+            case RotationDirection.Clockwise://順時針旋轉
+                AngleDelta = -AngleDelta;
+                break;
+        }
+
+        CurrentAngle += AngleDelta;
+
+        //計算新的位置
+        float Radians = CurrentAngle * Mathf.Deg2Rad;
+        TargetPosition = new Vector3(
+            transform.parent.position.x + Mathf.Cos(Radians) * DistanceToCenter,
+            transform.parent.position.y + Mathf.Sin(Radians) * DistanceToCenter,
+            transform.position.z
+        );
+    }
+
+    /// <summary>
+    /// 新的距離圓心的距離
+    /// </summary>
+    float NewDistanceToCenter;
+    /// <summary>
+    /// 計算與圓心的新距離，隨著 CircleTime 增加逐漸靠近中心
+    /// </summary>
+    public void SetNewDistanceToCenter()
+    {
+        //新的目標距離
+        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
     }
 }

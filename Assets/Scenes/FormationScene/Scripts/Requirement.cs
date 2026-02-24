@@ -27,6 +27,11 @@ public struct RequirementStruct
     {
         get { return Hungry.Time + Bath.Time + PlayWith.Time + VerticalWindShear.Time; }
     }
+
+    public override string ToString()
+    {
+        return $"°§¾j¡G{Hungry.Time}, ¬~¾þ : {Bath.Time}, ³­ª± : {PlayWith.Time}, ««ª½­·¤Á©Ç : {VerticalWindShear.Time}";
+    }
 }
 /// <summary>
 /// 
