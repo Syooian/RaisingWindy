@@ -91,6 +91,34 @@ MonoBehaviour:
     m_Key: Map_RiceCooker_NorthIndian
     m_Metadata:
       m_Items: []
+  - m_Id: 5087699252936704
+    m_Key: TC_NorthWestPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5087700947435520
+    m_Key: TC_SouthEastPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5087702440607744
+    m_Key: TC_SouthPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5087703820533760
+    m_Key: TC_NorthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5087705192071168
+    m_Key: TC_SouthAtlantic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5087706467139584
+    m_Key: TC_Indian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5087707943534592
+    m_Key: TC_Equator
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

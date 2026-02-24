@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.0.4.fmb.2] - 2026-02-13
+### 臨時版本支線
+### Changed
+- 以整張圖片形式呈現電鍋的訊息框
+
+## [1.0.4.fmb.1] - 2026-02-13
+### 臨時版本支線
+### Changed
+- 以臨時作法修改電鍋畫面的訊息框呈現方式
+
+## [1.0.3] - 2026-02-13
+### Added
+- 電鍋場景內訊息框增加顯示熱帶氣旋的生成區域名稱
+### Changed
+- 調整電鍋場景內訊息框的樣式調整(外觀, 尺寸, 文字樣式)
+
+## [1.0.2] - 2026-02-13
+### Added
+- 赤道電鍋的英文語音 ([08480c0f461e9cc1b599cf76473fc7746b78fcff](https://github.com/Syooian/RaisingWindy/commit/08480c0f461e9cc1b599cf76473fc7746b78fcff))
+### Changed
+- 檔案移動 ([ac2804fbb190486a3d17f95c5a91358460e9f8ab](https://github.com/Syooian/RaisingWindy/commit/ac2804fbb190486a3d17f95c5a91358460e9f8ab))
+- 調整電鍋專用訊息框的定位數值 ([253e6e37e0e1c1fb8da9325c0f2e05e35a044a7a](https://github.com/Syooian/RaisingWindy/commit/253e6e37e0e1c1fb8da9325c0f2e05e35a044a7a))
+- 將RiceCookerController做成預製物 ([472489b3845a6b757df3fd8e06a6404aa5dea612](https://github.com/Syooian/RaisingWindy/commit/472489b3845a6b757df3fd8e06a6404aa5dea612))
+- 更新地圖開場的英文語音 ([08480c0f461e9cc1b599cf76473fc7746b78fcff](https://github.com/Syooian/RaisingWindy/commit/08480c0f461e9cc1b599cf76473fc7746b78fcff))
+### Fixed
+- 修正北大西洋的英文文本 ([0fcc489d6dbbaa946ad92eae7161b4a1daad1e18](https://github.com/Syooian/RaisingWindy/commit/0fcc489d6dbbaa946ad92eae7161b4a1daad1e18))
+
 ## [1.0.1] - 2026-02-13
 ### Added
 - 點擊電鍋時撥放一次音效 ([01927abe33b0db850e9448e782e9f38c2b39decc](https://github.com/Syooian/RaisingWindy/commit/01927abe33b0db850e9448e782e9f38c2b39decc))

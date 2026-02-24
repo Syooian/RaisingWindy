@@ -117,6 +117,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: "\u5C0D\u8A71\u6846_\u5B9A\u4F4D\u7528"
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 138
+        width: 463
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 80, y: 89, z: 80, w: 76}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499b606ffc883764292216d4116ea825
+      internalID: 1670558888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -129,7 +150,7 @@ TextureImporter:
     secondaryTextures: []
     nameFileIdTable:
       "\u5C0D\u8A71\u6846_0": 92877086
-      "\u5C0D\u8A71\u6846_1": -485111661
+      "\u5C0D\u8A71\u6846_\u5B9A\u4F4D\u7528": -485111661
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

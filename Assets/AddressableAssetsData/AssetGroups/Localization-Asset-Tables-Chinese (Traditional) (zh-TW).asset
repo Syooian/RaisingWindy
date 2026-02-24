@@ -29,6 +29,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2bd49ec32a83bf04097030fb2477251d
+    m_Address: Phase1_RiceCookerMessageBox_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 65ba3ca74f1409041bb938857a90fb0c
     m_Address: Phase3_Voice_zh-TW
     m_ReadOnly: 1
