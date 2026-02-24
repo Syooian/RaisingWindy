@@ -124,6 +124,18 @@ public enum Requirement
     VerticalWindShear
 }
 
+public enum LocalizationID
+{
+    /// <summary>
+    /// 中文(繁體)
+    /// </summary>
+    zh_TW = 0,
+    /// <summary>
+    /// 英文(美國)
+    /// </summary>
+    en_US = 1
+}
+
 /// <summary>
 /// 電鍋訊息框位置資料
 /// </summary>
@@ -131,6 +143,14 @@ public enum Requirement
 public struct RiceCookerMessageBoxTransformData
 {
     public TropicalCycloneArea TropicalCycloneArea;
+    public RiceCookerMessageBoxTransformDataLocalizationScreenPosition[] ScreenPosition;
+}
+/// <summary>
+/// 
+/// </summary>
+[Serializable]
+public struct RiceCookerMessageBoxTransformDataLocalizationScreenPosition
+{
+    public LocalizationID Localization;
     public Vector2 ScreenPosition;
-    public FlipType FlipType;
 }

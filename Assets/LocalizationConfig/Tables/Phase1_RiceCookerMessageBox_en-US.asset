@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: Phase1_RiceCookerMessageBox_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: a36b8c895025b6b4492e8d9c931cbde8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 279725604864
+    m_Localized: e29c0abe27f286043bfd3667e3011a06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270833680384
+    m_Localized: 2ac8e4e248c53844a9510a5c026a0f3a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 274054905856
+    m_Localized: fc96b80e34a84aa4fae0435060699550
+    m_Metadata:
+      m_Items: []
+  - m_Id: 265234284544
+    m_Localized: 6ed8c7916c498e94fa250a3e23ef5c7b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272494624768
+    m_Localized: 2c1170731e79653428348f9a0f0e2413
+    m_Metadata:
+      m_Items: []
+  - m_Id: 267348213760
+    m_Localized: a50d6ea01e06797488fe137c7bc208af
+    m_Metadata:
+      m_Items: []
+  - m_Id: 277297102848
+    m_Localized: fc96b80e34a84aa4fae0435060699550
+    m_Metadata:
+      m_Items: []
+  - m_Id: 269055295488
+    m_Localized: 35a12919943558646a4e1735075eae4c
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

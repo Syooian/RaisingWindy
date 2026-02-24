@@ -63,6 +63,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// 
     /// </summary>
     /// <param name="Message"></param>
+    /// <param name="MessageMode"></param>
     /// <param name="EndAction"></param>
     public async void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null)
     {
