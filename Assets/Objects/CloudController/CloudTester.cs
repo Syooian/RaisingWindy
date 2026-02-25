@@ -95,7 +95,8 @@ public class CloudTester : MonoBehaviour
     /// </summary>
     public void SetTropicalCycloneArea()
     {
-        CloudController.SetTropicalCycloneArea((TropicalCycloneArea)Dd_TropicalCycloneArea.value);
+        MainControl.TropicalCycloneArea = (TropicalCycloneArea)Dd_TropicalCycloneArea.value;
+        CloudController.SetRotationDirection();
 
         Txt_RotationDirection.text = CloudController.RotationDirection.ToRotationDirectionString();
     }

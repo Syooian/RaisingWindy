@@ -30,6 +30,12 @@ public class MainControl : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 熱帶氣旋生成區域
+    /// </summary>
+    public static TropicalCycloneArea TropicalCycloneArea;
+
+
     // Start is called before the first frame update
     void Start()
     {

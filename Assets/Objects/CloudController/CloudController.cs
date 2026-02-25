@@ -6,6 +6,9 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
+/// <summary>
+/// 積雲聚攏控制器
+/// </summary>
 public class CloudController : ControllerBase<CloudController>
 {
     /*
@@ -107,7 +110,7 @@ public class CloudController : ControllerBase<CloudController>
     float CloudMinimumRange;
     /// <summary>
     /// 雲的設置
-    /// <para>需先呼叫<see cref="SetTropicalCycloneArea"/>以確認旋轉方向</para>
+    /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
     public void SetCloud()
     {
@@ -166,29 +169,23 @@ public class CloudController : ControllerBase<CloudController>
     Vector3 LastMousePoint;
 
     /// <summary>
-    /// 熱帶氣旋的生成區域
-    /// </summary>
-    static TropicalCycloneArea TropicalCycloneArea;
-    /// <summary>
     /// 旋轉方向
     /// </summary>
     public static RotationDirection RotationDirection { get; private set; }
     /// <summary>
-    /// 設置熱帶氣旋的生成區域以判斷旋轉方向
+    /// 設置熱帶氣旋的旋轉方向
+    /// <para>呼叫前須先確任<see cref="MainControl.TropicalCycloneArea"/>的值是否設定正確</para>
     /// </summary>
-    /// <param name="TropicalCycloneArea"></param>
-    public static void SetTropicalCycloneArea(TropicalCycloneArea TropicalCycloneArea)
+    public static void SetRotationDirection()
     {
-        CloudController.TropicalCycloneArea = TropicalCycloneArea;
-
-        switch (TropicalCycloneArea)
+        switch (MainControl.TropicalCycloneArea)
         {
             //北半球
             case TropicalCycloneArea.NorthIndian:
             case TropicalCycloneArea.NorthWestPacific:
             case TropicalCycloneArea.NorthAtlantic:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為逆時針方向");
+                    Debug.LogWarning($"{MainControl.TropicalCycloneArea}熱帶氣旋為逆時針方向");
                     RotationDirection = RotationDirection.CounterClockwise;
                     break;
                 }
@@ -196,7 +193,7 @@ public class CloudController : ControllerBase<CloudController>
             case TropicalCycloneArea.SouthIndian:
             case TropicalCycloneArea.SouthPacific:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為順時針方向");
+                    Debug.LogWarning($"{MainControl.TropicalCycloneArea}熱帶氣旋為順時針方向");
                     RotationDirection = RotationDirection.Clockwise;
                     break;
                 }
@@ -204,7 +201,7 @@ public class CloudController : ControllerBase<CloudController>
             case TropicalCycloneArea.SouthEastPacific:
             case TropicalCycloneArea.SouthAtlantic:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
+                    Debug.LogWarning($"{MainControl.TropicalCycloneArea}無法形成熱帶氣旋");
                     RotationDirection = RotationDirection.None;
                     break;
                 }
