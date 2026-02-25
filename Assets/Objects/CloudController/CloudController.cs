@@ -108,11 +108,12 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     [SerializeField, Header("雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段")]
     float CloudMinimumRange;
+
     /// <summary>
-    /// 雲的設置
+    /// 
     /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
-    public void SetCloud()
+    public override void RunController()
     {
         if (RotationDirection == RotationDirection.None)
         {

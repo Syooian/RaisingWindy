@@ -45,6 +45,14 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
+    /// 
+    /// </summary>
+    public override void RunController()
+    {
+
+    }
+
+    /// <summary>
     /// 播放口白
     /// </summary>
     IEnumerator IE_PlayCaptionVoice()
@@ -93,12 +101,18 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
                     LoadSceneOperation.allowSceneActivation = false;
 
+                    //將該電鍋座標帶入給背景縮放控制器
+                    BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+
+                    //指定熱帶氣旋生成區域
+                    MainControl.TropicalCycloneArea = TropicalCycloneArea;
+
+                    //設定熱帶氣旋旋轉方向
+                    CloudController.SetRotationDirection();
+
                     Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
                     EndAction = new UnityAction<bool>(Result =>
                     {
-                        //先將該電鍋座標帶入給FormationScene使用
-                        BGSizingController.SetBGSizing(RiceCookerWorldPosition);
-
                         //Debug.Log("進入場景");
                         LoadSceneOperation.allowSceneActivation = true;
                     });

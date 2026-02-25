@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace FormationScene.BGSizing
 {
     /// <summary>
-    /// 背景尺寸變換控制器
+    /// 背景縮放控制器
     /// </summary>
     public class BGSizingController : ControllerBase<BGSizingController>
     {
@@ -51,6 +51,30 @@ namespace FormationScene.BGSizing
         {
             BGSizingController.RiceCookerWorldPosition = RiceCookerWorldPosition;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override void RunController()
+        {
+            StartCoroutine(IE_RunController());
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_RunController()
+        {
+            //執行背景縮放
+            StartBGSizing();
+            //等待縮放完成
+            yield return new WaitUntil(() => IsSizing = false);
+            //間隔1秒
+            yield return new WaitForSeconds(1);
+            //呼叫積雲聚攏
+            CloudController.Main.RunController();
+        }
+
 
         /// <summary>
         /// 正在縮放背景
