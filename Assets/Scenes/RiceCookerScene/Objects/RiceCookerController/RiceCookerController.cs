@@ -90,7 +90,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             default://形成熱帶氣旋，進入第二階段
                 {
                     //預先載入場景
-                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync("FormationScene");
+                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
                     LoadSceneOperation.allowSceneActivation = false;
 
                     Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
