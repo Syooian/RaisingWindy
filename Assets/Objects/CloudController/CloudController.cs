@@ -4,6 +4,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -123,7 +124,28 @@ public class CloudController : ControllerBase<CloudController>
 
         CreateCloud();
 
+        StartCoroutine(IE_CountTime());
+
         IsAttracting = true;
+    }
+
+    /// <summary>
+    /// 聚攏計時
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_CountTime()
+    {
+        Debug.Log($"開始計時 {PlayingTime} 秒");
+
+        yield return new WaitForSeconds(PlayingTime);
+
+        IsAttracting = false;
+
+        //時間結束前沒有成功把積雲聚攏，跳回語言選單畫面
+        MessageBox_Standard.Main.ShowMessage("沒有在時間內將積雲聚攏", EndAction: (Value) =>
+        {
+            SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+        });
     }
 
     /// <summary>
@@ -280,6 +302,8 @@ public class CloudController : ControllerBase<CloudController>
             if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
             {
                 Debug.LogWarning("進入下一階段");
+
+                ResetController();
             }
         }
     }
@@ -440,6 +464,8 @@ public class CloudController : ControllerBase<CloudController>
         CircleTime = 0;
 
         IsAttracting = false;
+
+        StopAllCoroutines();
     }
 
     /// <summary>
