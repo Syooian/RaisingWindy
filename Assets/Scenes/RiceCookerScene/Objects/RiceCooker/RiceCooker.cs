@@ -64,7 +64,7 @@ public class RiceCooker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         if (RiceCookerController.EnableRiceCookerClick)
         {
-            RiceCookerController.Main.ShowMessage(TropicalCycloneArea);
+            RiceCookerController.Main.ShowMessage(TropicalCycloneArea, transform.position);
         }
     }
 }

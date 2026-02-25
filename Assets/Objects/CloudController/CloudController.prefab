@@ -54,7 +54,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 05e9d9bb873a6ae4f80e65d08386f068, type: 3}
   - {fileID: 21300000, guid: 379586dff20b781408520ccf887abdbe, type: 3}
   - {fileID: 21300000, guid: 0475b82054a765d439a28f491021b8c2, type: 3}
-  PlayingTime: 0
+  PlayingTime: 30
   CloudAmountRange:
     Min: 0
     Max: 0

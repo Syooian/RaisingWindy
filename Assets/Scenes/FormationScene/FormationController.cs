@@ -41,6 +41,14 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        public override void RunController()
+        {
+
+        }
+
+        /// <summary>
         /// 取得需求
         /// </summary>
         /// <returns></returns>

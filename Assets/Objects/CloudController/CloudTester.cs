@@ -37,6 +37,9 @@ public class CloudTester : MonoBehaviour
     /// </summary>
     List<GameObject> Dots = new List<GameObject>();
 
+    [SerializeField]
+    bool IsAttracting;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -56,6 +59,8 @@ public class CloudTester : MonoBehaviour
             Txt_CircleTime.text = CloudController.CircleTime.ToString();
 
             Obj_MouseCenter.transform.position = CloudController.MouseCenter;
+
+            IsAttracting = CloudController.Main.IsAttracting;
         }
     }
 
@@ -95,7 +100,8 @@ public class CloudTester : MonoBehaviour
     /// </summary>
     public void SetTropicalCycloneArea()
     {
-        CloudController.SetTropicalCycloneArea((TropicalCycloneArea)Dd_TropicalCycloneArea.value);
+        MainControl.TropicalCycloneArea = (TropicalCycloneArea)Dd_TropicalCycloneArea.value;
+        CloudController.SetRotationDirection();
 
         Txt_RotationDirection.text = CloudController.RotationDirection.ToRotationDirectionString();
     }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace FormationScene.BGSizing
 {
     /// <summary>
-    /// 背景尺寸變換控制器
+    /// 背景縮放控制器
     /// </summary>
     public class BGSizingController : ControllerBase<BGSizingController>
     {
@@ -30,7 +30,7 @@ namespace FormationScene.BGSizing
         // Start is called before the first frame update
         void Start()
         {
-
+            RunController();
         }
 
         // Update is called once per frame
@@ -40,18 +40,55 @@ namespace FormationScene.BGSizing
         }
 
         /// <summary>
+        /// 電鍋的世界座標
+        /// </summary>
+        static Vector2 RiceCookerWorldPosition;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="RiceCookerWorldPosition">電鍋的世界座標</param>
+        public static void SetBGSizing(Vector2 RiceCookerWorldPosition)
+        {
+            BGSizingController.RiceCookerWorldPosition = RiceCookerWorldPosition;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override void RunController()
+        {
+            StartCoroutine(IE_RunController());
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_RunController()
+        {
+            //執行背景縮放
+            StartBGSizing();
+            //等待縮放完成
+            yield return new WaitUntil(() => IsSizing == false);
+            //間隔1秒
+            yield return new WaitForSeconds(1);
+            //呼叫積雲聚攏
+            CloudController.Main.RunController();
+        }
+
+
+        /// <summary>
         /// 正在縮放背景
         /// </summary>
         public bool IsSizing { get; private set; }
         /// <summary>
         /// 開始背景位置
+        /// <para>呼叫前請先呼叫<see cref="SetBGSizing(Vector2)"/></para>
         /// </summary>
-        /// <param name="RiceCookerPosition">電鍋的座標</param>
-        public void StartBGSizing(Vector2 RiceCookerPosition)
+        public void StartBGSizing()
         {
             IsSizing = true;
 
-            StartCoroutine(IE_Sizing(RiceCookerPosition));
+            StartCoroutine(IE_Sizing(RiceCookerWorldPosition));
         }
 
         /// <summary>

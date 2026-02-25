@@ -4,8 +4,12 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/// <summary>
+/// 積雲聚攏控制器
+/// </summary>
 public class CloudController : ControllerBase<CloudController>
 {
     /*
@@ -105,11 +109,12 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     [SerializeField, Header("雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段")]
     float CloudMinimumRange;
+
     /// <summary>
-    /// 雲的設置
-    /// <para>需先呼叫<see cref="SetTropicalCycloneArea"/>以確認旋轉方向</para>
+    /// 
+    /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
-    public void SetCloud()
+    public override void RunController()
     {
         if (RotationDirection == RotationDirection.None)
         {
@@ -119,7 +124,28 @@ public class CloudController : ControllerBase<CloudController>
 
         CreateCloud();
 
+        StartCoroutine(IE_CountTime());
+
         IsAttracting = true;
+    }
+
+    /// <summary>
+    /// 聚攏計時
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_CountTime()
+    {
+        Debug.Log($"開始計時 {PlayingTime} 秒");
+
+        yield return new WaitForSeconds(PlayingTime);
+
+        IsAttracting = false;
+
+        //時間結束前沒有成功把積雲聚攏，跳回語言選單畫面
+        MessageBox_Standard.Main.ShowMessage("沒有在時間內將積雲聚攏", EndAction: (Value) =>
+        {
+            SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+        });
     }
 
     /// <summary>
@@ -166,29 +192,23 @@ public class CloudController : ControllerBase<CloudController>
     Vector3 LastMousePoint;
 
     /// <summary>
-    /// 熱帶氣旋的生成區域
-    /// </summary>
-    static TropicalCycloneArea TropicalCycloneArea;
-    /// <summary>
     /// 旋轉方向
     /// </summary>
     public static RotationDirection RotationDirection { get; private set; }
     /// <summary>
-    /// 設置熱帶氣旋的生成區域以判斷旋轉方向
+    /// 設置熱帶氣旋的旋轉方向
+    /// <para>呼叫前須先確任<see cref="MainControl.TropicalCycloneArea"/>的值是否設定正確</para>
     /// </summary>
-    /// <param name="TropicalCycloneArea"></param>
-    public static void SetTropicalCycloneArea(TropicalCycloneArea TropicalCycloneArea)
+    public static void SetRotationDirection()
     {
-        CloudController.TropicalCycloneArea = TropicalCycloneArea;
-
-        switch (TropicalCycloneArea)
+        switch (MainControl.TropicalCycloneArea)
         {
             //北半球
             case TropicalCycloneArea.NorthIndian:
             case TropicalCycloneArea.NorthWestPacific:
             case TropicalCycloneArea.NorthAtlantic:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為逆時針方向");
+                    Debug.LogWarning($"{MainControl.TropicalCycloneArea}熱帶氣旋為逆時針方向");
                     RotationDirection = RotationDirection.CounterClockwise;
                     break;
                 }
@@ -196,7 +216,7 @@ public class CloudController : ControllerBase<CloudController>
             case TropicalCycloneArea.SouthIndian:
             case TropicalCycloneArea.SouthPacific:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}熱帶氣旋為順時針方向");
+                    Debug.LogWarning($"{MainControl.TropicalCycloneArea}熱帶氣旋為順時針方向");
                     RotationDirection = RotationDirection.Clockwise;
                     break;
                 }
@@ -204,7 +224,7 @@ public class CloudController : ControllerBase<CloudController>
             case TropicalCycloneArea.SouthEastPacific:
             case TropicalCycloneArea.SouthAtlantic:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
+                    Debug.LogWarning($"{MainControl.TropicalCycloneArea}無法形成熱帶氣旋");
                     RotationDirection = RotationDirection.None;
                     break;
                 }
@@ -282,6 +302,8 @@ public class CloudController : ControllerBase<CloudController>
             if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
             {
                 Debug.LogWarning("進入下一階段");
+
+                ResetController();
             }
         }
     }
@@ -442,6 +464,8 @@ public class CloudController : ControllerBase<CloudController>
         CircleTime = 0;
 
         IsAttracting = false;
+
+        StopAllCoroutines();
     }
 
     /// <summary>

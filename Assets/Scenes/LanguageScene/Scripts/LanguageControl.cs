@@ -76,6 +76,6 @@ public class LanguageControl : MonoBehaviour
 
         MessageBox_Standard.Main.ShowMessage(LoadingStr.Entry.GetLocalizedString());
 
-        SceneManager.LoadSceneAsync("RiceCookerScene");
+        SceneManager.LoadSceneAsync(SceneManagerController.RiceCookerScene);
     }
 }

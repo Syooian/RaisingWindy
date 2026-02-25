@@ -1,3 +1,4 @@
+using FormationScene.BGSizing;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -44,6 +45,14 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
+    /// 
+    /// </summary>
+    public override void RunController()
+    {
+
+    }
+
+    /// <summary>
     /// 播放口白
     /// </summary>
     IEnumerator IE_PlayCaptionVoice()
@@ -61,7 +70,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// 
     /// </summary>
     /// <param name="TropicalCycloneArea">熱帶氣旋生成區域</param>
-    public void ShowMessage(TropicalCycloneArea TropicalCycloneArea)
+    /// <param name="RiceCookerWorldPosition">電鍋的世界座標</param>
+    public void ShowMessage(TropicalCycloneArea TropicalCycloneArea, Vector2 RiceCookerWorldPosition)
     {
         var Key = GetVoiceKey(TropicalCycloneArea);
 
@@ -81,17 +91,30 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
                     EndAction = new UnityAction<bool>(Result =>
                     {
-
+                        //Debug.Log("關閉提示框");
                     });
                     break;
                 }
-            default:
+            default://形成熱帶氣旋，進入第二階段
                 {
-                    //形成熱帶氣旋，進入第二階段
+                    //預先載入場景
+                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
+                    LoadSceneOperation.allowSceneActivation = false;
+
+                    //將該電鍋座標帶入給背景縮放控制器
+                    BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+
+                    //指定熱帶氣旋生成區域
+                    MainControl.TropicalCycloneArea = TropicalCycloneArea;
+
+                    //設定熱帶氣旋旋轉方向
+                    CloudController.SetRotationDirection();
+
                     Debug.LogWarning($"{TropicalCycloneArea}形成熱帶氣旋");
                     EndAction = new UnityAction<bool>(Result =>
                     {
-
+                        //Debug.Log("進入場景");
+                        LoadSceneOperation.allowSceneActivation = true;
                     });
                     break;
                 }
