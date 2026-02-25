@@ -30,7 +30,7 @@ namespace FormationScene.BGSizing
         // Start is called before the first frame update
         void Start()
         {
-            StartBGSizing();
+            RunController();
         }
 
         // Update is called once per frame
@@ -68,7 +68,7 @@ namespace FormationScene.BGSizing
             //°õ¦æ­I´ºÁY©ñ
             StartBGSizing();
             //µ¥«ÝÁY©ñ§¹¦¨
-            yield return new WaitUntil(() => IsSizing = false);
+            yield return new WaitUntil(() => IsSizing == false);
             //¶¡¹j1¬í
             yield return new WaitForSeconds(1);
             //©I¥s¿n¶³»EÃl
