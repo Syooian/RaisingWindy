@@ -24,7 +24,8 @@ namespace FormationScene.BGSizing
 
         public void StartBGSizing()
         {
-            BGSizingController.Main.StartBGSizing(RiceCooker.position);
+            BGSizingController.SetBGSizing(RiceCooker.position);
+            BGSizingController.Main.StartBGSizing();
         }
     }
 }

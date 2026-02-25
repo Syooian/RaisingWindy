@@ -30,7 +30,7 @@ namespace FormationScene.BGSizing
         // Start is called before the first frame update
         void Start()
         {
-
+            StartBGSizing();
         }
 
         // Update is called once per frame
@@ -40,18 +40,31 @@ namespace FormationScene.BGSizing
         }
 
         /// <summary>
+        /// 電鍋的世界座標
+        /// </summary>
+        static Vector2 RiceCookerWorldPosition;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="RiceCookerWorldPosition">電鍋的世界座標</param>
+        public static void SetBGSizing(Vector2 RiceCookerWorldPosition)
+        {
+            BGSizingController.RiceCookerWorldPosition = RiceCookerWorldPosition;
+        }
+
+        /// <summary>
         /// 正在縮放背景
         /// </summary>
         public bool IsSizing { get; private set; }
         /// <summary>
         /// 開始背景位置
+        /// <para>呼叫前請先呼叫<see cref="SetBGSizing(Vector2)"/></para>
         /// </summary>
-        /// <param name="RiceCookerPosition">電鍋的座標</param>
-        public void StartBGSizing(Vector2 RiceCookerPosition)
+        public void StartBGSizing()
         {
             IsSizing = true;
 
-            StartCoroutine(IE_Sizing(RiceCookerPosition));
+            StartCoroutine(IE_Sizing(RiceCookerWorldPosition));
         }
 
         /// <summary>
