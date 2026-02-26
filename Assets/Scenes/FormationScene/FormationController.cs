@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 namespace FormationScene.Formation
@@ -33,6 +34,12 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField]
         TropicalCycloneBaby TropicalCycloneBaby;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField]
+        TextMeshProUGUI Txt_Caption;
 
         // Start is called before the first frame update
         void Start()

@@ -48,6 +48,7 @@ MonoBehaviour:
   RequireAmount: 5
   TimeBetweenRequire: 1
   TropicalCycloneBaby: {fileID: 1289494094711711406}
+  Txt_Caption: {fileID: 0}
 --- !u!1001 &5824730825627492682
 PrefabInstance:
   m_ObjectHideFlags: 0
