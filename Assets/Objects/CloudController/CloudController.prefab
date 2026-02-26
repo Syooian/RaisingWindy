@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4913366861586221314}
   - component: {fileID: 7523335729199154891}
+  - component: {fileID: 2823681602452730427}
   m_Layer: 0
   m_Name: CloudController
   m_TagString: Untagged
@@ -44,17 +45,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 032b257877057bb489ac4b0cc695cd7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CircleThrehold: 0.5
   AttractionSpeed: 1
-  MousePositions: []
-  IsDrawingCircle: 0
-  MinRadius: 10
   Sp_CloudSprites:
   - {fileID: 21300000, guid: 79842721acef9714abd819f5e267ff16, type: 3}
   - {fileID: 21300000, guid: 05e9d9bb873a6ae4f80e65d08386f068, type: 3}
   - {fileID: 21300000, guid: 379586dff20b781408520ccf887abdbe, type: 3}
   - {fileID: 21300000, guid: 0475b82054a765d439a28f491021b8c2, type: 3}
   PlayingTime: 30
+  DrawCircleController: {fileID: 2823681602452730427}
   CloudAmountRange:
     Min: 0
     Max: 0
@@ -69,9 +67,41 @@ MonoBehaviour:
     Max: 0
   CloudMinimumRange: 1
   Prb_Cloud: {fileID: 3873206001317659690, guid: d00c72889ffbe8d4c8d3a891a6ad92fc, type: 3}
-  SetDotAction:
+--- !u!114 &2823681602452730427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5010585586321439067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc8c8f28e83fc14c9b1f1a06376e605, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CircleThrehold: 50
+  MousePoints: []
+  IsDrawingCircle: 0
+  MinRadius: 10
+  MousePositionsMinimum: 10
+  CircleTimeIncreaseEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7523335729199154891}
+        m_TargetAssemblyTypeName: CloudController, Assembly-CSharp
+        m_MethodName: CircleTimeIncrease
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  SetMousePointEvent:
     m_PersistentCalls:
       m_Calls: []
-  CleanDotAction:
+  CleanMousePointsEvent:
     m_PersistentCalls:
       m_Calls: []
