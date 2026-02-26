@@ -17,7 +17,23 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: d7cdaf6aaa201bb40ad40950cd14156a, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 9825111896096768
+    m_Localized: I'm Hungry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9825226568368128
+    m_Localized: I want play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9825248097730560
+    m_Localized: I want bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9825264371630080
+    m_Localized: Vertical Wind Shear monster
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_TableCollectionName: Phase3
   m_TableCollectionNameGuidString: d7cdaf6aaa201bb40ad40950cd14156a
-  m_Entries: []
+  m_Entries:
+  - m_Id: 9825111896096768
+    m_Key: Caption_Hungry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9825226568368128
+    m_Key: Caption_PlayWith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9825248097730560
+    m_Key: Caption_Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9825264371630080
+    m_Key: Caption_VerticalWindShear
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
