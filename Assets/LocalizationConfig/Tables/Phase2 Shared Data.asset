@@ -24,11 +24,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 219113107619840
-    m_Key: Gather_Failed
+    m_Key: Gather_Failed_A
     m_Metadata:
       m_Items: []
   - m_Id: 219253541306368
     m_Key: Gather_Failed_Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9984645688066048
+    m_Key: Gather_Failed_B
     m_Metadata:
       m_Items: []
   m_Metadata:
