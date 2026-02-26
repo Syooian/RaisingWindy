@@ -27,6 +27,12 @@ public class CameraController : ControllerBase<CameraController>
 
     }
 
+
+    public override void RunController()
+    {
+
+    }
+
     /// <summary>
     /// 
     /// </summary>

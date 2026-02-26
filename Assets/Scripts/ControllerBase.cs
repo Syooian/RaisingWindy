@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.Mail;
 using UnityEngine;
 
 public abstract class ControllerBase<T> : MonoBehaviour where T : ControllerBase<T>
@@ -13,6 +14,11 @@ public abstract class ControllerBase<T> : MonoBehaviour where T : ControllerBase
     {
         Main = (T)this;
     }
+
+    /// <summary>
+    /// 執行控制器
+    /// </summary>
+    public abstract void RunController();
 
     /// <summary>
     /// 重設控制器
