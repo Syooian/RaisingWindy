@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
 
 namespace FormationScene.Formation
 {
@@ -41,6 +43,29 @@ namespace FormationScene.Formation
         [SerializeField]
         TextMeshProUGUI Txt_Caption;
 
+        #region 動作控制器
+        /// <summary>
+        /// 洗澡
+        /// </summary>
+        [SerializeField]
+        BathController BathController;
+        /// <summary>
+        /// 肚子餓
+        /// </summary>
+        [SerializeField]
+        HungryController HungryController;
+        /// <summary>
+        /// 陪玩
+        /// </summary>
+        [SerializeField]
+        PlayWithController PlayWithController;
+        /// <summary>
+        /// 垂直風切
+        /// </summary>
+        [SerializeField]
+        VerticalWindShearController VerticalWindShearController;
+        #endregion
+
         // Start is called before the first frame update
         void Start()
         {
@@ -56,9 +81,125 @@ namespace FormationScene.Formation
         /// <summary>
         /// 
         /// </summary>
+        const string LocalizationTableName = "Phase3";
+
+        /// <summary>
+        /// 
+        /// </summary>
         public override void RunController()
         {
+            StartCoroutine(IE_Run());
+        }
+        /// <summary>
+        /// 當次抽到的需求，以變數記錄下來再等動作控制器回傳結果時使用
+        /// </summary>
+        Requirement PickedRequirement;
+        /// <summary>
+        /// 是否正在等待需求結果回傳中
+        /// </summary>
+        bool WaittingForRequirementResult;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_Run()
+        {
+            var CurrentTime = 0;//當前的需求次數
 
+            //預先載入語言選單場景
+            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+            LoadSceneOperation.allowSceneActivation = false;
+
+            while (CurrentTime < RequireAmount)
+            {
+                yield return new WaitForSeconds(TimeBetweenRequire);
+
+                //抽一次需求
+                PickedRequirement = GetRequirement();
+
+                string LocalizationKey = "Caption_";
+
+                WaittingForRequirementResult = false;
+
+                //顯示需求
+                switch (PickedRequirement)
+                {
+                    case Requirement.Hungry:
+                        LocalizationKey += "Hungry";
+                        HungryController.RunController();
+                        break;
+                    case Requirement.Bath:
+                        LocalizationKey += "Bath";
+                        BathController.RunController();
+                        break;
+                    case Requirement.PlayWith:
+                        LocalizationKey += "PlayWith";
+                        PlayWithController.RunController();
+                        break;
+                    case Requirement.VerticalWindShear:
+                        LocalizationKey += "VerticalWindShear";
+                        VerticalWindShearController.RunController();
+                        break;
+                }
+
+                //顯示說明文字
+                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, LocalizationKey);
+
+                //等待動作控制器回傳結果
+                WaittingForRequirementResult = true;
+                yield return new WaitWhile(() => WaittingForRequirementResult == false);
+
+                //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
+                if (PickedRequirement == Requirement.VerticalWindShear && RequirementCount.VerticalWindShear.Result < 0)
+                {
+                    //跳出提示
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+                    {
+                        //點下畫面後跳回語言選單
+                        LoadSceneOperation.allowSceneActivation = true;
+                    }));
+
+                    //終止協程
+                    yield break;
+                }
+
+                //熱帶氣旋動作反應
+
+            }
+
+            #region 結算
+            //跳出提示
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            {
+                //點下畫面後跳回語言選單
+                LoadSceneOperation.allowSceneActivation = true;
+            }));
+            #endregion
+        }
+
+        /// <summary>
+        /// 動作控制器回傳回饋結果
+        /// </summary>
+        /// <param name="Result">滿足度<para>正回饋+1, 負回饋-1</para></param>
+        public void SetRequirementResult(int Result)
+        {
+            switch (PickedRequirement)
+            {
+                case Requirement.Hungry:
+                    RequirementCount.Hungry.Result += Result;
+                    break;
+                case Requirement.Bath:
+                    RequirementCount.Bath.Result += Result;
+                    break;
+                case Requirement.PlayWith:
+                    RequirementCount.PlayWith.Result += Result;
+                    break;
+                case Requirement.VerticalWindShear:
+                    RequirementCount.VerticalWindShear.Result += Result;
+                    break;
+            }
+
+            WaittingForRequirementResult = false;
         }
 
         /// <summary>

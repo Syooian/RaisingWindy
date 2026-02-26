@@ -31,6 +31,10 @@ MonoBehaviour:
     m_Key: Caption_VerticalWindShear
     m_Metadata:
       m_Items: []
+  - m_Id: 9830840874958848
+    m_Key: FormationFailEnd
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
