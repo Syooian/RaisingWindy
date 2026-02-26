@@ -22,7 +22,7 @@ namespace FormationScene.Formation
         /// 每個需求之間的等待時間(秒)
         /// </summary>
         [SerializeField, Header("每個需求之間的等待時間(秒)"), Min(0)]
-        float TimeBetweenRequire = 1;
+        float TimeBetweenRequire = 5;
 
         /// <summary>
         /// 需求滿足度累積
@@ -118,6 +118,8 @@ namespace FormationScene.Formation
         public override void ResetController()
         {
             RequirementCount = new RequirementStruct();
+
+            TropicalCycloneBaby.gameObject.SetActive(false);
         }
     }
 }
