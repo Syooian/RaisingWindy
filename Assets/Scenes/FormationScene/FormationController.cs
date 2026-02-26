@@ -6,7 +6,7 @@ using UnityEngine;
 namespace FormationScene.Formation
 {
     /// <summary>
-    /// 負責颱風的培育
+    /// 負責熱帶氣旋的培育
     /// </summary>
     public class FormationController : ControllerBase<FormationController>
     {
@@ -20,13 +20,19 @@ namespace FormationScene.Formation
         /// <summary>
         /// 每個需求之間的等待時間(秒)
         /// </summary>
-        [SerializeField, Min(0)]
+        [SerializeField, Header("每個需求之間的等待時間(秒)"), Min(0)]
         float TimeBetweenRequire = 1;
 
         /// <summary>
         /// 需求滿足度累積
         /// </summary>
         RequirementStruct RequirementCount;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField]
+        TropicalCycloneBaby TropicalCycloneBaby;
 
         // Start is called before the first frame update
         void Start()
