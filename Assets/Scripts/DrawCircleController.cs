@@ -17,7 +17,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// 判斷畫圈的閾值
     /// </summary>
     [SerializeField, Header("判斷畫圈的閾值")]
-    float CircleThrehold = 0.5f;
+    float CircleThrehold = 50;
     /// <summary>
     /// 圓的中心點
     /// </summary>

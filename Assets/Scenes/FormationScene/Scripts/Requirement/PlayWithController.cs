@@ -4,8 +4,21 @@ using UnityEngine;
 
 namespace FormationScene.Formation
 {
+    /// <summary>
+    /// ³­ª±±±¨î¾¹
+    /// </summary>
+    [RequireComponent(typeof(DrawCircleController))]
     public class PlayWithController : ControllerBase<PlayWithController>
     {
+        DrawCircleController DrawCircleController;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            DrawCircleController = GetComponent<DrawCircleController>();
+        }
+
         // Start is called before the first frame update
         void Start()
         {
