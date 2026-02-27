@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FormationScene.Formation
 {
-    public class VerticalWindShearController : ControllerBase<VerticalWindShearController>
+    public class VerticalWindShearController : RequirementActionControllerBase<VerticalWindShearController>
     {
         // Start is called before the first frame update
         void Start()

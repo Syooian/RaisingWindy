@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FormationScene.Formation
 {
-    public class BathController : ControllerBase<BathController>
+    public class BathController : RequirementActionControllerBase<BathController>
     {
         // Start is called before the first frame update
         void Start()

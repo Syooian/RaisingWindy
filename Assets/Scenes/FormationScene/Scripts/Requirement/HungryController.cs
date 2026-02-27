@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FormationScene.Formation
 {
-    public class HungryController : ControllerBase<HungryController>
+    public class HungryController : RequirementActionControllerBase<HungryController>
     {
         // Start is called before the first frame update
         void Start()

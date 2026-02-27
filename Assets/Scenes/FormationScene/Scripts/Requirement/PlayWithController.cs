@@ -8,7 +8,7 @@ namespace FormationScene.Formation
     /// ³­ª±±±¨î¾¹
     /// </summary>
     [RequireComponent(typeof(DrawCircleController))]
-    public class PlayWithController : ControllerBase<PlayWithController>
+    public class PlayWithController : RequirementActionControllerBase<PlayWithController>
     {
         DrawCircleController DrawCircleController;
 
