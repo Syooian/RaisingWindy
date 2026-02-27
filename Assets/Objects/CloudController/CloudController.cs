@@ -212,6 +212,8 @@ public class CloudController : ControllerBase<CloudController>
                 Debug.LogWarning("進入下一階段");
 
                 ResetController();
+
+                FormationScene.Formation.FormationController.Main.RunController();
             }
         }
     }
