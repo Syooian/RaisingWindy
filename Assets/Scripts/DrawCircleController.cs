@@ -256,7 +256,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// <summary>
     /// 畫圓次數增加的事件觸發
     /// </summary>
-    [SerializeField]
+    [SerializeField, Header("畫圓次數增加的事件觸發")]
     UnityEvent CircleTimeIncreaseEvent;
     /// <summary>
     /// 生成路徑點事件觸發

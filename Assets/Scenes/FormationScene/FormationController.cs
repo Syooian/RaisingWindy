@@ -14,6 +14,15 @@ namespace FormationScene.Formation
     public class FormationController : ControllerBase<FormationController>
     {
         /// <summary>
+        /// 動作正回饋
+        /// </summary>
+        public const int RequirementResultPositive = 1;
+        /// <summary>
+        /// 動作負回饋
+        /// </summary>
+        public const int RequirementResultNegative = -1;
+
+        /// <summary>
         /// 需求次數
         /// <para>決定會出現多少次的需求</para>
         /// </summary>
@@ -104,18 +113,24 @@ namespace FormationScene.Formation
         /// <returns></returns>
         IEnumerator IE_Run()
         {
-            var CurrentTime = 0;//當前的需求次數
+            var CurrentRequireTime = 0;//當前的需求次數
 
             //預先載入語言選單場景
             AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             LoadSceneOperation.allowSceneActivation = false;
 
-            while (CurrentTime < RequireAmount)
+            while (CurrentRequireTime < RequireAmount)
             {
                 yield return new WaitForSeconds(TimeBetweenRequire);
 
+                Debug.Log($"第{CurrentRequireTime + 1}次需求");
+
                 //抽一次需求
                 PickedRequirement = GetRequirement();
+                #region 測試
+                //PickedRequirement = Requirement.PlayWith;
+                //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
+                #endregion
 
                 string LocalizationKey = "Req_";
 
@@ -147,7 +162,7 @@ namespace FormationScene.Formation
 
                 //等待動作控制器回傳結果
                 WaittingForRequirementResult = true;
-                yield return new WaitWhile(() => WaittingForRequirementResult == false);
+                yield return new WaitUntil(() => WaittingForRequirementResult == false);
 
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (PickedRequirement == Requirement.VerticalWindShear && RequirementCount.VerticalWindShear.Result < 0)
@@ -165,6 +180,10 @@ namespace FormationScene.Formation
 
                 //熱帶氣旋動作反應
 
+
+
+                CurrentRequireTime++;
+                Debug.Log($"完成第{CurrentRequireTime}次需求");
             }
 
             #region 結算
@@ -183,6 +202,8 @@ namespace FormationScene.Formation
         /// <param name="Result">滿足度<para>正回饋+1, 負回饋-1</para></param>
         public void SetRequirementResult(int Result)
         {
+            Debug.Log($"需求{PickedRequirement}回饋結果 : {Result}");
+
             switch (PickedRequirement)
             {
                 case Requirement.Hungry:
