@@ -117,7 +117,7 @@ namespace FormationScene.Formation
                 //抽一次需求
                 PickedRequirement = GetRequirement();
 
-                string LocalizationKey = "Caption_";
+                string LocalizationKey = "Req_";
 
                 WaittingForRequirementResult = false;
 
