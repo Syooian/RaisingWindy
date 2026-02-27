@@ -193,6 +193,8 @@ namespace FormationScene.Formation
                     break;
                 case Requirement.PlayWith:
                     RequirementCount.PlayWith.Result += Result;
+
+                    Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, "Req_PlayWith_Positive");
                     break;
                 case Requirement.VerticalWindShear:
                     RequirementCount.VerticalWindShear.Result += Result;
