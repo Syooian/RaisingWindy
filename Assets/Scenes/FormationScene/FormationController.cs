@@ -132,7 +132,7 @@ namespace FormationScene.Formation
                 //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
                 #endregion
 
-                string LocalizationKey = "Req_";
+                string LocalizationKey = "Caption_";
 
                 WaittingForRequirementResult = false;
 
