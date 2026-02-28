@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 
@@ -121,6 +122,8 @@ namespace FormationScene.Formation
 
             while (CurrentRequireTime < RequireAmount)
             {
+                Txt_Caption.text = "";
+
                 yield return new WaitForSeconds(TimeBetweenRequire);
 
                 Debug.Log($"第{CurrentRequireTime + 1}次需求");
@@ -132,33 +135,42 @@ namespace FormationScene.Formation
                 //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
                 #endregion
 
-                string LocalizationKey = "Caption_";
+                string CaptionKey = "Caption_";
+                var TropicalKey = "Req_";
+                string SubKey = "";
 
                 WaittingForRequirementResult = false;
+
+                UnityAction CallAction = null;
 
                 //顯示需求
                 switch (PickedRequirement)
                 {
                     case Requirement.Hungry:
-                        LocalizationKey += "Hungry";
-                        HungryController.RunController();
+                        SubKey = "Hungry";
+                        CallAction = new UnityAction(HungryController.RunController);
                         break;
                     case Requirement.Bath:
-                        LocalizationKey += "Bath";
-                        BathController.RunController();
+                        SubKey = "Bath";
+                        CallAction = new UnityAction(BathController.RunController);
                         break;
                     case Requirement.PlayWith:
-                        LocalizationKey += "PlayWith";
-                        PlayWithController.RunController();
+                        SubKey = "PlayWith";
+                        CallAction = new UnityAction(PlayWithController.RunController);
                         break;
                     case Requirement.VerticalWindShear:
-                        LocalizationKey += "VerticalWindShear";
-                        VerticalWindShearController.RunController();
+                        SubKey = "VerticalWindShear";
+                        CallAction = new UnityAction(VerticalWindShearController.RunController);
                         break;
                 }
 
                 //顯示說明文字
-                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, LocalizationKey);
+                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, CaptionKey + SubKey);
+
+                MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, TropicalKey + SubKey), EndAction: (V) =>
+                {
+                    CallAction.Invoke();
+                });
 
                 //等待動作控制器回傳結果
                 WaittingForRequirementResult = true;
@@ -185,6 +197,8 @@ namespace FormationScene.Formation
                 CurrentRequireTime++;
                 Debug.Log($"完成第{CurrentRequireTime}次需求");
             }
+
+            Txt_Caption.text = "";
 
             #region 結算
             //跳出提示
@@ -215,7 +229,8 @@ namespace FormationScene.Formation
                 case Requirement.PlayWith:
                     RequirementCount.PlayWith.Result += Result;
 
-                    Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, "Req_PlayWith_Positive");
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "Req_PlayWith_Positive"));
+
                     break;
                 case Requirement.VerticalWindShear:
                     RequirementCount.VerticalWindShear.Result += Result;
