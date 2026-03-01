@@ -8,6 +8,23 @@ public class LocalicationFunctions : MonoBehaviour
     /// <summary>
     /// 
     /// </summary>
+    public const string LocalizationPhase1StringTableName = "Phase1";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string LocalizationPhase2StringTableName = "Phase2";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string LocalizationPhase3StringTableName = "Phase3";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string LocalizationPublicStringTableName = "Public";
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="Table"></param>
     /// <param name="Key"></param>
     /// <returns></returns>
