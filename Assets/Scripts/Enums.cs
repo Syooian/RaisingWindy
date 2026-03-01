@@ -7,6 +7,10 @@ using UnityEngine;
 public enum TropicalCycloneType
 {
     /// <summary>
+    /// 非熱帶氣旋
+    /// </summary>
+    None = -1,
+    /// <summary>
     /// 颱風
     /// </summary>
     Typhoon,
