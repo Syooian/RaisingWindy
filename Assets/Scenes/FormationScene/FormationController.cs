@@ -111,6 +111,9 @@ namespace FormationScene.Formation
         {
             var CurrentRequireTime = 0;//當前的需求次數
 
+            //開啟氣旋寶寶物件
+            TropicalCycloneBaby.gameObject.SetActive(true);
+
             //預先載入語言選單場景
             AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             LoadSceneOperation.allowSceneActivation = false;
