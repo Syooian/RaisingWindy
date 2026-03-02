@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: ResultCalculation_CycloneSuccessEnd_en-US 1
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: b5323e1ff90c0234aab33f348b2b205b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1593314508800
+    m_Localized: "Final evolution! Category 5 Super Cyclone!\nI'm the ultimate ruler
+      of the sea. Ships and coastal residents \u2014 beware!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1589875179520
+    m_Localized: 'I''m a mighty Category 4 Cyclone!
+
+      Strong winds and heavy
+      rain are my grand performance!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1586582650880
+    m_Localized: "Wow! I'm now a powerful Category 3 Cyclone!\nA clear eye has formed
+      \u2014 my strength can shake the coastline!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1583030075392
+    m_Localized: 'I''ve evolved into Category 2!
+
+      My spinning speed is increasing,
+      and the warm ocean makes me feel energized!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1579439751168
+    m_Localized: 'Hey! I''m a Category 1 Cyclone!
+
+      Even though I''ve just started
+      spinning, I''m strong enough to rock small boats!'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
