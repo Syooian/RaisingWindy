@@ -90,11 +90,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.7
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.7
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 4809352688220488432, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_Pivot.x
@@ -215,12 +215,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MainObject: {fileID: 2061347990204306476}
   Text: {fileID: 6168836279774909656}
-  EnableClose: 0
-  TextSizeExtendedValue:
-    Min: 145
-    Max: 40
-  Txt_TropicalCycloneAreaName: {fileID: 0}
-  NoteText: {fileID: 0}
   MessageBody: {fileID: 7768078363332324526}
 --- !u!114 &6168836279774909656 stripped
 MonoBehaviour:

@@ -38,6 +38,12 @@ MonoBehaviour:
     - Locale-en-US
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 469049f323e5e3e4db004116f997ea48
+    m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_HurricaneSuccessEnd
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ed8c7916c498e94fa250a3e23ef5c7b
     m_Address: "\u897F\u5317\u592A\u5E73\u6D0B"
     m_ReadOnly: 1
@@ -67,6 +73,23 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5323e1ff90c0234aab33f348b2b205b
+    m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_CycloneSuccessEnd
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb772e78c3a733e41acc832dd0fbb329
+    m_Address: Assets/LocalizationConfig/Tables/ResultCalculation Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb811ec7a45877e46827ccf385fa575c
+    m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_TyphoonSuccessEnd
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cd9de4551ca0be04c91d36d6f47dd54f
     m_Address: Assets/LocalizationConfig/Tables/Phase1_Voice Shared Data.asset

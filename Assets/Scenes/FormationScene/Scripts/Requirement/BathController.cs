@@ -6,6 +6,11 @@ namespace FormationScene.Formation
 {
     public class BathController : RequirementActionControllerBase<BathController>
     {
+        /*
+         隨機決定此次回饋要正向還是負向
+        且亦隨機決定要顯示哪種文本(三選一)
+         */
+
         // Start is called before the first frame update
         void Start()
         {

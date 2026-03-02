@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ResultCalculation_CycloneSuccessEnd Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: ResultCalculation_CycloneSuccessEnd
+  m_TableCollectionNameGuidString: b5323e1ff90c0234aab33f348b2b205b
+  m_Entries:
+  - m_Id: 1579439751168
+    m_Key: TC_SuccessEnd_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1581230718976
+    m_Key: Caption_SuccessEnd_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1583030075392
+    m_Key: TC_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584758128640
+    m_Key: Caption_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1586582650880
+    m_Key: TC_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1588210040832
+    m_Key: Caption_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1589875179520
+    m_Key: TC_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1591582261248
+    m_Key: Caption_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1593314508800
+    m_Key: TC_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1595294220288
+    m_Key: Caption_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4399671641752469511
+  references:
+    version: 2
+    RefIds:
+    - rid: 4399671641752469511
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1772455016099

@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: ResultCalculation_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: bb772e78c3a733e41acc832dd0fbb329, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 13228213141504
+    m_Localized: 'Stormy has grown!
+
+      The winds are strengthening and the rotation
+      is becoming clear. Don''t underestimate it!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4326788562944
+    m_Localized: "My energy is gone\u2026 I've turned into a guardian angel of the
+      sea.\r\nNext time, avoid cold water and the wind shear monster!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4329074458624
+    m_Localized: "The environment wasn't suitable. I've weakened and faded away.\r\nRemember
+      \u2014 feed me plenty of warm, moist energy if you want me to grow strong!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4331121278976
+    m_Localized: "The wind shear monster was too powerful!\r\nEven though I couldn't
+      grow into a big storm, now I'm the fastest flying storm angel!\r\nI'll be waiting
+      for you at the home screen \u2014 bye bye!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13251596386304
+    m_Localized: 'Stormy is evolving!
+
+      A beautiful, clear eye has formed.
+      The structure is solid, and the spinning power is expanding!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13254838583296
+    m_Localized: "Stormy has fully evolved!\r\nNow the ruler of the ocean \u2014
+      fierce winds and heavy rain are on the way!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13256516304896
+    m_Localized: 'Yay! I''ve evolved into a Category 1 Hurricane!
+
+      I may be
+      small, but my winds can already make big trees sway!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13259972411392
+    m_Localized: 'I''m a Category 2 Hurricane now!
+
+      My structure is stronger,
+      and I''m full of energy!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13263311077376
+    m_Localized: "I've upgraded to Category 3!\nMy eye is clearly visible \u2014
+      I'm the brightest and most dangerous star in this ocean!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13230389985280
+    m_Localized: "I'm a powerful Category 4 Hurricane!\nMy strength is overwhelming
+      \u2014 everyone better take cover!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13269636087808
+    m_Localized: 'I''m the ultimate Category 5 Hurricane!
+
+      This is my final
+      evolution. No one can stop me now!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13234907250688
+    m_Localized: 'Hey! I''m a Category 1 Cyclone!
+
+      Even though I''ve just started
+      spinning, I''m strong enough to rock small boats!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13238484992000
+    m_Localized: 'I''ve evolved into Category 2!
+
+      My spinning speed is increasing,
+      and the warm ocean makes me feel energized!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13244805808128
+    m_Localized: "Wow! I'm now a powerful Category 3 Cyclone!\nA clear eye has formed
+      \u2014 my strength can shake the coastline!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11112140636160
+    m_Localized: 'I''m a mighty Category 4 Cyclone!
+
+      Strong winds and heavy
+      rain are my grand performance!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19205306056704
+    m_Localized: "Final evolution! Category 5 Super Cyclone!\nI'm the ultimate ruler
+      of the sea. Ships and coastal residents \u2014 beware!"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -23,6 +23,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0dc7aa309382630408e501ca036b920a
+    m_Address: ResultCalculation_CycloneSuccessEnd_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 186283538e36aeb4ea7f3ae2c076f5fe
+    m_Address: ResultCalculation_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31be3cd5d53340244865288e938381a1
     m_Address: Phase3_zh-TW
     m_ReadOnly: 1
@@ -35,6 +47,24 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f5a0316a6630734196332664924b74e
+    m_Address: ResultCalculation_TyphoonSuccessEnd_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4c63decaba4c1a4f8227a270fefcd45
+    m_Address: ResultCalculation_CycloneSuccessEnd_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d8b7e61910103d342a56c3467045553d
+    m_Address: ResultCalculation_HurricaneSuccessEnd_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e7ad307b5a9b9c44f9295feca9cc9890
     m_Address: Phase2_zh-TW

@@ -19,35 +19,95 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 9825111896096768
-    m_Localized: I'm Hungry
+    m_Localized: I'm so hungry!
     m_Metadata:
       m_Items: []
   - m_Id: 9825226568368128
-    m_Localized: I want play
+    m_Localized: I'm bored! Play with me!
     m_Metadata:
       m_Items: []
   - m_Id: 9825248097730560
-    m_Localized: I want bath
+    m_Localized: Can you help me take a bath?
     m_Metadata:
       m_Items: []
   - m_Id: 9825264371630080
-    m_Localized: Vertical Wind Shear monster
+    m_Localized: The vertical wind shear monster is tearing me apart! Help me!
     m_Metadata:
       m_Items: []
-  - m_Id: 9830840874958848
-    m_Localized: TC Fail
+  - m_Id: 10283686711918592
+    m_Localized: I love warm, moist air! It gives me energy to grow!
     m_Metadata:
       m_Items: []
-  - m_Id: 9966446456209408
-    m_Localized: "\u98A8\u5B50\u9577\u5927\u4E86\uFF01\r\n\u98A8\u958B\u59CB\u8B8A\u5F37\uFF0C\u65CB\u8F49\u8B8A\u5F97\u660E\u986F\uFF0C\u5343\u842C\u5225\u5C0F\u770B\u5B83\u3002\r"
+  - m_Id: 11306484125270016
+    m_Localized: Slurp, slurp! This warm vapor energy soup is delicious! I feel a
+      little stronger already!
     m_Metadata:
       m_Items: []
-  - m_Id: 9966831325544448
-    m_Localized: "\u98A8\u5B50\u9032\u5316\u4E2D\uFF01\r\n\u6F02\u4EAE\u7684\u98B1\u98A8\u773C\u51FA\u73FE\uFF0C\r\n\u65CB\u8F49\u7684\u529B\u91CF\u4E00\u5708\u5708\u653E\u5927\u3002\r"
+  - m_Id: 11306485446475776
+    m_Localized: Warm moisture is my favorite meal! The more I absorb, the stronger
+      my spin becomes!
     m_Metadata:
       m_Items: []
-  - m_Id: 9966894558871552
-    m_Localized: "\u98A8\u5B50\u5B8C\u5168\u9032\u5316\uFF01\r\n\u5316\u8EAB\u6D77\u4E0A\u7684\u66B4\u541B\uFF0C\r\n\u72C2\u98A8\u66B4\u96E8\uFF0C\u5168\u9762\u4F86\u8972\uFF01\r"
+  - m_Id: 10283798766944256
+    m_Localized: "Dry air? No thanks! That won\u2019t help me grow!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11306488109858816
+    m_Localized: "Cough, cough! This dry air is making my clouds disappear \u2014
+      take it away!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11306488835473408
+    m_Localized: Dry air is my enemy! If I absorb it, I lose my spinning strength.
+      So annoying!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10567988263649280
+    m_Localized: 'Draw circles on the screen!
+
+      Counterclockwise in the Northern
+      Hemisphere, clockwise in the Southern Hemisphere!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10283838407311360
+    m_Localized: I love spinning! The faster I spin, the stronger I become!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10283916085821440
+    m_Localized: Ahhh~ soaking over warm ocean water feels amazing!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11312659579404288
+    m_Localized: This water temperature is perfect! The warm ocean makes me grow
+      bigger and stronger!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11312660971913216
+    m_Localized: "This warm sea is like my super battery \u2014 it fills me with
+      energy to spin even faster!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10283967528960000
+    m_Localized: "This water isn't warm enough! It makes my body stiff \u2014 I can't
+      spin well!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11312662045655040
+    m_Localized: "So cold\u2026 without warm energy, I'm shrinking into an ordinary
+      cloud."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11312663123591168
+    m_Localized: No! The water is freezing! I'm too cold to keep spinning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10284046239268864
+    m_Localized: Thank you! You kept me from being blown apart!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10284107866177536
+    m_Localized: "Oh no\u2026 the wind shear monster is too strong! I'm being torn
+      apart!"
     m_Metadata:
       m_Items: []
   references:
