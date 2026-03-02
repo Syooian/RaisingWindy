@@ -17,7 +17,26 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: cf2540c434d0c3e42ac0a6db081cc32f, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 219110788169728
+    m_Localized: Yay! Thanks for helping me spin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219108510662656
+    m_Localized: 'We love spinning and dancing together!
+
+      Draw circles on
+      the screen to gather us and make us stronger!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9984645688066048
+    m_Localized: ' Cyclone didn'' t form this time.Please try again!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219113107619840
+    m_Localized: "Oh no\u2026 a baby "
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
