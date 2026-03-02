@@ -27,4 +27,28 @@ public static class Functions
             return "";
         }
     }
+
+    /// <summary>
+    /// 依據熱帶氣旋的生成區域取得熱帶氣旋的類型
+    /// </summary>
+    /// <param name="TropicalCycloneArea"></param>
+    /// <returns></returns>
+    public static TropicalCycloneType GetTropicalCycloneType(TropicalCycloneArea TropicalCycloneArea)
+    {
+        switch (TropicalCycloneArea)
+        {
+            case TropicalCycloneArea.NorthIndian:
+            case TropicalCycloneArea.SouthIndian:
+                return TropicalCycloneType.Cyclone;
+            case TropicalCycloneArea.NorthWestPacific:
+            case TropicalCycloneArea.SouthPacific:
+            case TropicalCycloneArea.SouthEastPacific:
+                return TropicalCycloneType.Typhoon;
+            case TropicalCycloneArea.NorthAtlantic:
+            case TropicalCycloneArea.SouthAtlantic:
+                return TropicalCycloneType.Hurricane;
+            default:
+                return TropicalCycloneType.None;
+        }
+    }
 }

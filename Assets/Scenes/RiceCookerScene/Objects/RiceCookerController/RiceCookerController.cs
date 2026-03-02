@@ -166,21 +166,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="Key"></param>
-    /// <returns></returns>
-    string GetLocalizedString(string Key)
-    {
-        var Result = LocalizationSettings.StringDatabase.GetTableEntry("Phase1", Key);
-
-        if (Result.Entry != null)
-            return Result.Entry.GetLocalizedString();
-        else
-            return "";
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
     public override void ResetController()
     {
 

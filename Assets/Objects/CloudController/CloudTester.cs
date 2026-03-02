@@ -56,9 +56,9 @@ public class CloudTester : MonoBehaviour
     {
         if (CloudController.Main)
         {
-            Txt_CircleTime.text = CloudController.CircleTime.ToString();
+            Txt_CircleTime.text = DrawCircleController.CircleTime.ToString();
 
-            Obj_MouseCenter.transform.position = CloudController.MouseCenter;
+            Obj_MouseCenter.transform.position = DrawCircleController.MouseCircleWorldCenter;
 
             IsAttracting = CloudController.Main.IsAttracting;
         }
@@ -103,7 +103,7 @@ public class CloudTester : MonoBehaviour
         MainControl.TropicalCycloneArea = (TropicalCycloneArea)Dd_TropicalCycloneArea.value;
         CloudController.SetRotationDirection();
 
-        Txt_RotationDirection.text = CloudController.RotationDirection.ToRotationDirectionString();
+        Txt_RotationDirection.text = DrawCircleController.RotationDirection.ToRotationDirectionString();
     }
 
     /// <summary>

@@ -113,7 +113,7 @@ public class Cloud : MonoBehaviour
     {
         //計算旋轉角度
         float AngleDelta = MoveSpeed * Time.deltaTime;
-        switch (CloudController.RotationDirection)
+        switch (DrawCircleController.RotationDirection)
         {
             case RotationDirection.Clockwise://順時針旋轉
                 AngleDelta = -AngleDelta;
@@ -141,6 +141,6 @@ public class Cloud : MonoBehaviour
     public void SetNewDistanceToCenter()
     {
         //新的目標距離
-        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(CloudController.CircleTime * 0.1f));
+        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(DrawCircleController.CircleTime * 0.1f));
     }
 }
