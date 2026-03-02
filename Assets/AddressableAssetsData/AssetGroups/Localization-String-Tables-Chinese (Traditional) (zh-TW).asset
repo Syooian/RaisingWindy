@@ -23,6 +23,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 186283538e36aeb4ea7f3ae2c076f5fe
+    m_Address: ResultCalculation_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31be3cd5d53340244865288e938381a1
     m_Address: Phase3_zh-TW
     m_ReadOnly: 1

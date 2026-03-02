@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ResultCalculation Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: ResultCalculation
+  m_TableCollectionNameGuidString: bb772e78c3a733e41acc832dd0fbb329
+  m_Entries:
+  - m_Id: 13253160861696
+    m_Key: TC_SuccessEnd_Typhoon_Strong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13250057076736
+    m_Key: TC_SuccessEnd_Typhoon_Moderate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13225780445184
+    m_Key: "TC_SuccessEnd_Typhoon_Mild\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13269636087808
+    m_Key: "TC_SuccessEnd_Hurricane_C5\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13230389985280
+    m_Key: "TC_SuccessEnd_Hurricane_C4\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13263311077376
+    m_Key: "TC_SuccessEnd_Hurricane_C3\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13259972411392
+    m_Key: "TC_SuccessEnd_Hurricane_C2\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13256516304896
+    m_Key: TC_SuccessEnd_Hurricane_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19205306056704
+    m_Key: "TC_SuccessEnd_Cyclone_C5\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11112140636160
+    m_Key: "TC_SuccessEnd_Cyclone_C4\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13244805808128
+    m_Key: "TC_SuccessEnd_Cyclone_C3\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13238484992000
+    m_Key: "TC_SuccessEnd_Cyclone_C2\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13234907250688
+    m_Key: "TC_SuccessEnd_Cyclone_C1\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4331121278976
+    m_Key: TC_FailEnd3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11114120347648
+    m_Key: TC_FailEnd2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19868018671616
+    m_Key: TC_FailEnd1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13254838583296
+    m_Key: Caption_SuccessEnd_Typhoon_Strong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13251596386304
+    m_Key: Caption_SuccessEnd_Typhoon_Moderate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13228213141504
+    m_Key: Caption_SuccessEnd_Typhoon_Mild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13232524886016
+    m_Key: "Caption_SuccessEnd_Hurricane_C5\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13267685736448
+    m_Key: "Caption_SuccessEnd_Hurricane_C4\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13264783278080
+    m_Key: "Caption_SuccessEnd_Hurricane_C3\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13261662715904
+    m_Key: "Caption_SuccessEnd_Hurricane_C2\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13258261135360
+    m_Key: "Caption_SuccessEnd_Hurricane_C1\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19207151550464
+    m_Key: "Caption_SuccessEnd_Cyclone_C5\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19203393454080
+    m_Key: "Caption_SuccessEnd_Cyclone_C4\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13248144474112
+    m_Key: "Caption_SuccessEnd_Cyclone_C3\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13241974652928
+    m_Key: "Caption_SuccessEnd_Cyclone_C2\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13237226700800
+    m_Key: "Caption_SuccessEnd_Cyclone_C1\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11116272025600
+    m_Key: Caption_FailEnd3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4329074458624
+    m_Key: Caption_FailEnd2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4326788562944
+    m_Key: Caption_FailEnd1
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4399671641752469506
+  references:
+    version: 2
+    RefIds:
+    - rid: 4399671641752469506
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1772448555463
