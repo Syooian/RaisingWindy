@@ -19,14 +19,16 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6922165157888
-    m_Localized: "Over the warm tropical oceans, many cloud clusters are growing.\r\nChoose
-      a sea region you like, and let\u2019s raise a baby tropical cyclone together!\r"
+    m_Localized: 'Over the warm tropical oceans, many cloud clusters are growing.
+
+      Choose
+      a sea region you like, and let''s raise a baby tropical cyclone together!'
     m_Metadata:
       m_Items: []
   - m_Id: 7255272587264
-    m_Localized: "Wow! The ocean water here is so warm!\r\nMoist air keeps rising,
+    m_Localized: "Wow! The ocean water here is so warm!\nMoist air keeps rising,
       and the winds are spinning \u2014 this is the perfect place for typhoons to
-      grow!\r"
+      grow!"
     m_Metadata:
       m_Items: []
   - m_Id: 7856425402368
@@ -59,9 +61,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19529743859712
-    m_Localized: "Wow, it\u2019s really hot here!\r\nBut the winds can\u2019t spin
-      properly. Near the equator, the Earth\u2019s rotation is too weak to help winds
-      form a tropical cyclone.\r"
+    m_Localized: 'Wow, it''s really hot here!
+
+      But the winds can''t spin properly.
+      Near the equator, the Earth''s rotation is too weak to help winds form a tropical
+      cyclone.'
     m_Metadata:
       m_Items: []
   - m_Id: 1194146411970560
@@ -70,17 +74,17 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14314999250944
     m_Localized: "The sun shines on the ocean for long hours.\r\nWarm, moist air
-      begins to spin slowly \u2014 this is a great place for cyclones to grow!\r"
+      begins to spin slowly \u2014 this is a great place for cyclones to grow!"
     m_Metadata:
       m_Items: []
   - m_Id: 14532016734208
-    m_Localized: "The ocean water here is warm enough \u2014\r\na perfect place for
-      hurricanes to develop!\r"
+    m_Localized: "The ocean water here is warm enough \u2014\na perfect place for
+      hurricanes to develop!"
     m_Metadata:
       m_Items: []
   - m_Id: 17402715832320
-    m_Localized: "The ocean water here is warm enough \u2014\r\na perfect place for
-      hurricanes to develop!\r"
+    m_Localized: "It looks quiet here\u2026\nThe ocean isn't warm enough, and the
+      winds are too chaotic. Tropical cyclones rarely form in this region."
     m_Metadata:
       m_Items: []
   - m_Id: 1193530360987648
@@ -88,9 +92,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19583867158528
-    m_Localized: "The water here is a bit cold.\r\nCold ocean currents flow through,
+    m_Localized: 'The water here is a bit cold.
+
+      Cold ocean currents flow through,
       like pouring cold water on a fire. Without enough heat energy, tropical cyclones
-      can\u2019t grow strong.\r"
+      can''t grow strong.'
     m_Metadata:
       m_Items: []
   - m_Id: 1194063217950720
@@ -99,12 +105,12 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1267338551885824
     m_Localized: "The sun shines on the ocean for long hours.\r\nWarm, moist air
-      begins to spin slowly \u2014 this is a great place for cyclones to grow!\r"
+      begins to spin slowly \u2014 this is a great place for cyclones to grow!"
     m_Metadata:
       m_Items: []
   - m_Id: 2182679905828864
     m_Localized: "The sun shines on the ocean for long hours.\r\nWarm, moist air
-      begins to spin slowly \u2014 this is a great place for cyclones to grow!\r"
+      begins to spin slowly \u2014 this is a great place for cyclones to grow!"
     m_Metadata:
       m_Items: []
   - m_Id: 5087699252936704
