@@ -16,51 +16,42 @@ namespace FormationScene.Formation
         Transform MainObject;
 
         /// <summary>
-        /// 上下移動的極限值
+        /// 旋轉速度
         /// </summary>
-        [SerializeField]
-        float Limit = 0.2f;
-        /// <summary>
-        /// 上下移動的速度
-        /// </summary>
-        [SerializeField]
-        float MoveSpeed = 0.5f;
+        [SerializeField, Header("旋轉速度")]
+        float Speed = 30;
 
         /// <summary>
-        /// 當前目標位置
+        /// 旋轉方向
         /// </summary>
-        float CurrentTargetPositionY;
-        /// <summary>
-        /// 當前移動位置
-        /// </summary>
-        float CurrentPositionY;
+        Vector3 Direction;
 
         // Start is called before the first frame update
         void Start()
         {
-            //開始時先指定一次目標位置
-            CurrentTargetPositionY = -Limit;
+            //測試
+            //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
+
+            //依選定的熱帶氣旋決定旋轉方向
+            switch (DrawCircleController.RotationDirection)
+            {
+                case RotationDirection.Clockwise:
+                    Direction = Vector3.back;
+
+                    //將圖片翻轉
+                    MainObject.GetComponent<SpriteRenderer>().flipX = true;
+                    break;
+                case RotationDirection.CounterClockwise:
+                    Direction = Vector3.forward;
+                    break;
+            }
         }
 
         // Update is called once per frame
         void Update()
         {
-            // 漸進移動到目標位置
-            CurrentPositionY = Mathf.Lerp(CurrentPositionY, CurrentTargetPositionY, MoveSpeed * Time.deltaTime);
-            MainObject.localPosition = new Vector3(MainObject.localPosition.x, CurrentPositionY, MainObject.localPosition.z);
-
-            // 如果接近目標位置，切換目標
-            if (Mathf.Abs(CurrentTargetPositionY - CurrentPositionY) < 0.01f)
-            {
-                if (CurrentTargetPositionY < 0)
-                {
-                    CurrentTargetPositionY = Limit;
-                }
-                else
-                {
-                    CurrentTargetPositionY = -Limit;
-                }
-            }
+            //旋轉
+            MainObject.Rotate(Direction * Speed * Time.deltaTime);
         }
     }
 }

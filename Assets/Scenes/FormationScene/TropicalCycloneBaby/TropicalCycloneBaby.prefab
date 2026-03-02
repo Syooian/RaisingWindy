@@ -46,8 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MainObject: {fileID: 6751741046596515848}
-  Limit: 0.5
-  MoveSpeed: 0.5
+  Speed: 30
 --- !u!1 &8328089706963847394
 GameObject:
   m_ObjectHideFlags: 0
