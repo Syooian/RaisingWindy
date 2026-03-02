@@ -179,49 +179,49 @@ MonoBehaviour:
   - TropicalCycloneArea: 0
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: 206.1, y: 300.6}
+      ScreenPosition: {x: 192.8, y: 223.55}
     - Localization: 1
       ScreenPosition: {x: 206.1, y: 300.6}
   - TropicalCycloneArea: 1
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: 375.8, y: 53.7}
+      ScreenPosition: {x: 353.2, y: -2.9}
     - Localization: 1
       ScreenPosition: {x: 375.8, y: 53.7}
   - TropicalCycloneArea: 2
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: 64.2, y: 70.8}
+      ScreenPosition: {x: 131.6, y: 26.5}
     - Localization: 1
       ScreenPosition: {x: 64.2, y: 70.8}
   - TropicalCycloneArea: 3
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: -34.8, y: 66}
+      ScreenPosition: {x: -43.4, y: 7.5}
     - Localization: 1
       ScreenPosition: {x: -34.8, y: 66}
   - TropicalCycloneArea: 4
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: -103.2, y: 203.32}
+      ScreenPosition: {x: -116.7, y: 143.81}
     - Localization: 1
       ScreenPosition: {x: -103.2, y: 203.32}
   - TropicalCycloneArea: 5
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: 238.6, y: 274}
+      ScreenPosition: {x: 313.1, y: 234.5}
     - Localization: 1
       ScreenPosition: {x: 238.6, y: 274}
   - TropicalCycloneArea: 6
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: 412.5, y: 70.6}
+      ScreenPosition: {x: 485.6, y: 26.8}
     - Localization: 1
       ScreenPosition: {x: 412.5, y: 70.6}
   - TropicalCycloneArea: 7
     ScreenPosition:
     - Localization: 0
-      ScreenPosition: {x: -207.9, y: 142.1}
+      ScreenPosition: {x: -137.2, y: 103.3}
     - Localization: 1
       ScreenPosition: {x: -207.9, y: 142.1}
 --- !u!82 &6748903460048724548
