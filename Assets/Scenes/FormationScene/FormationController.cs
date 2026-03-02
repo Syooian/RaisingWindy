@@ -91,11 +91,6 @@ namespace FormationScene.Formation
         /// <summary>
         /// 
         /// </summary>
-        const string LocalizationTableName = "Phase3";
-
-        /// <summary>
-        /// 
-        /// </summary>
         public override void RunController()
         {
             StartCoroutine(IE_Run());
@@ -165,9 +160,9 @@ namespace FormationScene.Formation
                 }
 
                 //顯示說明文字
-                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, CaptionKey + SubKey);
+                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, CaptionKey + SubKey);
 
-                MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, TropicalKey + SubKey), EndAction: (V) =>
+                MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, TropicalKey + SubKey), EndAction: (V) =>
                 {
                     CallAction.Invoke();
                 });
@@ -180,7 +175,7 @@ namespace FormationScene.Formation
                 if (PickedRequirement == Requirement.VerticalWindShear && RequirementCount.VerticalWindShear.Result < 0)
                 {
                     //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
                     {
                         //點下畫面後跳回語言選單
                         LoadSceneOperation.allowSceneActivation = true;
@@ -202,7 +197,7 @@ namespace FormationScene.Formation
 
             #region 結算
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;
@@ -229,7 +224,7 @@ namespace FormationScene.Formation
                 case Requirement.PlayWith:
                     RequirementCount.PlayWith.Result += Result;
 
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "Req_PlayWith_Positive"));
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, "Req_PlayWith_Positive"));
 
                     break;
                 case Requirement.VerticalWindShear:
