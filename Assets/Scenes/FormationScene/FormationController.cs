@@ -143,10 +143,6 @@ namespace FormationScene.Formation
 
                 //抽一次需求
                 PickedRequirement = GetRequirement();
-                #region 測試
-                //PickedRequirement = Requirement.PlayWith;
-                //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
-                #endregion
 
                 WaittingForRequirementResult = false;
 
