@@ -14,6 +14,11 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField]
         Transform MainObject;
+        /// <summary>
+        /// 表情圖物件
+        /// </summary>
+        [SerializeField, Header("表情圖物件")]
+        SpriteRenderer FaceSpriteObject;
 
         /// <summary>
         /// 旋轉速度
