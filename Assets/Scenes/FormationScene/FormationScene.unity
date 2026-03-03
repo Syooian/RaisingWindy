@@ -1827,9 +1827,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1565307330830334748, guid: 595e8e091cb680d409695609fb569471, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6529814612713923662, guid: 595e8e091cb680d409695609fb569471, type: 3}
       propertyPath: m_Name
       value: MessageBox_Standard
+      objectReference: {fileID: 0}
+    - target: {fileID: 6529814612713923662, guid: 595e8e091cb680d409695609fb569471, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2828,6 +2836,10 @@ PrefabInstance:
       propertyPath: Txt_Caption
       value: 
       objectReference: {fileID: 400326747}
+    - target: {fileID: 6054109808533809836, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9159922735301953364, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
       propertyPath: m_Name
       value: FormationController
