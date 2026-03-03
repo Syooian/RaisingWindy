@@ -95,6 +95,11 @@ namespace FormationScene.Formation
         {
             StartCoroutine(IE_Run());
         }
+
+        /// <summary>
+        /// 強制設定需求，會覆蓋當前抽到的需求，用於測試
+        /// </summary>
+        Requirement? ForcePickedRequirement;
         /// <summary>
         /// 當次抽到的需求，以變數記錄下來再等動作控制器回傳結果時使用
         /// </summary>
@@ -239,24 +244,41 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 強制設定需求取得
+        /// </summary>
+        /// <param name="Requirement"></param>
+        public void ForceSetRequirement(Requirement? Requirement)
+        {
+            Debug.Log($"強制設定需求 : {Requirement}");
+
+            ForcePickedRequirement = Requirement;
+        }
+        /// <summary>
         /// 取得需求
         /// </summary>
         /// <returns></returns>
         public Requirement GetRequirement()
         {
-            //返回Requirement列舉的所有值
-            List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
-
             Requirement SelectedRequirement;
 
-            // 如果還沒出現過垂直風切怪，並且剩餘次數等於1，強制選擇垂直風切怪
-            if (RequirementCount.VerticalWindShear.Time < 1 && RequirementCount.CountTime == RequireAmount - 1)
+            if (ForcePickedRequirement != null)//用於測試的強制設定需求
             {
-                SelectedRequirement = Requirement.VerticalWindShear;
+                SelectedRequirement = (Requirement)ForcePickedRequirement;
             }
-            else//隨機選擇需求
+            else
             {
-                SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
+                //返回Requirement列舉的所有值
+                List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
+
+                // 如果還沒出現過垂直風切怪，並且剩餘次數等於1，強制選擇垂直風切怪
+                if (RequirementCount.VerticalWindShear.Time < 1 && RequirementCount.CountTime == RequireAmount - 1)
+                {
+                    SelectedRequirement = Requirement.VerticalWindShear;
+                }
+                else//隨機選擇需求
+                {
+                    SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
+                }
             }
 
             // 更新需求次數
