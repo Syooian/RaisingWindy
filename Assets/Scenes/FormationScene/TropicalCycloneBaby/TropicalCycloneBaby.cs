@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace FormationScene.Formation
 {
@@ -57,6 +58,23 @@ namespace FormationScene.Formation
         {
             //旋轉
             MainObject.Rotate(Direction * Speed * Time.deltaTime);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField]
+        SpriteAtlas FaceSpriteAtlas;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="SpriteName">帶入空字串的話直接返回預設表情(待機)</param>
+        public void SetFaceSprite(string SpriteName = null)
+        {
+            if (string.IsNullOrEmpty(SpriteName))
+                FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(TropicalCycloneBabyFaceSpriteFunctions.Happy01);
+            else
+                FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(SpriteName);
         }
     }
 }

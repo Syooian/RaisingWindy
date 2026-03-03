@@ -134,6 +134,9 @@ namespace FormationScene.Formation
             {
                 Txt_Caption.text = "";
 
+                //設置預設的氣旋寶寶的表情
+                TropicalCycloneBaby.SetFaceSprite("");
+
                 yield return new WaitForSeconds(TimeBetweenRequire);
 
                 Debug.Log($"第{CurrentRequireTime + 1}次需求");

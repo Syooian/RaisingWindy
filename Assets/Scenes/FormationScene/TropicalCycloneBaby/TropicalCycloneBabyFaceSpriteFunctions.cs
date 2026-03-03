@@ -11,14 +11,14 @@ namespace FormationScene.Formation
     /// </summary>
     public class TropicalCycloneBabyFaceSpriteFunctions : MonoBehaviour
     {
-        const string Happy01 = "喜_01";//亦用作預設表情
-        const string Surprise01 = "驚訝_01";
-        const string Funny01 = "逗趣_01";
-        const string Angry01 = "生氣_01";
-        const string Scare01 = "嚇到_01";
-        const string Giggle01 = "傻笑_01";
-        const string Pain01 = "痛苦_01";
-        const string Faint01 = "暈_01";
+        public const string Happy01 = "喜_01";//亦用作預設表情
+        public const string Surprise01 = "驚訝_01";
+        public const string Funny01 = "逗趣_01";
+        public const string Angry01 = "生氣_01";
+        public const string Scare01 = "嚇到_01";
+        public const string Giggle01 = "傻笑_01";
+        public const string Pain01 = "痛苦_01";
+        public const string Faint01 = "暈_01";
 
         /// <summary>
         /// 表情與文本對應

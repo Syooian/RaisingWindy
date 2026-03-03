@@ -40,14 +40,10 @@ namespace FormationScene.Formation.PlayWith
                 new string[] { LocalicationFunctions.Phase3_Req_PlayWith_Positive1 },
                 null);
 
-            //顯示訊息
-            ShowRequestAndCaptionMessage(V =>
+            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
             {
                 DrawCircleController.RunController();
             });
-
-            //為氣旋寶寶設置表情
-            //FormationController.Main.TropicalCycloneBaby.set
         }
 
         /// <summary>
@@ -68,6 +64,9 @@ namespace FormationScene.Formation.PlayWith
         {
             //先顯示結果訊息 (陪玩一律只有正回饋)
             MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, LocalicationFunctions.Phase3_Req_PlayWith_Positive1));
+
+            //設置氣旋寶寶表情
+            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
 
             base.CallFormationControllerWhenActionComplete(Result);
         }

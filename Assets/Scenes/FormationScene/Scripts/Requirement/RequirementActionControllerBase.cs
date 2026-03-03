@@ -52,11 +52,15 @@ namespace FormationScene.Formation
         protected string NegativeMessageStringKey { get; private set; }
 
         /// <summary>
-        /// 顯示訊息
+        /// 
         /// </summary>
+        /// <param name="FaceSpriteName"></param>
         /// <param name="MessageEndAction">跳出訊息後點下畫面，訊息框關閉後要執行的事情(開始進行的操作)</param>
-        protected void ShowRequestAndCaptionMessage(UnityAction<bool> MessageEndAction)
+        protected void SetActionController(string FaceSpriteName, UnityAction<bool> MessageEndAction)
         {
+            //設置氣旋寶寶表情
+            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(FaceSpriteName);
+
             //顯示氣旋寶寶文句
             MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, RequestMessageStringKey), EndAction: MessageEndAction);
 

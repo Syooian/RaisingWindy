@@ -49,6 +49,7 @@ MonoBehaviour:
   MainObject: {fileID: 6751741046596515848}
   FaceSpriteObject: {fileID: 116030076453419536}
   Speed: 30
+  FaceSpriteAtlas: {fileID: 100100200, guid: cdd88485efbfeb248b7dfb64e84579b0, type: 3}
 --- !u!1 &1020292334244381031
 GameObject:
   m_ObjectHideFlags: 0
