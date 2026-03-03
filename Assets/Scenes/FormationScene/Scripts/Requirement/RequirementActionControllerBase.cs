@@ -15,5 +15,53 @@ namespace FormationScene.Formation
         {
             FormationController.Main.SetRequirementResult(Result);
         }
+
+        /// <summary>
+        /// 設置訊息顯示內容的Key
+        /// </summary>
+        /// <param name="RequestMessageStringKey">氣旋寶寶的台詞</param>
+        /// <param name="CaptionMessageStringKey">提示說明</param>
+        /// <param name="PositiveMessageStringKeys">正回饋</param>
+        /// <param name="NegativeMessageStringKeys">負回饋</param>
+        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys)
+        {
+            this.RequestMessageStringKey = RequestMessageStringKey;
+            this.CaptionMessageStringKey = CaptionMessageStringKey;
+            PositiveMessageStringKey = PositiveMessageStringKeys[Random.Range(0, PositiveMessageStringKeys.Length)];
+
+            if (NegativeMessageStringKeys != null && NegativeMessageStringKeys.Length > 0)
+                NegativeMessageStringKey = NegativeMessageStringKeys[Random.Range(0, NegativeMessageStringKeys.Length)];
+            else
+                NegativeMessageStringKey = null;
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string RequestMessageStringKey { get; private set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string CaptionMessageStringKey { get; private set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string PositiveMessageStringKey { get; private set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string NegativeMessageStringKey { get; private set; }
+
+        /// <summary>
+        /// 顯示訊息
+        /// </summary>
+        /// <param name="MessageEndAction">跳出訊息後點下畫面，訊息框關閉後要執行的事情(開始進行的操作)</param>
+        protected void ShowRequestAndCaptionMessage(UnityAction<bool> MessageEndAction)
+        {
+            //顯示氣旋寶寶文句
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, RequestMessageStringKey), EndAction: MessageEndAction);
+
+            //顯示說明
+            FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
+        }
     }
 }

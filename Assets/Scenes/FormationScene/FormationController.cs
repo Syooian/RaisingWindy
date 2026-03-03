@@ -42,16 +42,23 @@ namespace FormationScene.Formation
         RequirementStruct RequirementCount;
 
         /// <summary>
-        /// 
+        /// 氣旋寶寶物件
         /// </summary>
-        [SerializeField]
-        TropicalCycloneBaby TropicalCycloneBaby;
+        public TropicalCycloneBaby TropicalCycloneBaby;
 
         /// <summary>
         /// 
         /// </summary>
         [SerializeField]
         TextMeshProUGUI Txt_Caption;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Key"></param>
+        public void SetCaptionMessage(string Key)
+        {
+            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, Key);
+        }
 
         #region 動作控制器
         /// <summary>
@@ -138,42 +145,24 @@ namespace FormationScene.Formation
                 //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
                 #endregion
 
-                string CaptionKey = "Caption_";
-                var TropicalKey = "Req_";
-                string SubKey = "";
-
                 WaittingForRequirementResult = false;
-
-                UnityAction CallAction = null;
 
                 //顯示需求
                 switch (PickedRequirement)
                 {
                     case Requirement.Hungry:
-                        SubKey = "Hungry";
-                        CallAction = new UnityAction(HungryController.RunController);
+                        HungryController.RunController();
                         break;
                     case Requirement.Bath:
-                        SubKey = "Bath";
-                        CallAction = new UnityAction(BathController.RunController);
+                        BathController.RunController();
                         break;
                     case Requirement.PlayWith:
-                        SubKey = "PlayWith";
-                        CallAction = new UnityAction(PlayWithController.RunController);
+                        PlayWithController.RunController();
                         break;
                     case Requirement.VerticalWindShear:
-                        SubKey = "VerticalWindShear";
-                        CallAction = new UnityAction(VerticalWindShearController.RunController);
+                        VerticalWindShearController.RunController();
                         break;
                 }
-
-                //顯示說明文字
-                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, CaptionKey + SubKey);
-
-                MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, TropicalKey + SubKey), EndAction: (V) =>
-                {
-                    CallAction.Invoke();
-                });
 
                 //等待動作控制器回傳結果
                 WaittingForRequirementResult = true;

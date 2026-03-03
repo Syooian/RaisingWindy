@@ -33,12 +33,21 @@ namespace FormationScene.Formation.PlayWith
 
         public override void RunController()
         {
-            // 實作邏輯或留空
+            //設置訊息內容
+            SetMessageStringKeys(
+                LocalicationFunctions.Phase3_Req_PlayWith,
+                LocalicationFunctions.Phase3_Caption_PlayWith,
+                new string[] { LocalicationFunctions.Phase3_Req_PlayWith_Positive1 },
+                null);
 
-            //在前面的聚攏階段已經呼叫，所以這裡不需要再呼叫一次
-            //DrawCircleController.SetRotationDirection()
+            //顯示訊息
+            ShowRequestAndCaptionMessage(V =>
+            {
+                DrawCircleController.RunController();
+            });
 
-            DrawCircleController.RunController();
+            //為氣旋寶寶設置表情
+            //FormationController.Main.TropicalCycloneBaby.set
         }
 
         /// <summary>
