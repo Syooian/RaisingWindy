@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace FormationScene.Formation
+namespace FormationScene.Formation.PlayWith
 {
     /// <summary>
     /// ³­ª±±±¨î¾¹

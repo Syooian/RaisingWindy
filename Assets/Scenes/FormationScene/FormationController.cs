@@ -68,7 +68,7 @@ namespace FormationScene.Formation
         /// ³­ª±
         /// </summary>
         [SerializeField]
-        PlayWithController PlayWithController;
+        PlayWith.PlayWithController PlayWithController;
         /// <summary>
         /// ««ª½­·¤Á
         /// </summary>
