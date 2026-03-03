@@ -220,9 +220,6 @@ namespace FormationScene.Formation
                     break;
                 case Requirement.PlayWith:
                     RequirementCount.PlayWith.Result += Result;
-
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, "Req_PlayWith_Positive"));
-
                     break;
                 case Requirement.VerticalWindShear:
                     RequirementCount.VerticalWindShear.Result += Result;

@@ -60,6 +60,18 @@ namespace FormationScene.Formation.PlayWith
             CallFormationControllerWhenActionComplete(FormationController.RequirementResultPositive);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Result"></param>
+        protected override void CallFormationControllerWhenActionComplete(int Result)
+        {
+            //先顯示結果訊息 (陪玩一律只有正回饋)
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, LocalicationFunctions.Phase3_Req_PlayWith_Positive1));
+
+            base.CallFormationControllerWhenActionComplete(Result);
+        }
+
         public override void ResetController()
         {
             // 實作邏輯或留空

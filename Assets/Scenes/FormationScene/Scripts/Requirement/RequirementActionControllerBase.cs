@@ -11,7 +11,7 @@ namespace FormationScene.Formation
         /// 需求動作結束時呼叫FormationController
         /// </summary>
         /// <param name="Result"></param>
-        protected void CallFormationControllerWhenActionComplete(int Result)
+        protected virtual void CallFormationControllerWhenActionComplete(int Result)
         {
             FormationController.Main.SetRequirementResult(Result);
         }
