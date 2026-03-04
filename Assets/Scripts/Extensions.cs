@@ -32,19 +32,19 @@ public static class Extensions
         {
             case TropicalCycloneArea.NorthIndian:
             case TropicalCycloneArea.SouthIndian:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_Indian").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_Indian").Entry.GetLocalizedString();
             case TropicalCycloneArea.NorthWestPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_NorthWestPacific").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_NorthWestPacific").Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_SouthPacific").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_SouthPacific").Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthEastPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_SouthEastPacific").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_SouthEastPacific").Entry.GetLocalizedString();
             case TropicalCycloneArea.NorthAtlantic:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_NorthAtlantic").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_NorthAtlantic").Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthAtlantic:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_SouthAtlantic").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_SouthAtlantic").Entry.GetLocalizedString();
             case TropicalCycloneArea.Equator:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPhase1StringTableName, "TC_Equator").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, "TC_Equator").Entry.GetLocalizedString();
             default:
                 return "";
         }
@@ -59,11 +59,11 @@ public static class Extensions
         switch (Type)
         {
             case TropicalCycloneType.Typhoon:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPublicStringTableName, "TC_Typhoon").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, "TC_Typhoon").Entry.GetLocalizedString();
             case TropicalCycloneType.Hurricane:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPublicStringTableName, "TC_Hurricane").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, "TC_Hurricane").Entry.GetLocalizedString();
             case TropicalCycloneType.Cyclone:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.LocalizationPublicStringTableName, "TC_Cyclone").Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, "TC_Cyclone").Entry.GetLocalizedString();
             default:
                 return "";
         }

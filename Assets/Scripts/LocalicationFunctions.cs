@@ -9,21 +9,42 @@ public class LocalicationFunctions : MonoBehaviour
     /// <summary>
     /// 
     /// </summary>
-    public const string LocalizationPhase1StringTableName = "Phase1";
+    public const string Phase1_TableName = "Phase1";
     #endregion
 
     #region 第二階段
     /// <summary>
     /// 
     /// </summary>
-    public const string LocalizationPhase2StringTableName = "Phase2";
+    public const string Phase2_TableName = "Phase2";
+
+    /// <summary>
+    /// 聚攏開始
+    /// </summary>
+    public const string Phase2_Gather_Start = "Gather_Start";
+    /// <summary>
+    /// 聚攏成功
+    /// </summary>
+    public const string Phase2_Gather_Success = "Gather_Success";
+    /// <summary>
+    /// 聚攏失敗前半文字
+    /// </summary>
+    public const string Phase2_Gather_Failed_A = "Gather_Failed_A";
+    /// <summary>
+    /// 聚攏失敗後半文字
+    /// </summary>
+    public const string Phase2_Gather_Failed_B = "Gather_Failed_B";
+    /// <summary>
+    ///   聚攏失敗下方說明
+    /// </summary>
+    public const string Phase2_Gather_Failed_Caption = "Gather_Failed_Caption";
     #endregion
 
     #region 第三階段
     /// <summary>
     /// 
     /// </summary>
-    public const string LocalizationPhase3StringTableName = "Phase3";
+    public const string Phase3_TableName = "Phase3";
 
     #region 肚子餓
     /// <summary>
@@ -130,10 +151,14 @@ public class LocalicationFunctions : MonoBehaviour
     #endregion
     #endregion
 
+    #region 結算
+
+    #endregion
+
     /// <summary>
     /// 
     /// </summary>
-    public const string LocalizationPublicStringTableName = "Public";
+    public const string Public_TableName = "Public";
 
     /// <summary>
     /// 

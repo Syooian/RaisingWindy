@@ -57,7 +57,7 @@ namespace FormationScene.Formation
         /// <param name="Key"></param>
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, Key);
+            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, Key);
         }
 
         #region 動作控制器
@@ -171,7 +171,7 @@ namespace FormationScene.Formation
                 if (PickedRequirement == Requirement.VerticalWindShear && RequirementCount.VerticalWindShear.Result < 0)
                 {
                     //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
                     {
                         //點下畫面後跳回語言選單
                         LoadSceneOperation.allowSceneActivation = true;
@@ -193,7 +193,7 @@ namespace FormationScene.Formation
 
             #region 結算
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;

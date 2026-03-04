@@ -62,7 +62,7 @@ namespace FormationScene.Formation
             FormationController.Main.TropicalCycloneBaby.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase3StringTableName, RequestMessageStringKey), EndAction: MessageEndAction);
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, RequestMessageStringKey), EndAction: MessageEndAction);
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
