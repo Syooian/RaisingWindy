@@ -63,7 +63,10 @@ namespace FormationScene.Formation.PlayWith
         protected override void CallFormationControllerWhenActionComplete(int Result)
         {
             //先顯示結果訊息 (陪玩一律只有正回饋)
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, LocalicationFunctions.Phase3_Req_PlayWith_Positive1));
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, LocalicationFunctions.Phase3_Req_PlayWith_Positive1), EndAction: V =>
+            {
+                //留空，只讓訊息框可以關閉
+            });
 
             //設置氣旋寶寶表情
             FormationController.Main.TropicalCycloneBaby.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
