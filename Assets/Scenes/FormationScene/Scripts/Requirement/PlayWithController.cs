@@ -40,6 +40,7 @@ namespace FormationScene.Formation.PlayWith
                 new string[] { LocalicationFunctions.Phase3_Req_PlayWith_Positive1 },
                 null);
 
+            //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
             {
                 DrawCircleController.RunController();

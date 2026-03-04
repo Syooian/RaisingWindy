@@ -25,7 +25,28 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            // 實作邏輯或留空
+            //設置訊息內容
+            SetMessageStringKeys(
+                LocalicationFunctions.Phase3_Req_Bath,
+                LocalicationFunctions.Phase3_Caption_Bath,
+                new string[]
+                {
+                    LocalicationFunctions.Phase3_Req_Bath_Positive1,
+                    LocalicationFunctions.Phase3_Req_Bath_Positive2,
+                    LocalicationFunctions.Phase3_Req_Bath_Positive3
+                },
+                new string[]
+                {
+                    LocalicationFunctions.Phase3_Req_Bath_Negative1,
+                    LocalicationFunctions.Phase3_Req_Bath_Negative2,
+                    LocalicationFunctions.Phase3_Req_Bath_Negative3
+                });
+
+            //設定動作控制器
+            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Happy01, V =>
+            {
+
+            });
         }
 
         public override void ResetController()

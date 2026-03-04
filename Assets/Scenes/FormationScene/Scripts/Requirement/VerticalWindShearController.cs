@@ -20,7 +20,18 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            // 實作邏輯或留空
+            //設置訊息內容
+            SetMessageStringKeys(
+                LocalicationFunctions.Phase3_Req_VerticalWindShear,
+                LocalicationFunctions.Phase3_Caption_VerticalWindShear,
+                new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
+                new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
+
+            //設定動作控制器
+            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
+            {
+
+            });
         }
 
         public override void ResetController()
