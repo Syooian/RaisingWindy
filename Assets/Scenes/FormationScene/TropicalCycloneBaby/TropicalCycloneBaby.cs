@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.U2D;
 
 namespace FormationScene.Formation
@@ -76,5 +77,30 @@ namespace FormationScene.Formation
             else
                 FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(SpriteName);
         }
+
+        #region 點擊氣旋寶寶的點擊觸發事件
+        /// <summary>
+        /// 氣旋寶寶被點擊後要觸發的事件
+        /// <para>觸發後該變數會被清空</para>
+        /// </summary>
+        [SerializeField]
+        UnityEvent BabyClickEvent = new UnityEvent();
+        /// <summary>
+        /// 設置氣旋寶寶被點擊後要觸發的事件
+        /// </summary>
+        /// <param name="Action"></param>
+        public void SetTropicalCycloneBabyClickEvent(UnityAction Action)
+        {
+            BabyClickEvent.AddListener(Action);
+        }
+        /// <summary>
+        /// //點擊畫面上的氣旋寶寶時觸發
+        /// </summary>
+        public void OnMouseDown()
+        {
+            BabyClickEvent.Invoke();
+            BabyClickEvent.RemoveAllListeners();
+        }
+        #endregion
     }
 }
