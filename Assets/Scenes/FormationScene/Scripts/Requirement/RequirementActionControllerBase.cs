@@ -11,9 +11,24 @@ namespace FormationScene.Formation
         /// 需求動作結束時呼叫FormationController
         /// </summary>
         /// <param name="Result"></param>
-        protected virtual void CallFormationControllerWhenActionComplete(int Result)
+        /// <param name="MessageKey"></param>
+        /// <param name="CaptionKey"></param>
+        /// <param name="BabyFaceSpriteName"></param>
+        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string BabyFaceSpriteName)
         {
             FormationController.Main.SetRequirementResult(Result);
+
+            //顯示訊框
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, MessageKey), EndAction: V =>
+            {
+                //留空，只讓訊息框可以關閉
+            });
+
+            //顯示說明
+            FormationController.Main.SetCaptionMessage(CaptionKey);
+
+            //設置氣旋寶寶表情
+            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(BabyFaceSpriteName);
         }
 
         /// <summary>
@@ -33,6 +48,8 @@ namespace FormationScene.Formation
                 NegativeMessageStringKey = NegativeMessageStringKeys[Random.Range(0, NegativeMessageStringKeys.Length)];
             else
                 NegativeMessageStringKey = null;
+
+            //Debug.Log($"SetMessageStringKeys : RequestMessageStringKey={RequestMessageStringKey}, CaptionMessageStringKey={CaptionMessageStringKey}, PositiveMessageStringKey={PositiveMessageStringKey}, NegativeMessageStringKey={NegativeMessageStringKey}");
         }
         /// <summary>
         /// 
