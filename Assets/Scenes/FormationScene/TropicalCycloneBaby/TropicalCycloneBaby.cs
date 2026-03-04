@@ -72,6 +72,8 @@ namespace FormationScene.Formation
         /// <param name="SpriteName">帶入空字串的話直接返回預設表情(待機)</param>
         public void SetFaceSprite(string SpriteName = null)
         {
+            //Debug.Log("SetFaceSprite : " + SpriteName);
+
             if (string.IsNullOrEmpty(SpriteName))
                 FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(TropicalCycloneBabyFaceSpriteFunctions.Happy01);
             else

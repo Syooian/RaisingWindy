@@ -28,6 +28,8 @@ namespace FormationScene.Formation
         /// <returns></returns>
         public static string GetTropicalCycloneFaceName(string Key = "")
         {
+            //Debug.Log($"GetTropicalCycloneFaceName : Key={Key}");
+
             switch (Key)
             {
                 #region Phase1

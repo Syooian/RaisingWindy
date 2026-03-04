@@ -130,6 +130,8 @@ namespace FormationScene.Formation
             AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             LoadSceneOperation.allowSceneActivation = false;
 
+            yield return new WaitForSeconds(5);
+
             while (CurrentRequireTime < RequireAmount)
             {
                 Txt_Caption.text = "";
@@ -137,7 +139,7 @@ namespace FormationScene.Formation
                 //設置預設的氣旋寶寶的表情
                 TropicalCycloneBaby.SetFaceSprite("");
 
-                yield return new WaitForSeconds(TimeBetweenRequire);
+                //yield return new WaitForSeconds(TimeBetweenRequire);
 
                 Debug.Log($"第{CurrentRequireTime + 1}次需求");
 
@@ -187,6 +189,8 @@ namespace FormationScene.Formation
 
                 CurrentRequireTime++;
                 Debug.Log($"完成第{CurrentRequireTime}次需求");
+
+                yield return new WaitForSeconds(TimeBetweenRequire);
             }
 
             Txt_Caption.text = "";
