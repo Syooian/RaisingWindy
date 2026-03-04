@@ -30,7 +30,7 @@ namespace FormationScene.Formation
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
             {
-
+            
             });
         }
 
