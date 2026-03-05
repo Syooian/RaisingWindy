@@ -29,16 +29,22 @@ namespace FormationScene.Formation
         [SerializeField, Header("表情圖物件")]
         SpriteRenderer FaceSpriteObject;
 
+        #region 旋轉控制
         /// <summary>
         /// 旋轉速度
         /// </summary>
         [SerializeField, Header("旋轉速度")]
         float Speed = 30;
-
         /// <summary>
         /// 旋轉方向
         /// </summary>
         Vector3 Direction;
+        #endregion
+
+        private void Awake()
+        {
+            OriginalScaleY = SwirlObject.localScale.y;
+        }
 
         // Start is called before the first frame update
         void Start()
@@ -66,6 +72,23 @@ namespace FormationScene.Formation
         {
             //旋轉
             SwirlInnerObject.Rotate(Direction * Speed * Time.deltaTime);
+
+            if (IsStretching)
+            {
+                SwirlObject.localScale = new Vector3(
+                    SwirlObject.localScale.x,
+                    SwirlObject.localScale.y + StretchSpeed * Time.deltaTime,
+                    SwirlObject.localScale.z);
+
+                if (SwirlObject.localScale.y >= StretchMaximum)//達到拉伸極限值，氣旋寶寶死於垂直風切
+                {
+                    IsStretching = false;
+                }
+                else if (SwirlObject.localScale.y <= OriginalScaleY)//達到原始值，氣旋寶寶恢復正常
+                {
+                    IsStretching = false;
+                }
+            }
         }
 
         /// <summary>
@@ -109,6 +132,35 @@ namespace FormationScene.Formation
         {
             BabyClickEvent.Invoke();
             BabyClickEvent.RemoveAllListeners();
+        }
+        #endregion
+
+        #region 拉伸控制
+        /// <summary>
+        /// 原始Y軸的值
+        /// </summary>
+        float OriginalScaleY;
+        /// <summary>
+        /// 拉伸速度
+        /// </summary>
+        [SerializeField, Header("拉伸速度")]
+        float StretchSpeed = 0.1f; // 拉伸幅度
+        /// <summary>
+        /// 拉伸極限值
+        /// </summary>
+        [SerializeField, Header("拉伸極限值")]
+        float StretchMaximum = 0.7f;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField]
+        bool IsStretching = false;
+        /// <summary>
+        /// 開始拉伸
+        /// </summary>
+        public void StartStretch()
+        {
+            IsStretching = true;
         }
         #endregion
     }
