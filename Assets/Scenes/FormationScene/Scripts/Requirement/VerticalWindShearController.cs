@@ -28,9 +28,30 @@ namespace FormationScene.Formation
                 new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
 
             //設定動作控制器
-            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
+            SetActionController("", V =>
             {
-            
+                //民眾按小颱風
+                FormationController.Main.TropicalCycloneBaby.SetTropicalCycloneBabyClickEvent(() =>
+                {
+                    //決定此次要正回饋還是負回饋
+                    int isPositive = Random.Range(0, 2);//1=True, 0=False
+                    if (isPositive == 1)//正回饋
+                    {
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultPositive,
+                            PositiveMessageStringKey,
+                            CaptionMessageStringKey,
+                            "");
+                    }
+                    else//負回饋
+                    {
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultNegative,
+                            NegativeMessageStringKey,
+                            CaptionMessageStringKey,
+                            TropicalCycloneBabyFaceSpriteFunctions.Faint01);
+                    }
+                });
             });
         }
 
