@@ -47,6 +47,10 @@ MonoBehaviour:
     m_Key: Map_RiceCooker_SouthPacific
     m_Metadata:
       m_Items: []
+  - m_Id: 7228083865255936
+    m_Key: Map_RiceCooker_NorthPacific
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5908025916499165215
@@ -92,6 +96,10 @@ MonoBehaviour:
           - zh-TW
           - en-US
         - m_KeyId: 279725604864
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 7228083865255936
           m_TableCodes:
           - zh-TW
           - en-US

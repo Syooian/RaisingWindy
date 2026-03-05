@@ -204,6 +204,7 @@ public class CloudController : ControllerBase<CloudController>
             case TropicalCycloneArea.Equator:
             case TropicalCycloneArea.SouthEastPacific:
             case TropicalCycloneArea.SouthAtlantic:
+            case TropicalCycloneArea.NorthPacific:
                 {
                     Debug.LogWarning($"{MainControl.TropicalCycloneArea}無法形成熱帶氣旋");
                     DrawCircleController.SetRotationDirection(RotationDirection.None);

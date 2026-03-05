@@ -13,6 +13,10 @@ public class LocalicationFunctions : MonoBehaviour
 
     #region 熱帶氣旋生成區域
     /// <summary>
+    /// 熱帶氣旋生成區域：北太平洋
+    /// </summary>
+    public const string Phase1_TC_NorthPacific = "TC_NorthPacific";
+    /// <summary>
     /// 熱帶氣旋生成區域：西北太平洋
     /// </summary>
     public const string Phase1_TC_NorthWestPacific = "TC_NorthWestPacific";

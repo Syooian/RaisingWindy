@@ -35,6 +35,8 @@ public static class Extensions
                 return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_Indian).Entry.GetLocalizedString();
             case TropicalCycloneArea.NorthWestPacific:
                 return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_NorthWestPacific).Entry.GetLocalizedString();
+            case TropicalCycloneArea.NorthPacific:
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_NorthPacific).Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthPacific:
                 return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_SouthPacific).Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthEastPacific:
