@@ -138,13 +138,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: "RiceCooker_\u5370\u5EA6\u6D0B(\u5317)"
       objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.x
+      value: 16.28699
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.y
+      value: 15.110001
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.23
+      value: -4.11
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.22
+      value: 0.46
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -233,11 +245,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.58
+      value: -3.11
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.54
+      value: -0.74
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -324,13 +336,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: "RiceCooker_\u897F\u5317\u592A\u5E73\u6D0B"
       objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.x
+      value: 16.28699
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_Size.y
+      value: 15.110001
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.16
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.07
+      value: 0.37
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2725,11 +2749,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Size.x
-      value: 17.664654
+      value: 16.26
       objectReference: {fileID: 0}
     - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_Size.y
-      value: 13.49
+      value: 15.116719
       objectReference: {fileID: 0}
     - target: {fileID: 2545345622528216932, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_WasSpriteAssigned
@@ -2741,7 +2765,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.57
+      value: -0.95
       objectReference: {fileID: 0}
     - target: {fileID: 7192366896796176955, guid: 31a660bcf1c95064085ecc97122c5e5e, type: 3}
       propertyPath: m_LocalPosition.z
