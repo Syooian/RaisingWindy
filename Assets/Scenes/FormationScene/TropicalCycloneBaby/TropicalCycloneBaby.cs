@@ -12,10 +12,17 @@ namespace FormationScene.Formation
     public class TropicalCycloneBaby : MonoBehaviour
     {
         /// <summary>
-        /// 
+        /// 漩渦物件
+        /// <para>負責拉伸</para>
         /// </summary>
-        [SerializeField]
-        Transform MainObject;
+        [SerializeField, Header("漩渦物件")]
+        Transform SwirlObject;
+        /// <summary>
+        /// 漩渦物件(內層)
+        /// <para>負責旋轉</para>
+        /// </summary>
+        [SerializeField, Header("漩渦物件(內層)")]
+        Transform SwirlInnerObject;
         /// <summary>
         /// 表情圖物件
         /// </summary>
@@ -46,7 +53,7 @@ namespace FormationScene.Formation
                     Direction = Vector3.back;
 
                     //將圖片翻轉
-                    MainObject.GetComponent<SpriteRenderer>().flipX = true;
+                    SwirlInnerObject.GetComponent<SpriteRenderer>().flipX = true;
                     break;
                 case RotationDirection.CounterClockwise:
                     Direction = Vector3.forward;
@@ -58,7 +65,7 @@ namespace FormationScene.Formation
         void Update()
         {
             //旋轉
-            MainObject.Rotate(Direction * Speed * Time.deltaTime);
+            SwirlInnerObject.Rotate(Direction * Speed * Time.deltaTime);
         }
 
         /// <summary>

@@ -47,10 +47,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1f66f9a43ac8e243bea87be2bbfa4df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MainObject: {fileID: 6751741046596515848}
+  SwirlObject: {fileID: 6751741046596515848}
+  SwirlInnerObject: {fileID: 7553546592280215808}
   FaceSpriteObject: {fileID: 116030076453419536}
   Speed: 30
   FaceSpriteAtlas: {fileID: 100100200, guid: cdd88485efbfeb248b7dfb64e84579b0, type: 3}
+  BabyClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!61 &3834590050201703701
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -180,7 +184,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &8328089706963847394
+--- !u!1 &1307459994980765753
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -188,37 +192,37 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6751741046596515848}
-  - component: {fileID: 4629371280572049819}
+  - component: {fileID: 7553546592280215808}
+  - component: {fileID: 5267243506955214354}
   m_Layer: 0
-  m_Name: MainObject
+  m_Name: Swirl_Inner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6751741046596515848
+--- !u!4 &7553546592280215808
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8328089706963847394}
+  m_GameObject: {fileID: 1307459994980765753}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7001990477784633530}
+  m_Father: {fileID: 6751741046596515848}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &4629371280572049819
+--- !u!212 &5267243506955214354
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8328089706963847394}
+  m_GameObject: {fileID: 1307459994980765753}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -264,3 +268,35 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &8328089706963847394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6751741046596515848}
+  m_Layer: 0
+  m_Name: Swirl
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6751741046596515848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8328089706963847394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7553546592280215808}
+  m_Father: {fileID: 7001990477784633530}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
