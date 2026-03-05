@@ -27,6 +27,13 @@ public struct RequirementStruct
     {
         get { return Hungry.Time + Bath.Time + PlayWith.Time + VerticalWindShear.Time; }
     }
+    /// <summary>
+    /// 計算滿足度總分
+    /// </summary>
+    public int CountResult
+    {
+        get { return Hungry.Result + Bath.Result + PlayWith.Result + VerticalWindShear.Result; }
+    }
 
     public override string ToString()
     {

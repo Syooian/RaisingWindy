@@ -207,7 +207,7 @@ namespace FormationScene.Formation
             Txt_Caption.text = "";
 
             //µ²ºâ
-            ResultCalculator.StartCalcResult(RequirementCount);
+            ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
         }
 
         /// <summary>
