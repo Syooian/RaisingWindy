@@ -119,6 +119,14 @@ MonoBehaviour:
     m_Key: TC_Equator
     m_Metadata:
       m_Items: []
+  - m_Id: 12399815680983040
+    m_Key: TC_NorthPacific
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12401010201985024
+    m_Key: Map_RiceCooker_NorthPacific
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
