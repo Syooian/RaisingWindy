@@ -377,6 +377,8 @@ public class LocalicationFunctions : MonoBehaviour
     /// <returns></returns>
     public static string GetLocalizedString(string Table, string Key)
     {
+        //Debug.Log($"GetLocalizedString : Table={Table}, Key={Key}");
+
         var Result = LocalizationSettings.StringDatabase.GetTableEntry(Table, Key);
 
         if (Result.Entry != null)

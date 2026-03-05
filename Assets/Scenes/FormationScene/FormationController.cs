@@ -57,7 +57,7 @@ namespace FormationScene.Formation
         /// <param name="Key"></param>
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, Key);
+            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, Key);
         }
 
         #region 動作控制器
@@ -114,7 +114,7 @@ namespace FormationScene.Formation
         /// <summary>
         /// 是否正在等待需求結果回傳中
         /// </summary>
-        bool WaittingForRequirementResult;
+        RequirementResultWaitting WaittingForRequirementResult;
         /// <summary>
         /// 
         /// </summary>
@@ -146,7 +146,7 @@ namespace FormationScene.Formation
                 //抽一次需求
                 PickedRequirement = GetRequirement();
 
-                WaittingForRequirementResult = false;
+                WaittingForRequirementResult = RequirementResultWaitting.None;
 
                 //顯示需求
                 switch (PickedRequirement)
@@ -166,18 +166,22 @@ namespace FormationScene.Formation
                 }
 
                 //等待動作控制器回傳結果
-                WaittingForRequirementResult = true;
-                yield return new WaitUntil(() => WaittingForRequirementResult == false);
+                WaittingForRequirementResult = RequirementResultWaitting.Waitting;
+                yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
 
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
-                if (PickedRequirement == Requirement.VerticalWindShear && RequirementCount.VerticalWindShear.Result < 0)
+                if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
+                    yield return new WaitForSeconds(5);
+
                     //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, LocalicationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
                     {
                         //點下畫面後跳回語言選單
                         LoadSceneOperation.allowSceneActivation = true;
                     }));
+
+                    SetCaptionMessage(LocalicationFunctions.ResultCalculation_Caption_FailEnd3);
 
                     //終止協程
                     yield break;
@@ -225,11 +229,20 @@ namespace FormationScene.Formation
                     RequirementCount.PlayWith.Result += Result;
                     break;
                 case Requirement.VerticalWindShear:
+                    if (Result == RequirementResultNegative)
+                    {
+                        Debug.Log("遇到垂直風切怪的負回饋，遊戲結束");
+
+                        WaittingForRequirementResult = RequirementResultWaitting.VerticalWindShearFailEnd;
+
+                        return;
+                    }
+
                     RequirementCount.VerticalWindShear.Result += Result;
                     break;
             }
 
-            WaittingForRequirementResult = false;
+            WaittingForRequirementResult = RequirementResultWaitting.None;
         }
 
         /// <summary>

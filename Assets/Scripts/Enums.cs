@@ -128,6 +128,22 @@ public enum Requirement
     VerticalWindShear
 }
 
+public enum RequirementResultWaitting
+{
+    /// <summary>
+    /// 沒有在等待結果
+    /// </summary>
+    None,
+    /// <summary>
+    /// 等待結果中
+    /// </summary>
+    Waitting,
+    /// <summary>
+    /// 遭遇垂直風切怪失敗
+    /// </summary>
+    VerticalWindShearFailEnd
+}
+
 public enum LocalizationID
 {
     /// <summary>
