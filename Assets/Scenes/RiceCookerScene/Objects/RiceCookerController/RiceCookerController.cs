@@ -87,6 +87,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             case TropicalCycloneArea.Equator:
             case TropicalCycloneArea.SouthEastPacific:
             case TropicalCycloneArea.SouthAtlantic:
+            case TropicalCycloneArea.NorthPacific:
                 {
                     Debug.LogWarning($"{TropicalCycloneArea}無法形成熱帶氣旋");
                     EndAction = new UnityAction<bool>(Result =>

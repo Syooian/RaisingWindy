@@ -30,6 +30,10 @@ public enum TropicalCycloneType
 public enum TropicalCycloneArea
 {
     /// <summary>
+    /// 北太平洋
+    /// </summary>
+    NorthPacific = 8,
+    /// <summary>
     /// 西北太平洋
     /// </summary>
     NorthWestPacific = 0,

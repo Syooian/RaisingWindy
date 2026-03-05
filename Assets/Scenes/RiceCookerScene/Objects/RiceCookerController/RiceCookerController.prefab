@@ -224,6 +224,12 @@ MonoBehaviour:
       ScreenPosition: {x: -137.2, y: 103.3}
     - Localization: 1
       ScreenPosition: {x: -207.9, y: 142.1}
+  - TropicalCycloneArea: 8
+    ScreenPosition:
+    - Localization: 0
+      ScreenPosition: {x: -137.2, y: 103.3}
+    - Localization: 1
+      ScreenPosition: {x: -207.9, y: 142.1}
 --- !u!82 &6748903460048724548
 AudioSource:
   m_ObjectHideFlags: 0
