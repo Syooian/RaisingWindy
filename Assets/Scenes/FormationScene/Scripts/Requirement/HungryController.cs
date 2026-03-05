@@ -25,7 +25,49 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            // 實作邏輯或留空
+            //設置訊息內容
+            SetMessageStringKeys(
+                LocalicationFunctions.Phase3_Req_Hungry,
+                LocalicationFunctions.Phase3_Caption_Hungry,
+                new string[]
+                {
+                    LocalicationFunctions.Phase3_Req_Hungry_Positive1,
+                    LocalicationFunctions.Phase3_Req_Hungry_Positive2,
+                    LocalicationFunctions.Phase3_Req_Hungry_Positive3
+                },
+                new string[]
+                {
+                    LocalicationFunctions.Phase3_Req_Hungry_Negative1,
+                    LocalicationFunctions.Phase3_Req_Hungry_Negative2,
+                    LocalicationFunctions.Phase3_Req_Hungry_Negative3
+                });
+
+            //設定動作控制器
+            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Surprise01, V =>
+            {
+                //民眾按小颱風
+                FormationController.Main.TropicalCycloneBaby.SetTropicalCycloneBabyClickEvent(() =>
+                {
+                    //決定此次要正回饋還是負回饋
+                    int isPositive = Random.Range(0, 2);//1=True, 0=False
+                    if (isPositive == 1)//正回饋
+                    {
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultPositive,
+                            PositiveMessageStringKey,
+                            CaptionMessageStringKey,
+                            TropicalCycloneBabyFaceSpriteFunctions.Funny01);
+                    }
+                    else//負回饋
+                    {
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultNegative,
+                            NegativeMessageStringKey,
+                            CaptionMessageStringKey,
+                            TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey));
+                    }
+                });
+            });
         }
 
         public override void ResetController()

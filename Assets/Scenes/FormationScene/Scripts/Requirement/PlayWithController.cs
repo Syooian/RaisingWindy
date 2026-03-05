@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace FormationScene.Formation
+namespace FormationScene.Formation.PlayWith
 {
     /// <summary>
     /// 陪玩控制器
@@ -33,12 +33,18 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            // 實作邏輯或留空
+            //設置訊息內容
+            SetMessageStringKeys(
+                LocalicationFunctions.Phase3_Req_PlayWith,
+                LocalicationFunctions.Phase3_Caption_PlayWith,
+                new string[] { LocalicationFunctions.Phase3_Req_PlayWith_Positive1 },
+                null);
 
-            //在前面的聚攏階段已經呼叫，所以這裡不需要再呼叫一次
-            //DrawCircleController.SetRotationDirection()
-
-            DrawCircleController.RunController();
+            //設定動作控制器
+            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
+            {
+                DrawCircleController.RunController();
+            });
         }
 
         /// <summary>
@@ -48,7 +54,11 @@ namespace FormationScene.Formation
         {
             DrawCircleController.ResetController();
 
-            CallFormationControllerWhenActionComplete(FormationController.RequirementResultPositive);
+            CallFormationControllerWhenActionComplete(
+                FormationController.RequirementResultPositive,
+                PositiveMessageStringKey,
+                CaptionMessageStringKey,
+                TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
         }
 
         public override void ResetController()

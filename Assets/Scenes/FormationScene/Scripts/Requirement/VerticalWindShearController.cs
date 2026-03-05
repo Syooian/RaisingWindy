@@ -20,7 +20,39 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            // 實作邏輯或留空
+            //設置訊息內容
+            SetMessageStringKeys(
+                LocalicationFunctions.Phase3_Req_VerticalWindShear,
+                LocalicationFunctions.Phase3_Caption_VerticalWindShear,
+                new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
+                new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
+
+            //設定動作控制器
+            SetActionController("", V =>
+            {
+                //民眾按小颱風
+                FormationController.Main.TropicalCycloneBaby.SetTropicalCycloneBabyClickEvent(() =>
+                {
+                    //決定此次要正回饋還是負回饋
+                    int isPositive = Random.Range(0, 2);//1=True, 0=False
+                    if (isPositive == 1)//正回饋
+                    {
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultPositive,
+                            PositiveMessageStringKey,
+                            CaptionMessageStringKey,
+                            "");
+                    }
+                    else//負回饋
+                    {
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultNegative,
+                            NegativeMessageStringKey,
+                            CaptionMessageStringKey,
+                            TropicalCycloneBabyFaceSpriteFunctions.Faint01);
+                    }
+                });
+            });
         }
 
         public override void ResetController()

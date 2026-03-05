@@ -42,16 +42,23 @@ namespace FormationScene.Formation
         RequirementStruct RequirementCount;
 
         /// <summary>
-        /// 
+        /// 氣旋寶寶物件
         /// </summary>
-        [SerializeField]
-        TropicalCycloneBaby TropicalCycloneBaby;
+        public TropicalCycloneBaby TropicalCycloneBaby;
 
         /// <summary>
         /// 
         /// </summary>
         [SerializeField]
         TextMeshProUGUI Txt_Caption;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Key"></param>
+        public void SetCaptionMessage(string Key)
+        {
+            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, Key);
+        }
 
         #region 動作控制器
         /// <summary>
@@ -68,7 +75,7 @@ namespace FormationScene.Formation
         /// 陪玩
         /// </summary>
         [SerializeField]
-        PlayWithController PlayWithController;
+        PlayWith.PlayWithController PlayWithController;
         /// <summary>
         /// 垂直風切
         /// </summary>
@@ -91,15 +98,15 @@ namespace FormationScene.Formation
         /// <summary>
         /// 
         /// </summary>
-        const string LocalizationTableName = "Phase3";
-
-        /// <summary>
-        /// 
-        /// </summary>
         public override void RunController()
         {
             StartCoroutine(IE_Run());
         }
+
+        /// <summary>
+        /// 強制設定需求，會覆蓋當前抽到的需求，用於測試
+        /// </summary>
+        Requirement? ForcePickedRequirement;
         /// <summary>
         /// 當次抽到的需求，以變數記錄下來再等動作控制器回傳結果時使用
         /// </summary>
@@ -107,7 +114,7 @@ namespace FormationScene.Formation
         /// <summary>
         /// 是否正在等待需求結果回傳中
         /// </summary>
-        bool WaittingForRequirementResult;
+        RequirementResultWaitting WaittingForRequirementResult;
         /// <summary>
         /// 
         /// </summary>
@@ -116,75 +123,65 @@ namespace FormationScene.Formation
         {
             var CurrentRequireTime = 0;//當前的需求次數
 
+            //開啟氣旋寶寶物件
+            TropicalCycloneBaby.gameObject.SetActive(true);
+
             //預先載入語言選單場景
             AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             LoadSceneOperation.allowSceneActivation = false;
+
+            yield return new WaitForSeconds(5);
 
             while (CurrentRequireTime < RequireAmount)
             {
                 Txt_Caption.text = "";
 
-                yield return new WaitForSeconds(TimeBetweenRequire);
+                //設置預設的氣旋寶寶的表情
+                TropicalCycloneBaby.SetFaceSprite("");
+
+                //yield return new WaitForSeconds(TimeBetweenRequire);
 
                 Debug.Log($"第{CurrentRequireTime + 1}次需求");
 
                 //抽一次需求
                 PickedRequirement = GetRequirement();
-                #region 測試
-                //PickedRequirement = Requirement.PlayWith;
-                //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
-                #endregion
 
-                string CaptionKey = "Caption_";
-                var TropicalKey = "Req_";
-                string SubKey = "";
-
-                WaittingForRequirementResult = false;
-
-                UnityAction CallAction = null;
+                WaittingForRequirementResult = RequirementResultWaitting.None;
 
                 //顯示需求
                 switch (PickedRequirement)
                 {
                     case Requirement.Hungry:
-                        SubKey = "Hungry";
-                        CallAction = new UnityAction(HungryController.RunController);
+                        HungryController.RunController();
                         break;
                     case Requirement.Bath:
-                        SubKey = "Bath";
-                        CallAction = new UnityAction(BathController.RunController);
+                        BathController.RunController();
                         break;
                     case Requirement.PlayWith:
-                        SubKey = "PlayWith";
-                        CallAction = new UnityAction(PlayWithController.RunController);
+                        PlayWithController.RunController();
                         break;
                     case Requirement.VerticalWindShear:
-                        SubKey = "VerticalWindShear";
-                        CallAction = new UnityAction(VerticalWindShearController.RunController);
+                        VerticalWindShearController.RunController();
                         break;
                 }
 
-                //顯示說明文字
-                Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalizationTableName, CaptionKey + SubKey);
-
-                MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, TropicalKey + SubKey), EndAction: (V) =>
-                {
-                    CallAction.Invoke();
-                });
-
                 //等待動作控制器回傳結果
-                WaittingForRequirementResult = true;
-                yield return new WaitUntil(() => WaittingForRequirementResult == false);
+                WaittingForRequirementResult = RequirementResultWaitting.Waitting;
+                yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
 
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
-                if (PickedRequirement == Requirement.VerticalWindShear && RequirementCount.VerticalWindShear.Result < 0)
+                if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
+                    yield return new WaitForSeconds(5);
+
                     //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "FormationFailEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, LocalicationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
                     {
                         //點下畫面後跳回語言選單
                         LoadSceneOperation.allowSceneActivation = true;
                     }));
+
+                    SetCaptionMessage(LocalicationFunctions.ResultCalculation_Caption_FailEnd3);
 
                     //終止協程
                     yield break;
@@ -196,13 +193,15 @@ namespace FormationScene.Formation
 
                 CurrentRequireTime++;
                 Debug.Log($"完成第{CurrentRequireTime}次需求");
+
+                yield return new WaitForSeconds(TimeBetweenRequire);
             }
 
             Txt_Caption.text = "";
 
             #region 結算
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;
@@ -228,37 +227,60 @@ namespace FormationScene.Formation
                     break;
                 case Requirement.PlayWith:
                     RequirementCount.PlayWith.Result += Result;
-
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalizationTableName, "Req_PlayWith_Positive"));
-
                     break;
                 case Requirement.VerticalWindShear:
+                    if (Result == RequirementResultNegative)
+                    {
+                        Debug.Log("遇到垂直風切怪的負回饋，遊戲結束");
+
+                        WaittingForRequirementResult = RequirementResultWaitting.VerticalWindShearFailEnd;
+
+                        return;
+                    }
+
                     RequirementCount.VerticalWindShear.Result += Result;
                     break;
             }
 
-            WaittingForRequirementResult = false;
+            WaittingForRequirementResult = RequirementResultWaitting.None;
         }
 
+        /// <summary>
+        /// 強制設定需求取得
+        /// </summary>
+        /// <param name="Requirement"></param>
+        public void ForceSetRequirement(Requirement? Requirement)
+        {
+            Debug.Log($"強制設定需求 : {Requirement}");
+
+            ForcePickedRequirement = Requirement;
+        }
         /// <summary>
         /// 取得需求
         /// </summary>
         /// <returns></returns>
         public Requirement GetRequirement()
         {
-            //返回Requirement列舉的所有值
-            List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
-
             Requirement SelectedRequirement;
 
-            // 如果還沒出現過垂直風切怪，並且剩餘次數等於1，強制選擇垂直風切怪
-            if (RequirementCount.VerticalWindShear.Time < 1 && RequirementCount.CountTime == RequireAmount - 1)
+            if (ForcePickedRequirement != null)//用於測試的強制設定需求
             {
-                SelectedRequirement = Requirement.VerticalWindShear;
+                SelectedRequirement = (Requirement)ForcePickedRequirement;
             }
-            else//隨機選擇需求
+            else
             {
-                SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
+                //返回Requirement列舉的所有值
+                List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
+
+                // 如果還沒出現過垂直風切怪，並且剩餘次數等於1，強制選擇垂直風切怪
+                if (RequirementCount.VerticalWindShear.Time < 1 && RequirementCount.CountTime == RequireAmount - 1)
+                {
+                    SelectedRequirement = Requirement.VerticalWindShear;
+                }
+                else//隨機選擇需求
+                {
+                    SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
+                }
             }
 
             // 更新需求次數

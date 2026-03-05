@@ -173,10 +173,10 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
                 •	Vector2.Distance(Center, Point) 計算每個點到中心點的距離，然後將所有距離相加，最後除以點的數量，得到平均半徑。
              */
 
-            Debug.Log($"Avg : {AverageRadius}, Min : {MinRadius}");
+            //Debug.Log($"Avg : {AverageRadius}, Min : {MinRadius}");
             if (AverageRadius < MinRadius)
             {
-                Debug.LogWarning($"半徑過小 (Avg {AverageRadius} < Min {MinRadius}");
+                //Debug.LogWarning($"半徑過小 (Avg {AverageRadius} < Min {MinRadius}");
                 return false;
             }
 
@@ -195,7 +195,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
 
             //return Variance < CircleThrehold;
             bool IsCircle = Variance < CircleThrehold;
-            Debug.Log("IsCircle : " + IsCircle);
+            //Debug.Log("IsCircle : " + IsCircle);
             return IsCircle;
         }
 
@@ -238,17 +238,17 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
         //判斷方向
         if (TotalCrossProduct > 0)
         {
-            Debug.Log("逆時針");
+            //Debug.Log("逆時針");
             return RotationDirection.CounterClockwise;
         }
         else if (TotalCrossProduct < 0)
         {
-            Debug.Log("順時針");
+            //Debug.Log("順時針");
             return RotationDirection.Clockwise;
         }
         else
         {
-            Debug.Log("無法判斷方向");
+            //Debug.Log("無法判斷方向");
             return RotationDirection.None;
         }
     }

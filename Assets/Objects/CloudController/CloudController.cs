@@ -126,16 +126,16 @@ public class CloudController : ControllerBase<CloudController>
         //時間結束前沒有成功把積雲聚攏，跳回語言選單畫面
         //「可惜這次沒有生成颱風/颶風/氣旋寶寶…請再試試看！」
         var MessageText =
-            LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase2StringTableName, "Gather_Failed_A") +//可惜這次沒有生成
+            LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_A) +//可惜這次沒有生成
                 Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea).ToLocalizedString() +//颱風/颶風/氣旋
-                LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase2StringTableName, "Gather_Failed_B");//寶寶…請再試試看！
+                LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_B);//寶寶…請再試試看！
         MessageBox_Standard.Main.ShowMessage(MessageText, EndAction: (Value) =>
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });
 
         //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
-        Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.LocalizationPhase2StringTableName, "Gather_Failed_Note");
+        Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_Caption);
     }
 
     /// <summary>
