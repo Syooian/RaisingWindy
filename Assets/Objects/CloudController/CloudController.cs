@@ -10,6 +10,7 @@ using UnityEngine.UI;
 /// <summary>
 /// 積雲聚攏控制器
 /// </summary>
+[RequireComponent(typeof(AudioSource))]
 public class CloudController : ControllerBase<CloudController>
 {
     /*
@@ -57,10 +58,15 @@ public class CloudController : ControllerBase<CloudController>
     [SerializeField]
     DrawCircleController DrawCircleController;
 
+
+    AudioSource AudioSource;
+
     // Start is called before the first frame update
     void Start()
     {
         Ary_Clouds = new List<Cloud>();
+
+        AudioSource = GetComponent<AudioSource>();
     }
 
     /// <summary>
