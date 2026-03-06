@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: Map_RiceCooker_NorthIndian
     m_Metadata:
       m_Items: []
+  - m_Id: 7228083865255936
+    m_Key: Map_RiceCooker_NorthPacific
+    m_Metadata:
+      m_Items: []
   - m_Id: 265234284544
     m_Key: Map_RiceCooker_NorthWestPacific
     m_Metadata:
@@ -45,10 +49,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 269055295488
     m_Key: Map_RiceCooker_SouthPacific
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7228083865255936
-    m_Key: Map_RiceCooker_NorthPacific
     m_Metadata:
       m_Items: []
   m_Metadata:
