@@ -78,8 +78,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         //撥放一次點擊電鍋時的音效
         ClickRiceCookerSoundPlayer.Play();
 
-        SetMessageBoxPosition(TropicalCycloneArea);
-
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
         {
@@ -121,7 +119,14 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                 }
         }
 
-        MessageBox_RiceCooker.Main.ShowMessage(Key, EndAction);
+        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
+        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
+
+        MessageBox_Sprite.Main.ShowMessage(
+            LocalicationFunctions.Phase1_TableName_RiceCookerMessageBox,
+            Key,
+            Data.ScreenPosition,
+            EndAction);
 
         //播放電鍋語音
         PlayRiceCookerVoice(TropicalCycloneArea);
@@ -132,17 +137,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     [SerializeField, Header("電鍋訊息框位置資料")]
     RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="TropicalCycloneArea"></param>
-    void SetMessageBoxPosition(TropicalCycloneArea TropicalCycloneArea)
-    {
-        var Data = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
-
-        //依照有無設定翻轉來決定訊息框的Pivot
-        MessageBox_RiceCooker.Main.SetMessageBox(Data);
-    }
 
     /// <summary>
     /// 播放電鍋語音

@@ -10,6 +10,14 @@ public class LocalicationFunctions : MonoBehaviour
     /// 第一階段表名
     /// </summary>
     public const string Phase1_TableName = "Phase1";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase1_TableName_RiceCookerMessageBox = "Phase1_RiceCookerMessageBox";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase1_TableName_Voice = "Phase1_Voice";
 
     #region 熱帶氣旋生成區域
     /// <summary>
