@@ -77,6 +77,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c89f4374e6ed6ef44a466d0f11bc4461
+    m_Address: "\u5317\u592A\u5E73\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cc82120ed8e95744c9a59b82c4646529
     m_Address: "\u5357\u5370\u5EA6\u6D0B_ENG"
     m_ReadOnly: 1
