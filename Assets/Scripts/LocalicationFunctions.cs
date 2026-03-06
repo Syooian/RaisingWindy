@@ -65,6 +65,38 @@ public class LocalicationFunctions : MonoBehaviour
     /// </summary>
     public const string Phase2_AssetTableName_Voice = "Phase2_Voice";
 
+    #region Sprite
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_TableName = "Phase2_Sprite";
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_Gather_Success_Hurricane = "Gather_Success_Hurricane";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_Gather_Failed_Hurricane = "Gather_Failed_Hurricane";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_Gather_Success_Typhoon = "Gather_Success_Typhoon";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_Gather_Failed_Typhoon = "Gather_Failed_Typhoon";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_Gather_Success_Cyclone = "Gather_Success_Cyclone";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_Sprite_Gather_Failed_Cyclone = "Gather_Failed_Cyclone";
+    #endregion
+
     /// <summary>
     /// »EÃl¶}©l
     /// </summary>

@@ -137,12 +137,21 @@ public class CloudController : ControllerBase<CloudController>
         IsAttracting = false;
 
         //時間結束前沒有成功把積雲聚攏，跳回語言選單畫面
-        //「可惜這次沒有生成颱風/颶風/氣旋寶寶…請再試試看！」
-        var MessageText =
-            LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_A) +//可惜這次沒有生成
-                Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea).ToLocalizedString() +//颱風/颶風/氣旋
-                LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_B);//寶寶…請再試試看！
-        MessageBox_Standard.Main.ShowMessage(MessageText, EndAction: (Value) =>
+        var Key = "";
+        switch (MainControl.TropicalCycloneType)
+        {
+            case TropicalCycloneType.Typhoon:
+                Key = LocalicationFunctions.Phase2_Sprite_Gather_Failed_Typhoon;
+                break;
+            case TropicalCycloneType.Hurricane:
+                Key = LocalicationFunctions.Phase2_Sprite_Gather_Failed_Hurricane;
+                break;
+            case TropicalCycloneType.Cyclone:
+                Key = LocalicationFunctions.Phase2_Sprite_Gather_Failed_Cyclone;
+                break;
+        }
+
+        MessageBox_Sprite.Main.ShowMessage(LocalicationFunctions.Phase2_Sprite_TableName, Key, EndAction: (Value) =>
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });

@@ -23,6 +23,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 078bbedec7b2fda4090cc87fc7bc14e2
+    m_Address: "\u98B1\u98A8\u6210\u529F"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1183fccf2c9447c478264933ea42c2c7
     m_Address: "Sota_\u963F\u76AE_\u591A\u559D\u5E7E\u53E3"
     m_ReadOnly: 1
@@ -65,6 +71,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 453cba90210a9174a8628ede750e9dac
+    m_Address: "\u98B1\u98A8\u5931\u6557"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4a72913cbe314424ca2589fcfa48d640
     m_Address: "Sota_\u5B50\u777F_\u897F\u5317\u592A\u5E73\u6D0B"
     m_ReadOnly: 1
@@ -85,6 +97,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6026663f48799cd418b1ac79063b168f
     m_Address: "Sota_\u963F\u76AE_\u9019\u7A2E\u4E7E\u7A7A\u6C23\u662F\u6211\u7684\u5929\u6575"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64bdbfee194c38340a792e20e85c45f7
+    m_Address: "\u98B6\u98A8\u5931\u6557"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -149,6 +167,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6c79c74ee7735d4b8b9154df304f45d
+    m_Address: "\u98B6\u98A8\u6210\u529F"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac301dd5a01c40242bd6d5f5567b5394
+    m_Address: "\u6C23\u65CB\u6210\u529F"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acc6b5f834a873844a0b3fb7c41312a6
     m_Address: "Sota_\u963F\u76AE_\u547C\u5695\u547C\u5695_\u9019\u7897\u71B1\u9A30\u9A30\u7684"
     m_ReadOnly: 1
@@ -187,6 +217,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8c94afee2cbf5e4eb084c8379041e31
     m_Address: "Sota_\u5B50\u777F_\u5357\u5927\u897F\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d295c4e3b34b09b48a147ac18c2afc31
+    m_Address: "\u6C23\u65CB\u5931\u6557"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW

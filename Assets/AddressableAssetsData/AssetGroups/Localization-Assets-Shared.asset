@@ -33,6 +33,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80cd1ff1afa0a064a90d3e1bf8c24b9a
+    m_Address: Assets/LocalizationConfig/Tables/Phase2_MessageBox Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a36b8c895025b6b4492e8d9c931cbde8
     m_Address: Assets/LocalizationConfig/Tables/Phase1_RiceCookerMessageBox Shared
       Data.asset
