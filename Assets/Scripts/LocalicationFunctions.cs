@@ -60,6 +60,10 @@ public class LocalicationFunctions : MonoBehaviour
     /// 第二階段表名
     /// </summary>
     public const string Phase2_TableName = "Phase2";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase2_AssetTableName_Voice = "Phase2_Voice";
 
     /// <summary>
     /// 聚攏開始
@@ -401,5 +405,29 @@ public class LocalicationFunctions : MonoBehaviour
             return Result.Entry.GetLocalizedString();
         else
             return "";
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Table"></param>
+    /// <param name="Key"></param>
+    /// <returns></returns>
+    public static Sprite GetLocalizedSprite(string Table, string Key)
+    {
+        var Result = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>(Table, Key);
+
+        return Result;
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Table"></param>
+    /// <param name="Key"></param>
+    /// <returns></returns>
+    public static AudioClip GetLocalizedAudio(string Table, string Key)
+    {
+        var Result = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(Table, Key);
+
+        return Result;
     }
 }

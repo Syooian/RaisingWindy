@@ -16,7 +16,7 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: f83729811f434b745b41f725a3a0142e
   m_Entries:
   - m_Id: 138000072704
-    m_Key: Caption
+    m_Key: Gather_Start_Caption
     m_Metadata:
       m_Items: []
   - m_Id: 139891703808
@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408499126272
-    m_Key: Gather_Failed
+    m_Key: Gather_Failed_Caption
     m_Metadata:
       m_Items: []
   m_Metadata:
