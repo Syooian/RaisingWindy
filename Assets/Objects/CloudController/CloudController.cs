@@ -254,7 +254,31 @@ public class CloudController : ControllerBase<CloudController>
 
                 ResetController();
 
-                FormationScene.Formation.FormationController.Main.RunController();
+                var Key = "";
+                switch (MainControl.TropicalCycloneType)
+                {
+                    case TropicalCycloneType.Typhoon:
+                        Key = LocalicationFunctions.Phase2_Sprite_Gather_Success_Typhoon;
+                        break;
+                    case TropicalCycloneType.Hurricane:
+                        Key = LocalicationFunctions.Phase2_Sprite_Gather_Success_Hurricane;
+                        break;
+                    case TropicalCycloneType.Cyclone:
+                        Key = LocalicationFunctions.Phase2_Sprite_Gather_Success_Cyclone;
+                        break;
+                }
+
+                MessageBox_Sprite.Main.ShowMessage(
+                    LocalicationFunctions.Phase2_Sprite_TableName,
+                    Key,
+                    EndAction: (V) =>
+                    {
+                        //點下螢幕後才跳至後面的階段
+                        FormationScene.Formation.FormationController.Main.RunController();
+                    });
+
+                AudioSource.clip = LocalicationFunctions.GetLocalizedAudio(LocalicationFunctions.Phase2_AssetTableName_Voice, LocalicationFunctions.Phase2_Gather_Success);
+                AudioSource.Play();
             }
         }
     }
