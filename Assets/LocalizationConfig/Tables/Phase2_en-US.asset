@@ -25,8 +25,8 @@ MonoBehaviour:
   - m_Id: 219108510662656
     m_Localized: 'We love spinning and dancing together!
 
-      Draw circles on
-      the screen to gather us and make us stronger!'
+      Draw circles on the
+      screen to gather us and make us stronger!'
     m_Metadata:
       m_Items: []
   - m_Id: 9984645688066048
@@ -35,6 +35,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 219113107619840
     m_Localized: "Oh no\u2026 a baby "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219253541306368
+    m_Localized: Gather_Failed_Caption
     m_Metadata:
       m_Items: []
   references:

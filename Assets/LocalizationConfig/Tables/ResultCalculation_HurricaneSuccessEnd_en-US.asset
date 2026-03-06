@@ -49,6 +49,26 @@ MonoBehaviour:
       evolution. No one can stop me now!'
     m_Metadata:
       m_Items: []
+  - m_Id: 2053786173440
+    m_Localized: Caption_SuccessEnd_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2057577824256
+    m_Localized: Caption_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2061335920640
+    m_Localized: Caption_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2065014325248
+    m_Localized: Caption_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2068667564032
+    m_Localized: Caption_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

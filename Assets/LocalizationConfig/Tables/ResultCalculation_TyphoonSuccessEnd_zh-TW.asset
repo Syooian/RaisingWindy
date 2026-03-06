@@ -30,6 +30,18 @@ MonoBehaviour:
     m_Localized: "\u98A8\u5B50\u5B8C\u5168\u9032\u5316\uFF01\n\u5316\u8EAB\u6D77\u4E0A\u7684\u66B4\u541B\uFF0C\u72C2\u98A8\u66B4\u96E8\uFF0C\u5168\u9762\u4F86\u8972\uFF01"
     m_Metadata:
       m_Items: []
+  - m_Id: 2427595128832
+    m_Localized: TC_SuccessEnd_Mild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431365808128
+    m_Localized: TC_SuccessEnd_Typhoon_Moderate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2659926016000
+    m_Localized: TC_SuccessEnd_Typhoon_Strong
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

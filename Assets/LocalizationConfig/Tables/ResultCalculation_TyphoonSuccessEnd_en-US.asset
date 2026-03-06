@@ -37,6 +37,18 @@ MonoBehaviour:
       winds and heavy rain are on the way!"
     m_Metadata:
       m_Items: []
+  - m_Id: 2427595128832
+    m_Localized: TC_SuccessEnd_Mild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431365808128
+    m_Localized: TC_SuccessEnd_Typhoon_Moderate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2659926016000
+    m_Localized: TC_SuccessEnd_Typhoon_Strong
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

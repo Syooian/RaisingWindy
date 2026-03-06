@@ -30,6 +30,18 @@ MonoBehaviour:
     m_Localized: "\u98A8\u5207\u602A\u592A\u53B2\u5BB3\u4E86\uFF0C\u628A\u6211\u5439\u5F97\u6771\u5012\u897F\u6B6A\u3002\r\n\u96D6\u7136\u6211\u6C92\u8FA6\u6CD5\u9577\u5927\_\uFF0C\u4F46\u6211\u73FE\u5728\u662F\u98DB\u5F97\u6700\u5FEB\u7684\u98A8\u5B50\u5929\u4F7F\u5594\uFF01\u6211\u5148\u56DE\u9996\u9801\u7B49\u4F60\u4E86\uFF0C\u63B0\u63B0\uFF01"
     m_Metadata:
       m_Items: []
+  - m_Id: 11116272025600
+    m_Localized: Caption_FailEnd3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19868018671616
+    m_Localized: TC_FailEnd1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11114120347648
+    m_Localized: TC_FailEnd2
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
