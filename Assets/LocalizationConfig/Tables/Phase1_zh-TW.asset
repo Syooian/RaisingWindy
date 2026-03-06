@@ -75,15 +75,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1193530360987648
-    m_Localized: 
+    m_Localized: Map_RiceCooker_SouthAtlantic_Note
     m_Metadata:
       m_Items: []
   - m_Id: 1194063217950720
-    m_Localized: 
+    m_Localized: Map_RiceCooker_SouthEastPacific_Note
     m_Metadata:
       m_Items: []
   - m_Id: 1194146411970560
-    m_Localized: 
+    m_Localized: Map_RiceCooker_Equator_Note
     m_Metadata:
       m_Items: []
   - m_Id: 1267338551885824
@@ -124,6 +124,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12399815680983040
     m_Localized: "\u5317\u592A\u5E73\u6D0B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12401010201985024
+    m_Localized: Map_RiceCooker_NorthPacific
     m_Metadata:
       m_Items: []
   references:

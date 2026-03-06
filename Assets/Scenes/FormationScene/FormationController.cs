@@ -83,9 +83,16 @@ namespace FormationScene.Formation
         VerticalWindShearController VerticalWindShearController;
         #endregion
 
+        /// <summary>
+        /// 結算控制器
+        /// </summary>
+        ResultCalculator ResultCalculator;
+
         // Start is called before the first frame update
         void Start()
         {
+            ResultCalculator = GetComponent<ResultCalculator>();
+
             ResetController();
         }
 
@@ -125,10 +132,6 @@ namespace FormationScene.Formation
 
             //開啟氣旋寶寶物件
             TropicalCycloneBaby.gameObject.SetActive(true);
-
-            //預先載入語言選單場景
-            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-            LoadSceneOperation.allowSceneActivation = false;
 
             yield return new WaitForSeconds(5);
 
@@ -172,6 +175,10 @@ namespace FormationScene.Formation
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
+                    //預先載入語言選單場景
+                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                    LoadSceneOperation.allowSceneActivation = false;
+
                     yield return new WaitForSeconds(5);
 
                     //跳出提示
@@ -199,14 +206,8 @@ namespace FormationScene.Formation
 
             Txt_Caption.text = "";
 
-            #region 結算
-            //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
-            {
-                //點下畫面後跳回語言選單
-                LoadSceneOperation.allowSceneActivation = true;
-            }));
-            #endregion
+            //結算
+            ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
         }
 
         /// <summary>

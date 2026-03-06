@@ -225,6 +225,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5128557242760563133}
   - component: {fileID: 5925787863888627102}
+  - component: {fileID: 7480899976690004776}
   m_Layer: 0
   m_Name: FormationController
   m_TagString: Untagged
@@ -272,6 +273,18 @@ MonoBehaviour:
   HungryController: {fileID: 4403103045423073533}
   PlayWithController: {fileID: 9119241418490226969}
   VerticalWindShearController: {fileID: 8568185783882864814}
+--- !u!114 &7480899976690004776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9159922735301953364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4221d1b635857654ca0f2499a4cded49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &5824730825627492682
 PrefabInstance:
   m_ObjectHideFlags: 0
