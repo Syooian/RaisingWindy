@@ -10,6 +10,14 @@ public class LocalicationFunctions : MonoBehaviour
     /// 第一階段表名
     /// </summary>
     public const string Phase1_TableName = "Phase1";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase1_TableName_RiceCookerMessageBox = "Phase1_RiceCookerMessageBox";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase1_TableName_Voice = "Phase1_Voice";
 
     #region 熱帶氣旋生成區域
     /// <summary>
@@ -57,6 +65,10 @@ public class LocalicationFunctions : MonoBehaviour
     /// 聚攏開始
     /// </summary>
     public const string Phase2_Gather_Start = "Gather_Start";
+    /// <summary>
+    /// 聚攏開始說明文字
+    /// </summary>
+    public const string Phase2_Gather_Start_Caption = "Gather_Start_Caption";
     /// <summary>
     /// 聚攏成功
     /// </summary>

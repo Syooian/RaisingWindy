@@ -119,6 +119,9 @@ public class CloudController : ControllerBase<CloudController>
     {
         Debug.Log($"開始計時 {PlayingTime} 秒");
 
+        //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
+        Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Start_Caption);
+
         yield return new WaitForSeconds(PlayingTime);
 
         IsAttracting = false;

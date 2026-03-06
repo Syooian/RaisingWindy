@@ -23,8 +23,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0964907a774db324fb1d3f4fbf7e59c2
+    m_Address: "\u5317\u5927\u897F\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1b2f873ff981e9546b9fd67f13825a28
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u6771\u5357\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c899d5d0bbb8464bacdf36d2585a9a6
+    m_Address: "\u5317\u5370\u5EA6\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55159e3f72aa5514fb8c4d2607289b90
+    m_Address: "\u5357\u5927\u897F\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a605d5eadb69b2449ce37e424f5ecea
+    m_Address: "\u5357\u592A\u5E73\u6D0B_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -41,8 +65,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b1170210851133a4e996874d2d9be82b
+    m_Address: "\u6771\u5357\u592A\u5E73\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c311542bf107ff8478340bb677ad0fe6
+    m_Address: "\u8D64\u9053\u5340_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c89f4374e6ed6ef44a466d0f11bc4461
+    m_Address: "\u5317\u592A\u5E73\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc82120ed8e95744c9a59b82c4646529
+    m_Address: "\u5357\u5370\u5EA6\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e05aeef144678c04bb580fc11c3501fe
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5357\u5927\u897F\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e232c18d9cfe1f24daa5b400f96c6493
+    m_Address: "\u897F\u5317\u592A\u5E73\u6D0B_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

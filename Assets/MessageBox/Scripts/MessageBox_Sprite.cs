@@ -6,26 +6,13 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using System.Linq;
 
-public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
+public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
 {
     /// <summary>
     /// 訊息框主體物件
     /// </summary>
     [SerializeField, Header("訊息框主體物件")]
     RectTransform MessageBody;
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="Data"></param>
-    public void SetMessageBox(RiceCookerMessageBoxTransformData Data)
-    {
-        //Debug.Log($"FlipX : {Data.FlipX}, FlipY : {Data.FlipY}");
-
-        //依據Localization取得指定的訊息框位置
-        var PositionData = Data.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
-
-        MessageBody.anchoredPosition = PositionData.ScreenPosition;
-    }
 
     //private void Awake()
     //{
@@ -35,13 +22,18 @@ public class MessageBox_RiceCooker : MessageBox<MessageBox_RiceCooker>
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="TableName"></param>
     /// <param name="Key"></param>
+    /// <param name="ScreenPosition"></param>
     /// <param name="EndAction"></param>
-    public void ShowMessage(string Key, UnityAction<bool> EndAction)
+    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, UnityAction<bool> EndAction = null)
     {
         //更換底圖
-        var MessageBoxSprite = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>("Phase1_RiceCookerMessageBox", Key);
+        var MessageBoxSprite = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>(TableName, Key);
         MessageBody.GetComponent<Image>().sprite = MessageBoxSprite;
+
+        //設定位置
+        MessageBody.anchoredPosition = ScreenPosition == null ? Vector2.zero : (Vector2)ScreenPosition;
 
         //重設一次尺寸
         MessageBody.GetComponent<Image>().SetNativeSize();
