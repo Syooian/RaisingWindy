@@ -58,6 +58,10 @@ public class LocalicationFunctions : MonoBehaviour
     /// </summary>
     public const string Phase2_Gather_Start = "Gather_Start";
     /// <summary>
+    /// 聚攏開始說明文字
+    /// </summary>
+    public const string Phase2_Gather_Start_Caption = "Gather_Start_Caption";
+    /// <summary>
     /// 聚攏成功
     /// </summary>
     public const string Phase2_Gather_Success = "Gather_Success";
