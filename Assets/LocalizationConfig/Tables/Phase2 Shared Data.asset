@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: Gather_Failed_B
     m_Metadata:
       m_Items: []
+  - m_Id: 12650716215771136
+    m_Key: Gather_Start_Caption
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
