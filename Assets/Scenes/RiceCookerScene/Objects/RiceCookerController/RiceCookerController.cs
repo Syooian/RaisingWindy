@@ -30,6 +30,13 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     const string VoiceTable = "Phase1_Voice";
 
+    /// <summary>
+    /// 前往聚攏畫面
+    /// <para>測試時可取消勾選，這樣點下訊息框後不會前往聚攏畫面</para>
+    /// </summary>
+    [SerializeField, Header("前往聚攏畫面"), Tooltip("測試時可取消勾選，這樣點下訊息框後不會前往聚攏畫面")]
+    bool ToGather = true;
+
     protected override void Awake()
     {
         base.Awake();
@@ -113,7 +120,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("進入場景");
-                        LoadSceneOperation.allowSceneActivation = true;
+                        if (ToGather)
+                            LoadSceneOperation.allowSceneActivation = true;
                     });
                     break;
                 }
