@@ -132,7 +132,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
 
         MessageBox_Sprite.Main.ShowMessage(
-            LocalicationFunctions.Phase1_TableName_RiceCookerMessageBox,
+            LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
             EndAction);

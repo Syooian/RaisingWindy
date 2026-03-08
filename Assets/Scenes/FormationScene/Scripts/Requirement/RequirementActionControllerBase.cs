@@ -33,7 +33,7 @@ namespace FormationScene.Formation
             FormationController.Main.SetRequirementResult(Result);
 
             //顯示訊框
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, MessageKey), EndAction: V =>
+            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase3_TableName, MessageKey), EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
             });
@@ -93,13 +93,13 @@ namespace FormationScene.Formation
             FormationController.Main.TropicalCycloneBaby.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, RequestMessageStringKey), EndAction: MessageEndAction);
+            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase3_TableName, RequestMessageStringKey), EndAction: MessageEndAction);
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
 
             //撥放語音開始語音
-            VoicePlayer.clip = LocalicationFunctions.GetLocalizedAudio(LocalicationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
             VoicePlayer.Play();
         }
     }

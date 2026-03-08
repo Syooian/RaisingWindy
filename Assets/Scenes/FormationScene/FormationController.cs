@@ -57,7 +57,7 @@ namespace FormationScene.Formation
         /// <param name="Key"></param>
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, Key);
+            Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
         }
 
         #region 動作控制器
@@ -182,13 +182,13 @@ namespace FormationScene.Formation
                     yield return new WaitForSeconds(5);
 
                     //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, LocalicationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
+                    MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
                     {
                         //點下畫面後跳回語言選單
                         LoadSceneOperation.allowSceneActivation = true;
                     }));
 
-                    SetCaptionMessage(LocalicationFunctions.ResultCalculation_Caption_FailEnd3);
+                    SetCaptionMessage(LocalizationFunctions.ResultCalculation_Caption_FailEnd3);
 
                     //終止協程
                     yield break;

@@ -22,10 +22,10 @@ namespace FormationScene.Formation
         {
             //設置訊息內容
             SetMessageStringKeys(
-                LocalicationFunctions.Phase3_Req_VerticalWindShear,
-                LocalicationFunctions.Phase3_Caption_VerticalWindShear,
-                new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
-                new string[] { LocalicationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
+                LocalizationFunctions.Phase3_Req_VerticalWindShear,
+                LocalizationFunctions.Phase3_Caption_VerticalWindShear,
+                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
+                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
 
             //設定動作控制器
             SetActionController("", V =>

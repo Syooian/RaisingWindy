@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
-public class LocalicationFunctions : MonoBehaviour
+public class LocalizationFunctions : MonoBehaviour
 {
     #region ²Ä¤@¶¥¬q
     /// <summary>

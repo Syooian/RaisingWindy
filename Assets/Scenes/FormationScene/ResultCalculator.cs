@@ -77,9 +77,9 @@ namespace FormationScene.Formation
             string TableKey = "", MessageKey = "", Caption = "", FaceSpriteName = "";
             if (Grade == 0)//沒有形成熱帶氣旋(總分不夠)
             {
-                TableKey = LocalicationFunctions.ResultCalculation_TableName;
-                MessageKey = LocalicationFunctions.ResultCalculation_TC_FailEnd2;
-                Caption = LocalicationFunctions.ResultCalculation_Caption_FailEnd2;
+                TableKey = LocalizationFunctions.ResultCalculation_TableName;
+                MessageKey = LocalizationFunctions.ResultCalculation_TC_FailEnd2;
+                Caption = LocalizationFunctions.ResultCalculation_Caption_FailEnd2;
             }
             else
             {
@@ -87,76 +87,76 @@ namespace FormationScene.Formation
                 {
                     case TropicalCycloneType.Typhoon:
                         {
-                            TableKey = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_TableName;
+                            TableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TableName;
                             switch (Grade)
                             {
                                 case 1:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Mild;
-                                    Caption = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Mild;
+                                    Caption = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
                                     break;
                                 case 2:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Moderate;
-                                    Caption = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Moderate;
+                                    Caption = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
                                     break;
                                 case 3:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Strong;
-                                    Caption = LocalicationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Strong;
+                                    Caption = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
                                     break;
                             }
                             break;
                         }
                     case TropicalCycloneType.Hurricane:
                         {
-                            TableKey = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_TableName;
+                            TableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TableName;
                             switch (Grade)
                             {
                                 case 1:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C1;
-                                    Caption = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C1;
+                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
                                     break;
                                 case 2:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C2;
-                                    Caption = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C2;
+                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
                                     break;
                                 case 3:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C3;
-                                    Caption = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C3;
+                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
                                     break;
                                 case 4:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C4;
-                                    Caption = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C4;
+                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
                                     break;
                                 case 5:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C5;
-                                    Caption = LocalicationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C5;
+                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
                                     break;
                             }
                             break;
                         }
                     case TropicalCycloneType.Cyclone:
                         {
-                            TableKey = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_TableName;
+                            TableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TableName;
                             switch (Grade)
                             {
                                 case 1:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C1;
-                                    Caption = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C1;
+                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
                                     break;
                                 case 2:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C2;
-                                    Caption = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C2;
+                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
                                     break;
                                 case 3:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C3;
-                                    Caption = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C3;
+                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
                                     break;
                                 case 4:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C4;
-                                    Caption = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C4;
+                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
                                     break;
                                 case 5:
-                                    MessageKey = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C5;
-                                    Caption = LocalicationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
+                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C5;
+                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
                                     break;
                             }
                             break;
@@ -169,7 +169,7 @@ namespace FormationScene.Formation
             LoadSceneOperation.allowSceneActivation = false;
 
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(TableKey, MessageKey), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(TableKey, MessageKey), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;

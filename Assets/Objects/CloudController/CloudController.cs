@@ -127,10 +127,10 @@ public class CloudController : ControllerBase<CloudController>
         Debug.Log($"開始計時 {PlayingTime} 秒");
 
         //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
-        Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Start_Caption);
+        Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
 
         //撥放開場語音
-        AudioSource.clip = LocalicationFunctions.GetLocalizedAudio(LocalicationFunctions.Phase2_AssetTableName_Voice, LocalicationFunctions.Phase2_Gather_Start_Caption);
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Start_Caption);
         AudioSource.Play();
 
         yield return new WaitForSeconds(PlayingTime);
@@ -142,26 +142,26 @@ public class CloudController : ControllerBase<CloudController>
         switch (MainControl.TropicalCycloneType)
         {
             case TropicalCycloneType.Typhoon:
-                Key = LocalicationFunctions.Phase2_Sprite_Gather_Failed_Typhoon;
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Failed_Typhoon;
                 break;
             case TropicalCycloneType.Hurricane:
-                Key = LocalicationFunctions.Phase2_Sprite_Gather_Failed_Hurricane;
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Failed_Hurricane;
                 break;
             case TropicalCycloneType.Cyclone:
-                Key = LocalicationFunctions.Phase2_Sprite_Gather_Failed_Cyclone;
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Failed_Cyclone;
                 break;
         }
 
-        MessageBox_Sprite.Main.ShowMessage(LocalicationFunctions.Phase2_Sprite_TableName, Key, EndAction: (Value) =>
+        MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase2_Sprite_TableName, Key, EndAction: (Value) =>
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });
 
         //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
-        Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_Caption);
+        Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, LocalizationFunctions.Phase2_Gather_Failed_Caption);
 
         //撥放失敗語音
-        AudioSource.clip = LocalicationFunctions.GetLocalizedAudio(LocalicationFunctions.Phase2_AssetTableName_Voice, LocalicationFunctions.Phase2_Gather_Failed_Caption);
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
         AudioSource.Play();
     }
 
@@ -259,18 +259,18 @@ public class CloudController : ControllerBase<CloudController>
                 switch (MainControl.TropicalCycloneType)
                 {
                     case TropicalCycloneType.Typhoon:
-                        Key = LocalicationFunctions.Phase2_Sprite_Gather_Success_Typhoon;
+                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Typhoon;
                         break;
                     case TropicalCycloneType.Hurricane:
-                        Key = LocalicationFunctions.Phase2_Sprite_Gather_Success_Hurricane;
+                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Hurricane;
                         break;
                     case TropicalCycloneType.Cyclone:
-                        Key = LocalicationFunctions.Phase2_Sprite_Gather_Success_Cyclone;
+                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Cyclone;
                         break;
                 }
 
                 MessageBox_Sprite.Main.ShowMessage(
-                    LocalicationFunctions.Phase2_Sprite_TableName,
+                    LocalizationFunctions.Phase2_Sprite_TableName,
                     Key,
                     EndAction: (V) =>
                     {
@@ -278,7 +278,7 @@ public class CloudController : ControllerBase<CloudController>
                         FormationScene.Formation.FormationController.Main.RunController();
                     });
 
-                AudioSource.clip = LocalicationFunctions.GetLocalizedAudio(LocalicationFunctions.Phase2_AssetTableName_Voice, LocalicationFunctions.Phase2_Gather_Success);
+                AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
                 AudioSource.Play();
             }
         }

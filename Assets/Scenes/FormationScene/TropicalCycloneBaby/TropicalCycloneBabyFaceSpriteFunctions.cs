@@ -39,33 +39,33 @@ namespace FormationScene.Formation
 
                 #endregion
                 #region Phase3
-                case LocalicationFunctions.Phase3_Req_Hungry:
+                case LocalizationFunctions.Phase3_Req_Hungry:
                     return Surprise01;
-                case LocalicationFunctions.Phase3_Req_Hungry_Positive1:
-                case LocalicationFunctions.Phase3_Req_Hungry_Positive2:
-                case LocalicationFunctions.Phase3_Req_Hungry_Positive3:
+                case LocalizationFunctions.Phase3_Req_Hungry_Positive1:
+                case LocalizationFunctions.Phase3_Req_Hungry_Positive2:
+                case LocalizationFunctions.Phase3_Req_Hungry_Positive3:
                     return Funny01;
-                case LocalicationFunctions.Phase3_Req_Hungry_Negative1:
+                case LocalizationFunctions.Phase3_Req_Hungry_Negative1:
                     return Angry01;
-                case LocalicationFunctions.Phase3_Req_Hungry_Negative2:
+                case LocalizationFunctions.Phase3_Req_Hungry_Negative2:
                     return Scare01;
-                case LocalicationFunctions.Phase3_Req_Hungry_Negative3:
+                case LocalizationFunctions.Phase3_Req_Hungry_Negative3:
                     return Angry01;
 
-                case LocalicationFunctions.Phase3_Req_PlayWith:
+                case LocalizationFunctions.Phase3_Req_PlayWith:
                     return Funny01;
-                case LocalicationFunctions.Phase3_Req_PlayWith_Positive1:
+                case LocalizationFunctions.Phase3_Req_PlayWith_Positive1:
                     return Giggle01;
 
-                case LocalicationFunctions.Phase3_Req_Bath:
+                case LocalizationFunctions.Phase3_Req_Bath:
                     return Happy01;
-                case LocalicationFunctions.Phase3_Req_Bath_Positive1:
-                case LocalicationFunctions.Phase3_Req_Bath_Positive2:
-                case LocalicationFunctions.Phase3_Req_Bath_Positive3:
+                case LocalizationFunctions.Phase3_Req_Bath_Positive1:
+                case LocalizationFunctions.Phase3_Req_Bath_Positive2:
+                case LocalizationFunctions.Phase3_Req_Bath_Positive3:
                     return Giggle01;
-                case LocalicationFunctions.Phase3_Req_Bath_Negative1:
-                case LocalicationFunctions.Phase3_Req_Bath_Negative2:
-                case LocalicationFunctions.Phase3_Req_Bath_Negative3:
+                case LocalizationFunctions.Phase3_Req_Bath_Negative1:
+                case LocalizationFunctions.Phase3_Req_Bath_Negative2:
+                case LocalizationFunctions.Phase3_Req_Bath_Negative3:
                     return Pain01;
                 #endregion
 
