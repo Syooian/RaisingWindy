@@ -128,6 +128,14 @@ public class LocalicationFunctions : MonoBehaviour
     /// 第三階段表名
     /// </summary>
     public const string Phase3_TableName = "Phase3";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase3_Sprite_TableName = "Phase3_Sprite";
+    /// <summary>
+    /// 
+    /// </summary>
+    public const string Phase3_Voice_TableName = "Phase3_Voice";
 
     #region 肚子餓
     /// <summary>

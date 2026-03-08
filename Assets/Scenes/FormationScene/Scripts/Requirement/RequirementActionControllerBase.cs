@@ -5,8 +5,22 @@ using UnityEngine.Events;
 
 namespace FormationScene.Formation
 {
+    [RequireComponent(typeof(AudioSource))]
     public abstract class RequirementActionControllerBase<T> : ControllerBase<RequirementActionControllerBase<T>>
     {
+        /// <summary>
+        /// 語音撥放器
+        /// </summary>
+        AudioSource VoicePlayer;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            VoicePlayer = GetComponent<AudioSource>();
+            VoicePlayer.volume = MainControl.VoiceVolume;
+        }
+
         /// <summary>
         /// 需求動作結束時呼叫FormationController
         /// </summary>
@@ -83,6 +97,10 @@ namespace FormationScene.Formation
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
+
+            //撥放語音開始語音
+            VoicePlayer.clip = LocalicationFunctions.GetLocalizedAudio(LocalicationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
+            VoicePlayer.Play();
         }
     }
 }
