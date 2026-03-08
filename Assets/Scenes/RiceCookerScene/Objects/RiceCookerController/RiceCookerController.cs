@@ -42,6 +42,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         base.Awake();
 
         AudioPlayer = GetComponent<AudioSource>();
+        AudioPlayer.volume = MainControl.VoiceVolume;
     }
 
     private void Start()

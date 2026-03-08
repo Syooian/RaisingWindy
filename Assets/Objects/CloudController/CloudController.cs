@@ -67,6 +67,7 @@ public class CloudController : ControllerBase<CloudController>
         Ary_Clouds = new List<Cloud>();
 
         AudioSource = GetComponent<AudioSource>();
+        AudioSource.volume = MainControl.VoiceVolume;
     }
 
     /// <summary>
