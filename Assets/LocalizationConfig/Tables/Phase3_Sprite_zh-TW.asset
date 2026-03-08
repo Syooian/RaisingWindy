@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: Phase3_Sprite_zh-TW
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: zh-TW
+  m_SharedData: {fileID: 11400000, guid: d6e69711e3de7e64a9fcde93b8d2fed8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 4425153380352
+    m_Localized: 08ac7c71c7485db42b75e84506fd13fe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4432824762368
+    m_Localized: 90f15aa5484229c428bd60cd9c3f3297
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4434582175744
+    m_Localized: c1407dee7bb075447b93e7d201a6238b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4436360560640
+    m_Localized: ef002d9b739ff484196222ca35bb845c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427485413376
+    m_Localized: 2902a5918759c024283ae673f790b16d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4429314129920
+    m_Localized: f03f48c05bb4eea4cae3eb32bb52e239
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4431092514816
+    m_Localized: 915ec6c494db70a4bb86efd02fe756b9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4440324177920
+    m_Localized: 0d0c0f6a03aa91f4080d7c9f716f3dec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4442031259648
+    m_Localized: 3a58390bb12864b47b267ea6897e5a2c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4459114659840
+    m_Localized: b038a10d7de3f9f46af67733c981eeae
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4461111148544
+    m_Localized: 5c639e7d875113143ab8b670203fc99f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4460070961152
+    m_Localized: f1c8c178ffe16ed4daf4aadd1fdc79b9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4447215419392
+    m_Localized: d2d5fe62b02945c42b681550f2465734
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4454383484928
+    m_Localized: d408a023c3a50c848bf5755239363fb5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4456157675520
+    m_Localized: 0898d82b29a0d85408e626e9419b36de
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4457269166080
+    m_Localized: 1fe74a6847c11fc45bac48e2f0868f08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449434206208
+    m_Localized: 569b503a337aec740a1286e91f08c57d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450960932864
+    m_Localized: 62b493a3a3b960f43b81b519ac797753
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4452600905728
+    m_Localized: f41304c5de893664ba1a065ae3003d18
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

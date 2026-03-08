@@ -71,6 +71,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6e69711e3de7e64a9fcde93b8d2fed8
+    m_Address: Assets/LocalizationConfig/Tables/Phase3_Sprite Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d7cdaf6aaa201bb40ad40950cd14156a
     m_Address: Assets/LocalizationConfig/Tables/Phase3 Shared Data.asset
     m_ReadOnly: 1

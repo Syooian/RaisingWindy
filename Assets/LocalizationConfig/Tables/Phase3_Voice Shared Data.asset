@@ -155,5 +155,14 @@ MonoBehaviour:
         - m_KeyId: 17641065545728
           m_TableCodes:
           - zh-TW
+        - m_KeyId: 11550581754822656
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 18171330428928
+          m_TableCodes:
+          - zh-TW
+        - m_KeyId: 18169505906688
+          m_TableCodes:
+          - zh-TW
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

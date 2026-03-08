@@ -41,6 +41,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a718835033e44df49aa90e06462620f6
+    m_Address: Phase3_Sprite_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cae12d94a335a7f4e9a0ac2790f61110
     m_Address: Phase2_Sprite_zh-TW
     m_ReadOnly: 1
