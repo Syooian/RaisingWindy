@@ -9,7 +9,7 @@ namespace FormationScene.Formation
     /// <summary>
     /// 小熱帶氣旋
     /// </summary>
-    public class TropicalCycloneBaby : MonoBehaviour
+    public class TropicalCycloneBaby : ControllerBase<TropicalCycloneBaby>
     {
         /// <summary>
         /// 漩渦物件
@@ -41,9 +41,13 @@ namespace FormationScene.Formation
         Vector3 Direction;
         #endregion
 
-        private void Awake()
+        override protected void Awake()
         {
-            OriginalScaleY = SwirlObject.localScale.y;
+            base.Awake();
+
+            SwirlObjectOriginalScaleY = SwirlObject.localScale.y;
+
+            ResetController();
         }
 
         // Start is called before the first frame update
@@ -84,7 +88,7 @@ namespace FormationScene.Formation
                 {
                     IsStretching = false;
                 }
-                else if (SwirlObject.localScale.y <= OriginalScaleY)//達到原始值，氣旋寶寶恢復正常
+                else if (SwirlObject.localScale.y <= SwirlObjectOriginalScaleY)//達到原始值，氣旋寶寶恢復正常
                 {
                     IsStretching = false;
                 }
@@ -139,7 +143,7 @@ namespace FormationScene.Formation
         /// <summary>
         /// 原始Y軸的值
         /// </summary>
-        float OriginalScaleY;
+        float SwirlObjectOriginalScaleY;
         /// <summary>
         /// 拉伸速度
         /// </summary>
@@ -161,6 +165,21 @@ namespace FormationScene.Formation
         public void StartStretch()
         {
             IsStretching = true;
+        }
+
+        public override void RunController()
+        {
+            SwirlObject.gameObject.SetActive(true);
+
+            FaceSpriteObject.gameObject.SetActive(true);
+        }
+
+        public override void ResetController()
+        {
+            SwirlObject.gameObject.SetActive(false);
+            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, SwirlObjectOriginalScaleY, SwirlObject.localScale.z);
+
+            FaceSpriteObject.gameObject.SetActive(false);
         }
         #endregion
     }

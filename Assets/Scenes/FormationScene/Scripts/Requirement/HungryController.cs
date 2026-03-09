@@ -46,7 +46,7 @@ namespace FormationScene.Formation
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Surprise01, V =>
             {
                 //民眾按小颱風
-                FormationController.Main.TropicalCycloneBaby.SetTropicalCycloneBabyClickEvent(() =>
+                TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
                 {
                     //決定此次要正回饋還是負回饋
                     int isPositive = Random.Range(0, 2);//1=True, 0=False
