@@ -56,13 +56,15 @@ public class LanguageControl : MonoBehaviour
     /// 選擇語言並切換場景
     /// </summary>
     /// <param name="LanguageIdentifierCode"></param>
-    public void SetLanguageAndChangeScene(string LanguageIdentifierCode)
+    public async void SetLanguageAndChangeScene(string LanguageIdentifierCode)
     {
         LocalizationSettings.Instance.SetSelectedLocale(LanguageLocales[LanguageIdentifierCode]);
 
         var LoadingStr = LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Public_TableName, LocalizationFunctions.Public_Loading);
 
         MessageBox_Standard.Main.ShowMessage(LoadingStr.Entry.GetLocalizedString());
+
+        await System.Threading.Tasks.Task.Delay(500);
 
         SceneManager.LoadSceneAsync(SceneManagerController.RiceCookerScene);
     }
