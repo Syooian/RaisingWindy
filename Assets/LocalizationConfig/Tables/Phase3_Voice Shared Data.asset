@@ -110,59 +110,78 @@ MonoBehaviour:
         - m_KeyId: 9550626422784
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 10151091372032
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 10320801300480
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 10311372505088
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 10327646404608
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 10390087008256
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 10396529459200
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15292163031040
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15403324669952
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15515530690560
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15561135357952
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15615590006784
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15693058801664
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15764299055104
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 15898386759680
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 17641065545728
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 11550581754822656
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 18171330428928
           m_TableCodes:
           - zh-TW
+          - en-US
         - m_KeyId: 18169505906688
           m_TableCodes:
           - zh-TW
+          - en-US
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
