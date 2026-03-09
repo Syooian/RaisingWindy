@@ -8,11 +8,6 @@ using UnityEngine.SceneManagement;
 
 public class LanguageControl : MonoBehaviour
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    static LanguageControl Main;
-
     AsyncOperationHandle InitOperation;
 
     /// <summary>
@@ -24,24 +19,14 @@ public class LanguageControl : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if (Main)
+        InitOperation = LocalizationSettings.SelectedLocaleAsync;
+        if (InitOperation.IsDone)
         {
-            Destroy(gameObject);
+            InitCompleted(InitOperation);
         }
         else
         {
-            Main = this;
-            DontDestroyOnLoad(gameObject);
-
-            InitOperation = LocalizationSettings.SelectedLocaleAsync;
-            if (InitOperation.IsDone)
-            {
-                InitCompleted(InitOperation);
-            }
-            else
-            {
-                InitOperation.Completed += InitCompleted;
-            }
+            InitOperation.Completed += InitCompleted;
         }
     }
 
@@ -62,6 +47,9 @@ public class LanguageControl : MonoBehaviour
 
             LanguageLocales.Add(Locales[a].Identifier.Code, Locales[a]);
         }
+
+        // ÄÀ©ñ¸ê·½
+        InitOperation.Release();
     }
 
     /// <summary>
