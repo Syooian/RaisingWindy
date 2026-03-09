@@ -44,6 +44,10 @@ namespace FormationScene.Formation
 
             //設置氣旋寶寶表情
             TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
+
+            //撥放語音
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
+            VoicePlayer.Play();
         }
 
         /// <summary>
