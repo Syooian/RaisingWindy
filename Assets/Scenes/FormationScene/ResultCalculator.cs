@@ -16,6 +16,17 @@ namespace FormationScene.Formation
         [SerializeField, Header("滿分")]
         int MaximumScore = 100;
 
+        /// <summary>
+        /// 語音撥放器
+        /// </summary>
+        AudioSource VoicePlayer;
+
+        private void Awake()
+        {
+            VoicePlayer = GetComponent<AudioSource>();
+            VoicePlayer.volume = MainControl.VoiceVolume;
+        }
+
         // Start is called before the first frame update
         void Start()
         {
@@ -74,12 +85,11 @@ namespace FormationScene.Formation
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 總分(轉換前) : {Req.CountResult}, 總分(轉換後) : {ResultTotalScore}, 每個等級的分數範圍 : {ScorePerGrade}, 分級 : {Grade}");
 
             //取訊息的Key
-            string TableKey = "", MessageKey = "", Caption = "", FaceSpriteName = "";
+            string TableKey = "", CaptionKey = "", FaceSpriteName = "";
             if (Grade == 0)//沒有形成熱帶氣旋(總分不夠)
             {
                 TableKey = LocalizationFunctions.ResultCalculation_TableName;
-                MessageKey = LocalizationFunctions.ResultCalculation_TC_FailEnd2;
-                Caption = LocalizationFunctions.ResultCalculation_Caption_FailEnd2;
+                CaptionKey = LocalizationFunctions.ResultCalculation_Caption_FailEnd2;
             }
             else
             {
@@ -91,16 +101,13 @@ namespace FormationScene.Formation
                             switch (Grade)
                             {
                                 case 1:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Mild;
-                                    Caption = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
                                     break;
                                 case 2:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Moderate;
-                                    Caption = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
                                     break;
                                 case 3:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Strong;
-                                    Caption = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
                                     break;
                             }
                             break;
@@ -111,24 +118,19 @@ namespace FormationScene.Formation
                             switch (Grade)
                             {
                                 case 1:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C1;
-                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
                                     break;
                                 case 2:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C2;
-                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
                                     break;
                                 case 3:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C3;
-                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
                                     break;
                                 case 4:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C4;
-                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
                                     break;
                                 case 5:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C5;
-                                    Caption = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
                                     break;
                             }
                             break;
@@ -139,24 +141,19 @@ namespace FormationScene.Formation
                             switch (Grade)
                             {
                                 case 1:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C1;
-                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
                                     break;
                                 case 2:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C2;
-                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
                                     break;
                                 case 3:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C3;
-                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
                                     break;
                                 case 4:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C4;
-                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
                                     break;
                                 case 5:
-                                    MessageKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C5;
-                                    Caption = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
+                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
                                     break;
                             }
                             break;
@@ -169,11 +166,15 @@ namespace FormationScene.Formation
             LoadSceneOperation.allowSceneActivation = false;
 
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(TableKey, MessageKey), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            MessageBox_Sprite.Main.ShowMessage(TableKey, CaptionKey, EndAction: Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;
-            }));
+            });
+
+            //撥放語音
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(TableKey, CaptionKey);
+            VoicePlayer.Play();
         }
     }
 }
