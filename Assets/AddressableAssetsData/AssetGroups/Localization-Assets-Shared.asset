@@ -34,6 +34,13 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d17956bf4ed90742beebdc3c078e1a9
+    m_Address: "\u5931\u6557"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 531e1d21663a1704a9a4cc4a5f30d47a
     m_Address: Assets/LocalizationConfig/Tables/Assets/ResultCalculation_HurricaneSuccessEnd
       Shared Data.asset
