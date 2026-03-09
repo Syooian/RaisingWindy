@@ -45,7 +45,7 @@ namespace FormationScene.Formation
         {
             base.Awake();
 
-            OriginalScaleY = SwirlObject.localScale.y;
+            SwirlObjectOriginalScaleY = SwirlObject.localScale.y;
 
             ResetController();
         }
@@ -88,7 +88,7 @@ namespace FormationScene.Formation
                 {
                     IsStretching = false;
                 }
-                else if (SwirlObject.localScale.y <= OriginalScaleY)//達到原始值，氣旋寶寶恢復正常
+                else if (SwirlObject.localScale.y <= SwirlObjectOriginalScaleY)//達到原始值，氣旋寶寶恢復正常
                 {
                     IsStretching = false;
                 }
@@ -143,7 +143,7 @@ namespace FormationScene.Formation
         /// <summary>
         /// 原始Y軸的值
         /// </summary>
-        float OriginalScaleY;
+        float SwirlObjectOriginalScaleY;
         /// <summary>
         /// 拉伸速度
         /// </summary>
@@ -177,7 +177,7 @@ namespace FormationScene.Formation
         public override void ResetController()
         {
             SwirlObject.gameObject.SetActive(false);
-            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, OriginalScaleY, SwirlObject.localScale.z);
+            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, SwirlObjectOriginalScaleY, SwirlObject.localScale.z);
 
             FaceSpriteObject.gameObject.SetActive(false);
         }
