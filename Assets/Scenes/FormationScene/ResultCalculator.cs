@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 namespace FormationScene.Formation
@@ -37,6 +38,34 @@ namespace FormationScene.Formation
         void Update()
         {
 
+        }
+
+        /// <summary>
+        /// 垂直風切怪失敗結局
+        /// </summary>
+        public void VerticalWindShearFailEnd()
+        {
+            //預先載入語言選單場景
+            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+            LoadSceneOperation.allowSceneActivation = false;
+
+            //跳出提示
+            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
+            {
+                //點下畫面後跳回語言選單
+                LoadSceneOperation.allowSceneActivation = true;
+            }));
+
+            //跳出提示
+            //MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3, EndAction: new UnityAction<bool>(Result =>
+            //{
+            //    //點下畫面後跳回語言選單
+            //    LoadSceneOperation.allowSceneActivation = true;
+            //}));
+
+            //撥放語音
+            //VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(TableKey, CaptionKey);
+            //VoicePlayer.Play();
         }
 
         /// <summary>
