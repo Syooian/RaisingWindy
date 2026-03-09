@@ -45,15 +45,11 @@ namespace FormationScene.Formation
         /// </summary>
         public void VerticalWindShearFailEnd()
         {
-            //預先載入語言選單場景
-            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-            LoadSceneOperation.allowSceneActivation = false;
-
             //跳出提示
             MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3), EndAction: new UnityAction<bool>(Result =>
             {
-                //點下畫面後跳回語言選單
-                LoadSceneOperation.allowSceneActivation = true;
+                //切換至語言選單場景
+                SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             }));
 
             //跳出提示
@@ -190,15 +186,11 @@ namespace FormationScene.Formation
                 }
             }
 
-            //預先載入語言選單場景
-            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-            LoadSceneOperation.allowSceneActivation = false;
-
             //跳出提示
             MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(TableKey, CaptionKey), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
             {
-                //點下畫面後跳回語言選單
-                LoadSceneOperation.allowSceneActivation = true;
+                //切換至語言選單場景
+                SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             }));
             //MessageBox_Sprite.Main.ShowMessage(TableKey, CaptionKey, EndAction: Result =>
             //{

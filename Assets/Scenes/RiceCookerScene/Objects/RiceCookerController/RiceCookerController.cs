@@ -104,10 +104,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                 }
             default://形成熱帶氣旋，進入第二階段
                 {
-                    //預先載入場景
-                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
-                    LoadSceneOperation.allowSceneActivation = false;
-
                     //將該電鍋座標帶入給背景縮放控制器
                     BGSizingController.SetBGSizing(RiceCookerWorldPosition);
 
@@ -122,7 +118,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     {
                         //Debug.Log("進入場景");
                         if (ToGather)
-                            LoadSceneOperation.allowSceneActivation = true;
+                        {
+                            SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
+                        }
                     });
                     break;
                 }

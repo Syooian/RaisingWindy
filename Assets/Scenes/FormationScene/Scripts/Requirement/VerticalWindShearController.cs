@@ -35,6 +35,7 @@ namespace FormationScene.Formation
                 {
                     //決定此次要正回饋還是負回饋
                     int isPositive = Random.Range(0, 2);//1=True, 0=False
+                    //int isPositive = 1;//測試用，先固定為正回饋
                     if (isPositive == 1)//正回饋
                     {
                         CallFormationControllerWhenActionComplete(
