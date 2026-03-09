@@ -81,7 +81,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cc8c8f28e83fc14c9b1f1a06376e605, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CircleThrehold: 50
+  CircleThrehold: 100
   MousePoints: []
   IsDrawingCircle: 0
   MinRadius: 10
