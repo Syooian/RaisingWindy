@@ -17,39 +17,11 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 65cf4e7cf7842b94bb28e1988822d74b
   m_SerializeEntries:
-  - m_GUID: 2ac8e4e248c53844a9510a5c026a0f3a
-    m_Address: "\u5317\u5927\u897F\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2c1170731e79653428348f9a0f0e2413
-    m_Address: "\u5357\u5927\u897F\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 35a12919943558646a4e1735075eae4c
-    m_Address: "\u5357\u592A\u5E73\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 469049f323e5e3e4db004116f997ea48
     m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_HurricaneSuccessEnd
       Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6ed8c7916c498e94fa250a3e23ef5c7b
-    m_Address: "\u897F\u5317\u592A\u5E73\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 73f4ab37121f2dc468f20c722e18301a
     m_Address: Assets/LocalizationConfig/Tables/Phase3_Voice Shared Data.asset
@@ -61,18 +33,16 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80cd1ff1afa0a064a90d3e1bf8c24b9a
+    m_Address: Assets/LocalizationConfig/Tables/Phase2_MessageBox Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a36b8c895025b6b4492e8d9c931cbde8
     m_Address: Assets/LocalizationConfig/Tables/Phase1_RiceCookerMessageBox Shared
       Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a50d6ea01e06797488fe137c7bc208af
-    m_Address: "\u6771\u5357\u592A\u5E73\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b5323e1ff90c0234aab33f348b2b205b
     m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_CycloneSuccessEnd
@@ -91,13 +61,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c317a764ecec0cd4cb67f756733d78f8
-    m_Address: "\u5317\u592A\u5E73\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cd9de4551ca0be04c91d36d6f47dd54f
     m_Address: Assets/LocalizationConfig/Tables/Phase1_Voice Shared Data.asset
     m_ReadOnly: 1
@@ -108,17 +71,15 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6e69711e3de7e64a9fcde93b8d2fed8
+    m_Address: Assets/LocalizationConfig/Tables/Phase3_Sprite Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d7cdaf6aaa201bb40ad40950cd14156a
     m_Address: Assets/LocalizationConfig/Tables/Phase3 Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e29c0abe27f286043bfd3667e3011a06
-    m_Address: "\u8D64\u9053\u5340"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e372d0a2d071844469d47a09e97ad782
     m_Address: Assets/LocalizationConfig/Tables/TextTable Shared Data.asset
@@ -129,13 +90,6 @@ MonoBehaviour:
     m_Address: Assets/LocalizationConfig/Tables/Phase2_Voice Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fc96b80e34a84aa4fae0435060699550
-    m_Address: "\u5370\u5EA6\u6D0B"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: b6fe6e2246d61954ab1ee4e7a46c6f61, type: 2}

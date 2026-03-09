@@ -110,6 +110,18 @@ MonoBehaviour:
       apart!"
     m_Metadata:
       m_Items: []
+  - m_Id: 10568042588274688
+    m_Localized: Caption_Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10567927702093824
+    m_Localized: Caption_Hungry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10568066529361920
+    m_Localized: Caption_VerticalWindShear
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

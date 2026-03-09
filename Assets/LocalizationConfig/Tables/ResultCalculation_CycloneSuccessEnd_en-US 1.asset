@@ -49,6 +49,26 @@ MonoBehaviour:
       spinning, I''m strong enough to rock small boats!'
     m_Metadata:
       m_Items: []
+  - m_Id: 1581230718976
+    m_Localized: Caption_SuccessEnd_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584758128640
+    m_Localized: Caption_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1588210040832
+    m_Localized: Caption_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1591582261248
+    m_Localized: Caption_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1595294220288
+    m_Localized: Caption_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

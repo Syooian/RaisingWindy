@@ -30,11 +30,19 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     const string VoiceTable = "Phase1_Voice";
 
+    /// <summary>
+    /// 前往聚攏畫面
+    /// <para>測試時可取消勾選，這樣點下訊息框後不會前往聚攏畫面</para>
+    /// </summary>
+    [SerializeField, Header("前往聚攏畫面"), Tooltip("測試時可取消勾選，這樣點下訊息框後不會前往聚攏畫面")]
+    bool ToGather = true;
+
     protected override void Awake()
     {
         base.Awake();
 
         AudioPlayer = GetComponent<AudioSource>();
+        AudioPlayer.volume = MainControl.VoiceVolume;
     }
 
     private void Start()
@@ -78,8 +86,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         //撥放一次點擊電鍋時的音效
         ClickRiceCookerSoundPlayer.Play();
 
-        SetMessageBoxPosition(TropicalCycloneArea);
-
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
         {
@@ -115,13 +121,21 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("進入場景");
-                        LoadSceneOperation.allowSceneActivation = true;
+                        if (ToGather)
+                            LoadSceneOperation.allowSceneActivation = true;
                     });
                     break;
                 }
         }
 
-        MessageBox_RiceCooker.Main.ShowMessage(Key, EndAction);
+        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
+        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
+
+        MessageBox_Sprite.Main.ShowMessage(
+            LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
+            Key,
+            Data.ScreenPosition,
+            EndAction);
 
         //播放電鍋語音
         PlayRiceCookerVoice(TropicalCycloneArea);
@@ -132,17 +146,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     [SerializeField, Header("電鍋訊息框位置資料")]
     RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="TropicalCycloneArea"></param>
-    void SetMessageBoxPosition(TropicalCycloneArea TropicalCycloneArea)
-    {
-        var Data = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
-
-        //依照有無設定翻轉來決定訊息框的Pivot
-        MessageBox_RiceCooker.Main.SetMessageBox(Data);
-    }
 
     /// <summary>
     /// 播放電鍋語音

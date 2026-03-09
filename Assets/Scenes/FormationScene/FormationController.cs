@@ -57,7 +57,7 @@ namespace FormationScene.Formation
         /// <param name="Key"></param>
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, Key);
+            Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
         }
 
         #region 動作控制器
@@ -83,9 +83,16 @@ namespace FormationScene.Formation
         VerticalWindShearController VerticalWindShearController;
         #endregion
 
+        /// <summary>
+        /// 結算控制器
+        /// </summary>
+        ResultCalculator ResultCalculator;
+
         // Start is called before the first frame update
         void Start()
         {
+            ResultCalculator = GetComponent<ResultCalculator>();
+
             ResetController();
         }
 
@@ -125,10 +132,6 @@ namespace FormationScene.Formation
 
             //開啟氣旋寶寶物件
             TropicalCycloneBaby.gameObject.SetActive(true);
-
-            //預先載入語言選單場景
-            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-            LoadSceneOperation.allowSceneActivation = false;
 
             yield return new WaitForSeconds(5);
 
@@ -172,16 +175,20 @@ namespace FormationScene.Formation
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
+                    //預先載入語言選單場景
+                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                    LoadSceneOperation.allowSceneActivation = false;
+
                     yield return new WaitForSeconds(5);
 
                     //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, LocalicationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
+                    MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
                     {
                         //點下畫面後跳回語言選單
                         LoadSceneOperation.allowSceneActivation = true;
                     }));
 
-                    SetCaptionMessage(LocalicationFunctions.ResultCalculation_Caption_FailEnd3);
+                    SetCaptionMessage(LocalizationFunctions.ResultCalculation_Caption_FailEnd3);
 
                     //終止協程
                     yield break;
@@ -199,14 +206,8 @@ namespace FormationScene.Formation
 
             Txt_Caption.text = "";
 
-            #region 結算
-            //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
-            {
-                //點下畫面後跳回語言選單
-                LoadSceneOperation.allowSceneActivation = true;
-            }));
-            #endregion
+            //結算
+            ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
         }
 
         /// <summary>

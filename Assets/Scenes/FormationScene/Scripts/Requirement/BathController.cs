@@ -27,19 +27,19 @@ namespace FormationScene.Formation
         {
             //設置訊息內容
             SetMessageStringKeys(
-                LocalicationFunctions.Phase3_Req_Bath,
-                LocalicationFunctions.Phase3_Caption_Bath,
+                LocalizationFunctions.Phase3_Req_Bath,
+                LocalizationFunctions.Phase3_Caption_Bath,
                 new string[]
                 {
-                    LocalicationFunctions.Phase3_Req_Bath_Positive1,
-                    LocalicationFunctions.Phase3_Req_Bath_Positive2,
-                    LocalicationFunctions.Phase3_Req_Bath_Positive3
+                    LocalizationFunctions.Phase3_Req_Bath_Positive1,
+                    LocalizationFunctions.Phase3_Req_Bath_Positive2,
+                    LocalizationFunctions.Phase3_Req_Bath_Positive3
                 },
                 new string[]
                 {
-                    LocalicationFunctions.Phase3_Req_Bath_Negative1,
-                    LocalicationFunctions.Phase3_Req_Bath_Negative2,
-                    LocalicationFunctions.Phase3_Req_Bath_Negative3
+                    LocalizationFunctions.Phase3_Req_Bath_Negative1,
+                    LocalizationFunctions.Phase3_Req_Bath_Negative2,
+                    LocalizationFunctions.Phase3_Req_Bath_Negative3
                 });
 
             //設定動作控制器
