@@ -23,6 +23,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 04fa73cfcabd9244abf7a57e5d50c89c
+    m_Address: Gather_Start_Caption
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 07014abc816337d4dbca05a1d43de78a
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5730\u5716\u958B\u5834"
     m_ReadOnly: 1
@@ -439,6 +445,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eade38bdbdd8feb4ab811dedfd935ee8
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5317\u5927\u897F\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7acde4d562641b4786cb66bd6bfeaa7
+    m_Address: Gather_Success
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
