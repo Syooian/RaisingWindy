@@ -50,7 +50,7 @@ namespace FormationScene.Formation
             LoadSceneOperation.allowSceneActivation = false;
 
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
+            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3), EndAction: new UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;
@@ -195,11 +195,16 @@ namespace FormationScene.Formation
             LoadSceneOperation.allowSceneActivation = false;
 
             //跳出提示
-            MessageBox_Sprite.Main.ShowMessage(TableKey, CaptionKey, EndAction: Result =>
+            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(TableKey, CaptionKey), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 LoadSceneOperation.allowSceneActivation = true;
-            });
+            }));
+            //MessageBox_Sprite.Main.ShowMessage(TableKey, CaptionKey, EndAction: Result =>
+            //{
+            //    //點下畫面後跳回語言選單
+            //    LoadSceneOperation.allowSceneActivation = true;
+            //});
 
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(TableKey, CaptionKey);
