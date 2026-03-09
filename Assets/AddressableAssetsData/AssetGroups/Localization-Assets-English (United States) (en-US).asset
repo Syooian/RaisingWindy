@@ -173,6 +173,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d6ac527db8a82246b263d12dbd49f27
+    m_Address: "\u5317\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 62220ca73a1298b4585b5239f7fe0491
     m_Address: Caption_SuccessEnd_Typhoon_Strong
     m_ReadOnly: 1
