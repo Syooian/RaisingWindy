@@ -71,25 +71,25 @@ MonoBehaviour:
       type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_Entries:
-        - m_KeyId: 53681979392
+        - m_KeyId: 57863700480
           m_TableCodes:
-          - en-US
           - zh-TW
-        - m_KeyId: 56672518144
+          - en-US
+        - m_KeyId: 63815417856
           m_TableCodes:
-          - en-US
           - zh-TW
-        - m_KeyId: 61718265856
+          - en-US
+        - m_KeyId: 66768207872
           m_TableCodes:
-          - en-US
           - zh-TW
-        - m_KeyId: 65447002112
+          - en-US
+        - m_KeyId: 55263232000
           m_TableCodes:
-          - en-US
           - zh-TW
-        - m_KeyId: 68244602880
+          - en-US
+        - m_KeyId: 69720997888
           m_TableCodes:
-          - en-US
           - zh-TW
+          - en-US
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
