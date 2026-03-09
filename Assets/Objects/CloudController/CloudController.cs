@@ -278,6 +278,8 @@ public class CloudController : ControllerBase<CloudController>
                         FormationScene.Formation.FormationController.Main.RunController();
                     });
 
+                Txt_Caption.text = "";
+
                 AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
                 AudioSource.Play();
             }
