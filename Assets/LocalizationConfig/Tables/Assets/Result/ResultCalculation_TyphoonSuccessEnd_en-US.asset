@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: ResultCalculation_TyphoonSuccessEnd_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: 3f329b037aba88a4e85e42db4457c2ce, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 103191543808
+    m_Localized: 91f1e88e3b645674ba14e75e8658c9a8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107692032000
+    m_Localized: c75934e57b8fb1e4d922fb1c857fa0a4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111399796736
+    m_Localized: 62220ca73a1298b4585b5239f7fe0491
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

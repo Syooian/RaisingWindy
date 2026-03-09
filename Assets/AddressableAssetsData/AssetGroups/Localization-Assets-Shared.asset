@@ -17,8 +17,25 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 65cf4e7cf7842b94bb28e1988822d74b
   m_SerializeEntries:
+  - m_GUID: 305e35ebc6df3fd4aba842fdd4cd9a7c
+    m_Address: Assets/LocalizationConfig/Tables/Assets/ResultCalculation Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f329b037aba88a4e85e42db4457c2ce
+    m_Address: Assets/LocalizationConfig/Tables/Assets/Result/ResultCalculation_TyphoonSuccessEnd
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 469049f323e5e3e4db004116f997ea48
     m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_HurricaneSuccessEnd
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 531e1d21663a1704a9a4cc4a5f30d47a
+    m_Address: Assets/LocalizationConfig/Tables/Assets/ResultCalculation_HurricaneSuccessEnd
       Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
@@ -83,6 +100,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e372d0a2d071844469d47a09e97ad782
     m_Address: Assets/LocalizationConfig/Tables/TextTable Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e56886f427ea40f42b58d5eb64afb37e
+    m_Address: Assets/LocalizationConfig/Tables/Assets/ResultCalculation_CycloneSuccessEnd
+      Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

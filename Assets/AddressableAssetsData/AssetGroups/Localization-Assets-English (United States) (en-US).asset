@@ -29,8 +29,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 078157635d3d0084089e522ffc5a4bab
+    m_Address: TC_SuccessEnd_C5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0964907a774db324fb1d3f4fbf7e59c2
     m_Address: "\u5317\u5927\u897F\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 127af3b2672a7274da92f28c1d79d9cd
+    m_Address: TC_SuccessEnd_C2
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -101,8 +113,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42946c90a8782d64ea3cac95a23ec44d
+    m_Address: TC_SuccessEnd_C1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4714cb4250087f7479037bf5f024782a
+    m_Address: TC_SuccessEnd_C2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4bd0f1537f351e749baaa777b6c8710c
     m_Address: Req_Hungry_Negative2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bdd893e2878d4e4eba3dba281ec0159
+    m_Address: TC_SuccessEnd_C4
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -127,6 +157,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 568a9b69cb21ab94682e2394320fac8d
     m_Address: Req_VerticalWindShear_Positive1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57fede2459c29a54fb03ff08bf2ab9aa
+    m_Address: TC_SuccessEnd_C4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62220ca73a1298b4585b5239f7fe0491
+    m_Address: Caption_SuccessEnd_Typhoon_Strong
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -157,6 +199,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 766a0b7c5d78f674092cba837b03803b
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5357\u592A\u5E73\u6D0B \u5370\u5EA6\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a2900aae9cc0ff4586d201f528b4bd3
+    m_Address: TC_SuccessEnd_C5
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -199,6 +247,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9153478a8071c0a448451c2765369c66
     m_Address: "\u6C23\u65CB\u5931\u6557_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91f1e88e3b645674ba14e75e8658c9a8
+    m_Address: Caption_SuccessEnd_Typhoon_Mild
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 92b5d45f82e2b0c46b6ccec954af1d78
+    m_Address: TC_SuccessEnd_C3
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -281,6 +341,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c75934e57b8fb1e4d922fb1c857fa0a4
+    m_Address: Caption_SuccessEnd_Typhoon_Moderate
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c89f4374e6ed6ef44a466d0f11bc4461
     m_Address: "\u5317\u592A\u5E73\u6D0B_ENG"
     m_ReadOnly: 1
@@ -301,6 +367,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d1a90469b44377c40b8474d0509b11e1
     m_Address: "\u98B6\u98A8\u5931\u6557_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2c4236144301d943894d0fbb18a7551
+    m_Address: TC_SuccessEnd_C3
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -355,6 +427,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e4711302f07006c4a9d26f108c29f781
     m_Address: Req_VerticalWindShear
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5179531baca1ce4f892ad7403f497ba
+    m_Address: TC_SuccessEnd_C1
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

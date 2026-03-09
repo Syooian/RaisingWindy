@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ResultCalculation_HurricaneSuccessEnd Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: ResultCalculation_HurricaneSuccessEnd
+  m_TableCollectionNameGuidString: 531e1d21663a1704a9a4cc4a5f30d47a
+  m_Entries:
+  - m_Id: 157394534400
+    m_Key: TC_SuccessEnd_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159156142080
+    m_Key: "Caption_SuccessEnd_C1\t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 160598982656
+    m_Key: TC_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 161924382720
+    m_Key: Caption_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 163346251776
+    m_Key: TC_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 164726177792
+    m_Key: Caption_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 166101909504
+    m_Key: TC_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 167490224128
+    m_Key: Caption_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 169054699520
+    m_Key: TC_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 170594009088
+    m_Key: Caption_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items:
+    - rid: 4399671798883155975
+  m_KeyGenerator:
+    rid: 4399671798883155974
+  references:
+    version: 2
+    RefIds:
+    - rid: 4399671798883155974
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1773036892674
+    - rid: 4399671798883155975
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 157394534400
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 160598982656
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 163346251776
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 166101909504
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 169054699520
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
