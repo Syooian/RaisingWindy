@@ -58,6 +58,7 @@ namespace FormationScene.Formation.PlayWith
                 FormationController.RequirementResultPositive,
                 PositiveMessageStringKey,
                 CaptionMessageStringKey,
+                PositiveMessageStringKey,
                 TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
         }
 
