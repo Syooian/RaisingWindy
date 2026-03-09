@@ -58,6 +58,7 @@ MonoBehaviour:
   m_Metadata:
     m_Items:
     - rid: 4399671798883155973
+    - rid: 4399671798883155988
   m_KeyGenerator:
     rid: 4399671798883155972
   references:
@@ -93,3 +94,7 @@ MonoBehaviour:
           - en-US
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
+    - rid: 4399671798883155988
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "\u76F4\u63A5\u628A\u539F\u672CTC Key\u6240\u6307\u5411\u7684\u6A94\u6848\u79FB\u5230Caption\u6B04\u4F4D\uFF0C\u4E0D\u91CD\u65B0\u547D\u540D\u6A94\u6848"
