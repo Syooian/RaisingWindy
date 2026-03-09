@@ -9,7 +9,7 @@ namespace FormationScene.Formation
     /// <summary>
     /// 小熱帶氣旋
     /// </summary>
-    public class TropicalCycloneBaby : MonoBehaviour
+    public class TropicalCycloneBaby : ControllerBase<TropicalCycloneBaby>
     {
         /// <summary>
         /// 漩渦物件
@@ -41,9 +41,13 @@ namespace FormationScene.Formation
         Vector3 Direction;
         #endregion
 
-        private void Awake()
+        override protected void Awake()
         {
+            base.Awake();
+
             OriginalScaleY = SwirlObject.localScale.y;
+
+            ResetController();
         }
 
         // Start is called before the first frame update
@@ -161,6 +165,21 @@ namespace FormationScene.Formation
         public void StartStretch()
         {
             IsStretching = true;
+        }
+
+        public override void RunController()
+        {
+            SwirlObject.gameObject.SetActive(true);
+
+            FaceSpriteObject.gameObject.SetActive(true);
+        }
+
+        public override void ResetController()
+        {
+            SwirlObject.gameObject.SetActive(false);
+            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, OriginalScaleY, SwirlObject.localScale.z);
+
+            FaceSpriteObject.gameObject.SetActive(false);
         }
         #endregion
     }

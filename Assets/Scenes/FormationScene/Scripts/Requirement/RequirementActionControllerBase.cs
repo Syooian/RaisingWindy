@@ -42,7 +42,7 @@ namespace FormationScene.Formation
             FormationController.Main.SetCaptionMessage(CaptionKey);
 
             //設置氣旋寶寶表情
-            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(BabyFaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace FormationScene.Formation
         protected void SetActionController(string FaceSpriteName, UnityAction<bool> MessageEndAction)
         {
             //設置氣旋寶寶表情
-            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(FaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
             MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase3_TableName, RequestMessageStringKey), EndAction: MessageEndAction);

@@ -42,11 +42,6 @@ namespace FormationScene.Formation
         RequirementStruct RequirementCount;
 
         /// <summary>
-        /// 氣旋寶寶物件
-        /// </summary>
-        public TropicalCycloneBaby TropicalCycloneBaby;
-
-        /// <summary>
         /// 
         /// </summary>
         [SerializeField]
@@ -131,7 +126,7 @@ namespace FormationScene.Formation
             var CurrentRequireTime = 0;//當前的需求次數
 
             //開啟氣旋寶寶物件
-            TropicalCycloneBaby.gameObject.SetActive(true);
+            TropicalCycloneBaby.Main.RunController();
 
             yield return new WaitForSeconds(5);
 
@@ -140,7 +135,7 @@ namespace FormationScene.Formation
                 Txt_Caption.text = "";
 
                 //設置預設的氣旋寶寶的表情
-                TropicalCycloneBaby.SetFaceSprite("");
+                TropicalCycloneBaby.Main.SetFaceSprite("");
 
                 //yield return new WaitForSeconds(TimeBetweenRequire);
 
@@ -320,8 +315,6 @@ namespace FormationScene.Formation
         public override void ResetController()
         {
             RequirementCount = new RequirementStruct();
-
-            TropicalCycloneBaby.gameObject.SetActive(false);
         }
     }
 }
