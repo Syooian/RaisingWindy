@@ -35,7 +35,8 @@ public class EffectController : ControllerBase<EffectController>
     {
         ImageRunner.SetSeqSprite(EffectResource.Sprites);
 
-        EffectAudioPlayer.clip = EffectResource.Audio;
+        if (EffectResource.Audio != null)
+            EffectAudioPlayer.clip = EffectResource.Audio;
     }
 
     /// <summary>
@@ -45,7 +46,8 @@ public class EffectController : ControllerBase<EffectController>
     {
         ImageRunner.Run();
 
-        EffectAudioPlayer.Play();
+        if (EffectAudioPlayer.clip != null)
+            EffectAudioPlayer.Play();
     }
 
     /// <summary>

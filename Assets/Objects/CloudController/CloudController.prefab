@@ -68,6 +68,41 @@ MonoBehaviour:
     Min: 0
     Max: 0
   CloudMinimumRange: 1
+  GatherSuccessEffect:
+    Sprites:
+    - {fileID: 21300000, guid: 12532402692d38a43882e38ddfe31528, type: 3}
+    - {fileID: 21300000, guid: 652981df6f0dd524bb52f978aed4e311, type: 3}
+    - {fileID: 21300000, guid: 3c8da4646f347584a8d8e0c98cc6a19a, type: 3}
+    - {fileID: 21300000, guid: c4b8e791bf44cf14f99a048f02d29b70, type: 3}
+    - {fileID: 21300000, guid: 55955456a879e9c4ea7b9ce528c73d43, type: 3}
+    - {fileID: 21300000, guid: b22129899d6fa8d438241d9dc1bf8328, type: 3}
+    - {fileID: 21300000, guid: 2559950762bf1e8418cae7197672d29b, type: 3}
+    - {fileID: 21300000, guid: 15a5c99e321ae214abaded106addbc7f, type: 3}
+    - {fileID: 21300000, guid: 1ce6e5878c5932f49bce665726737107, type: 3}
+    - {fileID: 21300000, guid: 3b380a3ca0af69146a18ec92131e383b, type: 3}
+    - {fileID: 21300000, guid: f94f938dc75032d4ea0ede9f583966ad, type: 3}
+    - {fileID: 21300000, guid: e279c5c7f692eba4cb64b95cb1c8ce62, type: 3}
+    - {fileID: 21300000, guid: 41bde831ae565ed49b19daa31704ef21, type: 3}
+    - {fileID: 21300000, guid: 9d0a2bcf084b22a4ab32daf59b8cae3e, type: 3}
+    - {fileID: 21300000, guid: 3a0880824e646cc40be64ea32e3dfc72, type: 3}
+    - {fileID: 21300000, guid: 14eda5b1bfef3a749b9f08d4952b209a, type: 3}
+    - {fileID: 21300000, guid: 47c53ebbd50ff31408fab9f30d1f3e7c, type: 3}
+    - {fileID: 21300000, guid: c08ec143aede9b8428d0b6a8cf30dff2, type: 3}
+    - {fileID: 21300000, guid: 0d1d3827e0a8ab249a7d7e73fafa81db, type: 3}
+    - {fileID: 21300000, guid: 03029b4b7fb40054d857a6835819d391, type: 3}
+    - {fileID: 21300000, guid: 4d1b7bdfee863c546ae7f09892206f04, type: 3}
+    - {fileID: 21300000, guid: 8a12e5215603b124cbe36de778da4869, type: 3}
+    - {fileID: 21300000, guid: e0bcb01d364ce1f4da620b7e228bd190, type: 3}
+    - {fileID: 21300000, guid: ef726276af8caa24ba5a4c6852d315a2, type: 3}
+    - {fileID: 21300000, guid: a075995b6f8cc9149b32a3ab604f3058, type: 3}
+    - {fileID: 21300000, guid: f24c268e47045b54db864a0d5022e138, type: 3}
+    - {fileID: 21300000, guid: 204eb74165c2e824ba923b85b04c8d4b, type: 3}
+    - {fileID: 21300000, guid: a03b00e1558547b4580c1527b63f1691, type: 3}
+    - {fileID: 21300000, guid: b7b3657eeea629245b7a322eceed406c, type: 3}
+    - {fileID: 21300000, guid: 53744d898fce93b4a881717c2c4ccee5, type: 3}
+    - {fileID: 21300000, guid: 00d08d431b54cc34588902967fcb0bd8, type: 3}
+    - {fileID: 21300000, guid: cb12d5381ba60d2488d53398bd4025fb, type: 3}
+    Audio: {fileID: 0}
   Prb_Cloud: {fileID: 3873206001317659690, guid: d00c72889ffbe8d4c8d3a891a6ad92fc, type: 3}
 --- !u!114 &2823681602452730427
 MonoBehaviour:
