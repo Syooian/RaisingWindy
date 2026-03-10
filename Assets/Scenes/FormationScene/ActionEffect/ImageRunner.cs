@@ -38,9 +38,9 @@ public class ImageRunner : MonoBehaviour
     /// 
     /// </summary>
     /// <param name="SpriteAtlas"></param>
-    public void SetSeqSprite(SpriteAtlas SpriteAtlas)
+    public void SetSeqSprite(Sprite[] SpriteAtlas)
     {
-        SpriteAtlas.GetSprites(SeqSprites);
+        SeqSprites = SpriteAtlas;
     }
 
     /// <summary>

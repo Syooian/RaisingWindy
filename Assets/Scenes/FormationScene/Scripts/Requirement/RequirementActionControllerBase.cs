@@ -122,25 +122,15 @@ namespace FormationScene.Formation
 
         #region 特效
         /// <summary>
-        /// 正回饋特效圖集
+        /// 正回饋特效
         /// </summary>
         [SerializeField]
-        SpriteAtlas PositiveEffectSpriteAtlas;
+        EffectStruct PositiveEffect;
         /// <summary>
-        /// 正回饋音效
+        /// 負回饋特效
         /// </summary>
         [SerializeField]
-        AudioClip PositiveEffectAudio;
-        /// <summary>
-        /// 負回饋特效圖集
-        /// </summary>
-        [SerializeField]
-        SpriteAtlas NegativeEffectSpriteAtlas;
-        /// <summary>
-        /// 負回饋音效
-        /// </summary>
-        [SerializeField]
-        AudioClip NegativeEffectAudio;
+        EffectStruct NegativeEffect;
         #endregion
     }
 }

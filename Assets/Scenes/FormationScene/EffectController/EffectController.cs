@@ -32,7 +32,7 @@ public class EffectController : ControllerBase<EffectController>
     /// </summary>
     /// <param name="EffectSpriteAtlas"></param>
     /// <param name="EffectAudio"></param>
-    public void SetEffect(SpriteAtlas EffectSpriteAtlas, AudioClip EffectAudio)
+    public void SetEffect(Sprite[] EffectSpriteAtlas, AudioClip EffectAudio)
     {
         ImageRunner.SetSeqSprite(EffectSpriteAtlas);
 
