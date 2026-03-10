@@ -86,6 +86,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         //撥放一次點擊電鍋時的音效
         ClickRiceCookerSoundPlayer.Play();
 
+        //播放電鍋語音
+        PlayRiceCookerVoice(TropicalCycloneArea);
+
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
         {
@@ -125,11 +128,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("進入場景");
-                        if (ToGather)
-                        {
-                            SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
-                        }
+                        ToGatherScene();
                     });
+
+                    //等待電鍋語音撥放完後進入聚攏場景
+                    StartCoroutine(IE_ToGatherWaitting());
+
                     break;
                 }
         }
@@ -142,9 +146,41 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             Key,
             Data.ScreenPosition,
             EndAction: EndAction);
+    }
 
-        //播放電鍋語音
-        PlayRiceCookerVoice(TropicalCycloneArea);
+    #region 等待電鍋語音撥放完後進入聚攏畫面
+    /// <summary>
+    /// 等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面
+    /// </summary>
+    [SerializeField, Header("等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面")]
+    float WaitRiceCookerVoiceTime = 1;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_ToGatherWaitting()
+    {
+        //等待電鍋語音撥放完
+        yield return new WaitWhile(() => AudioPlayer.isPlaying);
+
+        //等待指定秒數
+        yield return new WaitForSeconds(WaitRiceCookerVoiceTime);
+
+        ToGatherScene();
+    }
+    #endregion
+
+    /// <summary>
+    /// 前往聚攏場景
+    /// </summary>
+    void ToGatherScene()
+    {
+        if (ToGather)
+        {
+            ResetController();
+
+            SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
+        }
     }
 
     /// <summary>
@@ -178,6 +214,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     public override void ResetController()
     {
-
+        StopAllCoroutines();
     }
 }
