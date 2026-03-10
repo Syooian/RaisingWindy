@@ -39,13 +39,11 @@ public static class Functions
         {
             case TropicalCycloneArea.NorthIndian:
             case TropicalCycloneArea.SouthIndian:
+            case TropicalCycloneArea.SouthPacific:
                 return TropicalCycloneType.Cyclone;
             case TropicalCycloneArea.NorthWestPacific:
-            case TropicalCycloneArea.SouthPacific:
-            case TropicalCycloneArea.SouthEastPacific:
                 return TropicalCycloneType.Typhoon;
             case TropicalCycloneArea.NorthAtlantic:
-            case TropicalCycloneArea.SouthAtlantic:
                 return TropicalCycloneType.Hurricane;
             default:
                 return TropicalCycloneType.None;

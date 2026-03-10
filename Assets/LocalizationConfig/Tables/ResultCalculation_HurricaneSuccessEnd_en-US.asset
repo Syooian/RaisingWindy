@@ -19,54 +19,54 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2052041342976
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2055749107712
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2059456872448
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2063152054272
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2066805293056
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2053786173440
     m_Localized: 'Yay! I''ve evolved into a Category 1 Hurricane!
 
       I may be
       small, but my winds can already make big trees sway!'
     m_Metadata:
       m_Items: []
-  - m_Id: 2055749107712
+  - m_Id: 2057577824256
     m_Localized: 'I''m a Category 2 Hurricane now!
 
       My structure is stronger,
       and I''m full of energy!'
     m_Metadata:
       m_Items: []
-  - m_Id: 2059456872448
+  - m_Id: 2061335920640
     m_Localized: "I've upgraded to Category 3!\nMy eye is clearly visible \u2014
       I'm the brightest and most dangerous star in this ocean!"
     m_Metadata:
       m_Items: []
-  - m_Id: 2063152054272
+  - m_Id: 2065014325248
     m_Localized: "I'm a powerful Category 4 Hurricane!\nMy strength is overwhelming
       \u2014 everyone better take cover!"
     m_Metadata:
       m_Items: []
-  - m_Id: 2066805293056
+  - m_Id: 2068667564032
     m_Localized: 'I''m the ultimate Category 5 Hurricane!
 
       This is my final
       evolution. No one can stop me now!'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2053786173440
-    m_Localized: Caption_SuccessEnd_C1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2057577824256
-    m_Localized: Caption_SuccessEnd_C2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2061335920640
-    m_Localized: Caption_SuccessEnd_C3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2065014325248
-    m_Localized: Caption_SuccessEnd_C4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2068667564032
-    m_Localized: Caption_SuccessEnd_C5
     m_Metadata:
       m_Items: []
   references:

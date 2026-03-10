@@ -56,6 +56,7 @@ namespace FormationScene.Formation
                             FormationController.RequirementResultPositive,
                             PositiveMessageStringKey,
                             CaptionMessageStringKey,
+                            PositiveMessageStringKey,
                             TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
                     }
                     else//­t¦^õX
@@ -64,6 +65,7 @@ namespace FormationScene.Formation
                             FormationController.RequirementResultNegative,
                             NegativeMessageStringKey,
                             CaptionMessageStringKey,
+                            NegativeMessageStringKey,
                             TropicalCycloneBabyFaceSpriteFunctions.Pain01);
                     }
                 });

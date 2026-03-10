@@ -170,20 +170,11 @@ namespace FormationScene.Formation
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
-                    //預先載入語言選單場景
-                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-                    LoadSceneOperation.allowSceneActivation = false;
-
                     yield return new WaitForSeconds(5);
 
-                    //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
-                    {
-                        //點下畫面後跳回語言選單
-                        LoadSceneOperation.allowSceneActivation = true;
-                    }));
+                    ResultCalculator.VerticalWindShearFailEnd();
 
-                    SetCaptionMessage(LocalizationFunctions.ResultCalculation_Caption_FailEnd3);
+                    Txt_Caption.text = "";
 
                     //終止協程
                     yield break;

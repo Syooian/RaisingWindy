@@ -27,13 +27,14 @@ namespace FormationScene.Formation
         /// <param name="Result"></param>
         /// <param name="MessageKey"></param>
         /// <param name="CaptionKey"></param>
+        /// <param name="VoiceKey">撥放語音的Key</param>
         /// <param name="BabyFaceSpriteName"></param>
-        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string BabyFaceSpriteName)
+        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
             FormationController.Main.SetRequirementResult(Result);
 
             //顯示訊框
-            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase3_TableName, MessageKey), EndAction: V =>
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
             });
@@ -43,6 +44,10 @@ namespace FormationScene.Formation
 
             //設置氣旋寶寶表情
             TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
+
+            //撥放語音
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
+            VoicePlayer.Play();
         }
 
         /// <summary>
@@ -83,7 +88,7 @@ namespace FormationScene.Formation
         protected string NegativeMessageStringKey { get; private set; }
 
         /// <summary>
-        /// 
+        /// 開始執行需求
         /// </summary>
         /// <param name="FaceSpriteName"></param>
         /// <param name="MessageEndAction">跳出訊息後點下畫面，訊息框關閉後要執行的事情(開始進行的操作)</param>
@@ -93,7 +98,7 @@ namespace FormationScene.Formation
             TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase3_TableName, RequestMessageStringKey), EndAction: MessageEndAction);
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, EndAction: MessageEndAction);
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);

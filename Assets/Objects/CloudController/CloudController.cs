@@ -130,8 +130,7 @@ public class CloudController : ControllerBase<CloudController>
         Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
 
         //撥放開場語音
-        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Start_Caption);
-        AudioSource.Play();
+        StartCoroutine(IE_PlayStartVoice());
 
         yield return new WaitForSeconds(PlayingTime);
 
@@ -163,6 +162,21 @@ public class CloudController : ControllerBase<CloudController>
         //撥放失敗語音
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
         AudioSource.Play();
+    }
+
+    /// <summary>
+    /// 播放開場口白
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_PlayStartVoice()
+    {
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Start_Caption);
+        AudioSource.Play();
+
+        //等口白播放結束後關閉說明文字
+        yield return new WaitWhile(() => AudioSource.isPlaying);
+
+        Txt_Caption.text = "";
     }
 
     /// <summary>
@@ -277,6 +291,8 @@ public class CloudController : ControllerBase<CloudController>
                         //點下螢幕後才跳至後面的階段
                         FormationScene.Formation.FormationController.Main.RunController();
                     });
+
+                Txt_Caption.text = "";
 
                 AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
                 AudioSource.Play();
