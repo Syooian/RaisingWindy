@@ -25,8 +25,9 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
     /// <param name="TableName"></param>
     /// <param name="Key"></param>
     /// <param name="ScreenPosition"></param>
+    /// <param name="MessageBodyScale">訊息框尺寸</param>
     /// <param name="EndAction"></param>
-    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, UnityAction<bool> EndAction = null)
+    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null)
     {
         //更換底圖
         var MessageBoxSprite = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>(TableName, Key);
@@ -34,6 +35,9 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
 
         //設定位置
         MessageBody.anchoredPosition = ScreenPosition == null ? Vector2.zero : (Vector2)ScreenPosition;
+
+        //設定尺寸
+        MessageBody.localScale = Vector3.one * MessageBodyScale;
 
         //重設一次尺寸
         MessageBody.GetComponent<Image>().SetNativeSize();

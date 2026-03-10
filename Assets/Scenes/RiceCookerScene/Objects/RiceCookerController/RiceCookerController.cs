@@ -133,7 +133,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
-            EndAction);
+            EndAction: EndAction);
 
         //ºΩ©Òπq¡Áªy≠µ
         PlayRiceCookerVoice(TropicalCycloneArea);

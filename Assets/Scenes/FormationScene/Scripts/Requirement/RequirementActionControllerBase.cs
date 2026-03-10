@@ -22,6 +22,17 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 訊息框顯示位置
+        /// </summary>
+        [SerializeField, Header("訊息框顯示位置")]
+        Vector2 MessageBoxPosition = new Vector2(-490, 360);
+        /// <summary>
+        /// 訊息框尺寸
+        /// </summary>
+        [SerializeField, Header("訊息框尺寸")]
+        float MessageBoxScale = 0.7f;
+
+        /// <summary>
         /// 需求動作結束時呼叫FormationController
         /// </summary>
         /// <param name="Result"></param>
@@ -34,7 +45,7 @@ namespace FormationScene.Formation
             FormationController.Main.SetRequirementResult(Result);
 
             //顯示訊框
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, EndAction: V =>
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
             });
@@ -98,7 +109,7 @@ namespace FormationScene.Formation
             TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, EndAction: MessageEndAction);
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
