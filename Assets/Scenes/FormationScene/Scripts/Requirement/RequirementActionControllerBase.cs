@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.U2D;
 
 namespace FormationScene.Formation
 {
@@ -118,5 +119,28 @@ namespace FormationScene.Formation
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
             VoicePlayer.Play();
         }
+
+        #region 特效
+        /// <summary>
+        /// 正回饋特效圖集
+        /// </summary>
+        [SerializeField]
+        SpriteAtlas PositiveEffectSpriteAtlas;
+        /// <summary>
+        /// 正回饋音效
+        /// </summary>
+        [SerializeField]
+        AudioClip PositiveEffectAudio;
+        /// <summary>
+        /// 負回饋特效圖集
+        /// </summary>
+        [SerializeField]
+        SpriteAtlas NegativeEffectSpriteAtlas;
+        /// <summary>
+        /// 負回饋音效
+        /// </summary>
+        [SerializeField]
+        AudioClip NegativeEffectAudio;
+        #endregion
     }
 }

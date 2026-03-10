@@ -45,6 +45,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83a24218f74ec0e46920985df868bb2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MessageBoxPosition: {x: -490, y: 360}
+  MessageBoxScale: 0.7
+  PositiveEffectSpriteAtlas: {fileID: 100100200, guid: 17e5f274ef90a024097b406cb53528ef, type: 3}
+  PositiveEffectAudio: {fileID: 8300000, guid: b130461f0d9d563489c6d83d640fdc50, type: 3}
+  NegativeEffectSpriteAtlas: {fileID: 0}
+  NegativeEffectAudio: {fileID: 0}
 --- !u!82 &2170698453872047080
 AudioSource:
   m_ObjectHideFlags: 0
@@ -186,6 +192,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10e5be5f29d5671499953899d04f05a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MessageBoxPosition: {x: -490, y: 360}
+  MessageBoxScale: 0.7
+  PositiveEffectSpriteAtlas: {fileID: 0}
+  PositiveEffectAudio: {fileID: 0}
+  NegativeEffectSpriteAtlas: {fileID: 0}
+  NegativeEffectAudio: {fileID: 0}
 --- !u!82 &2195940408886350028
 AudioSource:
   m_ObjectHideFlags: 0
@@ -328,6 +340,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeca0fda505fac74492a18962497919c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MessageBoxPosition: {x: -490, y: 360}
+  MessageBoxScale: 0.7
+  PositiveEffectSpriteAtlas: {fileID: 0}
+  PositiveEffectAudio: {fileID: 0}
+  NegativeEffectSpriteAtlas: {fileID: 0}
+  NegativeEffectAudio: {fileID: 0}
 --- !u!114 &3607144008312514254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -507,6 +525,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d6681bae46dc34cad9348e82b42130, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MessageBoxPosition: {x: -490, y: 360}
+  MessageBoxScale: 0.7
+  PositiveEffectSpriteAtlas: {fileID: 0}
+  PositiveEffectAudio: {fileID: 0}
+  NegativeEffectSpriteAtlas: {fileID: 0}
+  NegativeEffectAudio: {fileID: 0}
 --- !u!82 &8091861823202040786
 AudioSource:
   m_ObjectHideFlags: 0
