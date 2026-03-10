@@ -168,6 +168,11 @@ public struct RiceCookerMessageBoxTransformData
 {
     public TropicalCycloneArea TropicalCycloneArea;
     public RiceCookerMessageBoxTransformDataLocalizationScreenPosition[] ScreenPosition;
+    /// <summary>
+    /// 在大地圖Zoom In時的座標，當此變數設為0, 0時會直接使用電鍋的世界座標
+    /// <para>世界座標</para>
+    /// </summary>
+    public Vector2 TropicalCyclonePosition;
 }
 /// <summary>
 /// 

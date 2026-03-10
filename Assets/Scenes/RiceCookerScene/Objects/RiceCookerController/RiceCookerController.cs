@@ -104,8 +104,16 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                 }
             default://形成熱帶氣旋，進入第二階段
                 {
-                    //將該電鍋座標帶入給背景縮放控制器
-                    BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+                    //將座標帶入給背景縮放控制器
+                    var TCPosition = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea).TropicalCyclonePosition;
+                    if (TCPosition == Vector2.zero)//未指定熱帶氣旋生成位置，使用電鍋位置
+                    {
+                        BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+                    }
+                    else//使用指定熱帶氣旋生成位置
+                    {
+                        BGSizingController.SetBGSizing(TCPosition);
+                    }
 
                     //指定熱帶氣旋生成區域
                     MainControl.TropicalCycloneArea = TropicalCycloneArea;

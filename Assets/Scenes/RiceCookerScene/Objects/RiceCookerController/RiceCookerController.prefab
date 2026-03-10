@@ -175,6 +175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClickRiceCookerSoundPlayer: {fileID: 8571121065469680927}
+  ToGather: 1
   RiceCookerMessageBoxTransformData:
   - TropicalCycloneArea: 0
     ScreenPosition:
@@ -182,54 +183,63 @@ MonoBehaviour:
       ScreenPosition: {x: 154.8, y: 275.4}
     - Localization: 1
       ScreenPosition: {x: 178.1, y: 274}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 1
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: 304.65, y: 86.8}
     - Localization: 1
       ScreenPosition: {x: 309.1, y: 105.6}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 2
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: 131.6, y: 26.5}
     - Localization: 1
       ScreenPosition: {x: 136.8, y: 57.1}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 3
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: -19.89, y: 93.53}
     - Localization: 1
       ScreenPosition: {x: -34.8, y: 124.3}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 4
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: -149.2, y: 240.7}
     - Localization: 1
       ScreenPosition: {x: -145.7, y: 250.99}
+    TropicalCyclonePosition: {x: -4.71, y: 0.15}
   - TropicalCycloneArea: 5
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: 313.1, y: 234.5}
     - Localization: 1
       ScreenPosition: {x: 318.1, y: 249.2}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 6
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: 485.6, y: 26.8}
     - Localization: 1
       ScreenPosition: {x: 488.5, y: 55.2}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 7
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: -137.2, y: 103.3}
     - Localization: 1
       ScreenPosition: {x: -133.1, y: 115.3}
+    TropicalCyclonePosition: {x: 0, y: 0}
   - TropicalCycloneArea: 8
     ScreenPosition:
     - Localization: 0
       ScreenPosition: {x: -207.9, y: 339.5}
     - Localization: 1
       ScreenPosition: {x: -214.4, y: 336.9}
+    TropicalCyclonePosition: {x: 0, y: 0}
 --- !u!82 &6748903460048724548
 AudioSource:
   m_ObjectHideFlags: 0
