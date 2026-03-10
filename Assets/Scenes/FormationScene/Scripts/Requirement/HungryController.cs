@@ -48,28 +48,49 @@ namespace FormationScene.Formation
                 //民眾按小颱風
                 TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
                 {
-                    //決定此次要正回饋還是負回饋
-                    int isPositive = Random.Range(0, 2);//1=True, 0=False
-                    if (isPositive == 1)//正回饋
-                    {
-                        CallFormationControllerWhenActionComplete(
-                            FormationController.RequirementResultPositive,
-                            PositiveMessageStringKey,
-                            CaptionMessageStringKey,
-                            PositiveMessageStringKey,
-                            TropicalCycloneBabyFaceSpriteFunctions.Funny01);
-                    }
-                    else//負回饋
-                    {
-                        CallFormationControllerWhenActionComplete(
-                            FormationController.RequirementResultNegative,
-                            NegativeMessageStringKey,
-                            CaptionMessageStringKey,
-                            NegativeMessageStringKey,
-                            TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey));
-                    }
+                    StartCoroutine(WaitEffect());
                 });
             });
+        }
+
+        /// <summary>
+        /// 等待特效
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator WaitEffect()
+        {
+            //決定此次要正回饋還是負回饋
+            int isPositive = Random.Range(0, 2);//1=True, 0=False
+            if (isPositive == 1)//正回饋
+            {
+                EffectController.Main.SetEffect(PositiveEffect);
+                EffectController.Main.RunController();
+
+                //等待特效結束
+                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+                CallFormationControllerWhenActionComplete(
+                    FormationController.RequirementResultPositive,
+                    PositiveMessageStringKey,
+                    CaptionMessageStringKey,
+                    PositiveMessageStringKey,
+                    TropicalCycloneBabyFaceSpriteFunctions.Funny01);
+            }
+            else//負回饋
+            {
+                EffectController.Main.SetEffect(NegativeEffect);
+                EffectController.Main.RunController();
+
+                //等待特效結束
+                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+                CallFormationControllerWhenActionComplete(
+                    FormationController.RequirementResultNegative,
+                    NegativeMessageStringKey,
+                    CaptionMessageStringKey,
+                    NegativeMessageStringKey,
+                    TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey));
+            }
         }
 
         public override void ResetController()

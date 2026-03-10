@@ -97,7 +97,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: b11e496b0e37b85458008f8ae99aba6d, type: 3}
     - {fileID: 21300000, guid: f6875906a45609e4881df4c7f860178f, type: 3}
     - {fileID: 21300000, guid: 253b6e771ad42854e95999dc3eb4a338, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: b130461f0d9d563489c6d83d640fdc50, type: 3}
   NegativeEffect:
     Sprites:
     - {fileID: 21300000, guid: 2b32c736f298b784e836fcf2be7a7d3d, type: 3}
@@ -126,7 +126,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 09148f25921c1e149bf585c6e90802f8, type: 3}
     - {fileID: 21300000, guid: 238e5a3a51100f34bb8245f8ba54bd01, type: 3}
     - {fileID: 21300000, guid: 3e44ffb8230b4964e8a24f9dc7537a04, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: 24408f6604250bc408297163e32e9fed, type: 3}
 --- !u!82 &2170698453872047080
 AudioSource:
   m_ObjectHideFlags: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 6adeeef55ca1a0442b4650275e6cbdcc, type: 3}
     - {fileID: 21300000, guid: 830b33dd1baf10f40ab6a635c6fa2a6b, type: 3}
     - {fileID: 21300000, guid: 978f199b7b4285e4c82f86f60f51bc81, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: b4d1193560c1405498f5f80d042e4812, type: 3}
   NegativeEffect:
     Sprites:
     - {fileID: 21300000, guid: 15a61d75634d01146afc27a2f321ea85, type: 3}
@@ -315,7 +315,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 6adeeef55ca1a0442b4650275e6cbdcc, type: 3}
     - {fileID: 21300000, guid: 830b33dd1baf10f40ab6a635c6fa2a6b, type: 3}
     - {fileID: 21300000, guid: 978f199b7b4285e4c82f86f60f51bc81, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: b4d1193560c1405498f5f80d042e4812, type: 3}
 --- !u!82 &2195940408886350028
 AudioSource:
   m_ObjectHideFlags: 0
@@ -707,7 +707,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 5e1012fd24925424c978a1bc1c0160f4, type: 3}
     - {fileID: 21300000, guid: fc0959e1022c39d4dad20bd98ce9d959, type: 3}
     - {fileID: 21300000, guid: 702cef77aab58e149a9e45884e26fa5d, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: b74d2bbda7dbdf9409cce631cd31e202, type: 3}
   NegativeEffect:
     Sprites:
     - {fileID: 21300000, guid: 5e57eeaaed6a6bc4e8d4724bb2ea4149, type: 3}
@@ -744,7 +744,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: fa4808ef572651e45b937164f643991a, type: 3}
     - {fileID: 21300000, guid: 2957effd2e4461641b99300f8145fb6a, type: 3}
     - {fileID: 21300000, guid: b6fdc2c69956d8146a614d3852bced8e, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: 16018a6bdee81de4a9a8fb9d0e9fcbc8, type: 3}
 --- !u!82 &8091861823202040786
 AudioSource:
   m_ObjectHideFlags: 0

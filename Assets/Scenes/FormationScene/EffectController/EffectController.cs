@@ -30,13 +30,12 @@ public class EffectController : ControllerBase<EffectController>
     /// <summary>
     /// ³]¸m¯S®Ä
     /// </summary>
-    /// <param name="EffectSpriteAtlas"></param>
-    /// <param name="EffectAudio"></param>
-    public void SetEffect(Sprite[] EffectSpriteAtlas, AudioClip EffectAudio)
+    /// <param name="EffectResource"></param>
+    public void SetEffect(EffectStruct EffectResource)
     {
-        ImageRunner.SetSeqSprite(EffectSpriteAtlas);
+        ImageRunner.SetSeqSprite(EffectResource.Sprites);
 
-        EffectAudioPlayer.clip = EffectAudio;
+        EffectAudioPlayer.clip = EffectResource.Audio;
     }
 
     /// <summary>

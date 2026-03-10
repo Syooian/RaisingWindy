@@ -125,12 +125,12 @@ namespace FormationScene.Formation
         /// 正回饋特效
         /// </summary>
         [SerializeField]
-        EffectStruct PositiveEffect;
+        protected EffectStruct PositiveEffect;
         /// <summary>
         /// 負回饋特效
         /// </summary>
         [SerializeField]
-        EffectStruct NegativeEffect;
+        protected EffectStruct NegativeEffect;
         #endregion
     }
 }

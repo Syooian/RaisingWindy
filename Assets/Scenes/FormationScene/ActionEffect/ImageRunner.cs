@@ -53,6 +53,10 @@ public class ImageRunner : MonoBehaviour
     /// </summary>
     public void Run()
     {
+        CleanSprite();
+
+        gameObject.SetActive(true);
+
         StartCoroutine(IE_Run());
     }
     /// <summary>
@@ -86,10 +90,17 @@ public class ImageRunner : MonoBehaviour
                 {
                     // 非循環播放，結束協程
                     IsRunning = false;
+                    gameObject.SetActive(false);
                     yield break;
                 }
             }
         }
+    }
+
+
+    void CleanSprite()
+    {
+        GetComponent<SpriteRenderer>().sprite = null;
     }
 
     // Update is called once per frame

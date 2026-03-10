@@ -54,12 +54,27 @@ namespace FormationScene.Formation.PlayWith
         {
             DrawCircleController.ResetController();
 
+            StartCoroutine(WaitEffect());
+        }
+
+        /// <summary>
+        /// 等待特效
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator WaitEffect()
+        {
+            EffectController.Main.SetEffect(PositiveEffect);
+            EffectController.Main.RunController();
+
+            //等待特效結束
+            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
             CallFormationControllerWhenActionComplete(
-                FormationController.RequirementResultPositive,
-                PositiveMessageStringKey,
-                CaptionMessageStringKey,
-                PositiveMessageStringKey,
-                TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
+                 FormationController.RequirementResultPositive,
+                 PositiveMessageStringKey,
+                 CaptionMessageStringKey,
+                 PositiveMessageStringKey,
+                 TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
         }
 
         public override void ResetController()
