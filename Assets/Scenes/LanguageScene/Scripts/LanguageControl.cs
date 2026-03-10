@@ -11,6 +11,12 @@ public class LanguageControl : MonoBehaviour
     AsyncOperationHandle InitOperation;
 
     /// <summary>
+    /// »y¨¥¿ï¾Ü«ö¶s
+    /// </summary>
+    [SerializeField]
+    GameObject[] LanguageButtons;
+
+    /// <summary>
     /// 
     /// <para>Key : Identifier.Code(zh-TW, en-US...etc)</para>
     /// </summary>
@@ -27,6 +33,14 @@ public class LanguageControl : MonoBehaviour
         else
         {
             InitOperation.Completed += InitCompleted;
+        }
+
+        for (int a = 0; a < LanguageButtons.Length; a++)
+        {
+            LanguageButtons[a].GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
+            {
+                MainControl.Main.PlayButtonSound();
+            });
         }
     }
 
