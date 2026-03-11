@@ -17,7 +17,11 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 3b244a6db94a7b342852cde4f8440ac1, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 6139543552
+    m_Localized: 8d0ccdd5b7ab23d45bd2cce54521f8d9
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
