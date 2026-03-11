@@ -157,13 +157,14 @@ public class CloudController : ControllerBase<CloudController>
                 break;
         }
 
+        //可惜這次沒有生成氣旋寶寶
+        //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
         MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase2_Sprite_TableName, Key, EndAction: (Value) =>
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });
 
-        //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
-        Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, LocalizationFunctions.Phase2_Gather_Failed_Caption);
+        Txt_Caption.text = "";
 
         //撥放失敗語音
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
