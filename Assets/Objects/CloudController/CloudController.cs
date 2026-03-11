@@ -354,6 +354,8 @@ public class CloudController : ControllerBase<CloudController>
 
         DrawCircleController.ResetController();
 
+        AudioSource.Stop();
+
         StopAllCoroutines();
     }
 
