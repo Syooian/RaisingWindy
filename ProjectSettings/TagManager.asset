@@ -41,3 +41,6 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: MouseClickEffect
+    uniqueID: 4047345661
+    locked: 0
