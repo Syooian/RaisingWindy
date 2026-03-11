@@ -77,6 +77,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 26cc0b09f6d68ca4a99f6a1b9aa3b8c4
+    m_Address: Loading
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2902a5918759c024283ae673f790b16d
     m_Address: Req_Hungry_Positive1
     m_ReadOnly: 1

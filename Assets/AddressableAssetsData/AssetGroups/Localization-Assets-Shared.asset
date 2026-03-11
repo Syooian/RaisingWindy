@@ -22,6 +22,12 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b244a6db94a7b342852cde4f8440ac1
+    m_Address: Assets/LocalizationConfig/Tables/Public/Sprites/Public_Sprites Shared
+      Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3f329b037aba88a4e85e42db4457c2ce
     m_Address: Assets/LocalizationConfig/Tables/Assets/Result/ResultCalculation_TyphoonSuccessEnd
       Shared Data.asset

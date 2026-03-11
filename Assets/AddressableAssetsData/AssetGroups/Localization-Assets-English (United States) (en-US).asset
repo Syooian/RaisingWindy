@@ -251,6 +251,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d0ccdd5b7ab23d45bd2cce54521f8d9
+    m_Address: Loading
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8ffaf52d32f10e64dbdca07914cc2f33
     m_Address: Req_Hungry_Positive1
     m_ReadOnly: 1
