@@ -244,9 +244,13 @@ public class LocalizationFunctions : MonoBehaviour
 
     #region 結算
     /// <summary>
-    /// 結算表名
+    /// 結算表名(語音)
     /// </summary>
     public const string ResultCalculation_Voice_TableName = "ResultCalculation_Voice";
+    /// <summary>
+    /// 結算表名(圖)
+    /// </summary>
+    public const string ResultCalculation_Sprite_TableName = "ResultCalculation_Sprite";
 
     #region 氣旋育成失敗
     /// <summary>
@@ -277,9 +281,13 @@ public class LocalizationFunctions : MonoBehaviour
 
     #region 氣旋育成成功
     /// <summary>
-    /// 氣旋育成成功表名
+    /// 氣旋育成成功表名(語音)
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Voice_TableName = "ResultCalculation_CycloneSuccessEnd_Voice";
+    /// <summary>
+    /// 氣旋育成成功表名(圖)
+    /// </summary>
+    public const string ResultCalculation_CycloneSuccessEnd_Sprite_TableName = "ResultCalculation_CycloneSuccessEnd_Sprite";
 
     /// <summary>
     /// 氣旋育成成功：一級
@@ -325,9 +333,13 @@ public class LocalizationFunctions : MonoBehaviour
 
     #region 颶風育成成功
     /// <summary>
-    /// 颶風育成成功表名
+    /// 颶風育成成功表名(語音)
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Voice_TableName = "ResultCalculation_HurricaneSuccessEnd_Voice";
+    /// <summary>
+    /// 颶風育成成功表名(圖)
+    /// </summary>
+    public const string ResultCalculation_HurricaneSuccessEnd_Sprite_TableName = "ResultCalculation_HurricaneSuccessEnd_Sprite";
 
     /// <summary>
     /// 颶風育成成功：一級
@@ -374,9 +386,13 @@ public class LocalizationFunctions : MonoBehaviour
 
     #region 颱風育成成功
     /// <summary>
-    /// 颱風育成成功表名
+    /// 颱風育成成功表名(語音)
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_Voice_TableName = "ResultCalculation_TyphoonSuccessEnd_Voice";
+    /// <summary>
+    /// 颱風育成成功表名(圖)
+    /// </summary>
+    public const string ResultCalculation_TyphoonSuccessEnd_Sprite_TableName = "ResultCalculation_TyphoonSuccessEnd_Sprite";
 
     /// <summary>
     /// 輕度颱風育成成功
