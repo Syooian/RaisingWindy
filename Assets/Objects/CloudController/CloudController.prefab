@@ -102,6 +102,9 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 53744d898fce93b4a881717c2c4ccee5, type: 3}
     - {fileID: 21300000, guid: 00d08d431b54cc34588902967fcb0bd8, type: 3}
     - {fileID: 21300000, guid: cb12d5381ba60d2488d53398bd4025fb, type: 3}
+    Audio: {fileID: 8300000, guid: 94aaba3b1a2725c4d85aa3352ed2e9dc, type: 3}
+  GatherFailedEffect:
+    Sprites: []
     Audio: {fileID: 0}
   Prb_Cloud: {fileID: 3873206001317659690, guid: d00c72889ffbe8d4c8d3a891a6ad92fc, type: 3}
 --- !u!114 &2823681602452730427

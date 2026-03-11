@@ -71,6 +71,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dc0b35ed82b7584d86561f4a28ac298
+    m_Address: "\u7B2C\u4E8C\u95DC_\u6A19\u8A9E\u63D0\u554F\u4FEE\u65390311_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2b014e512b3c580418db5a3c37c9f2bc
     m_Address: Req_Hungry_Positive3
     m_ReadOnly: 1

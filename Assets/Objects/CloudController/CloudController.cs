@@ -30,10 +30,10 @@ public class CloudController : ControllerBase<CloudController>
     public bool IsAttracting { get; private set; } = false;
 
     /// <summary>
-    /// 說明文字
+    /// 說明文字圖
     /// </summary>
-    [SerializeField, Header("說明文字")]
-    TextMeshProUGUI Txt_Caption;
+    [SerializeField, Header("說明文字圖")]
+    UnityEngine.UI.Image CaptionImage;
 
     /// <summary>
     /// 雲移動的速度
@@ -102,6 +102,11 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     [SerializeField, Header("聚攏成功的特效")]
     EffectStruct GatherSuccessEffect;
+    /// <summary>
+    /// 聚攏失敗的特效
+    /// </summary>
+    [SerializeField, Header("聚攏失敗的特效")]
+    EffectStruct GatherFailedEffect;
 
     /// <summary>
     /// 
@@ -133,7 +138,8 @@ public class CloudController : ControllerBase<CloudController>
         Debug.Log($"開始計時 {PlayingTime} 秒");
 
         //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
-        Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
+        CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
+        CaptionImage.gameObject.SetActive(true);
 
         //撥放開場語音
         StartCoroutine(IE_PlayStartVoice());
@@ -164,7 +170,7 @@ public class CloudController : ControllerBase<CloudController>
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });
 
-        Txt_Caption.text = "";
+        CaptionImage.gameObject.SetActive(false);
 
         //撥放失敗語音
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
@@ -183,7 +189,7 @@ public class CloudController : ControllerBase<CloudController>
         //等口白播放結束後關閉說明文字
         yield return new WaitWhile(() => AudioSource.isPlaying);
 
-        Txt_Caption.text = "";
+        CaptionImage.gameObject.SetActive(false);
     }
 
     /// <summary>
@@ -290,7 +296,7 @@ public class CloudController : ControllerBase<CloudController>
                         break;
                 }
 
-                Txt_Caption.text = "";
+                CaptionImage.gameObject.SetActive(false);
 
                 StartCoroutine(WaitEffect(Key));
             }
@@ -355,6 +361,8 @@ public class CloudController : ControllerBase<CloudController>
         DrawCircleController.ResetController();
 
         AudioSource.Stop();
+
+        CaptionImage.gameObject.SetActive(false);
 
         StopAllCoroutines();
     }
