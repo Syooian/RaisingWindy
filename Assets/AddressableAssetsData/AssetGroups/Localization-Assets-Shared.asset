@@ -17,6 +17,12 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 65cf4e7cf7842b94bb28e1988822d74b
   m_SerializeEntries:
+  - m_GUID: 2b3decbe1cf103e4f86e7c0fc31de3d3
+    m_Address: Assets/LocalizationConfig/Tables/Result/Sprites/ResultCalculation_Sprites
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 305e35ebc6df3fd4aba842fdd4cd9a7c
     m_Address: Assets/LocalizationConfig/Tables/Assets/ResultCalculation Shared Data.asset
     m_ReadOnly: 1

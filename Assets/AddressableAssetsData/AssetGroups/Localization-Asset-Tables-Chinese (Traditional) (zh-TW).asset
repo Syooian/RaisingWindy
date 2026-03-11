@@ -47,6 +47,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a353bab34084cc4d875bba143ff847f
+    m_Address: ResultCalculation_Sprites_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 60c75d29e0b9e0649807a24e1871f202
     m_Address: ResultCalculation_Voice_zh-TW
     m_ReadOnly: 1
@@ -60,7 +66,7 @@ MonoBehaviour:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 836ea2bdc3d29d147a5c65c13ec8091d
-    m_Address: ResultCalculation_TyphoonSuccessEnd_zh-TW
+    m_Address: ResultCalculation_TyphoonSuccessEnd_Voice_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -73,6 +79,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cae12d94a335a7f4e9a0ac2790f61110
     m_Address: Phase2_Sprite_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9a29b91ea684c042901da6540812021
+    m_Address: ResultCalculation_Voice_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
