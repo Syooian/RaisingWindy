@@ -10,32 +10,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
-  m_Name: ResultCalculation_HurricaneSuccessEnd_zh-TW
+  m_Name: ResultCalculation_CycloneSuccessEnd_Voice_zh-TW
   m_EditorClassIdentifier: 
   m_LocaleId:
     m_Code: zh-TW
-  m_SharedData: {fileID: 11400000, guid: 531e1d21663a1704a9a4cc4a5f30d47a, type: 2}
+  m_SharedData: {fileID: 11400000, guid: e56886f427ea40f42b58d5eb64afb37e, type: 2}
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 161924382720
-    m_Localized: bfea555364e55a342b3c591e8ef6ccdf
+  - m_Id: 57863700480
+    m_Localized: e7280e2afa19f9f478b5283455d77c74
     m_Metadata:
       m_Items: []
-  - m_Id: 164726177792
-    m_Localized: 9da4c9d64e92e6249bb2b9518d9412ac
+  - m_Id: 63815417856
+    m_Localized: 1506b51b1551dbb42b6ee763d418b713
     m_Metadata:
       m_Items: []
-  - m_Id: 167490224128
-    m_Localized: c6ed040f343d086479a7ddf36737c418
+  - m_Id: 66768207872
+    m_Localized: 627726ead13e8be42812f4bbce1f55e8
     m_Metadata:
       m_Items: []
-  - m_Id: 170594009088
-    m_Localized: d8cebb3006f8c1249b25b37c29df7b20
+  - m_Id: 55263232000
+    m_Localized: 04e6cb74228bd6c458a329ed256f9f52
     m_Metadata:
       m_Items: []
-  - m_Id: 159156142080
-    m_Localized: 2a39df352c6cd8545b9228cebd0812a5
+  - m_Id: 69720997888
+    m_Localized: cd3680e861959174ab4aa65b80e4254c
     m_Metadata:
       m_Items: []
   references:

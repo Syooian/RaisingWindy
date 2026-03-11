@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
-  m_Name: ResultCalculation_zh-TW
+  m_Name: ResultCalculation_Voice_en-US
   m_EditorClassIdentifier: 
   m_LocaleId:
-    m_Code: zh-TW
+    m_Code: en-US
   m_SharedData: {fileID: 11400000, guid: 305e35ebc6df3fd4aba842fdd4cd9a7c, type: 2}
   m_Metadata:
     m_Items: []

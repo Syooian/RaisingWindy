@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
-  m_Name: ResultCalculation_HurricaneSuccessEnd Shared Data
+  m_Name: ResultCalculation_HurricaneSuccessEnd_Voice Shared Data
   m_EditorClassIdentifier: 
-  m_TableCollectionName: ResultCalculation_HurricaneSuccessEnd
+  m_TableCollectionName: ResultCalculation_HurricaneSuccessEnd_Voice
   m_TableCollectionNameGuidString: 531e1d21663a1704a9a4cc4a5f30d47a
   m_Entries:
   - m_Id: 157394534400
