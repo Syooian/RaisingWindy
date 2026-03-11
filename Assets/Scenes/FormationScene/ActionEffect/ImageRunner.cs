@@ -1,0 +1,116 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.U2D;
+
+public class ImageRunner : MonoBehaviour
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField]
+    Sprite[] SeqSprites;
+    /// <summary>
+    /// 換圖速度
+    /// </summary>
+    [SerializeField, Header("換圖速度")]
+    float Speed = 30;
+    /// <summary>
+    /// 循環撥放
+    /// </summary>
+    [SerializeField, Header("循環撥放")]
+    bool Loop;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    private void OnEnable()
+    {
+        //測試
+        //Run();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="SpriteAtlas"></param>
+    public void SetSeqSprite(Sprite[] SpriteAtlas)
+    {
+        SeqSprites = SpriteAtlas;
+    }
+
+    /// <summary>
+    /// 正在運行圖片
+    /// </summary>
+    public bool IsRunning { get; private set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Run()
+    {
+        CleanSprite();
+
+        gameObject.SetActive(true);
+
+        StartCoroutine(IE_Run());
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_Run()
+    {
+        int i = 0;
+
+        IsRunning = true;
+
+        while (true)
+        {
+            GetComponent<SpriteRenderer>().sprite = SeqSprites[i];
+
+            // 等待指定的時間間隔
+            yield return new WaitForSeconds(1.0f / Speed);
+
+            i++;
+
+            // 如果到達最後一張圖片
+            if (i >= SeqSprites.Length)
+            {
+                if (Loop)
+                {
+                    // 循環播放，重置索引
+                    i = 0;
+                }
+                else
+                {
+                    // 非循環播放，結束協程
+                    IsRunning = false;
+                    gameObject.SetActive(false);
+                    yield break;
+                }
+            }
+        }
+    }
+
+
+    void CleanSprite()
+    {
+        GetComponent<SpriteRenderer>().sprite = null;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    private void OnDisable()
+    {
+        IsRunning = false;
+    }
+}

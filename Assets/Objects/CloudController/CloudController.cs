@@ -98,6 +98,12 @@ public class CloudController : ControllerBase<CloudController>
     float CloudMinimumRange;
 
     /// <summary>
+    /// 聚攏成功的特效
+    /// </summary>
+    [SerializeField, Header("聚攏成功的特效")]
+    EffectStruct GatherSuccessEffect;
+
+    /// <summary>
     /// 
     /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
@@ -283,19 +289,9 @@ public class CloudController : ControllerBase<CloudController>
                         break;
                 }
 
-                MessageBox_Sprite.Main.ShowMessage(
-                    LocalizationFunctions.Phase2_Sprite_TableName,
-                    Key,
-                    EndAction: (V) =>
-                    {
-                        //點下螢幕後才跳至後面的階段
-                        FormationScene.Formation.FormationController.Main.RunController();
-                    });
-
                 Txt_Caption.text = "";
 
-                AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
-                AudioSource.Play();
+                StartCoroutine(WaitEffect(Key));
             }
         }
     }
@@ -309,6 +305,32 @@ public class CloudController : ControllerBase<CloudController>
         {
             Cloud.SetNewDistanceToCenter();
         }
+    }
+
+    /// <summary>
+    /// 等待特效
+    /// </summary>
+    /// <param name="Key"></param>
+    /// <returns></returns>
+    IEnumerator WaitEffect(string Key)
+    {
+        EffectController.Main.SetEffect(GatherSuccessEffect);
+        EffectController.Main.RunController();
+
+        //等待特效結束
+        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+        MessageBox_Sprite.Main.ShowMessage(
+              LocalizationFunctions.Phase2_Sprite_TableName,
+              Key,
+              EndAction: (V) =>
+              {
+                  //點下螢幕後才跳至後面的階段
+                  FormationScene.Formation.FormationController.Main.RunController();
+              });
+
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
+        AudioSource.Play();
     }
 
     /// <summary>
