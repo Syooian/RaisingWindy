@@ -39,6 +39,10 @@ MonoBehaviour:
     m_Key: Gather_Failed_Hurricane
     m_Metadata:
       m_Items: []
+  - m_Id: 1760072354103296
+    m_Key: Gather_Start_Caption
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 4399671725966491671
@@ -79,5 +83,9 @@ MonoBehaviour:
           m_TableCodes:
           - zh-TW
           - en-US
+        - m_KeyId: 1760072354103296
+          m_TableCodes:
+          - en-US
+          - zh-TW
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
