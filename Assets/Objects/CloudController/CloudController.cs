@@ -102,6 +102,11 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     [SerializeField, Header("聚攏成功的特效")]
     EffectStruct GatherSuccessEffect;
+    /// <summary>
+    /// 聚攏失敗的特效
+    /// </summary>
+    [SerializeField, Header("聚攏失敗的特效")]
+    EffectStruct GatherFailedEffect;
 
     /// <summary>
     /// 
