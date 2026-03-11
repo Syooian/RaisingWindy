@@ -410,6 +410,10 @@ public class LocalizationFunctions : MonoBehaviour
     /// 公用表表名
     /// </summary>
     public const string Public_TableName = "Public";
+    /// <summary>
+    /// 公用表表名(圖)
+    /// </summary>
+    public const string Public_Sprites_TableName = "Public_Sprites";
 
     /// <summary>
     /// 颱風名稱

@@ -74,9 +74,7 @@ public class LanguageControl : MonoBehaviour
     {
         LocalizationSettings.Instance.SetSelectedLocale(LanguageLocales[LanguageIdentifierCode]);
 
-        var LoadingStr = LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Public_TableName, LocalizationFunctions.Public_Loading);
-
-        MessageBox_Standard.Main.ShowMessage(LoadingStr.Entry.GetLocalizedString());
+        MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Public_Sprites_TableName, LocalizationFunctions.Public_Loading);
 
         await System.Threading.Tasks.Task.Delay(500);
 
