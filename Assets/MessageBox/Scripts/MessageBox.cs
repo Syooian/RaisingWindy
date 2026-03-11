@@ -94,6 +94,14 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 
         MainObject.SetActive(false);
     }
+
+    /// <summary>
+    /// Ãö³¬°T®§®Ø
+    /// </summary>
+    public void CloseMessageBox()
+    {
+        CallEndAction(false);
+    }
 }
 
 /// <summary>

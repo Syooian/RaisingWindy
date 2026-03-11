@@ -43,8 +43,6 @@ namespace FormationScene.Formation
         /// <param name="BabyFaceSpriteName"></param>
         protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
-            FormationController.Main.SetRequirementResult(Result);
-
             //顯示訊框
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
@@ -60,6 +58,23 @@ namespace FormationScene.Formation
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
             VoicePlayer.Play();
+
+            StartCoroutine(IE_WaitVoice(Result));
+        }
+        /// <summary>
+        /// 等待語音撥放完
+        /// </summary>
+        /// <param name="Result"></param>
+        /// <returns></returns>
+        IEnumerator IE_WaitVoice(int Result)
+        {
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);
+
+            MessageBox_Sprite.Main.CloseMessageBox();
+
+            yield return new WaitForSeconds(1);
+
+            FormationController.Main.SetRequirementResult(Result);
         }
 
         /// <summary>
