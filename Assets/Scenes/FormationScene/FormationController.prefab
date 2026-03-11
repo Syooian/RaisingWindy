@@ -869,7 +869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RequireAmount: 10
-  TimeBetweenRequire: 5
+  TimeBetweenRequire: 2
   Txt_Caption: {fileID: 0}
   BathController: {fileID: 8762319038218355321}
   HungryController: {fileID: 4403103045423073533}
