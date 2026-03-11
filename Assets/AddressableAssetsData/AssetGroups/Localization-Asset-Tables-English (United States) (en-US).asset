@@ -47,14 +47,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 66835de62dd56304d85b94c34ed11033
+    m_Address: ResultCalculation_HurricaneSuccessEnd_Sprites_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a9d3dee982732648b0f24872d7a6862
     m_Address: Phase1_Voice_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8625a374d36435746829ff4153facbb8
+    m_Address: ResultCalculation_CycloneSuccessEnd_Sprites_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99ace689a07dcec4bb67507559d77efc
     m_Address: ResultCalculation_CycloneSuccessEnd_Voice_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c80d2f2efc92f44e8c95518652b48f7
+    m_Address: ResultCalculation_TyphoonSuccessEnd_Sprites_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
