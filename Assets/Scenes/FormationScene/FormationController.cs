@@ -301,6 +301,25 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 訊息框彈出音效
+        /// </summary>
+        [SerializeField]
+        AudioClip MessageBoxPopUpAudio;
+        /// <summary>
+        /// 音效撥放器
+        /// </summary>
+        [SerializeField]
+        AudioSource EffectAudioPlayer;
+        /// <summary>
+        /// 撥放訊息框彈出音效
+        /// </summary>
+        public void PlayMessageBoxPopUpEffectAudio()
+        {
+            EffectAudioPlayer.clip = MessageBoxPopUpAudio;
+            EffectAudioPlayer.Play();
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public override void ResetController()

@@ -49,6 +49,9 @@ namespace FormationScene.Formation
                 //留空，只讓訊息框可以關閉
             });
 
+            //撥放訊息框彈出音效
+            FormationController.Main.PlayMessageBoxPopUpEffectAudio();
+
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionKey);
 
@@ -126,6 +129,9 @@ namespace FormationScene.Formation
 
             //顯示氣旋寶寶文句
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
+
+            //撥放訊息框彈出音效
+            FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
