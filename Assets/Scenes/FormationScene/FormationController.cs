@@ -170,7 +170,7 @@ namespace FormationScene.Formation
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
-                    yield return new WaitForSeconds(5);
+                    yield return new WaitForSeconds(TimeBetweenRequire);
 
                     ResultCalculator.VerticalWindShearFailEnd();
 
