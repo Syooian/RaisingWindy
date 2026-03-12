@@ -10,6 +10,7 @@ using UnityEngine.UI;
 /// <summary>
 /// 積雲聚攏控制器
 /// </summary>
+[RequireComponent(typeof(AudioSource))]
 public class CloudController : ControllerBase<CloudController>
 {
     /*
@@ -29,10 +30,10 @@ public class CloudController : ControllerBase<CloudController>
     public bool IsAttracting { get; private set; } = false;
 
     /// <summary>
-    /// 說明文字
+    /// 說明文字圖
     /// </summary>
-    [SerializeField, Header("說明文字")]
-    TextMeshProUGUI Txt_Caption;
+    [SerializeField, Header("說明文字圖")]
+    UnityEngine.UI.Image CaptionImage;
 
     /// <summary>
     /// 雲移動的速度
@@ -57,10 +58,16 @@ public class CloudController : ControllerBase<CloudController>
     [SerializeField]
     DrawCircleController DrawCircleController;
 
+
+    AudioSource AudioSource;
+
     // Start is called before the first frame update
     void Start()
     {
         Ary_Clouds = new List<Cloud>();
+
+        AudioSource = GetComponent<AudioSource>();
+        AudioSource.volume = MainControl.VoiceVolume;
     }
 
     /// <summary>
@@ -91,6 +98,17 @@ public class CloudController : ControllerBase<CloudController>
     float CloudMinimumRange;
 
     /// <summary>
+    /// 聚攏成功的特效
+    /// </summary>
+    [SerializeField, Header("聚攏成功的特效")]
+    EffectStruct GatherSuccessEffect;
+    /// <summary>
+    /// 聚攏失敗的特效
+    /// </summary>
+    [SerializeField, Header("聚攏失敗的特效")]
+    EffectStruct GatherFailedEffect;
+
+    /// <summary>
     /// 
     /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
@@ -119,23 +137,59 @@ public class CloudController : ControllerBase<CloudController>
     {
         Debug.Log($"開始計時 {PlayingTime} 秒");
 
+        //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
+        CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
+        CaptionImage.gameObject.SetActive(true);
+
+        //撥放開場語音
+        StartCoroutine(IE_PlayStartVoice());
+
         yield return new WaitForSeconds(PlayingTime);
 
         IsAttracting = false;
 
         //時間結束前沒有成功把積雲聚攏，跳回語言選單畫面
-        //「可惜這次沒有生成颱風/颶風/氣旋寶寶…請再試試看！」
-        var MessageText =
-            LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_A) +//可惜這次沒有生成
-                Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea).ToLocalizedString() +//颱風/颶風/氣旋
-                LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_B);//寶寶…請再試試看！
-        MessageBox_Standard.Main.ShowMessage(MessageText, EndAction: (Value) =>
+        var Key = "";
+        switch (MainControl.TropicalCycloneType)
+        {
+            case TropicalCycloneType.Typhoon:
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Failed_Typhoon;
+                break;
+            case TropicalCycloneType.Hurricane:
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Failed_Hurricane;
+                break;
+            case TropicalCycloneType.Cyclone:
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Failed_Cyclone;
+                break;
+        }
+
+        //可惜這次沒有生成氣旋寶寶
+        //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
+        MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase2_Sprite_TableName, Key, EndAction: (Value) =>
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });
 
-        //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
-        Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase2_TableName, LocalicationFunctions.Phase2_Gather_Failed_Caption);
+        CaptionImage.gameObject.SetActive(false);
+
+        //撥放失敗語音
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
+        AudioSource.Play();
+    }
+
+    /// <summary>
+    /// 播放開場口白
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_PlayStartVoice()
+    {
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Start_Caption);
+        AudioSource.Play();
+
+        //等口白播放結束後關閉說明文字
+        yield return new WaitWhile(() => AudioSource.isPlaying);
+
+        CaptionImage.gameObject.SetActive(false);
     }
 
     /// <summary>
@@ -228,7 +282,23 @@ public class CloudController : ControllerBase<CloudController>
 
                 ResetController();
 
-                FormationScene.Formation.FormationController.Main.RunController();
+                var Key = "";
+                switch (MainControl.TropicalCycloneType)
+                {
+                    case TropicalCycloneType.Typhoon:
+                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Typhoon;
+                        break;
+                    case TropicalCycloneType.Hurricane:
+                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Hurricane;
+                        break;
+                    case TropicalCycloneType.Cyclone:
+                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Cyclone;
+                        break;
+                }
+
+                CaptionImage.gameObject.SetActive(false);
+
+                StartCoroutine(WaitEffect(Key));
             }
         }
     }
@@ -242,6 +312,32 @@ public class CloudController : ControllerBase<CloudController>
         {
             Cloud.SetNewDistanceToCenter();
         }
+    }
+
+    /// <summary>
+    /// 等待特效
+    /// </summary>
+    /// <param name="Key"></param>
+    /// <returns></returns>
+    IEnumerator WaitEffect(string Key)
+    {
+        EffectController.Main.SetEffect(GatherSuccessEffect);
+        EffectController.Main.RunController();
+
+        //等待特效結束
+        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+        MessageBox_Sprite.Main.ShowMessage(
+              LocalizationFunctions.Phase2_Sprite_TableName,
+              Key,
+              EndAction: (V) =>
+              {
+                  //點下螢幕後才跳至後面的階段
+                  FormationScene.Formation.FormationController.Main.RunController();
+              });
+
+        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
+        AudioSource.Play();
     }
 
     /// <summary>
@@ -263,6 +359,10 @@ public class CloudController : ControllerBase<CloudController>
         IsAttracting = false;
 
         DrawCircleController.ResetController();
+
+        AudioSource.Stop();
+
+        CaptionImage.gameObject.SetActive(false);
 
         StopAllCoroutines();
     }

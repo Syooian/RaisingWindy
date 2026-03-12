@@ -32,21 +32,21 @@ public static class Extensions
         {
             case TropicalCycloneArea.NorthIndian:
             case TropicalCycloneArea.SouthIndian:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_Indian).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_Indian).Entry.GetLocalizedString();
             case TropicalCycloneArea.NorthWestPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_NorthWestPacific).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_NorthWestPacific).Entry.GetLocalizedString();
             case TropicalCycloneArea.NorthPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_NorthPacific).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_NorthPacific).Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_SouthPacific).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_SouthPacific).Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthEastPacific:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_SouthEastPacific).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_SouthEastPacific).Entry.GetLocalizedString();
             case TropicalCycloneArea.NorthAtlantic:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_NorthAtlantic).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_NorthAtlantic).Entry.GetLocalizedString();
             case TropicalCycloneArea.SouthAtlantic:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_SouthAtlantic).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_SouthAtlantic).Entry.GetLocalizedString();
             case TropicalCycloneArea.Equator:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Phase1_TableName, LocalicationFunctions.Phase1_TC_Equator).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Phase1_TableName, LocalizationFunctions.Phase1_TC_Equator).Entry.GetLocalizedString();
             default:
                 return "";
         }
@@ -61,11 +61,11 @@ public static class Extensions
         switch (Type)
         {
             case TropicalCycloneType.Typhoon:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, LocalicationFunctions.Public_TC_Typhoon).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Public_TableName, LocalizationFunctions.Public_TC_Typhoon).Entry.GetLocalizedString();
             case TropicalCycloneType.Hurricane:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, LocalicationFunctions.Public_TC_Hurricane).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Public_TableName, LocalizationFunctions.Public_TC_Hurricane).Entry.GetLocalizedString();
             case TropicalCycloneType.Cyclone:
-                return LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, LocalicationFunctions.Public_TC_Cyclone).Entry.GetLocalizedString();
+                return LocalizationSettings.StringDatabase.GetTableEntry(LocalizationFunctions.Public_TableName, LocalizationFunctions.Public_TC_Cyclone).Entry.GetLocalizedString();
             default:
                 return "";
         }

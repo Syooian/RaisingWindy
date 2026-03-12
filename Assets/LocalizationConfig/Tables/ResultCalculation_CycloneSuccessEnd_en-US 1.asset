@@ -19,34 +19,54 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 1593314508800
-    m_Localized: "Final evolution! Category 5 Super Cyclone!\nI'm the ultimate ruler
-      of the sea. Ships and coastal residents \u2014 beware!"
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 1589875179520
-    m_Localized: 'I''m a mighty Category 4 Cyclone!
-
-      Strong winds and heavy
-      rain are my grand performance!'
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 1586582650880
-    m_Localized: "Wow! I'm now a powerful Category 3 Cyclone!\nA clear eye has formed
-      \u2014 my strength can shake the coastline!"
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 1583030075392
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1579439751168
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1581230718976
+    m_Localized: 'Hey! I''m a Category 1 Cyclone!
+
+      Even though I''ve just started
+      spinning, I''m strong enough to rock small boats!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584758128640
     m_Localized: 'I''ve evolved into Category 2!
 
       My spinning speed is increasing,
       and the warm ocean makes me feel energized!'
     m_Metadata:
       m_Items: []
-  - m_Id: 1579439751168
-    m_Localized: 'Hey! I''m a Category 1 Cyclone!
+  - m_Id: 1588210040832
+    m_Localized: "Wow! I'm now a powerful Category 3 Cyclone!\nA clear eye has formed
+      \u2014 my strength can shake the coastline!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1591582261248
+    m_Localized: 'I''m a mighty Category 4 Cyclone!
 
-      Even though I''ve just started
-      spinning, I''m strong enough to rock small boats!'
+      Strong winds and heavy
+      rain are my grand performance!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1595294220288
+    m_Localized: "Final evolution! Category 5 Super Cyclone!\nI'm the ultimate ruler
+      of the sea. Ships and coastal residents \u2014 beware!"
     m_Metadata:
       m_Items: []
   references:

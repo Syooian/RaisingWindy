@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: Phase2_Sprite_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: 80cd1ff1afa0a064a90d3e1bf8c24b9a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 60426879631360
+    m_Localized: 9153478a8071c0a448451c2765369c66
+    m_Metadata:
+      m_Items: []
+  - m_Id: 146728419328
+    m_Localized: ae00b40fa0b7cab4da9069dd938b1e76
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60428569935872
+    m_Localized: 415b4833541afef48b8b5569e9f026bd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128659357696
+    m_Localized: 33b6d17d72ca07e46b0f904fe3aa16d1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60430130216960
+    m_Localized: d1a90469b44377c40b8474d0509b11e1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7502692352
+    m_Localized: 418e882c8ce730f4ca6a5ad7f146cff4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1760072354103296
+    m_Localized: 1dc0b35ed82b7584d86561f4a28ac298
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

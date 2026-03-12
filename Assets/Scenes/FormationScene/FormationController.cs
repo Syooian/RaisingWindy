@@ -42,11 +42,6 @@ namespace FormationScene.Formation
         RequirementStruct RequirementCount;
 
         /// <summary>
-        /// 氣旋寶寶物件
-        /// </summary>
-        public TropicalCycloneBaby TropicalCycloneBaby;
-
-        /// <summary>
         /// 
         /// </summary>
         [SerializeField]
@@ -55,9 +50,10 @@ namespace FormationScene.Formation
         /// 
         /// </summary>
         /// <param name="Key"></param>
+        [System.Obsolete]
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, Key);
+            //Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
         }
 
         #region 動作控制器
@@ -83,9 +79,16 @@ namespace FormationScene.Formation
         VerticalWindShearController VerticalWindShearController;
         #endregion
 
+        /// <summary>
+        /// 結算控制器
+        /// </summary>
+        ResultCalculator ResultCalculator;
+
         // Start is called before the first frame update
         void Start()
         {
+            ResultCalculator = GetComponent<ResultCalculator>();
+
             ResetController();
         }
 
@@ -124,11 +127,7 @@ namespace FormationScene.Formation
             var CurrentRequireTime = 0;//當前的需求次數
 
             //開啟氣旋寶寶物件
-            TropicalCycloneBaby.gameObject.SetActive(true);
-
-            //預先載入語言選單場景
-            AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-            LoadSceneOperation.allowSceneActivation = false;
+            TropicalCycloneBaby.Main.RunController();
 
             yield return new WaitForSeconds(5);
 
@@ -137,7 +136,7 @@ namespace FormationScene.Formation
                 Txt_Caption.text = "";
 
                 //設置預設的氣旋寶寶的表情
-                TropicalCycloneBaby.SetFaceSprite("");
+                TropicalCycloneBaby.Main.SetFaceSprite("");
 
                 //yield return new WaitForSeconds(TimeBetweenRequire);
 
@@ -172,16 +171,11 @@ namespace FormationScene.Formation
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
-                    yield return new WaitForSeconds(5);
+                    yield return new WaitForSeconds(TimeBetweenRequire);
 
-                    //跳出提示
-                    MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.ResultCalculation_TableName, LocalicationFunctions.ResultCalculation_TC_FailEnd3), EndAction: new UnityAction<bool>(Result =>
-                    {
-                        //點下畫面後跳回語言選單
-                        LoadSceneOperation.allowSceneActivation = true;
-                    }));
+                    ResultCalculator.VerticalWindShearFailEnd();
 
-                    SetCaptionMessage(LocalicationFunctions.ResultCalculation_Caption_FailEnd3);
+                    Txt_Caption.text = "";
 
                     //終止協程
                     yield break;
@@ -199,14 +193,8 @@ namespace FormationScene.Formation
 
             Txt_Caption.text = "";
 
-            #region 結算
-            //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, "FormationSuccessEnd"), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
-            {
-                //點下畫面後跳回語言選單
-                LoadSceneOperation.allowSceneActivation = true;
-            }));
-            #endregion
+            //結算
+            ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
         }
 
         /// <summary>
@@ -314,13 +302,30 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 訊息框彈出音效
+        /// </summary>
+        [SerializeField]
+        AudioClip MessageBoxPopUpAudio;
+        /// <summary>
+        /// 音效撥放器
+        /// </summary>
+        [SerializeField]
+        AudioSource EffectAudioPlayer;
+        /// <summary>
+        /// 撥放訊息框彈出音效
+        /// </summary>
+        public void PlayMessageBoxPopUpEffectAudio()
+        {
+            EffectAudioPlayer.clip = MessageBoxPopUpAudio;
+            EffectAudioPlayer.Play();
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public override void ResetController()
         {
             RequirementCount = new RequirementStruct();
-
-            TropicalCycloneBaby.gameObject.SetActive(false);
         }
     }
 }

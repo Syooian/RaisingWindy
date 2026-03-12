@@ -8,12 +8,13 @@ using UnityEngine.SceneManagement;
 
 public class LanguageControl : MonoBehaviour
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    static LanguageControl Main;
-
     AsyncOperationHandle InitOperation;
+
+    /// <summary>
+    /// 語言選擇按鈕
+    /// </summary>
+    [SerializeField]
+    GameObject[] LanguageButtons;
 
     /// <summary>
     /// 
@@ -24,24 +25,22 @@ public class LanguageControl : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if (Main)
+        InitOperation = LocalizationSettings.SelectedLocaleAsync;
+        if (InitOperation.IsDone)
         {
-            Destroy(gameObject);
+            InitCompleted(InitOperation);
         }
         else
         {
-            Main = this;
-            DontDestroyOnLoad(gameObject);
+            InitOperation.Completed += InitCompleted;
+        }
 
-            InitOperation = LocalizationSettings.SelectedLocaleAsync;
-            if (InitOperation.IsDone)
+        for (int a = 0; a < LanguageButtons.Length; a++)
+        {
+            LanguageButtons[a].GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
             {
-                InitCompleted(InitOperation);
-            }
-            else
-            {
-                InitOperation.Completed += InitCompleted;
-            }
+                MainControl.Main.PlayButtonSound();
+            });
         }
     }
 
@@ -62,19 +61,22 @@ public class LanguageControl : MonoBehaviour
 
             LanguageLocales.Add(Locales[a].Identifier.Code, Locales[a]);
         }
+
+        // 釋放資源
+        InitOperation.Release();
     }
 
     /// <summary>
     /// 選擇語言並切換場景
     /// </summary>
     /// <param name="LanguageIdentifierCode"></param>
-    public void SetLanguageAndChangeScene(string LanguageIdentifierCode)
+    public async void SetLanguageAndChangeScene(string LanguageIdentifierCode)
     {
         LocalizationSettings.Instance.SetSelectedLocale(LanguageLocales[LanguageIdentifierCode]);
 
-        var LoadingStr = LocalizationSettings.StringDatabase.GetTableEntry(LocalicationFunctions.Public_TableName, LocalicationFunctions.Public_Loading);
+        MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Public_Sprites_TableName, LocalizationFunctions.Public_Loading);
 
-        MessageBox_Standard.Main.ShowMessage(LoadingStr.Entry.GetLocalizedString());
+        await System.Threading.Tasks.Task.Delay(500);
 
         SceneManager.LoadSceneAsync(SceneManagerController.RiceCookerScene);
     }

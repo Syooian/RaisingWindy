@@ -29,9 +29,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4331121278976
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11116272025600
     m_Localized: "The wind shear monster was too powerful!\r\nEven though I couldn't
       grow into a big storm, now I'm the fastest flying storm angel!\r\nI'll be waiting
       for you at the home screen \u2014 bye bye!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19868018671616
+    m_Localized: TC_FailEnd1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11114120347648
+    m_Localized: TC_FailEnd2
     m_Metadata:
       m_Items: []
   references:

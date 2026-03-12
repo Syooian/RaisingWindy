@@ -2,33 +2,82 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.U2D;
 
 namespace FormationScene.Formation
 {
+    [RequireComponent(typeof(AudioSource))]
     public abstract class RequirementActionControllerBase<T> : ControllerBase<RequirementActionControllerBase<T>>
     {
+        /// <summary>
+        /// 語音撥放器
+        /// </summary>
+        AudioSource VoicePlayer;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            VoicePlayer = GetComponent<AudioSource>();
+            VoicePlayer.volume = MainControl.VoiceVolume;
+        }
+
+        /// <summary>
+        /// 訊息框顯示位置
+        /// </summary>
+        [SerializeField, Header("訊息框顯示位置")]
+        Vector2 MessageBoxPosition = new Vector2(-490, 360);
+        /// <summary>
+        /// 訊息框尺寸
+        /// </summary>
+        [SerializeField, Header("訊息框尺寸")]
+        float MessageBoxScale = 0.7f;
+
         /// <summary>
         /// 需求動作結束時呼叫FormationController
         /// </summary>
         /// <param name="Result"></param>
         /// <param name="MessageKey"></param>
         /// <param name="CaptionKey"></param>
+        /// <param name="VoiceKey">撥放語音的Key</param>
         /// <param name="BabyFaceSpriteName"></param>
-        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string BabyFaceSpriteName)
+        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
-            FormationController.Main.SetRequirementResult(Result);
-
             //顯示訊框
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, MessageKey), EndAction: V =>
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
             });
+
+            //撥放訊息框彈出音效
+            FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionKey);
 
             //設置氣旋寶寶表情
-            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(BabyFaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
+
+            //撥放語音
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
+            VoicePlayer.Play();
+
+            StartCoroutine(IE_WaitVoice(Result));
+        }
+        /// <summary>
+        /// 等待語音撥放完
+        /// </summary>
+        /// <param name="Result"></param>
+        /// <returns></returns>
+        IEnumerator IE_WaitVoice(int Result)
+        {
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);
+
+            MessageBox_Sprite.Main.CloseMessageBox();
+
+            yield return new WaitForSeconds(1);
+
+            FormationController.Main.SetRequirementResult(Result);
         }
 
         /// <summary>
@@ -69,20 +118,40 @@ namespace FormationScene.Formation
         protected string NegativeMessageStringKey { get; private set; }
 
         /// <summary>
-        /// 
+        /// 開始執行需求
         /// </summary>
         /// <param name="FaceSpriteName"></param>
         /// <param name="MessageEndAction">跳出訊息後點下畫面，訊息框關閉後要執行的事情(開始進行的操作)</param>
         protected void SetActionController(string FaceSpriteName, UnityAction<bool> MessageEndAction)
         {
             //設置氣旋寶寶表情
-            FormationController.Main.TropicalCycloneBaby.SetFaceSprite(FaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Standard.Main.ShowMessage(LocalicationFunctions.GetLocalizedString(LocalicationFunctions.Phase3_TableName, RequestMessageStringKey), EndAction: MessageEndAction);
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
+
+            //撥放訊息框彈出音效
+            FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
             //顯示說明
             FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
+
+            //撥放語音開始語音
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
+            VoicePlayer.Play();
         }
+
+        #region 特效
+        /// <summary>
+        /// 正回饋特效
+        /// </summary>
+        [SerializeField]
+        protected EffectStruct PositiveEffect;
+        /// <summary>
+        /// 負回饋特效
+        /// </summary>
+        [SerializeField]
+        protected EffectStruct NegativeEffect;
+        #endregion
     }
 }

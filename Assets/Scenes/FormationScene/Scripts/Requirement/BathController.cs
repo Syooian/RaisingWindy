@@ -27,47 +27,70 @@ namespace FormationScene.Formation
         {
             //設置訊息內容
             SetMessageStringKeys(
-                LocalicationFunctions.Phase3_Req_Bath,
-                LocalicationFunctions.Phase3_Caption_Bath,
+                LocalizationFunctions.Phase3_Req_Bath,
+                LocalizationFunctions.Phase3_Caption_Bath,
                 new string[]
                 {
-                    LocalicationFunctions.Phase3_Req_Bath_Positive1,
-                    LocalicationFunctions.Phase3_Req_Bath_Positive2,
-                    LocalicationFunctions.Phase3_Req_Bath_Positive3
+                    LocalizationFunctions.Phase3_Req_Bath_Positive1,
+                    LocalizationFunctions.Phase3_Req_Bath_Positive2,
+                    LocalizationFunctions.Phase3_Req_Bath_Positive3
                 },
                 new string[]
                 {
-                    LocalicationFunctions.Phase3_Req_Bath_Negative1,
-                    LocalicationFunctions.Phase3_Req_Bath_Negative2,
-                    LocalicationFunctions.Phase3_Req_Bath_Negative3
+                    LocalizationFunctions.Phase3_Req_Bath_Negative1,
+                    LocalizationFunctions.Phase3_Req_Bath_Negative2,
+                    LocalizationFunctions.Phase3_Req_Bath_Negative3
                 });
 
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Happy01, V =>
             {
                 //民眾按小颱風
-                FormationController.Main.TropicalCycloneBaby.SetTropicalCycloneBabyClickEvent(() =>
+                TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
                 {
-                    //決定此次要正回饋還是負回饋
-                    int isPositive = Random.Range(0, 2);//1=True, 0=False
-                    if (isPositive == 1)//正回饋
-                    {
-                        CallFormationControllerWhenActionComplete(
-                            FormationController.RequirementResultPositive,
-                            PositiveMessageStringKey,
-                            CaptionMessageStringKey,
-                            TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
-                    }
-                    else//負回饋
-                    {
-                        CallFormationControllerWhenActionComplete(
-                            FormationController.RequirementResultNegative,
-                            NegativeMessageStringKey,
-                            CaptionMessageStringKey,
-                            TropicalCycloneBabyFaceSpriteFunctions.Pain01);
-                    }
+                    StartCoroutine(WaitEffect());
                 });
             });
+        }
+
+        /// <summary>
+        /// 等待特效
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator WaitEffect()
+        {
+            //決定此次要正回饋還是負回饋
+            int isPositive = Random.Range(0, 2);//1=True, 0=False
+            if (isPositive == 1)//正回饋
+            {
+                EffectController.Main.SetEffect(PositiveEffect);
+                EffectController.Main.RunController();
+
+                //等待特效結束
+                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+                CallFormationControllerWhenActionComplete(
+                    FormationController.RequirementResultPositive,
+                    PositiveMessageStringKey,
+                    CaptionMessageStringKey,
+                    PositiveMessageStringKey,
+                    TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
+            }
+            else//負回饋
+            {
+                EffectController.Main.SetEffect(NegativeEffect);
+                EffectController.Main.RunController();
+
+                //等待特效結束
+                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+                CallFormationControllerWhenActionComplete(
+                    FormationController.RequirementResultNegative,
+                    NegativeMessageStringKey,
+                    CaptionMessageStringKey,
+                    NegativeMessageStringKey,
+                    TropicalCycloneBabyFaceSpriteFunctions.Pain01);
+            }
         }
 
         public override void ResetController()

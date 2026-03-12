@@ -30,11 +30,19 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     const string VoiceTable = "Phase1_Voice";
 
+    /// <summary>
+    /// 前往聚攏畫面
+    /// <para>測試時可取消勾選，這樣點下訊息框後不會前往聚攏畫面</para>
+    /// </summary>
+    [SerializeField, Header("前往聚攏畫面"), Tooltip("測試時可取消勾選，這樣點下訊息框後不會前往聚攏畫面")]
+    bool ToGather = true;
+
     protected override void Awake()
     {
         base.Awake();
 
         AudioPlayer = GetComponent<AudioSource>();
+        AudioPlayer.volume = MainControl.VoiceVolume;
     }
 
     private void Start()
@@ -78,7 +86,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         //撥放一次點擊電鍋時的音效
         ClickRiceCookerSoundPlayer.Play();
 
-        SetMessageBoxPosition(TropicalCycloneArea);
+        //播放電鍋語音
+        PlayRiceCookerVoice(TropicalCycloneArea);
 
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
@@ -98,12 +107,16 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                 }
             default://形成熱帶氣旋，進入第二階段
                 {
-                    //預先載入場景
-                    AsyncOperation LoadSceneOperation = SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
-                    LoadSceneOperation.allowSceneActivation = false;
-
-                    //將該電鍋座標帶入給背景縮放控制器
-                    BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+                    //將座標帶入給背景縮放控制器
+                    var TCPosition = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea).TropicalCyclonePosition;
+                    if (TCPosition == Vector2.zero)//未指定熱帶氣旋生成位置，使用電鍋位置
+                    {
+                        BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+                    }
+                    else//使用指定熱帶氣旋生成位置
+                    {
+                        BGSizingController.SetBGSizing(TCPosition);
+                    }
 
                     //指定熱帶氣旋生成區域
                     MainControl.TropicalCycloneArea = TropicalCycloneArea;
@@ -115,16 +128,59 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("進入場景");
-                        LoadSceneOperation.allowSceneActivation = true;
+                        ToGatherScene();
                     });
+
+                    //等待電鍋語音撥放完後進入聚攏場景
+                    StartCoroutine(IE_ToGatherWaitting());
+
                     break;
                 }
         }
 
-        MessageBox_RiceCooker.Main.ShowMessage(Key, EndAction);
+        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
+        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
 
-        //播放電鍋語音
-        PlayRiceCookerVoice(TropicalCycloneArea);
+        MessageBox_Sprite.Main.ShowMessage(
+            LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
+            Key,
+            Data.ScreenPosition,
+            EndAction: EndAction);
+    }
+
+    #region 等待電鍋語音撥放完後進入聚攏畫面
+    /// <summary>
+    /// 等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面
+    /// </summary>
+    [SerializeField, Header("等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面")]
+    float WaitRiceCookerVoiceTime = 1;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_ToGatherWaitting()
+    {
+        //等待電鍋語音撥放完
+        yield return new WaitWhile(() => AudioPlayer.isPlaying);
+
+        //等待指定秒數
+        yield return new WaitForSeconds(WaitRiceCookerVoiceTime);
+
+        ToGatherScene();
+    }
+    #endregion
+
+    /// <summary>
+    /// 前往聚攏場景
+    /// </summary>
+    void ToGatherScene()
+    {
+        if (ToGather)
+        {
+            ResetController();
+
+            SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
+        }
     }
 
     /// <summary>
@@ -132,17 +188,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     [SerializeField, Header("電鍋訊息框位置資料")]
     RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="TropicalCycloneArea"></param>
-    void SetMessageBoxPosition(TropicalCycloneArea TropicalCycloneArea)
-    {
-        var Data = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
-
-        //依照有無設定翻轉來決定訊息框的Pivot
-        MessageBox_RiceCooker.Main.SetMessageBox(Data);
-    }
 
     /// <summary>
     /// 播放電鍋語音
@@ -169,6 +214,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     public override void ResetController()
     {
-
+        StopAllCoroutines();
     }
 }

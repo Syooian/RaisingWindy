@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db626ad063b13545924a9839ac5fa83, type: 3}
+  m_Name: ResultCalculation_CycloneSuccessEnd_Sprites
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: af9c1a0343063a54a8a525434533de1d, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 279f6152eba2a1049a80bf7afeb26a59, type: 2}
+  - {fileID: 11400000, guid: 8625a374d36435746829ff4153facbb8, type: 2}
+  m_Extensions: []
+  m_Group: Asset Table
+  references:
+    version: 2
+    RefIds: []

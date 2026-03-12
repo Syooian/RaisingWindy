@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: ResultCalculation_CycloneSuccessEnd_Voice_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: e56886f427ea40f42b58d5eb64afb37e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 57863700480
+    m_Localized: 4714cb4250087f7479037bf5f024782a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63815417856
+    m_Localized: d2c4236144301d943894d0fbb18a7551
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66768207872
+    m_Localized: 4bdd893e2878d4e4eba3dba281ec0159
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55263232000
+    m_Localized: e5179531baca1ce4f892ad7403f497ba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69720997888
+    m_Localized: 078157635d3d0084089e522ffc5a4bab
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

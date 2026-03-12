@@ -35,9 +35,9 @@ namespace FormationScene.Formation.PlayWith
         {
             //設置訊息內容
             SetMessageStringKeys(
-                LocalicationFunctions.Phase3_Req_PlayWith,
-                LocalicationFunctions.Phase3_Caption_PlayWith,
-                new string[] { LocalicationFunctions.Phase3_Req_PlayWith_Positive1 },
+                LocalizationFunctions.Phase3_Req_PlayWith,
+                LocalizationFunctions.Phase3_Caption_PlayWith,
+                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
                 null);
 
             //設定動作控制器
@@ -54,11 +54,27 @@ namespace FormationScene.Formation.PlayWith
         {
             DrawCircleController.ResetController();
 
+            StartCoroutine(WaitEffect());
+        }
+
+        /// <summary>
+        /// 等待特效
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator WaitEffect()
+        {
+            EffectController.Main.SetEffect(PositiveEffect);
+            EffectController.Main.RunController();
+
+            //等待特效結束
+            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
             CallFormationControllerWhenActionComplete(
-                FormationController.RequirementResultPositive,
-                PositiveMessageStringKey,
-                CaptionMessageStringKey,
-                TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
+                 FormationController.RequirementResultPositive,
+                 PositiveMessageStringKey,
+                 CaptionMessageStringKey,
+                 PositiveMessageStringKey,
+                 TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
         }
 
         public override void ResetController()

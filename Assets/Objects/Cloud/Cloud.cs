@@ -47,7 +47,7 @@ public class Cloud : MonoBehaviour
         //使用 MoveTowards 平滑移動改變距離圓心的距離，因為如果直接改動DistanceToCenter的話，會導致雲的位置瞬間改變，造成不協調的移動
         if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f)
         {
-            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * 0.01f);
+            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * (0.01f * DrawCircleController.CircleTime));
         }
     }
 

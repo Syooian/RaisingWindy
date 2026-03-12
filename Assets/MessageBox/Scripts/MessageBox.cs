@@ -40,6 +40,8 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     {
         if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
         {
+            MainControl.Main.PlayButtonSound();
+
             CallEndAction(false);
         }
     }
@@ -91,6 +93,14 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
         EnableClose = false;
 
         MainObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// Ãö³¬°T®§®Ø
+    /// </summary>
+    public void CloseMessageBox()
+    {
+        CallEndAction(false);
     }
 }
 
