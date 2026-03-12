@@ -28,7 +28,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 4399671864581423107
   m_KeyGenerator:
     rid: 4399671847716126724
   references:
@@ -38,3 +39,21 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1773222868938
+    - rid: 4399671864581423107
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 1957010997248
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 1958462226432
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 1960072839168
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
