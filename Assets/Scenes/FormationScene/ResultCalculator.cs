@@ -106,10 +106,11 @@ namespace FormationScene.Formation
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 總分(轉換前) : {Req.CountResult}, 總分(轉換後) : {ResultTotalScore}, 每個等級的分數範圍 : {ScorePerGrade}, 分級 : {Grade}");
 
             //取訊息的Key
-            string MessageBoxSpriteTableKey = "", CaptionKey = "", FaceSpriteName = "";
+            string MessageBoxSpriteTableKey = "", VoiceTableKey = "", CaptionKey = "", FaceSpriteName = "";
             if (Grade == 0)//沒有形成熱帶氣旋(總分不夠)
             {
                 MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_Sprite_TableName;
+                VoiceTableKey = LocalizationFunctions.ResultCalculation_Voice_TableName;
                 CaptionKey = LocalizationFunctions.ResultCalculation_Caption_FailEnd2;
             }
             else
@@ -119,6 +120,7 @@ namespace FormationScene.Formation
                     case TropicalCycloneType.Typhoon:
                         {
                             MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Sprite_TableName;
+                            VoiceTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Voice_TableName;
                             switch (Grade)
                             {
                                 case 1:
@@ -136,6 +138,7 @@ namespace FormationScene.Formation
                     case TropicalCycloneType.Hurricane:
                         {
                             MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Sprite_TableName;
+                            VoiceTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Voice_TableName;
                             switch (Grade)
                             {
                                 case 1:
@@ -159,6 +162,7 @@ namespace FormationScene.Formation
                     case TropicalCycloneType.Cyclone:
                         {
                             MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Sprite_TableName;
+                            VoiceTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Voice_TableName;
                             switch (Grade)
                             {
                                 case 1:
@@ -193,7 +197,7 @@ namespace FormationScene.Formation
             });
 
             //撥放語音
-            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, CaptionKey);
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
             VoicePlayer.Play();
         }
     }
