@@ -62,7 +62,8 @@ namespace FormationScene.Formation
         /// </summary>
         /// <param name="Req"></param>
         /// <param name="RequireAmount">需求次數</param>
-        public void StartCalcResult(RequirementStruct Req, int RequireAmount)
+        /// <param name="Grade">強制顯示等級(測試用)</param>
+        public void StartCalcResult(RequirementStruct Req, int RequireAmount, int Grade = -1)
         {
             //計算分級
             int GradeAmount = 0;
@@ -97,8 +98,10 @@ namespace FormationScene.Formation
 
             //計算每個等級的分數範圍
             int ScorePerGrade = MaximumScore / GradeAmount;
-            int Grade = Mathf.Clamp(ResultTotalScore / ScorePerGrade, 0, GradeAmount);
-
+            if (Grade == -1)
+            {
+                Grade = Mathf.Clamp(ResultTotalScore / ScorePerGrade, 0, GradeAmount);
+            }
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 總分(轉換前) : {Req.CountResult}, 總分(轉換後) : {ResultTotalScore}, 每個等級的分數範圍 : {ScorePerGrade}, 分級 : {Grade}");
 
@@ -182,8 +185,11 @@ namespace FormationScene.Formation
             //跳出提示
             MessageBox_Sprite.Main.ShowMessage(MessageBoxSpriteTableKey, CaptionKey, EndAction: Result =>
             {
-                //點下畫面後跳回語言選單
-                SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                if (Grade == -1)
+                {
+                    //點下畫面後跳回語言選單
+                    SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                }
             });
 
             //撥放語音
