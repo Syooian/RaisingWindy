@@ -96,11 +96,17 @@ namespace FormationScene.Formation
             int ResultTotalScore = Mathf.RoundToInt(NormalizedScore * MaximumScore);
             #endregion
 
+            var ReturnToLanguageScene = true;
+
             //計算每個等級的分數範圍
             int ScorePerGrade = MaximumScore / GradeAmount;
             if (Grade == -1)
             {
                 Grade = Mathf.Clamp(ResultTotalScore / ScorePerGrade, 0, GradeAmount);
+            }
+            else//遇到測試用途時不跳回語言選單
+            {
+                ReturnToLanguageScene = false;
             }
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 總分(轉換前) : {Req.CountResult}, 總分(轉換後) : {ResultTotalScore}, 每個等級的分數範圍 : {ScorePerGrade}, 分級 : {Grade}");
@@ -189,7 +195,7 @@ namespace FormationScene.Formation
             //跳出提示
             MessageBox_Sprite.Main.ShowMessage(MessageBoxSpriteTableKey, CaptionKey, EndAction: Result =>
             {
-                if (Grade == -1)
+                if (ReturnToLanguageScene)
                 {
                     //點下畫面後跳回語言選單
                     SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
