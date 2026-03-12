@@ -77,12 +77,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9d36b71c56a53614086baa30a06976bb
-    m_Address: ResultCalculation_Voice_en-US
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b9de866d6e255e64eba0236287846895
     m_Address: Phase2_Voice_en-US
     m_ReadOnly: 1

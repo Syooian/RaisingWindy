@@ -101,12 +101,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d9a29b91ea684c042901da6540812021
-    m_Address: ResultCalculation_Voice_zh-TW
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e010b7c57d667af47b94c3c804d8ace1
     m_Address: ResultCalculation_TyphoonSuccessEnd_Sprites_zh-TW
     m_ReadOnly: 1

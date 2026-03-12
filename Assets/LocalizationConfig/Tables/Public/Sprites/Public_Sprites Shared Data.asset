@@ -15,27 +15,27 @@ MonoBehaviour:
   m_TableCollectionName: Public_Sprites
   m_TableCollectionNameGuidString: 3b244a6db94a7b342852cde4f8440ac1
   m_Entries:
-  - m_Id: 6139543552
+  - m_Id: 15866134528
     m_Key: Loading
     m_Metadata:
       m_Items: []
   m_Metadata:
     m_Items:
-    - rid: 4399671844794793986
+    - rid: 4399671865726992401
   m_KeyGenerator:
-    rid: 4399671844794793985
+    rid: 4399671865726992400
   references:
     version: 2
     RefIds:
-    - rid: 4399671844794793985
+    - rid: 4399671865726992400
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1773211815817
-    - rid: 4399671844794793986
+        m_CustomEpoch: 1773291552311
+    - rid: 4399671865726992401
       type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_Entries:
-        - m_KeyId: 6139543552
+        - m_KeyId: 15866134528
           m_TableCodes:
           - en-US
           - zh-TW
