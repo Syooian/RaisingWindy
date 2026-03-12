@@ -40,7 +40,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 4399671864581423114
   m_KeyGenerator:
     rid: 4399671798883155970
   references:
@@ -50,3 +51,21 @@ MonoBehaviour:
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
         m_CustomEpoch: 1773036508755
+    - rid: 4399671864581423114
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 127761776640
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 126193106944
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 129439498240
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
