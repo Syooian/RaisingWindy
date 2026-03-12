@@ -84,13 +84,18 @@ namespace FormationScene.Formation
                     SwirlObject.localScale.y + StretchSpeed * Time.deltaTime,
                     SwirlObject.localScale.z);
 
-                if (SwirlObject.localScale.y >= StretchMaximum)//達到拉伸極限值，氣旋寶寶死於垂直風切
+                if (SwirlObject.localScale.y > StretchMaximum)//達到拉伸極限值，氣旋寶寶死於垂直風切
                 {
                     IsStretching = false;
+                    //Debug.Log($"StretchEnd -1, {SwirlObject.localScale.y}, {StretchMaximum}");
+                    StretchEndEvent.Invoke(FormationController.RequirementResultNegative);
                 }
-                else if (SwirlObject.localScale.y <= SwirlObjectOriginalScaleY)//達到原始值，氣旋寶寶恢復正常
+                else if (SwirlObject.localScale.y < SwirlObjectOriginalScaleY)//達到原始值，氣旋寶寶恢復正常
                 {
                     IsStretching = false;
+                    //Debug.Log($"StretchEnd 1, {SwirlObject.localScale.y}, {SwirlObjectOriginalScaleY}");
+                    ResetScale();
+                    StretchEndEvent.Invoke(FormationController.RequirementResultPositive);
                 }
             }
         }
@@ -134,8 +139,19 @@ namespace FormationScene.Formation
         /// </summary>
         public void OnMouseDown()
         {
-            BabyClickEvent.Invoke();
-            BabyClickEvent.RemoveAllListeners();
+            if (BabyClickEvent != null)
+            {
+                BabyClickEvent.Invoke();
+                BabyClickEvent.RemoveAllListeners();
+            }
+
+            if (IsStretching)
+            {
+                SwirlObject.localScale = new Vector3(
+                    SwirlObject.localScale.x,
+                    SwirlObject.localScale.y - DecreaseStretchValue,
+                    SwirlObject.localScale.z);
+            }
         }
         #endregion
 
@@ -160,12 +176,23 @@ namespace FormationScene.Formation
         [SerializeField]
         bool IsStretching = false;
         /// <summary>
+        /// 每點擊一次時減少的拉伸值
+        /// </summary>
+        [SerializeField]
+        float DecreaseStretchValue = 0.5f;
+        /// <summary>
         /// 開始拉伸
         /// </summary>
         public void StartStretch()
         {
             IsStretching = true;
         }
+        /// <summary>
+        /// 拉伸結束事件
+        /// <para>如果帶入1回傳正回饋，-1表示負回饋</para>
+        /// </summary>
+        [SerializeField, Header("拉伸結束事件")]
+        UnityEvent<int> StretchEndEvent;
 
         public override void RunController()
         {
@@ -177,9 +204,14 @@ namespace FormationScene.Formation
         public override void ResetController()
         {
             SwirlObject.gameObject.SetActive(false);
-            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, SwirlObjectOriginalScaleY, SwirlObject.localScale.z);
+            ResetScale();
 
             FaceSpriteObject.gameObject.SetActive(false);
+        }
+
+        void ResetScale()
+        {
+            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, SwirlObjectOriginalScaleY, SwirlObject.localScale.z);
         }
         #endregion
     }

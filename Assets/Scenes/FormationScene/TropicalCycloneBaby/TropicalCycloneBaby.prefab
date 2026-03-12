@@ -56,8 +56,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   StretchSpeed: 0.05
-  StretchMaximum: 0.8
+  StretchMaximum: 1
   IsStretching: 0
+  DecreaseStretchValue: 0.03
+  StretchEndEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!61 &3834590050201703701
 BoxCollider2D:
   m_ObjectHideFlags: 0
