@@ -29,6 +29,8 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
     /// <param name="EndAction"></param>
     public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null)
     {
+        //Debug.Log($"TableName : {TableName}, Key : {Key}");
+
         //§ó´«©³¹Ï
         var MessageBoxSprite = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>(TableName, Key);
         MessageBody.GetComponent<Image>().sprite = MessageBoxSprite;

@@ -50,9 +50,10 @@ namespace FormationScene.Formation
         /// 
         /// </summary>
         /// <param name="Key"></param>
+        [System.Obsolete]
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
+            //Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
         }
 
         #region 動作控制器

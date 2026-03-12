@@ -18,7 +18,7 @@ MonoBehaviour:
   m_GUID: bd5a75f01cd16964ba565ca95dd4c2b3
   m_SerializeEntries:
   - m_GUID: 1f680dbc1a61b0f40ad942e62992ebd6
-    m_Address: ResultCalculation_HurricaneSuccessEnd_en-US
+    m_Address: ResultCalculation_HurricaneSuccessEnd_Voice_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -30,7 +30,13 @@ MonoBehaviour:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 350be124d0bb93740a3082a8e7b81b70
-    m_Address: ResultCalculation_en-US
+    m_Address: ResultCalculation_Voice_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f8da9d207f8029438b1d1a85e4c7335
+    m_Address: ResultCalculation_Sprites_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -41,14 +47,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 66835de62dd56304d85b94c34ed11033
+    m_Address: ResultCalculation_HurricaneSuccessEnd_Sprites_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a9d3dee982732648b0f24872d7a6862
     m_Address: Phase1_Voice_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8625a374d36435746829ff4153facbb8
+    m_Address: ResultCalculation_CycloneSuccessEnd_Sprites_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99ace689a07dcec4bb67507559d77efc
-    m_Address: ResultCalculation_CycloneSuccessEnd_en-US
+    m_Address: ResultCalculation_CycloneSuccessEnd_Voice_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c80d2f2efc92f44e8c95518652b48f7
+    m_Address: ResultCalculation_TyphoonSuccessEnd_Sprites_en-US
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d36b71c56a53614086baa30a06976bb
+    m_Address: ResultCalculation_Voice_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -60,7 +90,7 @@ MonoBehaviour:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c5d2690b240e21641af34948bb045d13
-    m_Address: ResultCalculation_TyphoonSuccessEnd_en-US
+    m_Address: ResultCalculation_TyphoonSuccessEnd_Voice_en-US
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

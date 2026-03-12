@@ -46,18 +46,11 @@ namespace FormationScene.Formation
         public void VerticalWindShearFailEnd()
         {
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3), EndAction: new UnityAction<bool>(Result =>
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3, EndAction: new UnityAction<bool>(Result =>
             {
-                //切換至語言選單場景
+                //點下畫面後跳回語言選單
                 SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             }));
-
-            //跳出提示
-            //MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_TableName, LocalizationFunctions.ResultCalculation_TC_FailEnd3, EndAction: new UnityAction<bool>(Result =>
-            //{
-            //    //點下畫面後跳回語言選單
-            //    LoadSceneOperation.allowSceneActivation = true;
-            //}));
 
             //撥放語音
             //VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(TableKey, CaptionKey);
@@ -69,7 +62,8 @@ namespace FormationScene.Formation
         /// </summary>
         /// <param name="Req"></param>
         /// <param name="RequireAmount">需求次數</param>
-        public void StartCalcResult(RequirementStruct Req, int RequireAmount)
+        /// <param name="Grade">強制顯示等級(測試用)</param>
+        public void StartCalcResult(RequirementStruct Req, int RequireAmount, int Grade = -1)
         {
             //計算分級
             int GradeAmount = 0;
@@ -104,16 +98,19 @@ namespace FormationScene.Formation
 
             //計算每個等級的分數範圍
             int ScorePerGrade = MaximumScore / GradeAmount;
-            int Grade = Mathf.Clamp(ResultTotalScore / ScorePerGrade, 0, GradeAmount);
-
+            if (Grade == -1)
+            {
+                Grade = Mathf.Clamp(ResultTotalScore / ScorePerGrade, 0, GradeAmount);
+            }
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 總分(轉換前) : {Req.CountResult}, 總分(轉換後) : {ResultTotalScore}, 每個等級的分數範圍 : {ScorePerGrade}, 分級 : {Grade}");
 
             //取訊息的Key
-            string TableKey = "", CaptionKey = "", FaceSpriteName = "";
+            string MessageBoxSpriteTableKey = "", VoiceTableKey = "", CaptionKey = "", FaceSpriteName = "";
             if (Grade == 0)//沒有形成熱帶氣旋(總分不夠)
             {
-                TableKey = LocalizationFunctions.ResultCalculation_TableName;
+                MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_Sprite_TableName;
+                VoiceTableKey = LocalizationFunctions.ResultCalculation_Voice_TableName;
                 CaptionKey = LocalizationFunctions.ResultCalculation_Caption_FailEnd2;
             }
             else
@@ -122,7 +119,8 @@ namespace FormationScene.Formation
                 {
                     case TropicalCycloneType.Typhoon:
                         {
-                            TableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_TableName;
+                            MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Sprite_TableName;
+                            VoiceTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Voice_TableName;
                             switch (Grade)
                             {
                                 case 1:
@@ -139,7 +137,8 @@ namespace FormationScene.Formation
                         }
                     case TropicalCycloneType.Hurricane:
                         {
-                            TableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_TableName;
+                            MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Sprite_TableName;
+                            VoiceTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Voice_TableName;
                             switch (Grade)
                             {
                                 case 1:
@@ -162,7 +161,8 @@ namespace FormationScene.Formation
                         }
                     case TropicalCycloneType.Cyclone:
                         {
-                            TableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_TableName;
+                            MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Sprite_TableName;
+                            VoiceTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Voice_TableName;
                             switch (Grade)
                             {
                                 case 1:
@@ -187,19 +187,17 @@ namespace FormationScene.Formation
             }
 
             //跳出提示
-            MessageBox_Standard.Main.ShowMessage(LocalizationFunctions.GetLocalizedString(TableKey, CaptionKey), EndAction: new UnityEngine.Events.UnityAction<bool>(Result =>
+            MessageBox_Sprite.Main.ShowMessage(MessageBoxSpriteTableKey, CaptionKey, EndAction: Result =>
             {
-                //切換至語言選單場景
-                SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-            }));
-            //MessageBox_Sprite.Main.ShowMessage(TableKey, CaptionKey, EndAction: Result =>
-            //{
-            //    //點下畫面後跳回語言選單
-            //    LoadSceneOperation.allowSceneActivation = true;
-            //});
+                if (Grade == -1)
+                {
+                    //點下畫面後跳回語言選單
+                    SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                }
+            });
 
             //撥放語音
-            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(TableKey, CaptionKey);
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
             VoicePlayer.Play();
         }
     }

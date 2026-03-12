@@ -30,7 +30,13 @@ MonoBehaviour:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 26017d84c93c74f4498f078a50593866
-    m_Address: ResultCalculation_HurricaneSuccessEnd_zh-TW
+    m_Address: ResultCalculation_HurricaneSuccessEnd_Voice_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 279f6152eba2a1049a80bf7afeb26a59
+    m_Address: ResultCalculation_CycloneSuccessEnd_Sprites_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -42,7 +48,13 @@ MonoBehaviour:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3a32efe93fba63a4aabb4a59af9fcee6
-    m_Address: ResultCalculation_CycloneSuccessEnd_zh-TW
+    m_Address: ResultCalculation_CycloneSuccessEnd_Voice_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a353bab34084cc4d875bba143ff847f
+    m_Address: ResultCalculation_Sprites_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -54,7 +66,7 @@ MonoBehaviour:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 60c75d29e0b9e0649807a24e1871f202
-    m_Address: ResultCalculation_zh-TW
+    m_Address: ResultCalculation_Voice_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -66,7 +78,13 @@ MonoBehaviour:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 836ea2bdc3d29d147a5c65c13ec8091d
-    m_Address: ResultCalculation_TyphoonSuccessEnd_zh-TW
+    m_Address: ResultCalculation_TyphoonSuccessEnd_Voice_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a127842424d71484d8108e67f1e470a3
+    m_Address: ResultCalculation_HurricaneSuccessEnd_Sprites_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -79,6 +97,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cae12d94a335a7f4e9a0ac2790f61110
     m_Address: Phase2_Sprite_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9a29b91ea684c042901da6540812021
+    m_Address: ResultCalculation_Voice_zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e010b7c57d667af47b94c3c804d8ace1
+    m_Address: ResultCalculation_TyphoonSuccessEnd_Sprites_zh-TW
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
