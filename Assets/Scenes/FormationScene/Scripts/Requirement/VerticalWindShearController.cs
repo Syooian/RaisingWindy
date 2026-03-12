@@ -28,63 +28,62 @@ namespace FormationScene.Formation
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
 
             //設定動作控制器
-            SetActionController("", V =>
+            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Scare01, V =>
             {
-                //民眾按小颱風
-                TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
-                {
-                    StartCoroutine(WaitEffect());
-                });
+                TropicalCycloneBaby.Main.StartStretch();
             });
         }
 
         /// <summary>
-        /// 保持正回饋(測試用)
+        /// 接收操作結果
         /// </summary>
-        [SerializeField]
-        bool KeepPositive = false;
-
+        /// <param name="Result"></param>
+        public void GetResult(int Result)
+        {
+            StartCoroutine(WaitEffect(Result));
+        }
         /// <summary>
         /// 等待特效
         /// </summary>
         /// <returns></returns>
-        IEnumerator WaitEffect()
+        IEnumerator WaitEffect(int Result)
         {
-            //決定此次要正回饋還是負回饋
-            int isPositive = Random.Range(0, 2);//1=True, 0=False
-
-            if (KeepPositive)//測試用
-                isPositive = 1;
-
-            if (isPositive == 1)//正回饋
+            switch (Result)
             {
-                EffectController.Main.SetEffect(PositiveEffect);
-                EffectController.Main.RunController();
+                case FormationController.RequirementResultPositive:
+                    {
+                        EffectController.Main.SetEffect(PositiveEffect);
+                        EffectController.Main.RunController();
 
-                //等待特效結束
-                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+                        //等待特效結束
+                        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
-                CallFormationControllerWhenActionComplete(
-                    FormationController.RequirementResultPositive,
-                    PositiveMessageStringKey,
-                    CaptionMessageStringKey,
-                    PositiveMessageStringKey,
-                    "");
-            }
-            else//負回饋
-            {
-                EffectController.Main.SetEffect(NegativeEffect);
-                EffectController.Main.RunController();
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultPositive,
+                            PositiveMessageStringKey,
+                            CaptionMessageStringKey,
+                            PositiveMessageStringKey,
+                            "");
 
-                //等待特效結束
-                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+                        break;
+                    }
+                case FormationController.RequirementResultNegative:
+                    {
+                        EffectController.Main.SetEffect(NegativeEffect);
+                        EffectController.Main.RunController();
 
-                CallFormationControllerWhenActionComplete(
-                    FormationController.RequirementResultNegative,
-                    NegativeMessageStringKey,
-                    CaptionMessageStringKey,
-                    NegativeMessageStringKey,
-                    TropicalCycloneBabyFaceSpriteFunctions.Faint01);
+                        //等待特效結束
+                        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+                        CallFormationControllerWhenActionComplete(
+                            FormationController.RequirementResultNegative,
+                            NegativeMessageStringKey,
+                            CaptionMessageStringKey,
+                            NegativeMessageStringKey,
+                            TropicalCycloneBabyFaceSpriteFunctions.Faint01);
+
+                        break;
+                    }
             }
         }
 

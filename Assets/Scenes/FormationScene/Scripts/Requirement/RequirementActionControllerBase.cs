@@ -53,7 +53,7 @@ namespace FormationScene.Formation
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
             //顯示說明
-            FormationController.Main.SetCaptionMessage(CaptionKey);
+            //FormationController.Main.SetCaptionMessage(CaptionKey);
 
             //設置氣旋寶寶表情
             TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
@@ -134,7 +134,7 @@ namespace FormationScene.Formation
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
             //顯示說明
-            FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
+            //FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
 
             //撥放語音開始語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
