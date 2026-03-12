@@ -39,6 +39,12 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 玂タ鮔(代刚ノ)
+        /// </summary>
+        [SerializeField]
+        bool KeepPositive = false;
+
+        /// <summary>
         /// 单疭
         /// </summary>
         /// <returns></returns>
@@ -46,7 +52,10 @@ namespace FormationScene.Formation
         {
             //∕﹚Ω璶タ鮔临琌璽鮔
             int isPositive = Random.Range(0, 2);//1=True, 0=False
-            //int isPositive = 1;//代刚ノ㏕﹚タ鮔
+
+            if (KeepPositive)//代刚ノ
+                isPositive = 1;
+
             if (isPositive == 1)//タ鮔
             {
                 EffectController.Main.SetEffect(PositiveEffect);
