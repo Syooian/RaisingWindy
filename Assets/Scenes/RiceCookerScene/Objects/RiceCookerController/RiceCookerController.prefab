@@ -176,6 +176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ClickRiceCookerSoundPlayer: {fileID: 8571121065469680927}
   ToGather: 1
+  CountdownTime: 60
   WaitRiceCookerVoiceTime: 1
   RiceCookerMessageBoxTransformData:
   - TropicalCycloneArea: 0
