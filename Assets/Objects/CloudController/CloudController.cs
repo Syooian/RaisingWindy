@@ -109,7 +109,7 @@ public class CloudController : ControllerBase<CloudController>
     EffectStruct GatherFailedEffect;
 
     /// <summary>
-    /// 
+    /// 聚攏開始
     /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
     public override void RunController()
@@ -124,19 +124,6 @@ public class CloudController : ControllerBase<CloudController>
 
         DrawCircleController.RunController();
 
-        StartCoroutine(IE_CountTime());
-
-        IsAttracting = true;
-    }
-
-    /// <summary>
-    /// 聚攏計時
-    /// </summary>
-    /// <returns></returns>
-    IEnumerator IE_CountTime()
-    {
-        Debug.Log($"開始計時 {PlayingTime} 秒");
-
         //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
         CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
         CaptionImage.gameObject.SetActive(true);
@@ -144,8 +131,15 @@ public class CloudController : ControllerBase<CloudController>
         //撥放開場語音
         StartCoroutine(IE_PlayStartVoice());
 
-        yield return new WaitForSeconds(PlayingTime);
+        IsAttracting = true;
+    }
 
+    /// <summary>
+    /// 聚攏失敗
+    /// </summary>
+    /// <returns></returns>
+    void GatherFailed()
+    {
         IsAttracting = false;
 
         //時間結束前沒有成功把積雲聚攏，跳回語言選單畫面
@@ -167,6 +161,7 @@ public class CloudController : ControllerBase<CloudController>
         //「雖然這裡的環境適合熱帶氣旋發展，但是熱帶氣旋的形成還有許多隨機因素，不是每次都會順利形成喔！」
         MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase2_Sprite_TableName, Key, EndAction: (Value) =>
         {
+            TimeCounter.Main.StopCountdown();//聚攏失敗，玩家點下螢幕後跳回語言選單畫面，停止計時
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         });
 
@@ -175,6 +170,8 @@ public class CloudController : ControllerBase<CloudController>
         //撥放失敗語音
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
         AudioSource.Play();
+
+        TimeCounter.Main.StartCountdown(PlayingTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//聚攏失敗計時觸發
     }
 
     /// <summary>
@@ -188,6 +185,8 @@ public class CloudController : ControllerBase<CloudController>
 
         //等口白播放結束後關閉說明文字
         yield return new WaitWhile(() => AudioSource.isPlaying);
+
+        TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed);//聚攏開始
 
         CaptionImage.gameObject.SetActive(false);
     }
@@ -298,6 +297,8 @@ public class CloudController : ControllerBase<CloudController>
 
                 CaptionImage.gameObject.SetActive(false);
 
+                TimeCounter.Main.StopCountdown();//聚攏成功，等待特效
+
                 StartCoroutine(WaitEffect(Key));
             }
         }
@@ -332,12 +333,15 @@ public class CloudController : ControllerBase<CloudController>
               Key,
               EndAction: (V) =>
               {
-                  //點下螢幕後才跳至後面的階段
-                  FormationScene.Formation.FormationController.Main.RunController();
+                  TimeCounter.Main.StopCountdown();//聚攏成功，玩家點下螢幕後跳至育成階段，停止計時
+                  FormationScene.Formation.FormationController.Main.RunController();//玩家點下螢幕後跳至育成階段
               });
 
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
         AudioSource.Play();
+
+        TimeCounter.Main.StartCountdown(PlayingTime, () => //聚攏成功，計時觸發至育成階段
+            MessageBox_Sprite.Main.CloseMessageBox());
     }
 
     /// <summary>
