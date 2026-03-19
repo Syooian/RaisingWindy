@@ -37,7 +37,10 @@ public class TimeCounter : MonoBehaviour
 
     private void Awake()
     {
-        Main = this;
+        if (Main)
+            Destroy(gameObject);
+        else
+            Main = this;
     }
 
     // Update is called once per frame
@@ -61,6 +64,8 @@ public class TimeCounter : MonoBehaviour
     /// <param name="OnComplete">倒數結束時執行的Action</param>
     public void StartCountdown(float Time, UnityAction OnComplete)
     {
+        Debug.Log($"啟動倒數計時：{Time}秒");
+
         CountdownTime = Time;
         RemainingTime = Time;
         OnCountdownComplete = OnComplete;
@@ -72,6 +77,8 @@ public class TimeCounter : MonoBehaviour
     /// </summary>
     public void ResetCountdown()
     {
+        Debug.Log("重設倒數計時");
+
         RemainingTime = CountdownTime;
         IsCountingDown = true;
     }
@@ -81,6 +88,8 @@ public class TimeCounter : MonoBehaviour
     /// </summary>
     public void StopCountdown()
     {
+        Debug.Log("停止倒數計時");
+
         IsCountingDown = false;
     }
 }
