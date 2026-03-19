@@ -32,8 +32,7 @@ public class TimeCounter : MonoBehaviour
     /// <summary>
     /// ³Ñ¾l®É¶¡
     /// </summary>
-    [SerializeField]
-    private float RemainingTime;
+    public float RemainingTime { get; private set; }
 
     private void Awake()
     {
