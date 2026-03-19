@@ -153,6 +153,14 @@ namespace FormationScene.Formation
                     SwirlObject.localScale.z);
             }
         }
+
+        /// <summary>
+        /// 清空點擊事件
+        /// </summary>
+        public void CleanClickEvent()
+        {
+            BabyClickEvent.RemoveAllListeners();
+        }
         #endregion
 
         #region 拉伸控制

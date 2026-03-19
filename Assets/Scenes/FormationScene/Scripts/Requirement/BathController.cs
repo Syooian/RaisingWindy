@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,8 +7,8 @@ namespace FormationScene.Formation
     public class BathController : RequirementActionControllerBase<BathController>
     {
         /*
-         ÀH¾÷¨M©w¦¹¦¸¦^õX­n¥¿¦VÁÙ¬O­t¦V
-        ¥B¥çÀH¾÷¨M©w­nÅã¥Ü­şºØ¤å¥»(¤T¿ï¤@)
+         éš¨æ©Ÿæ±ºå®šæ­¤æ¬¡å›é¥‹è¦æ­£å‘é‚„æ˜¯è² å‘
+        ä¸”äº¦éš¨æ©Ÿæ±ºå®šè¦é¡¯ç¤ºå“ªç¨®æ–‡æœ¬(ä¸‰é¸ä¸€)
          */
 
         // Start is called before the first frame update
@@ -25,7 +25,7 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            //³]¸m°T®§¤º®e
+            //è¨­ç½®è¨Šæ¯å…§å®¹
             SetMessageStringKeys(
                 LocalizationFunctions.Phase3_Req_Bath,
                 LocalizationFunctions.Phase3_Caption_Bath,
@@ -42,15 +42,15 @@ namespace FormationScene.Formation
                     LocalizationFunctions.Phase3_Req_Bath_Negative3
                 });
 
-            //³]©w­p®É
-            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(0)));//¬~¾ş»İ¨D±Ò°Ê­Ë¼Æ
+            //è¨­å®šè¨ˆæ™‚
+            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(0)));//æ´—æ¾¡éœ€æ±‚å•Ÿå‹•å€’æ•¸
 
-            //³]©w°Ê§@±±¨î¾¹
+            //è¨­å®šå‹•ä½œæ§åˆ¶å™¨
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Happy01, V =>
             {
-                StopWaitVoiceStart();//¨{¤l¾j»İ¨D°±¤îµ¥«İ¶}©l»y­µ
+                StopWaitVoiceStart();//è‚šå­é¤“éœ€æ±‚åœæ­¢ç­‰å¾…é–‹å§‹èªéŸ³
 
-                //¥Á²³«ö¤p»ä­·
+                //æ°‘çœ¾æŒ‰å°é¢±é¢¨
                 TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
                 {
                     StartCoroutine(WaitEffect());
@@ -59,24 +59,25 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// µ¥«İ¯S®Ä
+        /// ç­‰å¾…ç‰¹æ•ˆ
         /// </summary>
-        /// <param name="IsPositive">1=¥¿¦^õX, 0=­t¦^õX</param>
+        /// <param name="IsPositive">1=æ­£å›é¥‹, 0=è² å›é¥‹</param>
         /// <returns></returns>
         IEnumerator WaitEffect(int IsPositive = -1)
         {
-            TimeCounter.Main.StopCountdown();//¬~¾ş»İ¨D°±¤î­p®É
+            TimeCounter.Main.StopCountdown();//æ´—æ¾¡éœ€æ±‚åœæ­¢è¨ˆæ™‚
+            TropicalCycloneBaby.Main.CleanClickEvent();//æ¸…é™¤å°é¢±é¢¨æŒ‰éˆ•äº‹ä»¶ï¼Œé¿å…ç¶“ç”±å€’æ•¸è§¸ç™¼å¾Œåˆèƒ½ç¶“ç”±ç•«é¢é»æ“Šè§¸ç™¼ä¸€æ¬¡
 
-            //¨M©w¦¹¦¸­n¥¿¦^õXÁÙ¬O­t¦^õX
+            //æ±ºå®šæ­¤æ¬¡è¦æ­£å›é¥‹é‚„æ˜¯è² å›é¥‹
             if (IsPositive == -1)
                 IsPositive = Random.Range(0, 2);//1=True, 0=False
 
-            if (IsPositive == 1)//¥¿¦^õX
+            if (IsPositive == 1)//æ­£å›é¥‹
             {
                 EffectController.Main.SetEffect(PositiveEffect);
                 EffectController.Main.RunController();
 
-                //µ¥«İ¯S®Äµ²§ô
+                //ç­‰å¾…ç‰¹æ•ˆçµæŸ
                 yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
                 CallFormationControllerWhenActionComplete(
@@ -86,12 +87,12 @@ namespace FormationScene.Formation
                     PositiveMessageStringKey,
                     TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
             }
-            else//­t¦^õX
+            else//è² å›é¥‹
             {
                 EffectController.Main.SetEffect(NegativeEffect);
                 EffectController.Main.RunController();
 
-                //µ¥«İ¯S®Äµ²§ô
+                //ç­‰å¾…ç‰¹æ•ˆçµæŸ
                 yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
                 CallFormationControllerWhenActionComplete(
@@ -105,7 +106,7 @@ namespace FormationScene.Formation
 
         public override void ResetController()
         {
-            // ¹ê§@ÅŞ¿è©Î¯dªÅ
+            // å¯¦ä½œé‚è¼¯æˆ–ç•™ç©º
         }
     }
 }
