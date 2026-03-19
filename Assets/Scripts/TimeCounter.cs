@@ -33,6 +33,8 @@ public class TimeCounter : MonoBehaviour
     /// 剩餘時間
     /// </summary>
     public float RemainingTime { get; private set; }
+    [SerializeField, Header("剩餘時間")]
+    float remainingTime;
 
     private void Awake()
     {
@@ -48,6 +50,8 @@ public class TimeCounter : MonoBehaviour
         if (IsCountingDown)
         {
             RemainingTime -= Time.deltaTime;
+            remainingTime = RemainingTime;
+
             if (RemainingTime <= 0)
             {
                 IsCountingDown = false;
