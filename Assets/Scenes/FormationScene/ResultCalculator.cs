@@ -41,6 +41,12 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 語音等待時間，先等待語音撥放完後再等待的時間，時間到後回到語言選單
+        /// </summary>
+        [SerializeField, Header("語音等待時間")]
+        float VoiceWaittingTime = 10;
+
+        /// <summary>
         /// 垂直風切怪失敗結局
         /// </summary>
         public void VerticalWindShearFailEnd()
@@ -205,6 +211,20 @@ namespace FormationScene.Formation
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
             VoicePlayer.Play();
+
+            StartCoroutine(IE_WaitVoice());
+        }
+        /// <summary>
+        /// 等待語音撥放完畢後再等待的協程
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_WaitVoice()
+        {
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);//等待語音撥放完
+
+            yield return new WaitForSeconds(VoiceWaittingTime);//等待語音撥放完後再等待的時間
+
+            MessageBox_Sprite.Main.CloseMessageBox(false);//關閉提示(連帶觸發回語言選單)
         }
     }
 }
