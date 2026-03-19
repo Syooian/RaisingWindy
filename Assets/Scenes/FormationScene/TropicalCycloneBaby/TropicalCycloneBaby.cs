@@ -141,6 +141,8 @@ namespace FormationScene.Formation
         {
             if (BabyClickEvent != null)
             {
+                //在非常罕見的狀態下，滑鼠點太快會倒致BabyClickEvent被觸發兩次，須注意
+
                 BabyClickEvent.Invoke();
                 BabyClickEvent.RemoveAllListeners();
             }
