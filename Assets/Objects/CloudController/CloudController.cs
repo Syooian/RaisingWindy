@@ -54,6 +54,11 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     [Header("遊玩時數(秒)")]
     public int PlayingTime;
+    /// <summary>
+    /// 訊息框等待時間，時間到後前往育成畫面
+    /// </summary>
+    [SerializeField,Header("訊息框等待時間")]
+    float MessageBoxWaittingTime = 5;
 
     [SerializeField]
     DrawCircleController DrawCircleController;
@@ -171,7 +176,7 @@ public class CloudController : ControllerBase<CloudController>
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Failed_Caption);
         AudioSource.Play();
 
-        TimeCounter.Main.StartCountdown(PlayingTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//聚攏失敗計時觸發
+        TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//聚攏失敗計時觸發
     }
 
     /// <summary>
@@ -277,29 +282,9 @@ public class CloudController : ControllerBase<CloudController>
         {
             if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
             {
-                Debug.LogWarning("進入下一階段");
+                Debug.LogWarning("聚攏成功，進入下一階段");
 
-                ResetController();
-
-                var Key = "";
-                switch (MainControl.TropicalCycloneType)
-                {
-                    case TropicalCycloneType.Typhoon:
-                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Typhoon;
-                        break;
-                    case TropicalCycloneType.Hurricane:
-                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Hurricane;
-                        break;
-                    case TropicalCycloneType.Cyclone:
-                        Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Cyclone;
-                        break;
-                }
-
-                CaptionImage.gameObject.SetActive(false);
-
-                TimeCounter.Main.StopCountdown();//聚攏成功，等待特效
-
-                StartCoroutine(WaitEffect(Key));
+                GatherSuccess();
             }
         }
     }
@@ -316,11 +301,38 @@ public class CloudController : ControllerBase<CloudController>
     }
 
     /// <summary>
-    /// 等待特效
+    /// 聚攏成功
+    /// </summary>
+    void GatherSuccess()
+    {
+        ResetController();
+
+        var Key = "";
+        switch (MainControl.TropicalCycloneType)
+        {
+            case TropicalCycloneType.Typhoon:
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Typhoon;
+                break;
+            case TropicalCycloneType.Hurricane:
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Hurricane;
+                break;
+            case TropicalCycloneType.Cyclone:
+                Key = LocalizationFunctions.Phase2_Sprite_Gather_Success_Cyclone;
+                break;
+        }
+
+        CaptionImage.gameObject.SetActive(false);
+
+        TimeCounter.Main.StopCountdown();//聚攏成功，等待特效
+
+        StartCoroutine(GatherSuccessWaitEffect(Key));
+    }
+    /// <summary>
+    /// 聚攏成功等待特效
     /// </summary>
     /// <param name="Key"></param>
     /// <returns></returns>
-    IEnumerator WaitEffect(string Key)
+    IEnumerator GatherSuccessWaitEffect(string Key)
     {
         EffectController.Main.SetEffect(GatherSuccessEffect);
         EffectController.Main.RunController();
@@ -340,19 +352,11 @@ public class CloudController : ControllerBase<CloudController>
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
         AudioSource.Play();
 
-        TimeCounter.Main.StartCountdown(PlayingTime, () => //聚攏成功，計時觸發至育成階段
+        TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
         {
             //Debug.Log("聚攏成功，計時觸發至育成階段");
             MessageBox_Sprite.Main.CloseMessageBox(false);
         });
-    }
-
-    /// <summary>
-    /// 吸引所有雲到中心點
-    /// </summary>
-    void AttractCloudsToCenter()
-    {
-        Debug.Log("AttractCloudsToCenter");
     }
 
     /// <summary>
