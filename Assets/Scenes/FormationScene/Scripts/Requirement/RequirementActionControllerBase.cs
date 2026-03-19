@@ -155,6 +155,13 @@ namespace FormationScene.Formation
 
             MessageBox_Sprite.Main.CloseMessageBox(true);
         }
+        /// <summary>
+        /// 停止等待開始語音
+        /// </summary>
+        protected void StopWaitVoiceStart()
+        {
+            StopCoroutine(IE_WaitVoiceStart());
+        }
 
         #region 特效
         /// <summary>

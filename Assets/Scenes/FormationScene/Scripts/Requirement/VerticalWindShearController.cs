@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -20,25 +20,27 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            //³]¸m°T®§¤º®e
+            //è¨­ç½®è¨Šæ¯å…§å®¹
             SetMessageStringKeys(
                 LocalizationFunctions.Phase3_Req_VerticalWindShear,
                 LocalizationFunctions.Phase3_Caption_VerticalWindShear,
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
 
-            //³]©w­p®É
-            //««ª½­·¤Á©Ç¤£¶·­p®É¡A¦]¬°¸Ó¾Ş§@¥»¨­´N¦³¥¢±Ñ±¡ªp
+            //è¨­å®šè¨ˆæ™‚
+            //å‚ç›´é¢¨åˆ‡æ€ªä¸é ˆè¨ˆæ™‚ï¼Œå› ç‚ºè©²æ“ä½œæœ¬èº«å°±æœ‰å¤±æ•—æƒ…æ³
 
-            //³]©w°Ê§@±±¨î¾¹
+            //è¨­å®šå‹•ä½œæ§åˆ¶å™¨
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Scare01, V =>
             {
+                StopWaitVoiceStart();//å‚ç›´é¢¨åˆ‡æ€ªéœ€æ±‚åœæ­¢ç­‰å¾…é–‹å§‹èªéŸ³
+
                 TropicalCycloneBaby.Main.StartStretch();
             });
         }
 
         /// <summary>
-        /// ±µ¦¬¾Ş§@µ²ªG
+        /// æ¥æ”¶æ“ä½œçµæœ
         /// </summary>
         /// <param name="Result"></param>
         public void GetResult(int Result)
@@ -46,7 +48,7 @@ namespace FormationScene.Formation
             StartCoroutine(WaitEffect(Result));
         }
         /// <summary>
-        /// µ¥«İ¯S®Ä
+        /// ç­‰å¾…ç‰¹æ•ˆ
         /// </summary>
         /// <returns></returns>
         IEnumerator WaitEffect(int Result)
@@ -58,7 +60,7 @@ namespace FormationScene.Formation
                         EffectController.Main.SetEffect(PositiveEffect);
                         EffectController.Main.RunController();
 
-                        //µ¥«İ¯S®Äµ²§ô
+                        //ç­‰å¾…ç‰¹æ•ˆçµæŸ
                         yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
                         CallFormationControllerWhenActionComplete(
@@ -75,7 +77,7 @@ namespace FormationScene.Formation
                         EffectController.Main.SetEffect(NegativeEffect);
                         EffectController.Main.RunController();
 
-                        //µ¥«İ¯S®Äµ²§ô
+                        //ç­‰å¾…ç‰¹æ•ˆçµæŸ
                         yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
                         CallFormationControllerWhenActionComplete(
@@ -92,7 +94,7 @@ namespace FormationScene.Formation
 
         public override void ResetController()
         {
-            // ¹ê§@ÅŞ¿è©Î¯dªÅ
+            // å¯¦ä½œé‚è¼¯æˆ–ç•™ç©º
         }
     }
 }

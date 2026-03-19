@@ -46,6 +46,8 @@ namespace FormationScene.Formation.PlayWith
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
             {
+                StopWaitVoiceStart();//陪玩需求停止等待開始語音
+
                 DrawCircleController.RunController();
             });
         }

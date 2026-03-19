@@ -48,6 +48,8 @@ namespace FormationScene.Formation
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Happy01, V =>
             {
+                StopWaitVoiceStart();//肚子餓需求停止等待開始語音
+
                 //民眾按小颱風
                 TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
                 {
