@@ -73,7 +73,8 @@ namespace FormationScene.Formation
         {
             yield return new WaitWhile(() => VoicePlayer.isPlaying);
 
-            MessageBox_Sprite.Main.CloseMessageBox();
+            //Debug.Log($"語音撥放完了，Result={Result}");
+            MessageBox_Sprite.Main.CloseMessageBox(false);
 
             yield return new WaitForSeconds(1);
 

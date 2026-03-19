@@ -341,7 +341,10 @@ public class CloudController : ControllerBase<CloudController>
         AudioSource.Play();
 
         TimeCounter.Main.StartCountdown(PlayingTime, () => //聚攏成功，計時觸發至育成階段
-            MessageBox_Sprite.Main.CloseMessageBox());
+        {
+            //Debug.Log("聚攏成功，計時觸發至育成階段");
+            MessageBox_Sprite.Main.CloseMessageBox(false);
+        });
     }
 
     /// <summary>
