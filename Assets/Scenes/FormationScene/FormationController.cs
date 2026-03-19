@@ -99,6 +99,11 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 每個需求的等待時間，超過後直接跳負回饋
+        /// </summary>
+        public float RequirementWaittingTime = 10;
+
+        /// <summary>
         /// 
         /// </summary>
         public override void RunController()

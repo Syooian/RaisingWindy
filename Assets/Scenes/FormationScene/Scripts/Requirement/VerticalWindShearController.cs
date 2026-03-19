@@ -27,6 +27,9 @@ namespace FormationScene.Formation
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
 
+            //設定計時
+            //垂直風切怪不須計時，因為該操作本身就有失敗情況
+
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Scare01, V =>
             {

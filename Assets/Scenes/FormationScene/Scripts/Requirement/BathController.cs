@@ -42,6 +42,9 @@ namespace FormationScene.Formation
                     LocalizationFunctions.Phase3_Req_Bath_Negative3
                 });
 
+            //設定計時
+            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(0)));//洗澡需求啟動倒數
+
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Happy01, V =>
             {
@@ -56,12 +59,17 @@ namespace FormationScene.Formation
         /// <summary>
         /// 等待特效
         /// </summary>
+        /// <param name="IsPositive">1=正回饋, 0=負回饋</param>
         /// <returns></returns>
-        IEnumerator WaitEffect()
+        IEnumerator WaitEffect(int IsPositive = -1)
         {
+            TimeCounter.Main.StopCountdown();//洗澡需求停止計時
+
             //決定此次要正回饋還是負回饋
-            int isPositive = Random.Range(0, 2);//1=True, 0=False
-            if (isPositive == 1)//正回饋
+            if (IsPositive == -1)
+                IsPositive = Random.Range(0, 2);//1=True, 0=False
+
+            if (IsPositive == 1)//正回饋
             {
                 EffectController.Main.SetEffect(PositiveEffect);
                 EffectController.Main.RunController();

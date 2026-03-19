@@ -40,6 +40,9 @@ namespace FormationScene.Formation.PlayWith
                 new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
                 null);
 
+            //設定計時
+            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect()));//陪玩需求啟動倒數
+
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
             {
@@ -63,6 +66,8 @@ namespace FormationScene.Formation.PlayWith
         /// <returns></returns>
         IEnumerator WaitEffect()
         {
+            TimeCounter.Main.StopCountdown();//陪玩需求停止計時
+
             EffectController.Main.SetEffect(PositiveEffect);
             EffectController.Main.RunController();
 
