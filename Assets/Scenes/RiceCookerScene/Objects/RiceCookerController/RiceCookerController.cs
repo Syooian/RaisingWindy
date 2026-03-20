@@ -98,6 +98,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         PlayRiceCookerVoice(TropicalCycloneArea);
 
         UnityAction<bool> EndAction;
+        MessageMode MessageMode;
         switch (TropicalCycloneArea)
         {
             //赤道區, 東南太平洋, 南大西洋無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
@@ -115,6 +116,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     });
 
                     TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
+
+                    MessageMode = MessageMode.None;
 
                     break;
                 }
@@ -141,13 +144,17 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("進入場景");
-                        ToGatherScene();
+
+                        if (Result)//按下確認按鈕才進入聚攏場景
+                            ToGatherScene();
                     });
 
                     //等待電鍋語音撥放完後進入聚攏場景
                     StartCoroutine(IE_ToGatherWaitting());
 
                     TimeCounter.Main.StopCountdown();//點下可以形成熱帶氣旋的電鍋
+
+                    MessageMode = MessageMode.Both;
 
                     break;
                 }
@@ -160,7 +167,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
-            EndAction: EndAction);
+            EndAction: EndAction,
+            MessageMode: MessageMode);
     }
 
     #region 等待電鍋語音撥放完後進入聚攏畫面
