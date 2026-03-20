@@ -210,9 +210,43 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <param name="TropicalCycloneArea"></param>
     void PlayRiceCookerVoice(TropicalCycloneArea TropicalCycloneArea)
     {
+        StopCoroutine(FadeoutCoroutine);
+
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, GetVoiceKey(TropicalCycloneArea));
+        AudioPlayer.volume = MainControl.VoiceVolume;
         AudioPlayer.Play();
     }
+
+    #region 電鍋語音淡出
+    /// <summary>
+    /// CallEndAction
+    /// </summary>
+    public void RiceCookerVoiceFadeOut()
+    {
+        FadeoutCoroutine = StartCoroutine(IE_RiceCookerVoiceFadeOut(1));
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    Coroutine FadeoutCoroutine;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="FadeDuration">淡出所需的時間（秒）</param>
+    /// <returns></returns>
+    IEnumerator IE_RiceCookerVoiceFadeOut(float FadeDuration)
+    {
+        float StartVolume = AudioPlayer.volume;
+
+        while (AudioPlayer.volume > 0)
+        {
+            AudioPlayer.volume -= StartVolume * Time.deltaTime / FadeDuration;
+            yield return null;
+        }
+
+        AudioPlayer.Stop();
+    }
+    #endregion
 
     /// <summary>
     /// 
