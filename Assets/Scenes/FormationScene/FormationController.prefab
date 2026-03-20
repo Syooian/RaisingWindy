@@ -484,8 +484,8 @@ MonoBehaviour:
   CircleThrehold: 200
   MousePoints: []
   IsDrawingCircle: 0
-  MinRadius: 10
-  MousePositionsMinimum: 10
+  MinRadius: 40
+  MousePositionsMinimum: 40
   CircleTimeIncreaseEvent:
     m_PersistentCalls:
       m_Calls:
@@ -999,6 +999,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   RequireAmount: 10
   TimeBetweenRequire: 2
+  RequirementMessageBoxWaittingTime: 2
+  RequirementWaittingTime: 10
   Txt_Caption: {fileID: 0}
   BathController: {fileID: 8762319038218355321}
   HungryController: {fileID: 4403103045423073533}
@@ -1019,6 +1021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaximumScore: 100
+  VoiceWaittingTime: 10
 --- !u!82 &8968222112712566356
 AudioSource:
   m_ObjectHideFlags: 0
