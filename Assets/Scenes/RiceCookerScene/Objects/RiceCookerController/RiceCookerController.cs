@@ -112,6 +112,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                         //Debug.Log("關閉提示框");
 
                         TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋後彈出的訊息框
+
+                        //將電鍋語音淡出
+                        RiceCookerVoiceFadeOut();
                     });
 
                     TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
@@ -142,6 +145,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     {
                         //Debug.Log("進入場景");
                         ToGatherScene();
+
+                        //將電鍋語音淡出
+                        RiceCookerVoiceFadeOut();
                     });
 
                     //等待電鍋語音撥放完後進入聚攏場景
@@ -210,7 +216,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <param name="TropicalCycloneArea"></param>
     void PlayRiceCookerVoice(TropicalCycloneArea TropicalCycloneArea)
     {
-        StopCoroutine(FadeoutCoroutine);
+        if (FadeoutCoroutine != null)
+            StopCoroutine(FadeoutCoroutine);
 
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, GetVoiceKey(TropicalCycloneArea));
         AudioPlayer.volume = MainControl.VoiceVolume;
@@ -219,10 +226,13 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
     #region 電鍋語音淡出
     /// <summary>
-    /// CallEndAction
+    /// 電鍋語音淡出
     /// </summary>
     public void RiceCookerVoiceFadeOut()
     {
+        if (!AudioPlayer.isPlaying)
+            return;
+
         FadeoutCoroutine = StartCoroutine(IE_RiceCookerVoiceFadeOut(1));
     }
     /// <summary>
