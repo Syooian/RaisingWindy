@@ -26,6 +26,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     Vector2 CircleCenter;
     /// <summary>
     /// 記錄滑鼠軌跡
+    /// <para>紀錄的是螢幕位置</para>
     /// </summary>
     [SerializeField]
     List<Vector2> MousePoints = new List<Vector2>();
@@ -64,13 +65,16 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// </summary>
     [Header("顯示畫圓軌跡")]
     public bool ShowCircleLine;
-    LineRenderer CircleRenderer;
+    /// <summary>
+    /// 
+    /// </summary>
+    LineRenderer LineRenderer;
     #endregion
 
     override protected void Awake()
     {
         base.Awake();
-        CircleRenderer = GetComponent<LineRenderer>();
+        LineRenderer = GetComponent<LineRenderer>();
     }
 
     // Start is called before the first frame update
@@ -287,13 +291,13 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// </summary>
     void SetCircleRender()
     {
-        CircleRenderer.positionCount = MousePoints.Count;
+        LineRenderer.positionCount = MousePoints.Count;
         for (int a = 0; a < MousePoints.Count; a++)
         {
             var Point = Camera.main.ScreenToWorldPoint(MousePoints[a]);
 
             //CircleRenderer.SetPosition(a, MousePoints[a]);
-            CircleRenderer.SetPosition(a, new Vector3(Point.x, Point.y, 0));
+            LineRenderer.SetPosition(a, new Vector3(Point.x, Point.y, 0));
         }
     }
 
@@ -320,7 +324,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
 
         CleanMousePointsEvent.Invoke();
 
-        CircleRenderer.positionCount = 0;
+        LineRenderer.positionCount = 0;
     }
 
     /// <summary>
