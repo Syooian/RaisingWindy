@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.U2D;
 
 namespace FormationScene.Formation
 {
@@ -22,6 +23,17 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 訊息框顯示位置
+        /// </summary>
+        [SerializeField, Header("訊息框顯示位置")]
+        Vector2 MessageBoxPosition = new Vector2(-490, 360);
+        /// <summary>
+        /// 訊息框尺寸
+        /// </summary>
+        [SerializeField, Header("訊息框尺寸")]
+        float MessageBoxScale = 0.7f;
+
+        /// <summary>
         /// 需求動作結束時呼叫FormationController
         /// </summary>
         /// <param name="Result"></param>
@@ -31,16 +43,17 @@ namespace FormationScene.Formation
         /// <param name="BabyFaceSpriteName"></param>
         protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
-            FormationController.Main.SetRequirementResult(Result);
-
             //顯示訊框
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, EndAction: V =>
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
             });
 
+            //撥放訊息框彈出音效
+            FormationController.Main.PlayMessageBoxPopUpEffectAudio();
+
             //顯示說明
-            FormationController.Main.SetCaptionMessage(CaptionKey);
+            //FormationController.Main.SetCaptionMessage(CaptionKey);
 
             //設置氣旋寶寶表情
             TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
@@ -48,6 +61,24 @@ namespace FormationScene.Formation
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
             VoicePlayer.Play();
+
+            StartCoroutine(IE_WaitVoice(Result));
+        }
+        /// <summary>
+        /// 等待語音撥放完
+        /// </summary>
+        /// <param name="Result"></param>
+        /// <returns></returns>
+        IEnumerator IE_WaitVoice(int Result)
+        {
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);
+
+            //Debug.Log($"語音撥放完了，Result={Result}");
+            MessageBox_Sprite.Main.CloseMessageBox(false);
+
+            yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
+
+            FormationController.Main.SetRequirementResult(Result);
         }
 
         /// <summary>
@@ -98,14 +129,56 @@ namespace FormationScene.Formation
             TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, EndAction: MessageEndAction);
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
+
+            //撥放訊息框彈出音效
+            FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
             //顯示說明
-            FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
+            //FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
 
             //撥放語音開始語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
             VoicePlayer.Play();
+
+            WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
         }
+        /// <summary>
+        /// 等待語音撥放完後，再等待一定秒數後關閉訊息框
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_WaitVoiceStart()
+        {
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);
+
+            yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
+
+            MessageBox_Sprite.Main.CloseMessageBox(true);
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        Coroutine WaitVoiceCoroutine;
+        /// <summary>
+        /// 停止等待開始語音
+        /// </summary>
+        protected void StopWaitVoiceStart()
+        {
+            if (WaitVoiceCoroutine != null)
+                StopCoroutine(WaitVoiceCoroutine);
+        }
+
+        #region 特效
+        /// <summary>
+        /// 正回饋特效
+        /// </summary>
+        [SerializeField]
+        protected EffectStruct PositiveEffect;
+        /// <summary>
+        /// 負回饋特效
+        /// </summary>
+        [SerializeField]
+        protected EffectStruct NegativeEffect;
+        #endregion
     }
 }

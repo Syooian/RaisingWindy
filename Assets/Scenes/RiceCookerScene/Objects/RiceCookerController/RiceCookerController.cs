@@ -61,6 +61,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
+    /// 倒數計時時間
+    /// </summary>
+    [SerializeField, Header("倒數計時時間")]
+    float CountdownTime = 1;
+
+    /// <summary>
     /// 播放口白
     /// </summary>
     IEnumerator IE_PlayCaptionVoice()
@@ -72,6 +78,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         yield return new WaitWhile(() => AudioPlayer.isPlaying);
 
         EnableRiceCookerClick = true;
+
+        TimeCounter.Main.StartCountdown(CountdownTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//電鍋場景，等待口白撥放完後開始計時
     }
 
     /// <summary>
@@ -86,6 +94,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         //撥放一次點擊電鍋時的音效
         ClickRiceCookerSoundPlayer.Play();
 
+        //播放電鍋語音
+        PlayRiceCookerVoice(TropicalCycloneArea);
+
         UnityAction<bool> EndAction;
         switch (TropicalCycloneArea)
         {
@@ -99,13 +110,29 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("關閉提示框");
+
+                        TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋後彈出的訊息框
+
+                        //將電鍋語音淡出
+                        RiceCookerVoiceFadeOut();
                     });
+
+                    TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
+
                     break;
                 }
             default://形成熱帶氣旋，進入第二階段
                 {
-                    //將該電鍋座標帶入給背景縮放控制器
-                    BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+                    //將座標帶入給背景縮放控制器
+                    var TCPosition = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea).TropicalCyclonePosition;
+                    if (TCPosition == Vector2.zero)//未指定熱帶氣旋生成位置，使用電鍋位置
+                    {
+                        BGSizingController.SetBGSizing(RiceCookerWorldPosition);
+                    }
+                    else//使用指定熱帶氣旋生成位置
+                    {
+                        BGSizingController.SetBGSizing(TCPosition);
+                    }
 
                     //指定熱帶氣旋生成區域
                     MainControl.TropicalCycloneArea = TropicalCycloneArea;
@@ -117,11 +144,17 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("進入場景");
-                        if (ToGather)
-                        {
-                            SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
-                        }
+                        ToGatherScene();
+
+                        //將電鍋語音淡出
+                        RiceCookerVoiceFadeOut();
                     });
+
+                    //等待電鍋語音撥放完後進入聚攏場景
+                    StartCoroutine(IE_ToGatherWaitting());
+
+                    TimeCounter.Main.StopCountdown();//點下可以形成熱帶氣旋的電鍋
+
                     break;
                 }
         }
@@ -133,10 +166,42 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
-            EndAction);
+            EndAction: EndAction);
+    }
 
-        //播放電鍋語音
-        PlayRiceCookerVoice(TropicalCycloneArea);
+    #region 等待電鍋語音撥放完後進入聚攏畫面
+    /// <summary>
+    /// 等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面
+    /// </summary>
+    [SerializeField, Header("等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面")]
+    float WaitRiceCookerVoiceTime = 1;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator IE_ToGatherWaitting()
+    {
+        //等待電鍋語音撥放完
+        yield return new WaitWhile(() => AudioPlayer.isPlaying);
+
+        //等待指定秒數
+        yield return new WaitForSeconds(WaitRiceCookerVoiceTime);
+
+        ToGatherScene();
+    }
+    #endregion
+
+    /// <summary>
+    /// 前往聚攏場景
+    /// </summary>
+    void ToGatherScene()
+    {
+        if (ToGather)
+        {
+            ResetController();
+
+            SceneManager.LoadSceneAsync(SceneManagerController.FormationScene);
+        }
     }
 
     /// <summary>
@@ -151,9 +216,47 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <param name="TropicalCycloneArea"></param>
     void PlayRiceCookerVoice(TropicalCycloneArea TropicalCycloneArea)
     {
+        if (FadeoutCoroutine != null)
+            StopCoroutine(FadeoutCoroutine);
+
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, GetVoiceKey(TropicalCycloneArea));
+        AudioPlayer.volume = MainControl.VoiceVolume;
         AudioPlayer.Play();
     }
+
+    #region 電鍋語音淡出
+    /// <summary>
+    /// 電鍋語音淡出
+    /// </summary>
+    public void RiceCookerVoiceFadeOut()
+    {
+        if (!AudioPlayer.isPlaying)
+            return;
+
+        FadeoutCoroutine = StartCoroutine(IE_RiceCookerVoiceFadeOut(1));
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    Coroutine FadeoutCoroutine;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="FadeDuration">淡出所需的時間（秒）</param>
+    /// <returns></returns>
+    IEnumerator IE_RiceCookerVoiceFadeOut(float FadeDuration)
+    {
+        float StartVolume = AudioPlayer.volume;
+
+        while (AudioPlayer.volume > 0)
+        {
+            AudioPlayer.volume -= StartVolume * Time.deltaTime / FadeDuration;
+            yield return null;
+        }
+
+        AudioPlayer.Stop();
+    }
+    #endregion
 
     /// <summary>
     /// 
@@ -170,6 +273,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     public override void ResetController()
     {
-
+        StopAllCoroutines();
     }
 }

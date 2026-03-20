@@ -17,8 +17,26 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 65cf4e7cf7842b94bb28e1988822d74b
   m_SerializeEntries:
+  - m_GUID: 01229e53614c52b488f0171500032808
+    m_Address: Assets/LocalizationConfig/Tables/Result/Sprites/ResultCalculation_TyphoonSuccessEnd_Sprites
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b3decbe1cf103e4f86e7c0fc31de3d3
+    m_Address: Assets/LocalizationConfig/Tables/Result/Sprites/ResultCalculation_Sprites
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 305e35ebc6df3fd4aba842fdd4cd9a7c
     m_Address: Assets/LocalizationConfig/Tables/Assets/ResultCalculation Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b244a6db94a7b342852cde4f8440ac1
+    m_Address: Assets/LocalizationConfig/Tables/Public/Sprites/Public_Sprites Shared
+      Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -68,6 +86,12 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af9c1a0343063a54a8a525434533de1d
+    m_Address: Assets/LocalizationConfig/Tables/Result/Sprites/ResultCalculation_CycloneSuccessEnd_Sprites
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b5323e1ff90c0234aab33f348b2b205b
     m_Address: Assets/LocalizationConfig/Tables/ResultCalculation_CycloneSuccessEnd
       Shared Data.asset
@@ -102,6 +126,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d7cdaf6aaa201bb40ad40950cd14156a
     m_Address: Assets/LocalizationConfig/Tables/Phase3 Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df8c4a8b9db229a49b4017bf798d801a
+    m_Address: Assets/LocalizationConfig/Tables/Result/Sprites/ResultCalculation_HurricaneSuccessEnd_Sprites
+      Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

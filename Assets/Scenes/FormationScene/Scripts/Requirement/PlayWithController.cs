@@ -40,9 +40,14 @@ namespace FormationScene.Formation.PlayWith
                 new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
                 null);
 
+            //設定計時
+            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect()));//陪玩需求啟動倒數
+
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
             {
+                StopWaitVoiceStart();//陪玩需求停止等待開始語音
+
                 DrawCircleController.RunController();
             });
         }
@@ -54,12 +59,29 @@ namespace FormationScene.Formation.PlayWith
         {
             DrawCircleController.ResetController();
 
+            StartCoroutine(WaitEffect());
+        }
+
+        /// <summary>
+        /// 等待特效
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator WaitEffect()
+        {
+            TimeCounter.Main.StopCountdown();//陪玩需求停止計時
+
+            EffectController.Main.SetEffect(PositiveEffect);
+            EffectController.Main.RunController();
+
+            //等待特效結束
+            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
             CallFormationControllerWhenActionComplete(
-                FormationController.RequirementResultPositive,
-                PositiveMessageStringKey,
-                CaptionMessageStringKey,
-                PositiveMessageStringKey,
-                TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
+                 FormationController.RequirementResultPositive,
+                 PositiveMessageStringKey,
+                 CaptionMessageStringKey,
+                 PositiveMessageStringKey,
+                 TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
         }
 
         public override void ResetController()

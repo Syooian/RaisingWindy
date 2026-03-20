@@ -47,6 +47,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0aeaaee328cee7d4b85fe458e8bc14c7
+    m_Address: Caption_SuccessEnd_Typhoon_Mild.mp3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10a6933983fbbb94c910091307e22d43
+    m_Address: Caption_FailEnd3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 127af3b2672a7274da92f28c1d79d9cd
     m_Address: TC_SuccessEnd_C2
     m_ReadOnly: 1
@@ -65,8 +77,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ab339da8c7414b4691d472e0211db0e
+    m_Address: TC_SuccessEnd_C4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ae69f415567caa4d9e13ded2e31b949
+    m_Address: Caption_SuccessEnd_Typhoon_Strong
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1b2f873ff981e9546b9fd67f13825a28
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u6771\u5357\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dc0b35ed82b7584d86561f4a28ac298
+    m_Address: "\u7B2C\u4E8C\u95DC_\u6A19\u8A9E\u63D0\u554F\u4FEE\u65390311_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 249a4ef12a6d0be44a31a8aaf53facec
+    m_Address: Caption_FailEnd2
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -125,8 +161,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44b2e7f60f7859b40bff902e4a3aba7c
+    m_Address: TC_SuccessEnd_C3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4714cb4250087f7479037bf5f024782a
     m_Address: TC_SuccessEnd_C2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b26aec967c2e574f8d3585c894d4805
+    m_Address: Caption_FailEnd1
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -157,6 +205,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 55159e3f72aa5514fb8c4d2607289b90
     m_Address: "\u5357\u5927\u897F\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 559a89c2394ab33419cecc51492a27c8
+    m_Address: TC_SuccessEnd_C5
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -239,8 +293,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ff99aed395409342981cea09285f8be
+    m_Address: Caption_SuccessEnd_Typhoon_Moderate
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 82ab676e45c74264eb465972e5f5a9ee
     m_Address: Req_VerticalWindShear_Positive1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89338d3cfe3c043458282a1d587f7ca6
+    m_Address: TC_SuccessEnd_C3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c43bca965c0beb46828b8e3bf1b942f
+    m_Address: TC_SuccessEnd_C1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d0ccdd5b7ab23d45bd2cce54521f8d9
+    m_Address: Loading
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8de7598a93f9faf4583c4fdefa6060e9
+    m_Address: TC_SuccessEnd_C2
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -269,6 +353,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9210a8f52ad7d7c47b9bd5a6c8feb680
+    m_Address: TC_SuccessEnd_C5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 92b5d45f82e2b0c46b6ccec954af1d78
     m_Address: TC_SuccessEnd_C3
     m_ReadOnly: 1
@@ -277,6 +367,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99408f9c9955e68448f1cf4ba91e5cb3
     m_Address: Req_Bath_Positive1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a784a35a82e206a459cf619d13ada916
+    m_Address: TC_SuccessEnd_C1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8d98417812967a4fb242a6908b3f81a
+    m_Address: TC_SuccessEnd_C2
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -457,6 +559,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7acde4d562641b4786cb66bd6bfeaa7
     m_Address: Gather_Success
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fafb8092b745da345a08e84b7ded60e9
+    m_Address: TC_SuccessEnd_C4
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

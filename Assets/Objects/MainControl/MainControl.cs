@@ -75,4 +75,16 @@ public class MainControl : MonoBehaviour
     {
 
     }
+
+    #region «ö¶s­µ®Ä¼·©ñ
+    /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField]
+    AudioSource ButtonSoundPlayer;
+    public void PlayButtonSound()
+    {
+        ButtonSoundPlayer.Play();
+    }
+    #endregion
 }

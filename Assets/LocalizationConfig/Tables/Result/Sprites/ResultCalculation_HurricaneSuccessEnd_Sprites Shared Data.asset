@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ResultCalculation_HurricaneSuccessEnd_Sprites Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: ResultCalculation_HurricaneSuccessEnd_Sprites
+  m_TableCollectionNameGuidString: df8c4a8b9db229a49b4017bf798d801a
+  m_Entries:
+  - m_Id: 1735996342272
+    m_Key: Caption_SuccessEnd_C1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1738718445568
+    m_Key: Caption_SuccessEnd_C2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1740106760192
+    m_Key: Caption_SuccessEnd_C3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1741704790016
+    m_Key: Caption_SuccessEnd_C4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1743567060992
+    m_Key: Caption_SuccessEnd_C5
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items:
+    - rid: 4399671864581423105
+  m_KeyGenerator:
+    rid: 4399671847716126723
+  references:
+    version: 2
+    RefIds:
+    - rid: 4399671847716126723
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1773222845644
+    - rid: 4399671864581423105
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 1735996342272
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 1738718445568
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 1740106760192
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 1741704790016
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        - m_KeyId: 1743567060992
+          m_TableCodes:
+          - en-US
+          - zh-TW
+        m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null

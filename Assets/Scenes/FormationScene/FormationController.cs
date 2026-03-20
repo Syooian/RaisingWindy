@@ -30,11 +30,23 @@ namespace FormationScene.Formation
         [SerializeField, Header("需求次數"), Tooltip("決定會出現多少次的需求")]
         int RequireAmount = 5;
 
+        #region 時間控制
         /// <summary>
         /// 每個需求之間的等待時間(秒)
         /// </summary>
         [SerializeField, Header("每個需求之間的等待時間(秒)"), Min(0)]
         float TimeBetweenRequire = 5;
+        /// <summary>
+        /// 需求開始和結束時，等訊息框出現，語音撥放完後的等待秒數，時間到後自動關閉訊息框或執行結束後的動作
+        /// </summary>
+        [Header("需求開始和結束時，等訊息框出現，語音撥放完後的等待秒數，時間到後自動關閉訊息框")]
+        public float RequirementMessageBoxWaittingTime = 2;
+        /// <summary>
+        /// 每個需求的等待時間，超過後直接跳負回饋
+        /// </summary>
+        [Header("每個需求的等待時間，超過後直接跳負回饋")]
+        public float RequirementWaittingTime = 10;
+        #endregion
 
         /// <summary>
         /// 需求滿足度累積
@@ -50,9 +62,10 @@ namespace FormationScene.Formation
         /// 
         /// </summary>
         /// <param name="Key"></param>
+        [System.Obsolete]
         public void SetCaptionMessage(string Key)
         {
-            Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
+            //Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
         }
 
         #region 動作控制器
@@ -170,7 +183,7 @@ namespace FormationScene.Formation
                 //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
-                    yield return new WaitForSeconds(5);
+                    yield return new WaitForSeconds(TimeBetweenRequire);
 
                     ResultCalculator.VerticalWindShearFailEnd();
 
@@ -298,6 +311,25 @@ namespace FormationScene.Formation
             }
 
             Debug.Log(RequirementCount.ToString());
+        }
+
+        /// <summary>
+        /// 訊息框彈出音效
+        /// </summary>
+        [SerializeField]
+        AudioClip MessageBoxPopUpAudio;
+        /// <summary>
+        /// 音效撥放器
+        /// </summary>
+        [SerializeField]
+        AudioSource EffectAudioPlayer;
+        /// <summary>
+        /// 撥放訊息框彈出音效
+        /// </summary>
+        public void PlayMessageBoxPopUpEffectAudio()
+        {
+            EffectAudioPlayer.clip = MessageBoxPopUpAudio;
+            EffectAudioPlayer.Play();
         }
 
         /// <summary>

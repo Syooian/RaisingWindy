@@ -42,6 +42,10 @@ MonoBehaviour:
     m_Localized: a6c79c74ee7735d4b8b9154df304f45d
     m_Metadata:
       m_Items: []
+  - m_Id: 1760072354103296
+    m_Localized: 61a91f960f93bdc4cae3d438acb66017
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
