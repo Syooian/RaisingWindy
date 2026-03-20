@@ -64,6 +64,38 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1463773859524235181}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseMessageBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MessageBox`1[[MessageBox_Sprite, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508517437138844138, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.5
@@ -167,6 +199,34 @@ PrefabInstance:
     - target: {fileID: 4809352688220488432, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1463773859524235181}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseMessageBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MessageBox`1[[MessageBox_Sprite, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4881635322718797522, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8201687882317334829, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
