@@ -183,14 +183,19 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1463773859524235181}
   m_SourcePrefab: {fileID: 100100000, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+--- !u!224 &98970136075932104 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6896146823138556494, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+  m_PrefabInstance: {fileID: 6839723392639249286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1440709634645122830 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5554620491898057864, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+  m_PrefabInstance: {fileID: 6839723392639249286}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2061347990204306476 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4787596045006077866, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
-  m_PrefabInstance: {fileID: 6839723392639249286}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4022307156712343388 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7582248830983793882, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
   m_PrefabInstance: {fileID: 6839723392639249286}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &6033970697189247870 stripped
@@ -212,8 +217,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MainObject: {fileID: 2061347990204306476}
   Text: {fileID: 6168836279774909656}
-  Btn_Confirm: {fileID: 8629909788393219037}
-  Btn_Cancel: {fileID: 4022307156712343388}
+  Btn_Confirm: {fileID: 98970136075932104}
+  Btn_Cancel: {fileID: 1440709634645122830}
+  ButtonPositionX: 140
   MessageBody: {fileID: 7768078363332324526}
 --- !u!114 &6168836279774909656 stripped
 MonoBehaviour:
@@ -229,10 +235,5 @@ MonoBehaviour:
 --- !u!224 &7768078363332324526 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3829843308656658216, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
-  m_PrefabInstance: {fileID: 6839723392639249286}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8629909788393219037 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2965634739960612955, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
   m_PrefabInstance: {fileID: 6839723392639249286}
   m_PrefabAsset: {fileID: 0}

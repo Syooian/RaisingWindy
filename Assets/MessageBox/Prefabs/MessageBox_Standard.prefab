@@ -100,14 +100,19 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3729765041144745441}
   m_SourcePrefab: {fileID: 100100000, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+--- !u!224 &611904035704717048 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6896146823138556494, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+  m_PrefabInstance: {fileID: 6325837315961914550}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1565307330830334748 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4787596045006077866, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
   m_PrefabInstance: {fileID: 6325837315961914550}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4535244286152337516 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7582248830983793882, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
+--- !u!224 &1935450997688266814 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5554620491898057864, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
   m_PrefabInstance: {fileID: 6325837315961914550}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &6529814612713923662 stripped
@@ -129,8 +134,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MainObject: {fileID: 1565307330830334748}
   Text: {fileID: 6682897934723693544}
-  Btn_Confirm: {fileID: 9142851023805287661}
-  Btn_Cancel: {fileID: 4535244286152337516}
+  Btn_Confirm: {fileID: 611904035704717048}
+  Btn_Cancel: {fileID: 1935450997688266814}
+  ButtonPositionX: 140
 --- !u!114 &6682897934723693544 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 826287139119939422, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
@@ -142,8 +148,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &9142851023805287661 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2965634739960612955, guid: b27086273bf9a934bb1b66c754f8d03c, type: 3}
-  m_PrefabInstance: {fileID: 6325837315961914550}
-  m_PrefabAsset: {fileID: 0}
