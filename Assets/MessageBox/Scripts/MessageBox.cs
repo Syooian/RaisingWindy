@@ -38,7 +38,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 
     void Update()
     {
-        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
+        if (MainObject.activeSelf && /*MessageMode == MessageMode.None &&*/ EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
         {
             MainControl.Main.PlayButtonSound();
 
