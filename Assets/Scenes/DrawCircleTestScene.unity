@@ -153,11 +153,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EnableDrawCircle: 1
-  CircleThrehold: 50
+  CircleThrehold: 200
   MousePoints: []
   IsDrawingCircle: 0
-  MinRadius: 10
-  MousePositionsMinimum: 10
+  MinRadius: 40
+  MousePositionsMinimum: 40
   ShowCircleLine: 1
   CircleTimeIncreaseEvent:
     m_PersistentCalls:
