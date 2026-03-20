@@ -27,7 +27,8 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
     /// <param name="ScreenPosition"></param>
     /// <param name="MessageBodyScale">訊息框尺寸</param>
     /// <param name="EndAction"></param>
-    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null)
+    /// <param name="MessageMode">訊息框模式</param>
+    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null, MessageMode MessageMode = MessageMode.None)
     {
         //Debug.Log($"TableName : {TableName}, Key : {Key}");
 
@@ -44,7 +45,7 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
         //重設一次尺寸
         MessageBody.GetComponent<Image>().SetNativeSize();
 
-        ShowMessage("", MessageMode.None, EndAction);
+        ShowMessage("", MessageMode, EndAction);
     }
 
     /// <summary>
