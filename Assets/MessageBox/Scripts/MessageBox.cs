@@ -24,6 +24,12 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     [SerializeField, Header("°T®§®Ø¤å¦r")]
     protected TextMeshProUGUI Text;
 
+    /// <summary>
+    /// «ö¶s
+    /// </summary>
+    [SerializeField, Header("«ö¶s")]
+    protected GameObject Btn_Confirm, Btn_Cancel;
+
     protected virtual void Awake()
     {
         Main = (T)this;
@@ -80,6 +86,27 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
         await Task.Delay(500);
 
         EnableClose = true;
+    }
+
+    /// <summary>
+    /// ³]¸m«ö¶s±Ò³¬
+    /// </summary>
+    /// <param name="MessageMode"></param>
+    void SetButton(MessageMode MessageMode)
+    {
+        Btn_Confirm.SetActive(false);
+        Btn_Cancel.SetActive(false);
+
+        switch (MessageMode)
+        {
+            case MessageMode.Both:
+                Btn_Confirm.SetActive(true);
+                Btn_Cancel.SetActive(true);
+                break;
+            case MessageMode.OnlyConfirm:
+                Btn_Confirm.SetActive(true);
+                break;
+        }
     }
 
     /// <summary>
