@@ -61,6 +61,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
+    /// 倒數計時時間
+    /// </summary>
+    [SerializeField, Header("倒數計時時間")]
+    float CountdownTime = 1;
+
+    /// <summary>
     /// 播放口白
     /// </summary>
     IEnumerator IE_PlayCaptionVoice()
@@ -72,6 +78,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         yield return new WaitWhile(() => AudioPlayer.isPlaying);
 
         EnableRiceCookerClick = true;
+
+        TimeCounter.Main.StartCountdown(CountdownTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//電鍋場景，等待口白撥放完後開始計時
     }
 
     /// <summary>
@@ -102,7 +110,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     EndAction = new UnityAction<bool>(Result =>
                     {
                         //Debug.Log("關閉提示框");
+
+                        TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋後彈出的訊息框
                     });
+
+                    TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
+
                     break;
                 }
             default://形成熱帶氣旋，進入第二階段
@@ -133,6 +146,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
                     //等待電鍋語音撥放完後進入聚攏場景
                     StartCoroutine(IE_ToGatherWaitting());
+
+                    TimeCounter.Main.StopCountdown();//點下可以形成熱帶氣旋的電鍋
 
                     break;
                 }

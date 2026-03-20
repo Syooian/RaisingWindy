@@ -141,6 +141,8 @@ namespace FormationScene.Formation
         {
             if (BabyClickEvent != null)
             {
+                //在非常罕見的狀態下，滑鼠點太快會倒致BabyClickEvent被觸發兩次，須注意
+
                 BabyClickEvent.Invoke();
                 BabyClickEvent.RemoveAllListeners();
             }
@@ -152,6 +154,14 @@ namespace FormationScene.Formation
                     SwirlObject.localScale.y - DecreaseStretchValue,
                     SwirlObject.localScale.z);
             }
+        }
+
+        /// <summary>
+        /// 清空點擊事件
+        /// </summary>
+        public void CleanClickEvent()
+        {
+            BabyClickEvent.RemoveAllListeners();
         }
         #endregion
 

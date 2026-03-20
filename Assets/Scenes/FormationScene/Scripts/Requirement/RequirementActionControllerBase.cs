@@ -73,9 +73,10 @@ namespace FormationScene.Formation
         {
             yield return new WaitWhile(() => VoicePlayer.isPlaying);
 
-            MessageBox_Sprite.Main.CloseMessageBox();
+            //Debug.Log($"語音撥放完了，Result={Result}");
+            MessageBox_Sprite.Main.CloseMessageBox(false);
 
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
 
             FormationController.Main.SetRequirementResult(Result);
         }
@@ -139,6 +140,27 @@ namespace FormationScene.Formation
             //撥放語音開始語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
             VoicePlayer.Play();
+
+            StartCoroutine(IE_WaitVoiceStart());
+        }
+        /// <summary>
+        /// 等待語音撥放完後，再等待一定秒數後關閉訊息框
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_WaitVoiceStart()
+        {
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);
+
+            yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
+
+            MessageBox_Sprite.Main.CloseMessageBox(true);
+        }
+        /// <summary>
+        /// 停止等待開始語音
+        /// </summary>
+        protected void StopWaitVoiceStart()
+        {
+            StopCoroutine(IE_WaitVoiceStart());
         }
 
         #region 特效

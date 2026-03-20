@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -20,22 +20,27 @@ namespace FormationScene.Formation
 
         public override void RunController()
         {
-            //�]�m�T�����e
+            //設置訊息內容
             SetMessageStringKeys(
                 LocalizationFunctions.Phase3_Req_VerticalWindShear,
                 LocalizationFunctions.Phase3_Caption_VerticalWindShear,
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
 
-            //�]�w�ʧ@���
+            //設定計時
+            //垂直風切怪不須計時，因為該操作本身就有失敗情況
+
+            //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Scare01, V =>
             {
+                StopWaitVoiceStart();//垂直風切怪需求停止等待開始語音
+
                 TropicalCycloneBaby.Main.StartStretch();
             });
         }
 
         /// <summary>
-        /// �����ާ@���G
+        /// 接收操作結果
         /// </summary>
         /// <param name="Result"></param>
         public void GetResult(int Result)
@@ -43,7 +48,7 @@ namespace FormationScene.Formation
             StartCoroutine(WaitEffect(Result));
         }
         /// <summary>
-        /// ���ݯS��
+        /// 等待特效
         /// </summary>
         /// <returns></returns>
         IEnumerator WaitEffect(int Result)
@@ -55,7 +60,7 @@ namespace FormationScene.Formation
                         EffectController.Main.SetEffect(PositiveEffect);
                         EffectController.Main.RunController();
 
-                        //���ݯS�ĵ���
+                        //等待特效結束
                         yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
                         CallFormationControllerWhenActionComplete(
@@ -72,7 +77,7 @@ namespace FormationScene.Formation
                         EffectController.Main.SetEffect(NegativeEffect);
                         EffectController.Main.RunController();
 
-                        //���ݯS�ĵ���
+                        //等待特效結束
                         yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
                         CallFormationControllerWhenActionComplete(
@@ -89,7 +94,7 @@ namespace FormationScene.Formation
 
         public override void ResetController()
         {
-            // ��@�޿�ίd��
+            // 實作邏輯或留空
         }
     }
 }

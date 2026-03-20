@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7387141446168452575}
   - component: {fileID: 1855035060469505635}
+  - component: {fileID: 1122894652519188321}
   m_Layer: 0
   m_Name: MainControl
   m_TagString: Untagged
@@ -50,6 +51,18 @@ MonoBehaviour:
   CameraOriginalSize: 0
   voiceVolume: 1
   ButtonSoundPlayer: {fileID: 8474702360059357471}
+--- !u!114 &1122894652519188321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2558832773360319894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a80bc9c8ac8c3a45961a0148420301a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4700230479553110771
 GameObject:
   m_ObjectHideFlags: 0

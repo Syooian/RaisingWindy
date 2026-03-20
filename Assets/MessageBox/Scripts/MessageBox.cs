@@ -42,7 +42,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
         {
             MainControl.Main.PlayButtonSound();
 
-            CallEndAction(false);
+            CallEndAction(true, false);
         }
     }
 
@@ -83,24 +83,37 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     }
 
     /// <summary>
+    /// 關閉訊息框
+    /// </summary>
+    /// <param name="ActionResult">關閉訊息框時傳遞的結果</param>
+    public void CloseMessageBox(bool ActionResult)
+    {
+        CallEndAction(true, ActionResult);
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="InvokeEndAction">關閉訊息框時是否觸發事件</param>
+    /// <param name="ActionResult">關閉訊息框時傳遞的結果<para>當<paramref name="InvokeEndAction"/>為False時此值無效</para></param>
+    public void CloseMessageBox(bool InvokeEndAction, bool ActionResult = false)
+    {
+        CallEndAction(InvokeEndAction, ActionResult);
+    }
+    /// <summary>
     /// 按鈕呼叫結束動作
     /// </summary>
-    /// <param name="Mode"></param>
-    public void CallEndAction(bool Mode)
+    /// <param name="InvokeEndAction">關閉訊息框時是否觸發事件</param>
+    /// <param name="ActionResult">關閉訊息框時傳遞的結果<para>當<paramref name="InvokeEndAction"/>為False時此值無效</para></param>
+    void CallEndAction(bool InvokeEndAction, bool ActionResult)
     {
-        EndAction?.Invoke(Mode);
+        if (InvokeEndAction)
+        {
+            EndAction?.Invoke(ActionResult);
+        }
 
         EnableClose = false;
 
         MainObject.SetActive(false);
-    }
-
-    /// <summary>
-    /// 關閉訊息框
-    /// </summary>
-    public void CloseMessageBox()
-    {
-        CallEndAction(false);
     }
 }
 
