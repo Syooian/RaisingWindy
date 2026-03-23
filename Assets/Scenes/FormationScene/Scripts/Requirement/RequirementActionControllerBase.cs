@@ -141,7 +141,7 @@ namespace FormationScene.Formation
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
             VoicePlayer.Play();
 
-            StartCoroutine(IE_WaitVoiceStart());
+            WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
         }
         /// <summary>
         /// 单粂挤Ч单﹚计闽超癟
@@ -156,11 +156,16 @@ namespace FormationScene.Formation
             MessageBox_Sprite.Main.CloseMessageBox(true);
         }
         /// <summary>
+        /// 
+        /// </summary>
+        Coroutine WaitVoiceCoroutine;
+        /// <summary>
         /// 氨ゎ单秨﹍粂
         /// </summary>
         protected void StopWaitVoiceStart()
         {
-            StopCoroutine(IE_WaitVoiceStart());
+            if (WaitVoiceCoroutine != null)
+                StopCoroutine(WaitVoiceCoroutine);
         }
 
         #region 疭

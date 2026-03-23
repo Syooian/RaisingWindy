@@ -113,6 +113,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                         //Debug.Log("關閉提示框");
 
                         TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋後彈出的訊息框
+
+                        //將電鍋語音淡出
+                        RiceCookerVoiceFadeOut();
                     });
 
                     TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
@@ -147,6 +150,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
                         if (Result)//按下確認按鈕才進入聚攏場景
                             ToGatherScene();
+
+                        //將電鍋語音淡出
+                        RiceCookerVoiceFadeOut();
                     });
 
                     //等待電鍋語音撥放完後進入聚攏場景
@@ -218,9 +224,47 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <param name="TropicalCycloneArea"></param>
     void PlayRiceCookerVoice(TropicalCycloneArea TropicalCycloneArea)
     {
+        if (FadeoutCoroutine != null)
+            StopCoroutine(FadeoutCoroutine);
+
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, GetVoiceKey(TropicalCycloneArea));
+        AudioPlayer.volume = MainControl.VoiceVolume;
         AudioPlayer.Play();
     }
+
+    #region 電鍋語音淡出
+    /// <summary>
+    /// 電鍋語音淡出
+    /// </summary>
+    public void RiceCookerVoiceFadeOut()
+    {
+        if (!AudioPlayer.isPlaying)
+            return;
+
+        FadeoutCoroutine = StartCoroutine(IE_RiceCookerVoiceFadeOut(1));
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    Coroutine FadeoutCoroutine;
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="FadeDuration">淡出所需的時間（秒）</param>
+    /// <returns></returns>
+    IEnumerator IE_RiceCookerVoiceFadeOut(float FadeDuration)
+    {
+        float StartVolume = AudioPlayer.volume;
+
+        while (AudioPlayer.volume > 0)
+        {
+            AudioPlayer.volume -= StartVolume * Time.deltaTime / FadeDuration;
+            yield return null;
+        }
+
+        AudioPlayer.Stop();
+    }
+    #endregion
 
     /// <summary>
     /// 

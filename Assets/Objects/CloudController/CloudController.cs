@@ -57,7 +57,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <summary>
     /// 訊息框等待時間，時間到後前往育成畫面
     /// </summary>
-    [SerializeField,Header("訊息框等待時間")]
+    [SerializeField, Header("訊息框等待時間")]
     float MessageBoxWaittingTime = 5;
 
     [SerializeField]
@@ -127,8 +127,6 @@ public class CloudController : ControllerBase<CloudController>
 
         CreateCloud();
 
-        DrawCircleController.RunController();
-
         //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
         CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
         CaptionImage.gameObject.SetActive(true);
@@ -188,8 +186,10 @@ public class CloudController : ControllerBase<CloudController>
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Start_Caption);
         AudioSource.Play();
 
-        //等口白播放結束後關閉說明文字
+        //等口白播放結束後關閉說明文字和啟動聚攏
         yield return new WaitWhile(() => AudioSource.isPlaying);
+
+        DrawCircleController.RunController();//聚攏開始
 
         TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed);//聚攏開始
 
