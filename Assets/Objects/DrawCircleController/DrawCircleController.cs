@@ -6,11 +6,13 @@ using UnityEngine.Events;
 /// <summary>
 /// 畫圓控制器
 /// </summary>
+[RequireComponent(typeof(LineRenderer))]
 public class DrawCircleController : ControllerBase<DrawCircleController>
 {
     /// <summary>
     /// 是否啟用畫圓
     /// </summary>
+    [SerializeField, Header("是否啟用畫圓")]
     bool EnableDrawCircle;
 
     /// <summary>
@@ -24,6 +26,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     Vector2 CircleCenter;
     /// <summary>
     /// 記錄滑鼠軌跡
+    /// <para>紀錄的是螢幕位置</para>
     /// </summary>
     [SerializeField]
     List<Vector2> MousePoints = new List<Vector2>();
@@ -56,6 +59,24 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// </summary>
     public static Vector2 MouseCircleWorldCenter { get; private set; }
 
+    #region 顯示畫圓軌跡
+    /// <summary>
+    /// 顯示畫圓軌跡
+    /// </summary>
+    [Header("顯示畫圓軌跡")]
+    public bool ShowCircleLine;
+    /// <summary>
+    /// 
+    /// </summary>
+    LineRenderer LineRenderer;
+    #endregion
+
+    override protected void Awake()
+    {
+        base.Awake();
+        LineRenderer = GetComponent<LineRenderer>();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -83,9 +104,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
                 return;
             }
 
-            LastMousePoint = Input.mousePosition;
-            MousePoints.Add(Input.mousePosition);
-            SetMousePointEvent.Invoke(Input.mousePosition);
+            SetPoint();
 
             if (IsCircleDrawn())
             {
@@ -254,6 +273,35 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     }
 
     /// <summary>
+    /// 增加新的點
+    /// </summary>
+    void SetPoint()
+    {
+        LastMousePoint = Input.mousePosition;
+        MousePoints.Add(Input.mousePosition);
+
+        if (ShowCircleLine)
+            SetCircleRender();
+
+        SetMousePointEvent.Invoke(Input.mousePosition);
+    }
+
+    /// <summary>
+    /// 在畫面上畫圓
+    /// </summary>
+    void SetCircleRender()
+    {
+        LineRenderer.positionCount = MousePoints.Count;
+        for (int a = 0; a < MousePoints.Count; a++)
+        {
+            var Point = Camera.main.ScreenToWorldPoint(MousePoints[a]);
+
+            //CircleRenderer.SetPosition(a, MousePoints[a]);
+            LineRenderer.SetPosition(a, new Vector3(Point.x, Point.y, 0));
+        }
+    }
+
+    /// <summary>
     /// 畫圓次數增加的事件觸發
     /// </summary>
     [SerializeField, Header("畫圓次數增加的事件觸發")]
@@ -275,6 +323,8 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
         MousePoints.Clear();
 
         CleanMousePointsEvent.Invoke();
+
+        LineRenderer.positionCount = 0;
     }
 
     /// <summary>

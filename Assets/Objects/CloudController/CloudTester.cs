@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,36 +6,26 @@ using UnityEngine.UI;
 public class CloudTester : MonoBehaviour
 {
     /// <summary>
-    /// µe¶ê°é¼Æ¤å¦r
+    /// ç•«åœ“åœˆæ•¸æ–‡å­—
     /// </summary>
     [SerializeField]
     Text Txt_CircleTime;
     /// <summary>
-    /// ¼ö±a®ğ±Ûªº¥Í¦¨°Ï°ì¿ï³æ
+    /// ç†±å¸¶æ°£æ—‹çš„ç”Ÿæˆå€åŸŸé¸å–®
     /// </summary>
-    [SerializeField, Header("¼ö±a®ğ±Ûªº¥Í¦¨°Ï°ì¿ï³æ")]
+    [SerializeField, Header("ç†±å¸¶æ°£æ—‹çš„ç”Ÿæˆå€åŸŸé¸å–®")]
     Dropdown Dd_TropicalCycloneArea;
     /// <summary>
-    /// ±ÛÂà¤è¦V¤å¦r
+    /// æ—‹è½‰æ–¹å‘æ–‡å­—
     /// </summary>
-    [SerializeField, Header("±ÛÂà¤è¦V¤å¦r")]
+    [SerializeField, Header("æ—‹è½‰æ–¹å‘æ–‡å­—")]
     Text Txt_RotationDirection;
 
     /// <summary>
-    /// ·Æ¹«­y¸ñªº¤¤¤ßÂI
+    /// æ»‘é¼ è»Œè·¡çš„ä¸­å¿ƒé»
     /// </summary>
-    [SerializeField, Header("·Æ¹«­y¸ñªº¤¤¤ßÂI")]
+    [SerializeField, Header("æ»‘é¼ è»Œè·¡çš„ä¸­å¿ƒé»")]
     GameObject Obj_MouseCenter;
-
-    /// <summary>
-    /// ÂIªº¹w»sª«
-    /// </summary>
-    [SerializeField, Header("ÂIªº¹w»sª«")]
-    GameObject Prb_Dot;
-    /// <summary>
-    /// ÂIÀ»¸ô®|ªºÂIªºª«¥ó
-    /// </summary>
-    List<GameObject> Dots = new List<GameObject>();
 
     [SerializeField]
     bool IsAttracting;
@@ -43,7 +33,7 @@ public class CloudTester : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //±NTropicalCycloneAreaªº¨C­Ó¿ï¶µ³]©w¶iDd_TropicalCycloneArea
+        //å°‡TropicalCycloneAreaçš„æ¯å€‹é¸é …è¨­å®šé€²Dd_TropicalCycloneArea
         Dd_TropicalCycloneArea.options.Clear();
         foreach (var Area in System.Enum.GetValues(typeof(TropicalCycloneArea)))
         {
@@ -65,38 +55,7 @@ public class CloudTester : MonoBehaviour
     }
 
     /// <summary>
-    /// ¥Í¦¨¤@­Ó¸ô®|ÂIª«¥ó
-    /// </summary>
-    /// <param name="DotPosition">ÂIªº®y¼Ğ<para>¶·¬°ScreenPosition</para></param>
-    public void SetDot(Vector2 DotPosition)
-    {
-        GameObject GetDot = null;
-
-        //§ä¥X¦³¨S¦³ªÅªºÂI
-        for (int a = 0; a < Dots.Count; a++)
-        {
-            if (!Dots[a].activeSelf)
-            {
-                GetDot = Dots[a];
-
-                break;
-            }
-        }
-
-        if (GetDot == null)
-        {
-            //¨S¦³ªÅªºÂI¡A¥Í¦¨¤@­Ó·sªº
-            GetDot = Instantiate(Prb_Dot, Vector3.zero, Quaternion.identity, transform);
-            Dots.Add(GetDot);
-        }
-
-        Vector2 DotPositionToWorldPoint = Camera.main.ScreenToWorldPoint(new Vector3(DotPosition.x, DotPosition.y, 0));
-        GetDot.transform.position = DotPositionToWorldPoint;
-        GetDot.SetActive(true);
-    }
-
-    /// <summary>
-    /// ³]¸m¼ö±a®ğ±Ûªº¥Í¦¨°Ï°ì
+    /// è¨­ç½®ç†±å¸¶æ°£æ—‹çš„ç”Ÿæˆå€åŸŸ
     /// </summary>
     public void SetTropicalCycloneArea()
     {
@@ -104,14 +63,5 @@ public class CloudTester : MonoBehaviour
         CloudController.SetRotationDirection();
 
         Txt_RotationDirection.text = DrawCircleController.RotationDirection.ToRotationDirectionString();
-    }
-
-    /// <summary>
-    /// ­«³]¸ô®|ÂI
-    /// </summary>
-    public void ResetDot()
-    {
-        for (int a = 0; a < Dots.Count; a++)
-            Dots[a].SetActive(false);
     }
 }

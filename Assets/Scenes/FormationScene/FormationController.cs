@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -10,46 +10,46 @@ using UnityEngine.SceneManagement;
 namespace FormationScene.Formation
 {
     /// <summary>
-    /// ­t³d¼ö±a®ğ±Ûªº°ö¨|
+    /// è² è²¬ç†±å¸¶æ°£æ—‹çš„åŸ¹è‚²
     /// </summary>
     public class FormationController : ControllerBase<FormationController>
     {
         /// <summary>
-        /// °Ê§@¥¿¦^õX
+        /// å‹•ä½œæ­£å›é¥‹
         /// </summary>
         public const int RequirementResultPositive = 1;
         /// <summary>
-        /// °Ê§@­t¦^õX
+        /// å‹•ä½œè² å›é¥‹
         /// </summary>
         public const int RequirementResultNegative = -1;
 
         /// <summary>
-        /// »İ¨D¦¸¼Æ
-        /// <para>¨M©w·|¥X²{¦h¤Ö¦¸ªº»İ¨D</para>
+        /// éœ€æ±‚æ¬¡æ•¸
+        /// <para>æ±ºå®šæœƒå‡ºç¾å¤šå°‘æ¬¡çš„éœ€æ±‚</para>
         /// </summary>
-        [SerializeField, Header("»İ¨D¦¸¼Æ"), Tooltip("¨M©w·|¥X²{¦h¤Ö¦¸ªº»İ¨D")]
+        [SerializeField, Header("éœ€æ±‚æ¬¡æ•¸"), Tooltip("æ±ºå®šæœƒå‡ºç¾å¤šå°‘æ¬¡çš„éœ€æ±‚")]
         int RequireAmount = 5;
 
-        #region ®É¶¡±±¨î
+        #region æ™‚é–“æ§åˆ¶
         /// <summary>
-        /// ¨C­Ó»İ¨D¤§¶¡ªºµ¥«İ®É¶¡(¬í)
+        /// æ¯å€‹éœ€æ±‚ä¹‹é–“çš„ç­‰å¾…æ™‚é–“(ç§’)
         /// </summary>
-        [SerializeField, Header("¨C­Ó»İ¨D¤§¶¡ªºµ¥«İ®É¶¡(¬í)"), Min(0)]
+        [SerializeField, Header("æ¯å€‹éœ€æ±‚ä¹‹é–“çš„ç­‰å¾…æ™‚é–“(ç§’)"), Min(0)]
         float TimeBetweenRequire = 5;
         /// <summary>
-        /// »İ¨D¶}©l©Mµ²§ô®É¡Aµ¥°T®§®Ø¥X²{¡A»y­µ¼·©ñ§¹«áªºµ¥«İ¬í¼Æ¡A®É¶¡¨ì«á¦Û°ÊÃö³¬°T®§®Ø©Î°õ¦æµ²§ô«áªº°Ê§@
+        /// éœ€æ±‚é–‹å§‹å’ŒçµæŸæ™‚ï¼Œç­‰è¨Šæ¯æ¡†å‡ºç¾ï¼ŒèªéŸ³æ’¥æ”¾å®Œå¾Œçš„ç­‰å¾…ç§’æ•¸ï¼Œæ™‚é–“åˆ°å¾Œè‡ªå‹•é—œé–‰è¨Šæ¯æ¡†æˆ–åŸ·è¡ŒçµæŸå¾Œçš„å‹•ä½œ
         /// </summary>
-        [Header("»İ¨D¶}©l©Mµ²§ô®É¡Aµ¥°T®§®Ø¥X²{¡A»y­µ¼·©ñ§¹«áªºµ¥«İ¬í¼Æ¡A®É¶¡¨ì«á¦Û°ÊÃö³¬°T®§®Ø")]
+        [Header("éœ€æ±‚é–‹å§‹å’ŒçµæŸæ™‚ï¼Œç­‰è¨Šæ¯æ¡†å‡ºç¾ï¼ŒèªéŸ³æ’¥æ”¾å®Œå¾Œçš„ç­‰å¾…ç§’æ•¸ï¼Œæ™‚é–“åˆ°å¾Œè‡ªå‹•é—œé–‰è¨Šæ¯æ¡†")]
         public float RequirementMessageBoxWaittingTime = 2;
         /// <summary>
-        /// ¨C­Ó»İ¨Dªºµ¥«İ®É¶¡¡A¶W¹L«áª½±µ¸õ­t¦^õX
+        /// æ¯å€‹éœ€æ±‚çš„ç­‰å¾…æ™‚é–“ï¼Œè¶…éå¾Œç›´æ¥è·³è² å›é¥‹
         /// </summary>
-        [Header("¨C­Ó»İ¨Dªºµ¥«İ®É¶¡¡A¶W¹L«áª½±µ¸õ­t¦^õX")]
+        [Header("æ¯å€‹éœ€æ±‚çš„ç­‰å¾…æ™‚é–“ï¼Œè¶…éå¾Œç›´æ¥è·³è² å›é¥‹")]
         public float RequirementWaittingTime = 10;
         #endregion
 
         /// <summary>
-        /// »İ¨Dº¡¨¬«×²Ö¿n
+        /// éœ€æ±‚æ»¿è¶³åº¦ç´¯ç©
         /// </summary>
         RequirementStruct RequirementCount;
 
@@ -68,31 +68,31 @@ namespace FormationScene.Formation
             //Txt_Caption.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.ResultCalculation_TableName, Key);
         }
 
-        #region °Ê§@±±¨î¾¹
+        #region å‹•ä½œæ§åˆ¶å™¨
         /// <summary>
-        /// ¬~¾ş
+        /// æ´—æ¾¡
         /// </summary>
         [SerializeField]
         BathController BathController;
         /// <summary>
-        /// ¨{¤l¾j
+        /// è‚šå­é¤“
         /// </summary>
         [SerializeField]
         HungryController HungryController;
         /// <summary>
-        /// ³­ª±
+        /// é™ªç©
         /// </summary>
         [SerializeField]
         PlayWith.PlayWithController PlayWithController;
         /// <summary>
-        /// ««ª½­·¤Á
+        /// å‚ç›´é¢¨åˆ‡
         /// </summary>
         [SerializeField]
         VerticalWindShearController VerticalWindShearController;
         #endregion
 
         /// <summary>
-        /// µ²ºâ±±¨î¾¹
+        /// çµç®—æ§åˆ¶å™¨
         /// </summary>
         ResultCalculator ResultCalculator;
 
@@ -119,15 +119,15 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// ±j¨î³]©w»İ¨D¡A·|ÂĞ»\·í«e©â¨ìªº»İ¨D¡A¥Î©ó´ú¸Õ
+        /// å¼·åˆ¶è¨­å®šéœ€æ±‚ï¼Œæœƒè¦†è“‹ç•¶å‰æŠ½åˆ°çš„éœ€æ±‚ï¼Œç”¨æ–¼æ¸¬è©¦
         /// </summary>
         Requirement? ForcePickedRequirement;
         /// <summary>
-        /// ·í¦¸©â¨ìªº»İ¨D¡A¥HÅÜ¼Æ°O¿ı¤U¨Ó¦Aµ¥°Ê§@±±¨î¾¹¦^¶Çµ²ªG®É¨Ï¥Î
+        /// ç•¶æ¬¡æŠ½åˆ°çš„éœ€æ±‚ï¼Œä»¥è®Šæ•¸è¨˜éŒ„ä¸‹ä¾†å†ç­‰å‹•ä½œæ§åˆ¶å™¨å›å‚³çµæœæ™‚ä½¿ç”¨
         /// </summary>
         Requirement PickedRequirement;
         /// <summary>
-        /// ¬O§_¥¿¦bµ¥«İ»İ¨Dµ²ªG¦^¶Ç¤¤
+        /// æ˜¯å¦æ­£åœ¨ç­‰å¾…éœ€æ±‚çµæœå›å‚³ä¸­
         /// </summary>
         RequirementResultWaitting WaittingForRequirementResult;
         /// <summary>
@@ -136,9 +136,9 @@ namespace FormationScene.Formation
         /// <returns></returns>
         IEnumerator IE_Run()
         {
-            var CurrentRequireTime = 0;//·í«eªº»İ¨D¦¸¼Æ
+            var CurrentRequireTime = 0;//ç•¶å‰çš„éœ€æ±‚æ¬¡æ•¸
 
-            //¶}±Ò®ğ±ÛÄ_Ä_ª«¥ó
+            //é–‹å•Ÿæ°£æ—‹å¯¶å¯¶ç‰©ä»¶
             TropicalCycloneBaby.Main.RunController();
 
             yield return new WaitForSeconds(5);
@@ -147,19 +147,19 @@ namespace FormationScene.Formation
             {
                 Txt_Caption.text = "";
 
-                //³]¸m¹w³]ªº®ğ±ÛÄ_Ä_ªºªí±¡
+                //è¨­ç½®é è¨­çš„æ°£æ—‹å¯¶å¯¶çš„è¡¨æƒ…
                 TropicalCycloneBaby.Main.SetFaceSprite("");
 
                 //yield return new WaitForSeconds(TimeBetweenRequire);
 
-                Debug.Log($"²Ä{CurrentRequireTime + 1}¦¸»İ¨D");
+                Debug.Log($"ç¬¬{CurrentRequireTime + 1}æ¬¡éœ€æ±‚");
 
-                //©â¤@¦¸»İ¨D
+                //æŠ½ä¸€æ¬¡éœ€æ±‚
                 PickedRequirement = GetRequirement();
 
                 WaittingForRequirementResult = RequirementResultWaitting.None;
 
-                //Åã¥Ü»İ¨D
+                //é¡¯ç¤ºéœ€æ±‚
                 switch (PickedRequirement)
                 {
                     case Requirement.Hungry:
@@ -176,11 +176,11 @@ namespace FormationScene.Formation
                         break;
                 }
 
-                //µ¥«İ°Ê§@±±¨î¾¹¦^¶Çµ²ªG
+                //ç­‰å¾…å‹•ä½œæ§åˆ¶å™¨å›å‚³çµæœ
                 WaittingForRequirementResult = RequirementResultWaitting.Waitting;
                 yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
 
-                //¦pªG¹J¨ì««ª½­·¤Á©Ç¡A¥u­n¦³¤@¦¸­t¦^õX´Nµ²§ô¹CÀ¸
+                //å¦‚æœé‡åˆ°å‚ç›´é¢¨åˆ‡æ€ªï¼Œåªè¦æœ‰ä¸€æ¬¡è² å›é¥‹å°±çµæŸéŠæˆ²
                 if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
                 {
                     yield return new WaitForSeconds(TimeBetweenRequire);
@@ -189,33 +189,33 @@ namespace FormationScene.Formation
 
                     Txt_Caption.text = "";
 
-                    //²×¤î¨óµ{
+                    //çµ‚æ­¢å”ç¨‹
                     yield break;
                 }
 
-                //¼ö±a®ğ±Û°Ê§@¤ÏÀ³
+                //ç†±å¸¶æ°£æ—‹å‹•ä½œåæ‡‰
 
 
 
                 CurrentRequireTime++;
-                Debug.Log($"§¹¦¨²Ä{CurrentRequireTime}¦¸»İ¨D");
+                Debug.Log($"å®Œæˆç¬¬{CurrentRequireTime}æ¬¡éœ€æ±‚");
 
                 yield return new WaitForSeconds(TimeBetweenRequire);
             }
 
             Txt_Caption.text = "";
 
-            //µ²ºâ
+            //çµç®—
             ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
         }
 
         /// <summary>
-        /// °Ê§@±±¨î¾¹¦^¶Ç¦^õXµ²ªG
+        /// å‹•ä½œæ§åˆ¶å™¨å›å‚³å›é¥‹çµæœ
         /// </summary>
-        /// <param name="Result">º¡¨¬«×<para>¥¿¦^õX+1, ­t¦^õX-1</para></param>
+        /// <param name="Result">æ»¿è¶³åº¦<para>æ­£å›é¥‹+1, è² å›é¥‹-1</para></param>
         public void SetRequirementResult(int Result)
         {
-            Debug.Log($"»İ¨D{PickedRequirement}¦^õXµ²ªG : {Result}");
+            Debug.Log($"éœ€æ±‚{PickedRequirement}å›é¥‹çµæœ : {Result}");
 
             switch (PickedRequirement)
             {
@@ -231,7 +231,7 @@ namespace FormationScene.Formation
                 case Requirement.VerticalWindShear:
                     if (Result == RequirementResultNegative)
                     {
-                        Debug.Log("¹J¨ì««ª½­·¤Á©Çªº­t¦^õX¡A¹CÀ¸µ²§ô");
+                        Debug.Log("é‡åˆ°å‚ç›´é¢¨åˆ‡æ€ªçš„è² å›é¥‹ï¼ŒéŠæˆ²çµæŸ");
 
                         WaittingForRequirementResult = RequirementResultWaitting.VerticalWindShearFailEnd;
 
@@ -246,50 +246,50 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// ±j¨î³]©w»İ¨D¨ú±o
+        /// å¼·åˆ¶è¨­å®šéœ€æ±‚å–å¾—
         /// </summary>
         /// <param name="Requirement"></param>
         public void ForceSetRequirement(Requirement? Requirement)
         {
-            Debug.Log($"±j¨î³]©w»İ¨D : {Requirement}");
+            Debug.Log($"å¼·åˆ¶è¨­å®šéœ€æ±‚ : {Requirement}");
 
             ForcePickedRequirement = Requirement;
         }
         /// <summary>
-        /// ¨ú±o»İ¨D
+        /// å–å¾—éœ€æ±‚
         /// </summary>
         /// <returns></returns>
         public Requirement GetRequirement()
         {
             Requirement SelectedRequirement;
 
-            if (ForcePickedRequirement != null)//¥Î©ó´ú¸Õªº±j¨î³]©w»İ¨D
+            if (ForcePickedRequirement != null)//ç”¨æ–¼æ¸¬è©¦çš„å¼·åˆ¶è¨­å®šéœ€æ±‚
             {
                 SelectedRequirement = (Requirement)ForcePickedRequirement;
             }
             else
             {
-                //ªğ¦^Requirement¦CÁ|ªº©Ò¦³­È
+                //è¿”å›Requirementåˆ—èˆ‰çš„æ‰€æœ‰å€¼
                 List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
 
-                // ¦pªGÁÙ¨S¥X²{¹L««ª½­·¤Á©Ç¡A¨Ã¥B³Ñ¾l¦¸¼Æµ¥©ó1¡A±j¨î¿ï¾Ü««ª½­·¤Á©Ç
+                // å¦‚æœé‚„æ²’å‡ºç¾éå‚ç›´é¢¨åˆ‡æ€ªï¼Œä¸¦ä¸”å‰©é¤˜æ¬¡æ•¸ç­‰æ–¼1ï¼Œå¼·åˆ¶é¸æ“‡å‚ç›´é¢¨åˆ‡æ€ª
                 if (RequirementCount.VerticalWindShear.Time < 1 && RequirementCount.CountTime == RequireAmount - 1)
                 {
                     SelectedRequirement = Requirement.VerticalWindShear;
                 }
-                else//ÀH¾÷¿ï¾Ü»İ¨D
+                else//éš¨æ©Ÿé¸æ“‡éœ€æ±‚
                 {
                     SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
                 }
             }
 
-            // §ó·s»İ¨D¦¸¼Æ
+            // æ›´æ–°éœ€æ±‚æ¬¡æ•¸
             SetRequirementTime(SelectedRequirement);
 
             return SelectedRequirement;
         }
         /// <summary>
-        /// §ó·s»İ¨D¦¸¼Æ
+        /// æ›´æ–°éœ€æ±‚æ¬¡æ•¸
         /// </summary>
         /// <param name="SelectedRequirement"></param>
         void SetRequirementTime(Requirement SelectedRequirement)
@@ -314,17 +314,17 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// °T®§®Ø¼u¥X­µ®Ä
+        /// è¨Šæ¯æ¡†å½ˆå‡ºéŸ³æ•ˆ
         /// </summary>
         [SerializeField]
         AudioClip MessageBoxPopUpAudio;
         /// <summary>
-        /// ­µ®Ä¼·©ñ¾¹
+        /// éŸ³æ•ˆæ’¥æ”¾å™¨
         /// </summary>
         [SerializeField]
         AudioSource EffectAudioPlayer;
         /// <summary>
-        /// ¼·©ñ°T®§®Ø¼u¥X­µ®Ä
+        /// æ’¥æ”¾è¨Šæ¯æ¡†å½ˆå‡ºéŸ³æ•ˆ
         /// </summary>
         public void PlayMessageBoxPopUpEffectAudio()
         {
