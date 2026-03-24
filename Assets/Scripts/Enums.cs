@@ -1,88 +1,88 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 /// <summary>
-/// ¼ö±a®ğ±ÛºØÃş¦WºÙ
+/// ç†±å¸¶æ°£æ—‹ç¨®é¡åç¨±
 /// </summary>
 public enum TropicalCycloneType
 {
     /// <summary>
-    /// «D¼ö±a®ğ±Û
+    /// éç†±å¸¶æ°£æ—‹
     /// </summary>
     None = -1,
     /// <summary>
-    /// »ä­·
+    /// é¢±é¢¨
     /// </summary>
     Typhoon,
     /// <summary>
-    /// Áü­·
+    /// é¢¶é¢¨
     /// </summary>
     Hurricane,
     /// <summary>
-    /// ®ğ±Û
+    /// æ°£æ—‹
     /// </summary>
     Cyclone
 }
 
 /// <summary>
-/// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¦WºÙ
+/// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸåç¨±
 /// </summary>
 public enum TropicalCycloneArea
 {
     /// <summary>
-    /// ¥_¤Ó¥­¬v
+    /// åŒ—å¤ªå¹³æ´‹
     /// </summary>
     NorthPacific = 8,
     /// <summary>
-    /// ¦è¥_¤Ó¥­¬v
+    /// è¥¿åŒ—å¤ªå¹³æ´‹
     /// </summary>
     NorthWestPacific = 0,
     /// <summary>
-    /// «n¤Ó¥­¬v
+    /// å—å¤ªå¹³æ´‹
     /// </summary>
     SouthPacific = 1,
     /// <summary>
-    /// ªF«n¤Ó¥­¬v
+    /// æ±å—å¤ªå¹³æ´‹
     /// </summary>
     SouthEastPacific = 2,
     /// <summary>
-    /// «n¦L«×¬v
+    /// å—å°åº¦æ´‹
     /// </summary>
     SouthIndian = 3,
     /// <summary>
-    /// ¥_¦L«×¬v
+    /// åŒ—å°åº¦æ´‹
     /// </summary>
     NorthIndian = 4,
     /// <summary>
-    /// ¥_¤j¦è¬v
+    /// åŒ—å¤§è¥¿æ´‹
     /// </summary>
     NorthAtlantic = 5,
     /// <summary>
-    /// «n¤j¦è¬v
+    /// å—å¤§è¥¿æ´‹
     /// </summary>
     SouthAtlantic = 6,
     /// <summary>
-    /// ¨ª¹D°Ï
+    /// èµ¤é“å€
     /// </summary>
     Equator = 7
 }
 
 #region
 /// <summary>
-/// ±ÛÂà¤è¦V
+/// æ—‹è½‰æ–¹å‘
 /// </summary>
 public enum RotationDirection
 {
     /// <summary>
-    /// °f®É°w
+    /// é€†æ™‚é‡
     /// </summary>
     CounterClockwise = -1,
     /// <summary>
-    /// µL
+    /// ç„¡
     /// </summary>
     None,
     /// <summary>
-    /// ¶¶®É°w
+    /// é †æ™‚é‡
     /// </summary>
     Clockwise = 1
 }
@@ -92,7 +92,7 @@ public enum RotationDirection
 public static class RotationDirectionExtensions
 {
     /// <summary>
-    /// ±ÛÂà¤è¦V¦WºÙ
+    /// æ—‹è½‰æ–¹å‘åç¨±
     /// </summary>
     /// <param name="Direction"></param>
     /// <returns></returns>
@@ -100,34 +100,34 @@ public static class RotationDirectionExtensions
     {
         return Direction switch
         {
-            RotationDirection.CounterClockwise => "°f®É°w",
-            RotationDirection.None => "µL",
-            RotationDirection.Clockwise => "¶¶®É°w",
-            _ => "¥¼ª¾"
+            RotationDirection.CounterClockwise => "é€†æ™‚é‡",
+            RotationDirection.None => "ç„¡",
+            RotationDirection.Clockwise => "é †æ™‚é‡",
+            _ => "æœªçŸ¥"
         };
     }
 }
 #endregion
 
 /// <summary>
-/// »İ¨D
+/// éœ€æ±‚
 /// </summary>
 public enum Requirement
 {
     /// <summary>
-    /// °§¾j
+    /// é£¢é¤“
     /// </summary>
     Hungry,
     /// <summary>
-    /// ¬~¾ş
+    /// æ´—æ¾¡
     /// </summary>
     Bath,
     /// <summary>
-    /// ³­ª±
+    /// é™ªç©
     /// </summary>
     PlayWith,
     /// <summary>
-    /// ««ª½­·¤Á©Ç
+    /// å‚ç›´é¢¨åˆ‡æ€ª
     /// </summary>
     VerticalWindShear
 }
@@ -135,15 +135,15 @@ public enum Requirement
 public enum RequirementResultWaitting
 {
     /// <summary>
-    /// ¨S¦³¦bµ¥«İµ²ªG
+    /// æ²’æœ‰åœ¨ç­‰å¾…çµæœ
     /// </summary>
     None,
     /// <summary>
-    /// µ¥«İµ²ªG¤¤
+    /// ç­‰å¾…çµæœä¸­
     /// </summary>
     Waitting,
     /// <summary>
-    /// ¾D¹J««ª½­·¤Á©Ç¥¢±Ñ
+    /// é­é‡å‚ç›´é¢¨åˆ‡æ€ªå¤±æ•—
     /// </summary>
     VerticalWindShearFailEnd
 }
@@ -151,17 +151,17 @@ public enum RequirementResultWaitting
 public enum LocalizationID
 {
     /// <summary>
-    /// ¤¤¤å(ÁcÅé)
+    /// ä¸­æ–‡(ç¹é«”)
     /// </summary>
     zh_TW = 0,
     /// <summary>
-    /// ­^¤å(¬ü°ê)
+    /// è‹±æ–‡(ç¾åœ‹)
     /// </summary>
     en_US = 1
 }
 
 /// <summary>
-/// ¹qÁç°T®§®Ø¦ì¸m¸ê®Æ
+/// é›»é‹è¨Šæ¯æ¡†ä½ç½®è³‡æ–™
 /// </summary>
 [Serializable]
 public struct RiceCookerMessageBoxTransformData
@@ -169,8 +169,8 @@ public struct RiceCookerMessageBoxTransformData
     public TropicalCycloneArea TropicalCycloneArea;
     public RiceCookerMessageBoxTransformDataLocalizationScreenPosition[] ScreenPosition;
     /// <summary>
-    /// ¦b¤j¦a¹ÏZoom In®Éªº®y¼Ğ¡A·í¦¹ÅÜ¼Æ³]¬°0, 0®É·|ª½±µ¨Ï¥Î¹qÁçªº¥@¬É®y¼Ğ
-    /// <para>¥@¬É®y¼Ğ</para>
+    /// åœ¨å¤§åœ°åœ–Zoom Inæ™‚çš„åº§æ¨™ï¼Œç•¶æ­¤è®Šæ•¸è¨­ç‚º0, 0æ™‚æœƒç›´æ¥ä½¿ç”¨é›»é‹çš„ä¸–ç•Œåº§æ¨™
+    /// <para>ä¸–ç•Œåº§æ¨™</para>
     /// </summary>
     public Vector2 TropicalCyclonePosition;
 }
@@ -182,4 +182,8 @@ public struct RiceCookerMessageBoxTransformDataLocalizationScreenPosition
 {
     public LocalizationID Localization;
     public Vector2 ScreenPosition;
+    /// <summary>
+    /// ç¢ºèªæŒ‰éˆ•ä½ç½®(LocalPosition)
+    /// </summary>
+    public Vector2 ConfirmButtonPosition;
 }

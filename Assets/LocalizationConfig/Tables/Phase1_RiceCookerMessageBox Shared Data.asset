@@ -51,6 +51,10 @@ MonoBehaviour:
     m_Key: Map_RiceCooker_SouthPacific
     m_Metadata:
       m_Items: []
+  - m_Id: 14159097824935936
+    m_Key: RiceCookerConfirmButton
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5908025916499165215
@@ -103,5 +107,9 @@ MonoBehaviour:
           m_TableCodes:
           - zh-TW
           - en-US
+        - m_KeyId: 14159097824935936
+          m_TableCodes:
+          - en-US
+          - zh-TW
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

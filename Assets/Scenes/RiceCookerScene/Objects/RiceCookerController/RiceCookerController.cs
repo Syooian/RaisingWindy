@@ -1,4 +1,4 @@
-using FormationScene.BGSizing;
+ï»¿using FormationScene.BGSizing;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,11 +7,12 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class RiceCookerController : ControllerBase<RiceCookerController>
 {
     /// <summary>
-    /// ¤¹³\¹qÁçÂIÀ»
+    /// å…è¨±é›»é‹é»æ“Š
     /// </summary>
     public static bool EnableRiceCookerClick;
 
@@ -20,9 +21,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// </summary>
     AudioSource AudioPlayer;
     /// <summary>
-    /// ÂIÀ»¹qÁç®Éªº­µ®Ä¼·©ñ¾¹
+    /// é»æ“Šé›»é‹æ™‚çš„éŸ³æ•ˆæ’¥æ”¾å™¨
     /// </summary>
-    [SerializeField, Header("ÂIÀ»¹qÁç®Éªº­µ®Ä¼·©ñ¾¹")]
+    [SerializeField, Header("é»æ“Šé›»é‹æ™‚çš„éŸ³æ•ˆæ’¥æ”¾å™¨")]
     AudioSource ClickRiceCookerSoundPlayer;
 
     /// <summary>
@@ -31,10 +32,10 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     const string VoiceTable = "Phase1_Voice";
 
     /// <summary>
-    /// «e©¹»EÃlµe­±
-    /// <para>´ú¸Õ®É¥i¨ú®ø¤Ä¿ï¡A³o¼ËÂI¤U°T®§®Ø«á¤£·|«e©¹»EÃlµe­±</para>
+    /// å‰å¾€èšæ”ç•«é¢
+    /// <para>æ¸¬è©¦æ™‚å¯å–æ¶ˆå‹¾é¸ï¼Œé€™æ¨£é»ä¸‹è¨Šæ¯æ¡†å¾Œä¸æœƒå‰å¾€èšæ”ç•«é¢</para>
     /// </summary>
-    [SerializeField, Header("«e©¹»EÃlµe­±"), Tooltip("´ú¸Õ®É¥i¨ú®ø¤Ä¿ï¡A³o¼ËÂI¤U°T®§®Ø«á¤£·|«e©¹»EÃlµe­±")]
+    [SerializeField, Header("å‰å¾€èšæ”ç•«é¢"), Tooltip("æ¸¬è©¦æ™‚å¯å–æ¶ˆå‹¾é¸ï¼Œé€™æ¨£é»ä¸‹è¨Šæ¯æ¡†å¾Œä¸æœƒå‰å¾€èšæ”ç•«é¢")]
     bool ToGather = true;
 
     protected override void Awake()
@@ -61,106 +62,129 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
-    /// ­Ë¼Æ­p®É®É¶¡
+    /// å€’æ•¸è¨ˆæ™‚æ™‚é–“
     /// </summary>
-    [SerializeField, Header("­Ë¼Æ­p®É®É¶¡")]
+    [SerializeField, Header("å€’æ•¸è¨ˆæ™‚æ™‚é–“")]
     float CountdownTime = 1;
 
     /// <summary>
-    /// ¼½©ñ¤f¥Õ
+    /// æ’­æ”¾å£ç™½
     /// </summary>
     IEnumerator IE_PlayCaptionVoice()
     {
         AudioPlayer.clip = LocalizationSettings.AssetDatabase.GetLocalizedAsset<AudioClip>(VoiceTable, "Map_Caption");
         AudioPlayer.Play();
 
-        //µ¥«İ¤f¥Õ¼½§¹
+        //ç­‰å¾…å£ç™½æ’­å®Œ
         yield return new WaitWhile(() => AudioPlayer.isPlaying);
 
         EnableRiceCookerClick = true;
 
-        TimeCounter.Main.StartCountdown(CountdownTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//¹qÁç³õ´º¡Aµ¥«İ¤f¥Õ¼·©ñ§¹«á¶}©l­p®É
+        TimeCounter.Main.StartCountdown(CountdownTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//é›»é‹å ´æ™¯ï¼Œç­‰å¾…å£ç™½æ’¥æ”¾å®Œå¾Œé–‹å§‹è¨ˆæ™‚
     }
+
+    /// <summary>
+    /// é›»é‹ç¢ºèªæŒ‰éˆ•
+    /// </summary>
+    [SerializeField, Header("é›»é‹ç¢ºèªæŒ‰éˆ•")]
+    RectTransform RiceCookerConfirmButton;
 
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="TropicalCycloneArea">¼ö±a®ğ±Û¥Í¦¨°Ï°ì</param>
-    /// <param name="RiceCookerWorldPosition">¹qÁçªº¥@¬É®y¼Ğ</param>
+    /// <param name="TropicalCycloneArea">ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸ</param>
+    /// <param name="RiceCookerWorldPosition">é›»é‹çš„ä¸–ç•Œåº§æ¨™</param>
     public void ShowMessage(TropicalCycloneArea TropicalCycloneArea, Vector2 RiceCookerWorldPosition)
     {
         var Key = GetVoiceKey(TropicalCycloneArea);
 
-        //¼·©ñ¤@¦¸ÂIÀ»¹qÁç®Éªº­µ®Ä
+        //æ’¥æ”¾ä¸€æ¬¡é»æ“Šé›»é‹æ™‚çš„éŸ³æ•ˆ
         ClickRiceCookerSoundPlayer.Play();
 
-        //¼½©ñ¹qÁç»y­µ
+        //æ’­æ”¾é›»é‹èªéŸ³
         PlayRiceCookerVoice(TropicalCycloneArea);
 
         UnityAction<bool> EndAction;
+
+        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
+        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
+
+        RiceCookerConfirmButton.gameObject.SetActive(false);
+
         switch (TropicalCycloneArea)
         {
-            //¨ª¹D°Ï, ªF«n¤Ó¥­¬v, «n¤j¦è¬vµLªk§Î¦¨¼ö±a®ğ±Û¡AÃö±¼°T®§®Ø­«·s¿ï¾Ü¹qÁç
+            //èµ¤é“å€, æ±å—å¤ªå¹³æ´‹, å—å¤§è¥¿æ´‹ç„¡æ³•å½¢æˆç†±å¸¶æ°£æ—‹ï¼Œé—œæ‰è¨Šæ¯æ¡†é‡æ–°é¸æ“‡é›»é‹
             case TropicalCycloneArea.Equator:
             case TropicalCycloneArea.SouthEastPacific:
             case TropicalCycloneArea.SouthAtlantic:
             case TropicalCycloneArea.NorthPacific:
                 {
-                    Debug.LogWarning($"{TropicalCycloneArea}µLªk§Î¦¨¼ö±a®ğ±Û");
+                    Debug.LogWarning($"{TropicalCycloneArea}ç„¡æ³•å½¢æˆç†±å¸¶æ°£æ—‹");
                     EndAction = new UnityAction<bool>(Result =>
                     {
-                        //Debug.Log("Ãö³¬´£¥Ü®Ø");
+                        //Debug.Log("é—œé–‰æç¤ºæ¡†");
 
-                        TimeCounter.Main.ResetCountdown();//ÂI¤UµLªk§Î¦¨¼ö±a®ğ±Ûªº¹qÁç«á¼u¥Xªº°T®§®Ø
+                        TimeCounter.Main.ResetCountdown();//é»ä¸‹ç„¡æ³•å½¢æˆç†±å¸¶æ°£æ—‹çš„é›»é‹å¾Œå½ˆå‡ºçš„è¨Šæ¯æ¡†
 
-                        //±N¹qÁç»y­µ²H¥X
+                        //å°‡é›»é‹èªéŸ³æ·¡å‡º
                         RiceCookerVoiceFadeOut();
                     });
 
-                    TimeCounter.Main.ResetCountdown();//ÂI¤UµLªk§Î¦¨¼ö±a®ğ±Ûªº¹qÁç
+                    TimeCounter.Main.ResetCountdown();//é»ä¸‹ç„¡æ³•å½¢æˆç†±å¸¶æ°£æ—‹çš„é›»é‹
 
                     break;
                 }
-            default://§Î¦¨¼ö±a®ğ±Û¡A¶i¤J²Ä¤G¶¥¬q
+            default://å½¢æˆç†±å¸¶æ°£æ—‹ï¼Œé€²å…¥ç¬¬äºŒéšæ®µ
                 {
-                    //±N®y¼Ğ±a¤Jµ¹­I´ºÁY©ñ±±¨î¾¹
+                    //å°‡åº§æ¨™å¸¶å…¥çµ¦èƒŒæ™¯ç¸®æ”¾æ§åˆ¶å™¨
                     var TCPosition = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea).TropicalCyclonePosition;
-                    if (TCPosition == Vector2.zero)//¥¼«ü©w¼ö±a®ğ±Û¥Í¦¨¦ì¸m¡A¨Ï¥Î¹qÁç¦ì¸m
+                    if (TCPosition == Vector2.zero)//æœªæŒ‡å®šç†±å¸¶æ°£æ—‹ç”Ÿæˆä½ç½®ï¼Œä½¿ç”¨é›»é‹ä½ç½®
                     {
                         BGSizingController.SetBGSizing(RiceCookerWorldPosition);
                     }
-                    else//¨Ï¥Î«ü©w¼ö±a®ğ±Û¥Í¦¨¦ì¸m
+                    else//ä½¿ç”¨æŒ‡å®šç†±å¸¶æ°£æ—‹ç”Ÿæˆä½ç½®
                     {
                         BGSizingController.SetBGSizing(TCPosition);
                     }
 
-                    //«ü©w¼ö±a®ğ±Û¥Í¦¨°Ï°ì
+                    //æŒ‡å®šç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸ
                     MainControl.TropicalCycloneArea = TropicalCycloneArea;
 
-                    //³]©w¼ö±a®ğ±Û±ÛÂà¤è¦V
+                    //è¨­å®šç†±å¸¶æ°£æ—‹æ—‹è½‰æ–¹å‘
                     CloudController.SetRotationDirection();
 
-                    Debug.LogWarning($"{TropicalCycloneArea}§Î¦¨¼ö±a®ğ±Û");
+                    Debug.LogWarning($"{TropicalCycloneArea}å½¢æˆç†±å¸¶æ°£æ—‹");
                     EndAction = new UnityAction<bool>(Result =>
                     {
-                        //Debug.Log("¶i¤J³õ´º");
-                        ToGatherScene();
+                        //Debug.Log("é€²å…¥å ´æ™¯");
 
-                        //±N¹qÁç»y­µ²H¥X
+                        if (Result)//æŒ‰ä¸‹ç¢ºèªæŒ‰éˆ•æ‰é€²å…¥èšæ”å ´æ™¯
+                            ToGatherScene();
+                        else
+                        {
+                            StopCoroutine(ToGatherSceneWaittingCoroutine);//æŒ‰ä¸‹å–æ¶ˆæŒ‰éˆ•åœæ­¢ç­‰å¾…é€²å…¥èšæ”å ´æ™¯çš„å”ç¨‹
+
+                            TimeCounter.Main.ResetCountdown();//é»ä¸‹å¯å½¢æˆç†±å¸¶æ°£æ—‹çš„é›»é‹å¾Œå½ˆå‡ºçš„è¨Šæ¯æ¡†
+                        }
+
+                        //å°‡é›»é‹èªéŸ³æ·¡å‡º
                         RiceCookerVoiceFadeOut();
                     });
 
-                    //µ¥«İ¹qÁç»y­µ¼·©ñ§¹«á¶i¤J»EÃl³õ´º
-                    StartCoroutine(IE_ToGatherWaitting());
+                    //ç­‰å¾…é›»é‹èªéŸ³æ’¥æ”¾å®Œå¾Œé€²å…¥èšæ”å ´æ™¯
+                    ToGatherSceneWaittingCoroutine = StartCoroutine(IE_ToGatherSceneWaitting());
 
-                    TimeCounter.Main.StopCountdown();//ÂI¤U¥i¥H§Î¦¨¼ö±a®ğ±Ûªº¹qÁç
+                    TimeCounter.Main.StopCountdown();//é»ä¸‹å¯ä»¥å½¢æˆç†±å¸¶æ°£æ—‹çš„é›»é‹
+
+                    #region è¨­å®šç¢ºèªæŒ‰éˆ•ä½ç½®
+                    RiceCookerConfirmButton.GetComponent<Image>().sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox, "RiceCookerConfirmButton");
+                    RiceCookerConfirmButton.anchoredPosition = Data.ConfirmButtonPosition;
+                    RiceCookerConfirmButton.gameObject.SetActive(true);
+                    #endregion
 
                     break;
                 }
         }
-
-        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
-        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
 
         MessageBox_Sprite.Main.ShowMessage(
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
@@ -169,22 +193,26 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             EndAction: EndAction);
     }
 
-    #region µ¥«İ¹qÁç»y­µ¼·©ñ§¹«á¶i¤J»EÃlµe­±
+    #region ç­‰å¾…é›»é‹èªéŸ³æ’¥æ”¾å®Œå¾Œé€²å…¥èšæ”ç•«é¢
     /// <summary>
-    /// µ¥¹qÁç»y­µ¼·©ñ§¹«á¦Aµ¥«İªº¬í¼Æ¡A®É¶¡¨ì¤§«á¶i¤J»EÃlµe­±
+    /// ç­‰é›»é‹èªéŸ³æ’¥æ”¾å®Œå¾Œå†ç­‰å¾…çš„ç§’æ•¸ï¼Œæ™‚é–“åˆ°ä¹‹å¾Œé€²å…¥èšæ”ç•«é¢
     /// </summary>
-    [SerializeField, Header("µ¥¹qÁç»y­µ¼·©ñ§¹«á¦Aµ¥«İªº¬í¼Æ¡A®É¶¡¨ì¤§«á¶i¤J»EÃlµe­±")]
+    [SerializeField, Header("ç­‰é›»é‹èªéŸ³æ’¥æ”¾å®Œå¾Œå†ç­‰å¾…çš„ç§’æ•¸ï¼Œæ™‚é–“åˆ°ä¹‹å¾Œé€²å…¥èšæ”ç•«é¢")]
     float WaitRiceCookerVoiceTime = 1;
     /// <summary>
     /// 
     /// </summary>
+    Coroutine ToGatherSceneWaittingCoroutine;
+    /// <summary>
+    /// ç­‰å¾…é›»é‹èªéŸ³æ’¥æ”¾å®Œå¾Œé€²å…¥èšæ”ç•«é¢
+    /// </summary>
     /// <returns></returns>
-    IEnumerator IE_ToGatherWaitting()
+    IEnumerator IE_ToGatherSceneWaitting()
     {
-        //µ¥«İ¹qÁç»y­µ¼·©ñ§¹
+        //ç­‰å¾…é›»é‹èªéŸ³æ’¥æ”¾å®Œ
         yield return new WaitWhile(() => AudioPlayer.isPlaying);
 
-        //µ¥«İ«ü©w¬í¼Æ
+        //ç­‰å¾…æŒ‡å®šç§’æ•¸
         yield return new WaitForSeconds(WaitRiceCookerVoiceTime);
 
         ToGatherScene();
@@ -192,7 +220,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     #endregion
 
     /// <summary>
-    /// «e©¹»EÃl³õ´º
+    /// å‰å¾€èšæ”å ´æ™¯
     /// </summary>
     void ToGatherScene()
     {
@@ -207,11 +235,11 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <summary>
     /// 
     /// </summary>
-    [SerializeField, Header("¹qÁç°T®§®Ø¦ì¸m¸ê®Æ")]
+    [SerializeField, Header("é›»é‹è¨Šæ¯æ¡†ä½ç½®è³‡æ–™")]
     RiceCookerMessageBoxTransformData[] RiceCookerMessageBoxTransformData;
 
     /// <summary>
-    /// ¼½©ñ¹qÁç»y­µ
+    /// æ’­æ”¾é›»é‹èªéŸ³
     /// </summary>
     /// <param name="TropicalCycloneArea"></param>
     void PlayRiceCookerVoice(TropicalCycloneArea TropicalCycloneArea)
@@ -224,9 +252,9 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         AudioPlayer.Play();
     }
 
-    #region ¹qÁç»y­µ²H¥X
+    #region é›»é‹èªéŸ³æ·¡å‡º
     /// <summary>
-    /// ¹qÁç»y­µ²H¥X
+    /// é›»é‹èªéŸ³æ·¡å‡º
     /// </summary>
     public void RiceCookerVoiceFadeOut()
     {
@@ -242,7 +270,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="FadeDuration">²H¥X©Ò»İªº®É¶¡¡]¬í¡^</param>
+    /// <param name="FadeDuration">æ·¡å‡ºæ‰€éœ€çš„æ™‚é–“ï¼ˆç§’ï¼‰</param>
     /// <returns></returns>
     IEnumerator IE_RiceCookerVoiceFadeOut(float FadeDuration)
     {

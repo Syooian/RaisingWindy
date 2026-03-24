@@ -38,7 +38,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 
     void Update()
     {
-        if (MainObject.activeSelf && MessageMode == MessageMode.None && EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
+        if (MainObject.activeSelf && /*MessageMode == MessageMode.None &&*/ EndAction != null && Input.GetMouseButtonUp(0) && EnableClose)
         {
             MainControl.Main.PlayButtonSound();
 
@@ -74,6 +74,8 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 
         ShowMessageAction();
 
+        SetButton(MessageMode);
+
         MainObject.SetActive(true);
 
         //延遲半秒鐘，避免一開啟訊息框就馬上關閉
@@ -81,6 +83,42 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 
         EnableClose = true;
     }
+
+    #region 按鈕
+    /// <summary>
+    /// 按鈕
+    /// </summary>
+    [SerializeField, Header("按鈕")]
+    protected RectTransform Btn_Confirm, Btn_Cancel;
+    /// <summary>
+    /// 兩個按鈕同時出現時偏離中心的距離
+    /// </summary>
+    [SerializeField, Header("兩個按鈕同時出現時偏離中心的距離")]
+    float ButtonPositionX = 140;
+    /// <summary>
+    /// 設置按鈕啟閉
+    /// </summary>
+    /// <param name="MessageMode"></param>
+    void SetButton(MessageMode MessageMode)
+    {
+        Btn_Confirm.gameObject.SetActive(false);
+        Btn_Cancel.gameObject.SetActive(false);
+
+        switch (MessageMode)
+        {
+            case MessageMode.Both:
+                Btn_Confirm.gameObject.SetActive(true);
+                Btn_Confirm.anchoredPosition = new Vector2(-ButtonPositionX, Btn_Confirm.anchoredPosition.y);
+                Btn_Cancel.gameObject.SetActive(true);
+                Btn_Cancel.anchoredPosition = new Vector2(ButtonPositionX, Btn_Cancel.anchoredPosition.y);
+                break;
+            case MessageMode.OnlyConfirm:
+                Btn_Confirm.gameObject.SetActive(true);
+                Btn_Confirm.anchoredPosition = new Vector2(0, Btn_Confirm.anchoredPosition.y);
+                break;
+        }
+    }
+    #endregion
 
     /// <summary>
     /// 關閉訊息框
