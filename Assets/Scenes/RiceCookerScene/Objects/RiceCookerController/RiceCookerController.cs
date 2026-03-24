@@ -151,7 +151,11 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                         if (Result)//按下確認按鈕才進入聚攏場景
                             ToGatherScene();
                         else
+                        {
                             StopCoroutine(ToGatherSceneWaittingCoroutine);//按下取消按鈕停止等待進入聚攏場景的協程
+
+                            TimeCounter.Main.ResetCountdown();//點下可形成熱帶氣旋的電鍋後彈出的訊息框
+                        }
 
                         //將電鍋語音淡出
                         RiceCookerVoiceFadeOut();
