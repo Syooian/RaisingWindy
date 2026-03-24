@@ -114,6 +114,12 @@ public class CloudController : ControllerBase<CloudController>
     EffectStruct GatherFailedEffect;
 
     /// <summary>
+    /// 旋轉方向指示圖
+    /// </summary>
+    [SerializeField]
+    SpriteRenderer Circle;
+
+    /// <summary>
     /// 聚攏開始
     /// <para>需先呼叫<see cref="SetRotationDirection"/>以確認旋轉方向</para>
     /// </summary>
@@ -126,6 +132,18 @@ public class CloudController : ControllerBase<CloudController>
         }
 
         CreateCloud();
+
+        //設定旋轉方向指示
+        switch (MainControl.RotationDirection)
+        {
+            case RotationDirection.CounterClockwise://逆時針
+                Circle.flipX = true;
+                break;
+            case RotationDirection.Clockwise://順時針
+                Circle.flipX = false;
+                break;
+        }
+        Circle.gameObject.SetActive(true);
 
         //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
         CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
@@ -374,6 +392,8 @@ public class CloudController : ControllerBase<CloudController>
         AudioSource.Stop();
 
         CaptionImage.gameObject.SetActive(false);
+
+        Circle.gameObject.SetActive(false);
 
         StopAllCoroutines();
     }
