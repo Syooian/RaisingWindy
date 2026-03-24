@@ -275,6 +275,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7aafb19da502b9244b9042ffa2adfcf1
+    m_Address: "\u5730\u5716_\u78BA\u8A8D\u9032\u5165_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7ac5b0b857984aa4492fad65e5c2a54e
     m_Address: Req_VerticalWindShear
     m_ReadOnly: 1

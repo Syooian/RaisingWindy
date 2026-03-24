@@ -1,4 +1,4 @@
-
+ï»¿
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -9,9 +9,9 @@ using System.Linq;
 public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
 {
     /// <summary>
-    /// °T®§®Ø¥DÅéª«¥ó
+    /// è¨Šæ¯æ¡†ä¸»é«”ç‰©ä»¶
     /// </summary>
-    [SerializeField, Header("°T®§®Ø¥DÅéª«¥ó")]
+    [SerializeField, Header("è¨Šæ¯æ¡†ä¸»é«”ç‰©ä»¶")]
     RectTransform MessageBody;
 
     //private void Awake()
@@ -25,24 +25,24 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
     /// <param name="TableName"></param>
     /// <param name="Key"></param>
     /// <param name="ScreenPosition"></param>
-    /// <param name="MessageBodyScale">°T®§®Ø¤Ø¤o</param>
+    /// <param name="MessageBodyScale">è¨Šæ¯æ¡†å°ºå¯¸</param>
     /// <param name="EndAction"></param>
-    /// <param name="MessageMode">°T®§®Ø¼Ò¦¡</param>
+    /// <param name="MessageMode">è¨Šæ¯æ¡†æ¨¡å¼</param>
     public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null, MessageMode MessageMode = MessageMode.None)
     {
         //Debug.Log($"TableName : {TableName}, Key : {Key}");
 
-        //§ó´«©³¹Ï
+        //æ›´æ›åº•åœ–
         var MessageBoxSprite = LocalizationSettings.AssetDatabase.GetLocalizedAsset<Sprite>(TableName, Key);
         MessageBody.GetComponent<Image>().sprite = MessageBoxSprite;
 
-        //³]©w¦ì¸m
+        //è¨­å®šä½ç½®
         MessageBody.anchoredPosition = ScreenPosition == null ? Vector2.zero : (Vector2)ScreenPosition;
 
-        //³]©w¤Ø¤o
+        //è¨­å®šå°ºå¯¸
         MessageBody.localScale = Vector3.one * MessageBodyScale;
 
-        //­«³]¤@¦¸¤Ø¤o
+        //é‡è¨­ä¸€æ¬¡å°ºå¯¸
         MessageBody.GetComponent<Image>().SetNativeSize();
 
         ShowMessage("", MessageMode, EndAction);
