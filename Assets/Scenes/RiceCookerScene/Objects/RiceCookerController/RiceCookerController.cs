@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class RiceCookerController : ControllerBase<RiceCookerController>
 {
@@ -83,6 +84,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     }
 
     /// <summary>
+    /// 電鍋確認按鈕
+    /// </summary>
+    [SerializeField, Header("電鍋確認按鈕")]
+    RectTransform RiceCookerConfirmButton;
+
+    /// <summary>
     /// 
     /// </summary>
     /// <param name="TropicalCycloneArea">熱帶氣旋生成區域</param>
@@ -98,7 +105,12 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         PlayRiceCookerVoice(TropicalCycloneArea);
 
         UnityAction<bool> EndAction;
-        MessageMode MessageMode;
+
+        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
+        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
+
+        RiceCookerConfirmButton.gameObject.SetActive(false);
+
         switch (TropicalCycloneArea)
         {
             //赤道區, 東南太平洋, 南大西洋無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
@@ -119,8 +131,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     });
 
                     TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
-
-                    MessageMode = MessageMode.None;
 
                     break;
                 }
@@ -166,21 +176,21 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
                     TimeCounter.Main.StopCountdown();//點下可以形成熱帶氣旋的電鍋
 
-                    MessageMode = MessageMode.Both;
+                    #region 設定確認按鈕位置
+                    RiceCookerConfirmButton.GetComponent<Image>().sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox, "RiceCookerConfirmButton");
+                    RiceCookerConfirmButton.anchoredPosition = Data.ConfirmButtonPosition;
+                    RiceCookerConfirmButton.gameObject.SetActive(true);
+                    #endregion
 
                     break;
                 }
         }
 
-        var PositionDatas = RiceCookerMessageBoxTransformData.FirstOrDefault(D => D.TropicalCycloneArea == TropicalCycloneArea);
-        var Data = PositionDatas.ScreenPosition.FirstOrDefault(D => D.Localization.ToLocalizedString() == Functions.GetCurrentLocalizationID());
-
         MessageBox_Sprite.Main.ShowMessage(
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
-            EndAction: EndAction,
-            MessageMode: MessageMode);
+            EndAction: EndAction);
     }
 
     #region 等待電鍋語音撥放完後進入聚攏畫面

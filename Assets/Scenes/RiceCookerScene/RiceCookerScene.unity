@@ -2552,6 +2552,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3190189851881598312, guid: ec6ed4130790c2a4cb3b5aa236d49bf6, type: 3}
   m_PrefabInstance: {fileID: 1847966942}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &1850746295 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+  m_PrefabInstance: {fileID: 1289170757}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2035765379
 GameObject:
   m_ObjectHideFlags: 0
@@ -2782,6 +2787,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4156289275070483275, guid: 19ae70bda4df64143ba235b2a52d323d, type: 3}
+      propertyPath: RiceCookerConfirmButton
+      value: 
+      objectReference: {fileID: 1850746295}
     - target: {fileID: 6626165969007600498, guid: 19ae70bda4df64143ba235b2a52d323d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.4005046
