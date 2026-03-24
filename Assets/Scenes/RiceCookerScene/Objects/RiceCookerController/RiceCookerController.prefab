@@ -206,7 +206,7 @@ MonoBehaviour:
       ScreenPosition: {x: -19.89, y: 93.53}
     - Localization: 1
       ScreenPosition: {x: -34.8, y: 124.3}
-    TropicalCyclonePosition: {x: 0, y: 0}
+    TropicalCyclonePosition: {x: -3.11, y: -1.45}
   - TropicalCycloneArea: 4
     ScreenPosition:
     - Localization: 0
