@@ -283,7 +283,20 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 436512876}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1708691965}
+        m_TargetAssemblyTypeName: FormationScene.Formation.PlayWith.MultiTouchPoint.MultiTouchPointController,
+          Assembly-CSharp
+        m_MethodName: RunController
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &436512876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -402,7 +415,6 @@ GameObject:
   - component: {fileID: 906768968}
   - component: {fileID: 906768967}
   - component: {fileID: 906768971}
-  - component: {fileID: 906768970}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -484,19 +496,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &906768970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 906768966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4d94605c674f7642a4f2d43c9091051, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Prb_Button: {fileID: 910741397798255602, guid: 1e5550f7823ef9643a54ae3f7f0fb285, type: 3}
 --- !u!114 &906768971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -624,8 +623,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 906768970}
-        m_TargetAssemblyTypeName: MultiTouchPointController, Assembly-CSharp
+      - m_Target: {fileID: 1708691965}
+        m_TargetAssemblyTypeName: FormationScene.Formation.PlayWith.MultiTouchPoint.MultiTouchPointController,
+          Assembly-CSharp
         m_MethodName: ResetController
         m_Mode: 1
         m_Arguments:
@@ -856,10 +856,60 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1708691964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1708691966}
+  - component: {fileID: 1708691965}
+  m_Layer: 0
+  m_Name: MultiTouchPointController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1708691965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708691964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4d94605c674f7642a4f2d43c9091051, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TouchPointRange:
+    Min: 3
+    Max: 6
+  TouchPointSpawnRadius: 4
+  Prb_TouchPoint: {fileID: 910741397798255602, guid: 1e5550f7823ef9643a54ae3f7f0fb285, type: 3}
+--- !u!4 &1708691966
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708691964}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 906768969}
+  - {fileID: 1708691966}
   - {fileID: 1520048389}
   - {fileID: 554818050}
