@@ -47,10 +47,10 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
         /// </summary>
         public void OnMouseOver()
         {
-            Debug.Log($"滑鼠接觸到 {OrderNumber} ");
-
             if (MultiTouchPointController.Main.IsRunning && MultiTouchPointController.Main.IsDrawing)
             {
+                Debug.Log($"滑鼠接觸到 {OrderNumber} ");
+
                 BG.color = Color.blue;
 
                 MultiTouchPointController.Main.SetOrderNumber(OrderNumber);
