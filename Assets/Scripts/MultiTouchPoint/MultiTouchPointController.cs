@@ -171,7 +171,7 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
 
                 for (int i = 0; i < TouchPointCount; i++)
                 {
-                    if (OrderArray[i] != (i + 1))
+                    if (OrderArray[i] != i)
                     {
                         IsCorrectOrder = false;
                         break;
