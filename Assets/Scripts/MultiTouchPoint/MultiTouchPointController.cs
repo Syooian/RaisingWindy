@@ -7,9 +7,19 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
     /// <summary>
     /// 多點觸控控制器
     /// </summary>
-    public class MultiTouchPointController : MonoBehaviour
+    public class MultiTouchPointController : ControllerBase<MultiTouchPointController>
     {
+        /// <summary>
+        /// 是否正在運行中
+        /// </summary>
+        public bool IsRunning { get; private set; } = false;
+        [SerializeField]
+        bool isRunning;
 
+        /// <summary>
+        /// 畫線中
+        /// </summary>
+        public bool IsDrawing { get; private set; } = false;
 
         // Start is called before the first frame update
         void Start()
@@ -20,7 +30,23 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
         // Update is called once per frame
         void Update()
         {
+            isRunning = IsRunning;
 
+            if (isRunning)
+            {
+                // 偵測滑鼠按下
+                if (Input.GetMouseButtonDown(0))
+                {
+                    IsDrawing = true;
+
+                    ResetTouchPointsStatus();
+                }
+
+                if (Input.GetMouseButtonUp(0))
+                {
+                    IsDrawing = false;
+                }
+            }
         }
 
         /// <summary>
@@ -34,27 +60,28 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
         [SerializeField, Header("生成範圍半徑")]
         float TouchPointSpawnRadius = 5;
         /// <summary>
-        /// 生成順序
-        /// </summary>
-        List<TouchPoint> GeneratedOrder = new List<TouchPoint>();
-        /// <summary>
         /// 每個TouchPoint間的最小距離閾值
         /// </summary>
         [SerializeField, Header("TouchPoint間最小距離")]
         float MinDistanceBetweenPoints = 1.0f;
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public void RunController()
+        public override void RunController()
         {
             ResetController();
+            CreateTouchPoint();
 
+            IsRunning = true;
+        }
+
+        /// <summary>
+        /// 該輪生成的點的數量
+        /// </summary>
+        int TouchPointCount;
+        void CreateTouchPoint()
+        {
             // 隨機生成數量
-            int TouchPointCount = Random.Range((int)TouchPointRange.Min, (int)TouchPointRange.Max + 1);
-
-            // 清空生成順序記錄
-            GeneratedOrder.Clear();
+            TouchPointCount = Random.Range((int)TouchPointRange.Min, (int)TouchPointRange.Max + 1);
+            OrderArray = new List<int>();
 
             for (int i = 0; i < TouchPointCount; i++)
             {
@@ -80,16 +107,12 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
                 TouchPoint.transform.localPosition = position;
 
                 //顯示生成順序
-                TouchPoint.Text.text = (i + 1).ToString();
+                TouchPoint.SetOrderNumber(i);
 
                 // 啟用TouchPoint
                 TouchPoint.gameObject.SetActive(true);
-
-                // 記錄生成順序
-                GeneratedOrder.Add(TouchPoint);
             }
         }
-
         /// <summary>
         /// 檢查位置是否有效（與其他TouchPoint的距離是否足夠）
         /// </summary>
@@ -97,7 +120,7 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
         /// <returns>是否有效</returns>
         private bool IsPositionValid(Vector3 position)
         {
-            foreach (var touchPoint in GeneratedOrder)
+            foreach (var touchPoint in Ary_TouchPoint)
             {
                 if (Vector3.Distance(touchPoint.transform.localPosition, position) < MinDistanceBetweenPoints)
                 {
@@ -105,6 +128,66 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
                 }
             }
             return true;
+        }
+
+        #region 接收滑鼠碰觸順序
+        /// <summary>
+        /// 接收滑鼠碰觸順序
+        /// </summary>
+        /// <param name="OrderNumber">順序號碼</param>
+        public void SetOrderNumber(int OrderNumber)
+        {
+            //檢查該OrderNumber是否在生成順序中
+            foreach (var Number in OrderArray)
+            {
+                if (Number == OrderNumber)
+                {
+                    return;
+                }
+            }
+
+            OrderArray.Add(OrderNumber);
+
+            FinalCheck();
+        }
+        /// <summary>
+        /// 碰觸順序
+        /// </summary>
+        [SerializeField]
+        List<int> OrderArray;
+        #endregion
+
+        /// <summary>
+        /// 檢查所有TouchPoint的順序是否正確，並改變背景顏色
+        /// </summary>
+        void FinalCheck()
+        {
+            if (OrderArray.Count == TouchPointCount)//所有的點都已經被觸碰
+            {
+                //檢查順序是否正確
+                bool IsCorrectOrder = true;
+
+                Debug.Log("OrderArray: " + string.Join(", ", OrderArray));
+
+                for (int i = 0; i < TouchPointCount; i++)
+                {
+                    if (OrderArray[i] != (i + 1))
+                    {
+                        IsCorrectOrder = false;
+                        break;
+                    }
+                }
+
+                // 根據檢查結果改變背景顏色
+                Color FinalColor = IsCorrectOrder ? Color.green : Color.red;
+                foreach (var TouchPoint in Ary_TouchPoint)
+                {
+                    TouchPoint.SetBGColor(FinalColor);
+                }
+
+                //結束運行
+                IsRunning = false;
+            }
         }
 
         #region 預製物管理
@@ -139,12 +222,72 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
         #endregion
 
 
-        public void ResetController()
+        public override void ResetController()
         {
             for (int a = 0; a < Ary_TouchPoint.Count; a++)
             {
                 Ary_TouchPoint[a].gameObject.SetActive(false);
             }
+
+            IsRunning = false;
         }
+
+        /// <summary>
+        /// 將觸碰點全部還原成未觸碰狀態
+        /// </summary>
+        void ResetTouchPointsStatus()
+        {
+            for (int a = 0; a < Ary_TouchPoint.Count; a++)
+            {
+                Ary_TouchPoint[a].SetBGColor(Color.white);
+            }
+
+            OrderArray.Clear();
+        }
+
+        //void DetectMouseOverTouchPoint()
+        //{
+        //    Vector3 MousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        //    MousePosition.z = 0;
+
+        //    foreach (var TouchPoint in GeneratedOrder)
+        //    {
+        //        if (!MousePassedOrder.Contains(TouchPoint) &&
+        //            Vector3.Distance(TouchPoint.transform.localPosition, MousePosition) < MinDistanceBetweenPoints)
+        //        {
+        //            MousePassedOrder.Add(TouchPoint);
+        //            TouchPoint.SetBackgroundColor(Color.blue); // 滑鼠經過後改為藍色
+        //        }
+        //    }
+        //}
+
+        //void CheckTouchPointOrder()
+        //{
+        //    bool IsCorrectOrder = true;
+
+        //    // 檢查滑鼠經過的順序是否正確
+        //    if (MousePassedOrder.Count == GeneratedOrder.Count)
+        //    {
+        //        for (int i = 0; i < GeneratedOrder.Count; i++)
+        //        {
+        //            if (MousePassedOrder[i] != GeneratedOrder[i])
+        //            {
+        //                IsCorrectOrder = false;
+        //                break;
+        //            }
+        //        }
+        //    }
+        //    else
+        //    {
+        //        IsCorrectOrder = false;
+        //    }
+
+        //    // 根據結果改變背景顏色
+        //    Color FinalColor = IsCorrectOrder ? Color.green : Color.red;
+        //    foreach (var TouchPoint in GeneratedOrder)
+        //    {
+        //        TouchPoint.SetBackgroundColor(FinalColor);
+        //    }
+        //}
     }
 }

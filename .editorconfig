@@ -1,0 +1,19 @@
+﻿# .editorconfig
+
+# Top-most EditorConfig file
+root = true
+
+# C# files
+[*.cs]
+# Use C# naming conventions
+# Variables should start with an uppercase letter
+csharp_naming_style.variable_uppercase = true
+
+# Naming rules
+csharp_naming_rule.variable_must_be_uppercase.severity = error
+csharp_naming_rule.variable_must_be_uppercase.symbols = variable
+csharp_naming_rule.variable_must_be_uppercase.style = variable_uppercase
+
+# Apply formatting rules
+indent_style = space
+indent_size = 4
