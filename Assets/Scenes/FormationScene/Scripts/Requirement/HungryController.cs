@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace FormationScene.Formation
+namespace FormationScene.Formation.Hungry
 {
     public class HungryController : RequirementActionControllerBase<HungryController>
     {

@@ -78,7 +78,7 @@ namespace FormationScene.Formation
         /// 肚子餓
         /// </summary>
         [SerializeField]
-        HungryController HungryController;
+        Hungry.HungryController HungryController;
         /// <summary>
         /// 陪玩
         /// </summary>
