@@ -55,24 +55,49 @@ namespace FormationScene.Formation.Hungry
         [SerializeField, Header("極限距離")]
         float LimitDistance = 6;
 
+        /// <summary>
+        /// 是否正被拖動中
+        /// </summary>
+        bool IsDragging;
+
+        Vector2 MousePosition;
+
         // Update is called once per frame
         void FixedUpdate()
         {
-            if (Mathf.Abs(1 - BG.transform.localScale.x) > 0.1f)
+            if (IsDragging)
             {
-                BG.transform.localScale = Vector2.Lerp(BG.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
+                MousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                transform.position = new Vector3(MousePosition.x, MousePosition.y, transform.position.z);
             }
             else
             {
-                //以圓心到本物件座標的直線前進
-                Vector2 Direction = (Vector2)transform.position - StartPosition;
-                transform.position += (Vector3)(Direction.normalized * MoveSpeed * Time.deltaTime);
-
-                if (Vector2.Distance(transform.position, StartPosition) > LimitDistance)
+                if (Mathf.Abs(1 - BG.transform.localScale.x) > 0.1f)
                 {
-                    gameObject.SetActive(false);
+                    BG.transform.localScale = Vector2.Lerp(BG.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
+                }
+                else
+                {
+                    //以圓心到本物件座標的直線前進
+                    Vector2 Direction = (Vector2)transform.position - StartPosition;
+                    transform.position += (Vector3)(Direction.normalized * MoveSpeed * Time.deltaTime);
+
+                    if (Vector2.Distance(transform.position, StartPosition) > LimitDistance)
+                    {
+                        gameObject.SetActive(false);
+                    }
                 }
             }
+        }
+
+        private void OnMouseDown()
+        {
+            IsDragging = true;
+        }
+
+        private void OnMouseUp()
+        {
+            IsDragging = false;
         }
     }
 }
