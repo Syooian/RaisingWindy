@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,6 +12,11 @@ namespace FormationScene.Formation.Hungry
         且亦隨機決定要顯示哪種文本(三選一)
          */
 
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool IsRunning { get; private set; } = false;
+
         // Start is called before the first frame update
         void Start()
         {
@@ -20,7 +26,10 @@ namespace FormationScene.Formation.Hungry
         // Update is called once per frame
         void Update()
         {
+            if (IsRunning)
+            {
 
+            }
         }
 
         #region 預製物管理
@@ -52,6 +61,55 @@ namespace FormationScene.Formation.Hungry
             Ary_HungryCloud.Add(NewHungryCloud);
             return NewHungryCloud;
         }
+
+        /// <summary>
+        /// 生成位置半徑
+        /// </summary>
+        [SerializeField, Header("生成位置半徑")]
+        float Radius = 5.0f;
+        /// <summary>
+        /// 生成間隔
+        /// </summary>
+        [SerializeField, Header("生成間隔")]
+        float SpawnInterval = 0.5f;
+
+        public void StartCreateHungryCloud()
+        {
+            IsRunning = true;
+            Co_CreateHungryCloud = StartCoroutine(IE_CreateHungryCloud());
+        }
+        Coroutine Co_CreateHungryCloud;
+        IEnumerator IE_CreateHungryCloud()
+        {
+            while (IsRunning)
+            {
+                CreateHungryCloud();
+                yield return new WaitForSeconds(SpawnInterval);
+            }
+        }
+        /// <summary>
+        /// 生成一個小積雲物件
+        /// </summary>
+        void CreateHungryCloud()
+        {
+            // 隨機角度（弧度制）
+            float Angle = UnityEngine.Random.Range(0, Mathf.PI * 2);
+
+            // 計算圓周上的位置
+            Vector3 Position = new Vector3(
+                transform.position.x + Mathf.Cos(Angle) * Radius,
+                transform.position.y + Mathf.Sin(Angle) * Radius,
+                transform.position.z
+            );
+
+            //生成物件
+            HungryCloud HungryCloud = GetHungryCloud();
+
+            //設置位置並啟用
+            HungryCloud.transform.position = Position;
+            HungryCloud.SetStartPosition(transform.position);
+            HungryCloud.gameObject.SetActive(true);
+        }
         #endregion
 
         public override void RunController()
@@ -82,10 +140,13 @@ namespace FormationScene.Formation.Hungry
                 StopWaitVoiceStart();//飢餓需求停止等待開始語音
 
                 //民眾按小颱風
-                TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
-                {
-                    StartCoroutine(WaitEffect());
-                });
+                //TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
+                //{
+                //    StartCoroutine(WaitEffect());
+                //});
+
+                IsRunning = true;
+                Co_CreateHungryCloud = StartCoroutine(IE_CreateHungryCloud());
             });
         }
 
@@ -101,7 +162,7 @@ namespace FormationScene.Formation.Hungry
 
             //決定此次要正回饋還是負回饋
             if (IsPositive == -1)
-                IsPositive = Random.Range(0, 2);//1=True, 0=False
+                IsPositive = UnityEngine.Random.Range(0, 2);//1=True, 0=False
 
             if (IsPositive == 1)//正回饋
             {
