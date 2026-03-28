@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -93,7 +92,7 @@ namespace FormationScene.Formation.Hungry
         void CreateHungryCloud()
         {
             // 隨機角度（弧度制）
-            float Angle = UnityEngine.Random.Range(0, Mathf.PI * 2);
+            float Angle = Random.Range(0, Mathf.PI * 2);
 
             // 計算圓周上的位置
             Vector3 Position = new Vector3(
@@ -107,7 +106,7 @@ namespace FormationScene.Formation.Hungry
 
             //設置位置並啟用
             HungryCloud.transform.position = Position;
-            HungryCloud.SetStartPosition(transform.position);
+            HungryCloud.SetStart(transform.position, FormationController.GetRequirementResult(), new Sprite[2]);
             HungryCloud.gameObject.SetActive(true);
         }
         #endregion
@@ -162,7 +161,7 @@ namespace FormationScene.Formation.Hungry
 
             //決定此次要正回饋還是負回饋
             if (IsPositive == -1)
-                IsPositive = UnityEngine.Random.Range(0, 2);//1=True, 0=False
+                IsPositive = Random.Range(0, 2);//1=True, 0=False
 
             if (IsPositive == 1)//正回饋
             {

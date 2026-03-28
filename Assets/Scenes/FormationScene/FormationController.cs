@@ -22,6 +22,15 @@ namespace FormationScene.Formation
         /// 動作負回饋
         /// </summary>
         public const int RequirementResultNegative = -1;
+        /// <summary>
+        /// 隨機取得一次回饋值
+        /// </summary>
+        /// <returns></returns>
+        public static int GetRequirementResult()
+        {
+            var Result = new int[] { RequirementResultPositive, RequirementResultNegative };
+            return Result[Random.Range(0, Result.Length)];
+        }
 
         /// <summary>
         /// 需求次數

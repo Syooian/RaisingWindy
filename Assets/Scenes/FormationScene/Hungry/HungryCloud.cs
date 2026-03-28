@@ -25,6 +25,11 @@ namespace FormationScene.Formation.Hungry
 
         }
 
+        /// <summary>
+        /// 回饋值
+        /// </summary>
+        int RequirementResult;
+
         private void OnEnable()
         {
             BG.transform.localScale = Vector2.zero;
@@ -32,12 +37,15 @@ namespace FormationScene.Formation.Hungry
         }
 
         /// <summary>
-        /// 設置原點位置
+        /// 設置啟動
         /// </summary>
         /// <param name="StartPosition">原點位置</param>
-        public void SetStartPosition(Vector2 StartPosition)
+        /// <param name="RequirementResult">回饋值</param>
+        /// <param name="CloudSprites">小積雲圖</param>
+        public void SetStart(Vector2 StartPosition, int RequirementResult, Sprite[] CloudSprites)
         {
             this.StartPosition = StartPosition;
+            this.RequirementResult = RequirementResult;
             SetMoveDirection();
         }
 
