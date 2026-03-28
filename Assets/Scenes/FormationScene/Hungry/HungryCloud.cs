@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 namespace FormationScene.Formation.Hungry
@@ -12,10 +13,21 @@ namespace FormationScene.Formation.Hungry
         /// </summary>
         Vector2 StartPosition;
 
+        /// <summary>
+        /// 背景圖物件
+        /// </summary>
+        [SerializeField, Header("背景圖物件")]
+        SpriteRenderer BG;
+
         // Start is called before the first frame update
         void Start()
         {
 
+        }
+
+        private void OnEnable()
+        {
+            BG.transform.localScale = Vector2.zero;
         }
 
         /// <summary>
@@ -33,21 +45,33 @@ namespace FormationScene.Formation.Hungry
         [SerializeField, Header("移動速度")]
         float MoveSpeed = 2;
         /// <summary>
+        /// 物件變大的速度
+        /// </summary>
+        [SerializeField, Header("物件變大的速度")]
+        float ScaleSpeed = 5;
+        /// <summary>
         /// 極限距離，超過此距離後物件將關閉
         /// </summary>
         [SerializeField, Header("極限距離")]
         float LimitDistance = 6;
 
         // Update is called once per frame
-        void Update()
+        void FixedUpdate()
         {
-            //以圓心到本物件座標的直線前進
-            Vector2 Direction = (Vector2)transform.position - StartPosition;
-            transform.position += (Vector3)(Direction.normalized * MoveSpeed * Time.deltaTime);
-
-            if (Vector2.Distance(transform.position, StartPosition) > LimitDistance)
+            if (Mathf.Abs(1 - BG.transform.localScale.x) > 0.1f)
             {
-                gameObject.SetActive(false);
+                BG.transform.localScale = Vector2.Lerp(BG.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
+            }
+            else
+            {
+                //以圓心到本物件座標的直線前進
+                Vector2 Direction = (Vector2)transform.position - StartPosition;
+                transform.position += (Vector3)(Direction.normalized * MoveSpeed * Time.deltaTime);
+
+                if (Vector2.Distance(transform.position, StartPosition) > LimitDistance)
+                {
+                    gameObject.SetActive(false);
+                }
             }
         }
     }
