@@ -23,6 +23,37 @@ namespace FormationScene.Formation
 
         }
 
+        #region 預製物管理
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField]
+        GameObject Prb_HungryCloud;
+        /// <summary>
+        /// 
+        /// </summary>
+        List<HungryCloud> Ary_HungryCloud = new List<HungryCloud>();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        HungryCloud GetHungryCloud()
+        {
+            for (int a = 0; a < Ary_HungryCloud.Count; a++)
+            {
+                if (!Ary_HungryCloud[a].gameObject.activeSelf)
+                {
+                    return Ary_HungryCloud[a];
+                }
+            }
+
+            HungryCloud NewHungryCloud = Instantiate(Prb_HungryCloud, transform).GetComponent<HungryCloud>();
+            Ary_HungryCloud.Add(NewHungryCloud);
+            return NewHungryCloud;
+        }
+        #endregion
+
         public override void RunController()
         {
             //設置訊息內容
