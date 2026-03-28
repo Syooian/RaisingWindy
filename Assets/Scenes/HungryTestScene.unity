@@ -256,6 +256,7 @@ MonoBehaviour:
   NegativeEffect:
     Sprites: []
     Audio: {fileID: 0}
+  Prb_HungryCloud: {fileID: 8889440223140324635, guid: dcb3d7a84e5cf1543ab6b91f07770d2a, type: 3}
 --- !u!4 &1378239542
 Transform:
   m_ObjectHideFlags: 0
