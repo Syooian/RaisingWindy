@@ -83,28 +83,38 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
             TouchPointCount = Random.Range((int)TouchPointRange.Min, (int)TouchPointRange.Max + 1);
             OrderArray = new List<int>();
 
+            float AngleStep = 360f / TouchPointCount; // 每個點的角度間隔
+            float CurrentAngle = 0f; // 起始角度
+
+            //測試
+            //DrawCircleController.SetRotationDirection(RotationDirection.CounterClockwise);
+
             for (int i = 0; i < TouchPointCount; i++)
             {
                 // 取得一個TouchPoint
                 TouchPoint TouchPoint = GetButton();
 
-                Vector3 position;
-
-                // 嘗試生成位置，直到符合最小距離條件
-                do
+                // 根據旋轉方向計算角度
+                switch (MainControl.RotationDirection)
                 {
-                    // 隨機生成角度
-                    float angle = Random.Range(0f, 360f);
-                    float radian = angle * Mathf.Deg2Rad;
+                    case RotationDirection.Clockwise:// 順時針遞增
+                        CurrentAngle = 360f - (i * AngleStep);
+                        break;
+                    case RotationDirection.CounterClockwise://逆時針遞減
+                        CurrentAngle = i * AngleStep;
+                        break;
+                }
 
-                    // 計算位置
-                    float x = Mathf.Cos(radian) * TouchPointSpawnRadius;
-                    float y = Mathf.Sin(radian) * TouchPointSpawnRadius;
-                    position = new Vector3(x, y, 0);
+                //計算位置
+                float Radian = CurrentAngle * Mathf.Deg2Rad;
 
-                } while (!IsPositionValid(position));
+                CurrentAngle += AngleStep; // 若位置無效，調整角度
+                Radian = CurrentAngle * Mathf.Deg2Rad;
 
-                TouchPoint.transform.localPosition = position;
+                TouchPoint.transform.localPosition = new Vector3(
+                    Mathf.Cos(Radian) * TouchPointSpawnRadius,
+                    Mathf.Sin(Radian) * TouchPointSpawnRadius,
+                    0);
 
                 //顯示生成順序
                 TouchPoint.SetOrderNumber(i);

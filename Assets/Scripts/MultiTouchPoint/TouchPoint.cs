@@ -49,7 +49,7 @@ namespace FormationScene.Formation.PlayWith.MultiTouchPoint
         {
             if (MultiTouchPointController.Main.IsRunning && MultiTouchPointController.Main.IsDrawing)
             {
-                Debug.Log($"滑鼠接觸到 {OrderNumber} ");
+                //Debug.Log($"滑鼠接觸到 {OrderNumber} ");
 
                 BG.color = Color.blue;
 
