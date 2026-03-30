@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 864118596061237686}
+  - component: {fileID: 4307544331578958708}
   - component: {fileID: 1423880636347646088}
   m_Layer: 0
   m_Name: BG
@@ -32,6 +33,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2179015960510129472}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4307544331578958708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6252683536361931622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02c137a80dfa6c744b588b88a2907d00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Sprites: []
+  Interval: 0.5
 --- !u!212 &1423880636347646088
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -130,10 +145,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15b476d6f675a214cad8207f8f368d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BG: {fileID: 1423880636347646088}
+  SpritesRunner: {fileID: 4307544331578958708}
   MoveSpeed: 2
   ScaleSpeed: 5
-  LimitDistance: 12
+  OutsideLimitDistance: 12
+  CenterLimitDistance: 3
 --- !u!61 &5759298507930723800
 BoxCollider2D:
   m_ObjectHideFlags: 0

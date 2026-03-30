@@ -14,10 +14,10 @@ namespace FormationScene.Formation.Hungry
         Vector2 StartPosition;
 
         /// <summary>
-        /// 背景圖物件
+        /// 跑圖
         /// </summary>
-        [SerializeField, Header("背景圖物件")]
-        SpriteRenderer BG;
+        [SerializeField]
+        SpritesRunner SpritesRunner;
 
         // Start is called before the first frame update
         void Start()
@@ -32,7 +32,7 @@ namespace FormationScene.Formation.Hungry
 
         private void OnEnable()
         {
-            BG.transform.localScale = Vector2.zero;
+            SpritesRunner.transform.localScale = Vector2.zero;
             Mode = HungryCloudMode.ToOutside;
         }
 
@@ -46,6 +46,9 @@ namespace FormationScene.Formation.Hungry
         {
             this.StartPosition = StartPosition;
             this.RequirementResult = RequirementResult;
+            SpritesRunner.Sprites = CloudSprites;
+            SpritesRunner.Run();
+
             SetMoveDirection();
         }
 
@@ -95,9 +98,9 @@ namespace FormationScene.Formation.Hungry
                     }
                 case HungryCloudMode.ToOutside:
                     {
-                        if (Mathf.Abs(1 - BG.transform.localScale.x) > 0.1f)
+                        if (Mathf.Abs(1 - SpritesRunner.transform.localScale.x) > 0.1f)
                         {
-                            BG.transform.localScale = Vector2.Lerp(BG.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
+                            SpritesRunner.transform.localScale = Vector2.Lerp(SpritesRunner.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
                         }
                         else
                         {
@@ -117,7 +120,7 @@ namespace FormationScene.Formation.Hungry
 
                         //在物件座標到圓心的途中等距縮小到0
                         float Scale = Mathf.Clamp(GetDistanceToCenter() / InitDistanceToCenter, 0, 1);
-                        BG.transform.localScale *= Scale;
+                        SpritesRunner.transform.localScale *= Scale;
 
                         if (GetDistanceToCenter() < 0.1f)//當物件距離圓心小於0.1f時，物件將會關閉
                         {
