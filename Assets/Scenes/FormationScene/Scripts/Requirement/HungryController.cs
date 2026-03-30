@@ -104,12 +104,30 @@ namespace FormationScene.Formation.Hungry
             //生成物件
             HungryCloud HungryCloud = GetHungryCloud();
 
+            var RequirementResult = FormationController.GetRequirementResult(true);
+            Sprite[] CloudSprites = this.CloudSprites[RequirementResult + 1].Sprites;//因為得到的值可能是-1, 0, 1，所以需要加1來對應陣列索引
+
             //設置位置並啟用
             HungryCloud.transform.position = Position;
-            HungryCloud.SetStart(transform.position, FormationController.GetRequirementResult(), new Sprite[2]);
+            HungryCloud.SetStart(transform.position, RequirementResult, CloudSprites);
             HungryCloud.gameObject.SetActive(true);
         }
         #endregion
+
+        /// <summary>
+        /// 小積雲圖
+        /// <para>依照負回饋[0], 無回饋[1], 正回饋的順序[2]</para>
+        /// </summary>
+        [SerializeField]
+        CloudSpritesStruct[] CloudSprites;
+        /// <summary>
+        /// 
+        /// </summary>
+        [System.Serializable]
+        struct CloudSpritesStruct
+        {
+            public Sprite[] Sprites;
+        }
 
         public override void RunController()
         {
