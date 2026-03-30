@@ -19,16 +19,29 @@ namespace FormationScene.Formation
         /// </summary>
         public const int RequirementResultPositive = 1;
         /// <summary>
+        /// 動作無回饋
+        /// </summary>
+        public const int RequirementResultNeutral = 0;
+        /// <summary>
         /// 動作負回饋
         /// </summary>
         public const int RequirementResultNegative = -1;
         /// <summary>
         /// 隨機取得一次回饋值
         /// </summary>
+        /// <param name="IncludeNeutral">包含無回饋值(0)</param>
         /// <returns></returns>
-        public static int GetRequirementResult()
+        public static int GetRequirementResult(bool IncludeNeutral)
         {
-            var Result = new int[] { RequirementResultPositive, RequirementResultNegative };
+            //如果IncludeNeutral為True，則回饋值有三種可能，分別是正回饋(1)、無回饋(0)和負回饋(-1)
+
+            int[] Result;
+
+            if (IncludeNeutral)
+                Result = new int[] { RequirementResultPositive, RequirementResultNeutral, RequirementResultNegative };
+            else
+                Result = new int[] { RequirementResultPositive, RequirementResultNegative };
+
             return Result[Random.Range(0, Result.Length)];
         }
 
