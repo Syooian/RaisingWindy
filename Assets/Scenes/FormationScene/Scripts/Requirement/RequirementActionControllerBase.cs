@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,62 +10,71 @@ namespace FormationScene.Formation
     public abstract class RequirementActionControllerBase<T> : ControllerBase<RequirementActionControllerBase<T>>
     {
         /// <summary>
-        /// »y­µ¼·©ñ¾¹
+        /// èªéŸ³æ’¥æ”¾å™¨
         /// </summary>
         AudioSource VoicePlayer;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public static new T Main { get; private set; }
 
         protected override void Awake()
         {
             base.Awake();
+
+            // ä¿®æ­£ï¼šç¢ºä¿ T å¿…é ˆæ˜¯ RequirementActionControllerBase<T> çš„å­é¡å‹
+            // ä¸¦ä¸” Main å±¬æ€§å‹åˆ¥æ‡‰ç‚º RequirementActionControllerBase<T>
+            Main = (T)(object)this;
 
             VoicePlayer = GetComponent<AudioSource>();
             VoicePlayer.volume = MainControl.VoiceVolume;
         }
 
         /// <summary>
-        /// °T®§®ØÅã¥Ü¦ì¸m
+        /// è¨Šæ¯æ¡†é¡¯ç¤ºä½ç½®
         /// </summary>
-        [SerializeField, Header("°T®§®ØÅã¥Ü¦ì¸m")]
+        [SerializeField, Header("è¨Šæ¯æ¡†é¡¯ç¤ºä½ç½®")]
         Vector2 MessageBoxPosition = new Vector2(-490, 360);
         /// <summary>
-        /// °T®§®Ø¤Ø¤o
+        /// è¨Šæ¯æ¡†å°ºå¯¸
         /// </summary>
-        [SerializeField, Header("°T®§®Ø¤Ø¤o")]
+        [SerializeField, Header("è¨Šæ¯æ¡†å°ºå¯¸")]
         float MessageBoxScale = 0.7f;
 
         /// <summary>
-        /// »İ¨D°Ê§@µ²§ô®É©I¥sFormationController
+        /// éœ€æ±‚å‹•ä½œçµæŸæ™‚å‘¼å«FormationController
         /// </summary>
         /// <param name="Result"></param>
         /// <param name="MessageKey"></param>
         /// <param name="CaptionKey"></param>
-        /// <param name="VoiceKey">¼·©ñ»y­µªºKey</param>
+        /// <param name="VoiceKey">æ’¥æ”¾èªéŸ³çš„Key</param>
         /// <param name="BabyFaceSpriteName"></param>
         protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
-            //Åã¥Ü°T®Ø
+            //é¡¯ç¤ºè¨Šæ¡†
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
-                //¯dªÅ¡A¥uÅı°T®§®Ø¥i¥HÃö³¬
+                //ç•™ç©ºï¼Œåªè®“è¨Šæ¯æ¡†å¯ä»¥é—œé–‰
             });
 
-            //¼·©ñ°T®§®Ø¼u¥X­µ®Ä
+            //æ’¥æ”¾è¨Šæ¯æ¡†å½ˆå‡ºéŸ³æ•ˆ
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
-            //Åã¥Ü»¡©ú
+            //é¡¯ç¤ºèªªæ˜
             //FormationController.Main.SetCaptionMessage(CaptionKey);
 
-            //³]¸m®ğ±ÛÄ_Ä_ªí±¡
+            //è¨­ç½®æ°£æ—‹å¯¶å¯¶è¡¨æƒ…
             TropicalCycloneBaby.Main.SetFaceSprite(BabyFaceSpriteName);
 
-            //¼·©ñ»y­µ
+            //æ’¥æ”¾èªéŸ³
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
             VoicePlayer.Play();
 
             StartCoroutine(IE_WaitVoice(Result));
         }
         /// <summary>
-        /// µ¥«İ»y­µ¼·©ñ§¹
+        /// ç­‰å¾…èªéŸ³æ’¥æ”¾å®Œ
         /// </summary>
         /// <param name="Result"></param>
         /// <returns></returns>
@@ -73,7 +82,7 @@ namespace FormationScene.Formation
         {
             yield return new WaitWhile(() => VoicePlayer.isPlaying);
 
-            //Debug.Log($"»y­µ¼·©ñ§¹¤F¡AResult={Result}");
+            //Debug.Log($"èªéŸ³æ’¥æ”¾å®Œäº†ï¼ŒResult={Result}");
             MessageBox_Sprite.Main.CloseMessageBox(false);
 
             yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
@@ -82,12 +91,12 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// ³]¸m°T®§Åã¥Ü¤º®eªºKey
+        /// è¨­ç½®è¨Šæ¯é¡¯ç¤ºå…§å®¹çš„Key
         /// </summary>
-        /// <param name="RequestMessageStringKey">®ğ±ÛÄ_Ä_ªº¥xµü</param>
-        /// <param name="CaptionMessageStringKey">´£¥Ü»¡©ú</param>
-        /// <param name="PositiveMessageStringKeys">¥¿¦^õX</param>
-        /// <param name="NegativeMessageStringKeys">­t¦^õX</param>
+        /// <param name="RequestMessageStringKey">æ°£æ—‹å¯¶å¯¶çš„å°è©</param>
+        /// <param name="CaptionMessageStringKey">æç¤ºèªªæ˜</param>
+        /// <param name="PositiveMessageStringKeys">æ­£å›é¥‹</param>
+        /// <param name="NegativeMessageStringKeys">è² å›é¥‹</param>
         protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys)
         {
             this.RequestMessageStringKey = RequestMessageStringKey;
@@ -119,32 +128,32 @@ namespace FormationScene.Formation
         protected string NegativeMessageStringKey { get; private set; }
 
         /// <summary>
-        /// ¶}©l°õ¦æ»İ¨D
+        /// é–‹å§‹åŸ·è¡Œéœ€æ±‚
         /// </summary>
         /// <param name="FaceSpriteName"></param>
-        /// <param name="MessageEndAction">¸õ¥X°T®§«áÂI¤Uµe­±¡A°T®§®ØÃö³¬«á­n°õ¦æªº¨Æ±¡(¶}©l¶i¦æªº¾Ş§@)</param>
+        /// <param name="MessageEndAction">è·³å‡ºè¨Šæ¯å¾Œé»ä¸‹ç•«é¢ï¼Œè¨Šæ¯æ¡†é—œé–‰å¾Œè¦åŸ·è¡Œçš„äº‹æƒ…(é–‹å§‹é€²è¡Œçš„æ“ä½œ)</param>
         protected void SetActionController(string FaceSpriteName, UnityAction<bool> MessageEndAction)
         {
-            //³]¸m®ğ±ÛÄ_Ä_ªí±¡
+            //è¨­ç½®æ°£æ—‹å¯¶å¯¶è¡¨æƒ…
             TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
 
-            //Åã¥Ü®ğ±ÛÄ_Ä_¤å¥y
+            //é¡¯ç¤ºæ°£æ—‹å¯¶å¯¶æ–‡å¥
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
 
-            //¼·©ñ°T®§®Ø¼u¥X­µ®Ä
+            //æ’¥æ”¾è¨Šæ¯æ¡†å½ˆå‡ºéŸ³æ•ˆ
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
 
-            //Åã¥Ü»¡©ú
+            //é¡¯ç¤ºèªªæ˜
             //FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
 
-            //¼·©ñ»y­µ¶}©l»y­µ
+            //æ’¥æ”¾èªéŸ³é–‹å§‹èªéŸ³
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
             VoicePlayer.Play();
 
             WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
         }
         /// <summary>
-        /// µ¥«İ»y­µ¼·©ñ§¹«á¡A¦Aµ¥«İ¤@©w¬í¼Æ«áÃö³¬°T®§®Ø
+        /// ç­‰å¾…èªéŸ³æ’¥æ”¾å®Œå¾Œï¼Œå†ç­‰å¾…ä¸€å®šç§’æ•¸å¾Œé—œé–‰è¨Šæ¯æ¡†
         /// </summary>
         /// <returns></returns>
         IEnumerator IE_WaitVoiceStart()
@@ -160,7 +169,7 @@ namespace FormationScene.Formation
         /// </summary>
         Coroutine WaitVoiceCoroutine;
         /// <summary>
-        /// °±¤îµ¥«İ¶}©l»y­µ
+        /// åœæ­¢ç­‰å¾…é–‹å§‹èªéŸ³
         /// </summary>
         protected void StopWaitVoiceStart()
         {
@@ -168,14 +177,14 @@ namespace FormationScene.Formation
                 StopCoroutine(WaitVoiceCoroutine);
         }
 
-        #region ¯S®Ä
+        #region ç‰¹æ•ˆ
         /// <summary>
-        /// ¥¿¦^õX¯S®Ä
+        /// æ­£å›é¥‹ç‰¹æ•ˆ
         /// </summary>
         [SerializeField]
         protected EffectStruct PositiveEffect;
         /// <summary>
-        /// ­t¦^õX¯S®Ä
+        /// è² å›é¥‹ç‰¹æ•ˆ
         /// </summary>
         [SerializeField]
         protected EffectStruct NegativeEffect;
