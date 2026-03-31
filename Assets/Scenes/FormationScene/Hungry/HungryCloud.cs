@@ -125,6 +125,9 @@ namespace FormationScene.Formation.Hungry
                         if (GetDistanceToCenter() < 0.1f)//當物件距離圓心小於0.1f時，物件將會關閉
                         {
                             gameObject.SetActive(false);
+
+                            //通知主控器
+                            HungryController.Main.GetHungryCloudResult(RequirementResult);
                         }
 
                         break;

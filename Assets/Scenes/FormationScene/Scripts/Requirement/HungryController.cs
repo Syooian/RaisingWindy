@@ -72,12 +72,22 @@ namespace FormationScene.Formation.Hungry
         [SerializeField, Header("生成間隔")]
         float SpawnInterval = 0.5f;
 
+        /// <summary>
+        /// 
+        /// </summary>
         public void StartCreateHungryCloud()
         {
             IsRunning = true;
             Co_CreateHungryCloud = StartCoroutine(IE_CreateHungryCloud());
         }
+        /// <summary>
+        /// 
+        /// </summary>
         Coroutine Co_CreateHungryCloud;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         IEnumerator IE_CreateHungryCloud()
         {
             while (IsRunning)
@@ -129,6 +139,18 @@ namespace FormationScene.Formation.Hungry
             public Sprite[] Sprites;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Result"></param>
+        public void GetHungryCloudResult(int Result)
+        {
+            Debug.Log("接收到小積雲回饋 : " + Result);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public override void RunController()
         {
             //設置訊息內容
@@ -216,6 +238,9 @@ namespace FormationScene.Formation.Hungry
         public override void ResetController()
         {
             // 實作邏輯或留空
+
+            StopAllCoroutines();
+            IsRunning = false;
         }
     }
 }
