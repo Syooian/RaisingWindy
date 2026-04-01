@@ -114,7 +114,7 @@ namespace FormationScene.Formation.Hungry
             //生成物件
             HungryCloud HungryCloud = GetHungryCloud();
 
-            var RequirementResult = FormationController.GetRequirementResult(true);
+            var RequirementResult = FormationController.GetRequirementResult();
             Sprite[] CloudSprites = this.CloudSprites[RequirementResult + 1].Sprites;//因為得到的值可能是-1, 0, 1，所以需要加1來對應陣列索引
 
             //設置位置並啟用

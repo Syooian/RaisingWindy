@@ -31,7 +31,7 @@ namespace FormationScene.Formation
         /// </summary>
         /// <param name="IncludeNeutral">包含無回饋值(0)</param>
         /// <returns></returns>
-        public static int GetRequirementResult(bool IncludeNeutral)
+        public static int GetRequirementResult(bool IncludeNeutral = false)
         {
             //如果IncludeNeutral為True，則回饋值有三種可能，分別是正回饋(1)、無回饋(0)和負回饋(-1)
 
