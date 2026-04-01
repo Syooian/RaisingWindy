@@ -177,6 +177,12 @@ namespace FormationScene.Formation
                 StopCoroutine(WaitVoiceCoroutine);
         }
 
+        /// <summary>
+        /// 該需求的遊玩時間(秒)
+        /// </summary>
+        [SerializeField, Header("該需求的遊玩時間(秒)")]
+        protected float PlayTime = 60;
+
         #region 特效
         /// <summary>
         /// 正回饋特效
