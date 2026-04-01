@@ -140,12 +140,18 @@ namespace FormationScene.Formation.Hungry
         }
 
         /// <summary>
+        /// 小積雲回饋總分
+        /// </summary>
+        int TotalCloudResultScore;
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="Result"></param>
         public void GetHungryCloudResult(int Result)
         {
             Debug.Log("接收到小積雲回饋 : " + Result);
+
+            TotalCloudResultScore += Result;
         }
 
         /// <summary>
@@ -171,7 +177,8 @@ namespace FormationScene.Formation.Hungry
                 });
 
             //設定計時
-            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(FormationController.RequirementResultNegative)));//肚子餓需求啟動倒數
+            //TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(FormationController.RequirementResultNegative)));//肚子餓需求啟動倒數
+            TimeCounter.Main.StartCountdown(PlayTime, () => StartCoroutine(WaitEffect(TotalCloudResultScore >= 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative)));
 
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Surprise01, V =>
@@ -241,6 +248,7 @@ namespace FormationScene.Formation.Hungry
 
             StopAllCoroutines();
             IsRunning = false;
+            TotalCloudResultScore = 0;
         }
     }
 }

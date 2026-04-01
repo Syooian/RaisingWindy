@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MessageBoxPosition: {x: -490, y: 360}
   MessageBoxScale: 0.7
+  PlayTime: 60
   PositiveEffect:
     Sprites: []
     Audio: {fileID: 0}
