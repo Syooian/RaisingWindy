@@ -14,10 +14,10 @@ namespace FormationScene.Formation.Hungry
         Vector2 StartPosition;
 
         /// <summary>
-        /// 跑圖
+        /// 跑圖物件
         /// </summary>
         [SerializeField]
-        SpritesRunner SpritesRunner;
+        ImageRunner ImageRunner;
 
         // Start is called before the first frame update
         void Start()
@@ -32,9 +32,9 @@ namespace FormationScene.Formation.Hungry
 
         private void OnEnable()
         {
-            SpritesRunner.transform.localScale = Vector2.zero;
+            ImageRunner.transform.localScale = Vector2.zero;
             Mode = HungryCloudMode.ToOutside;
-            SpritesRunner.Run();
+            ImageRunner.Run();
         }
 
         /// <summary>
@@ -47,7 +47,7 @@ namespace FormationScene.Formation.Hungry
         {
             this.StartPosition = StartPosition;
             this.RequirementResult = RequirementResult;
-            SpritesRunner.Sprites = CloudSprites;
+            ImageRunner.SetSeqSprite(CloudSprites);
 
             SetMoveDirection();
         }
@@ -98,9 +98,9 @@ namespace FormationScene.Formation.Hungry
                     }
                 case HungryCloudMode.ToOutside:
                     {
-                        if (Mathf.Abs(1 - SpritesRunner.transform.localScale.x) > 0.1f)
+                        if (Mathf.Abs(1 - ImageRunner.transform.localScale.x) > 0.1f)
                         {
-                            SpritesRunner.transform.localScale = Vector2.Lerp(SpritesRunner.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
+                            ImageRunner.transform.localScale = Vector2.Lerp(ImageRunner.transform.localScale, Vector2.one, Time.deltaTime * ScaleSpeed);
                         }
                         else
                         {
@@ -120,7 +120,7 @@ namespace FormationScene.Formation.Hungry
 
                         //在物件座標到圓心的途中等距縮小到0
                         float Scale = Mathf.Clamp(GetDistanceToCenter() / InitDistanceToCenter, 0, 1);
-                        SpritesRunner.transform.localScale *= Scale;
+                        ImageRunner.transform.localScale *= Scale;
 
                         if (GetDistanceToCenter() < 0.1f)//當物件距離圓心小於0.1f時，物件將會關閉
                         {
