@@ -119,9 +119,21 @@ MonoBehaviour:
   Radius: 3
   SpawnInterval: 0.1
   CloudSprites:
+  - Sprites:
+    - {fileID: 2134489431, guid: a67dc9973e537ac4fab1a6e3a52b36b5, type: 3}
+    - {fileID: 591008595, guid: a67dc9973e537ac4fab1a6e3a52b36b5, type: 3}
+    - {fileID: -279097588, guid: a67dc9973e537ac4fab1a6e3a52b36b5, type: 3}
+    - {fileID: -1632080468, guid: a67dc9973e537ac4fab1a6e3a52b36b5, type: 3}
+    - {fileID: -1526802925, guid: a67dc9973e537ac4fab1a6e3a52b36b5, type: 3}
+    - {fileID: -1412456979, guid: a67dc9973e537ac4fab1a6e3a52b36b5, type: 3}
   - Sprites: []
-  - Sprites: []
-  - Sprites: []
+  - Sprites:
+    - {fileID: -1464391800, guid: 4cab4095d8a955649ab2d9f223004c08, type: 3}
+    - {fileID: 405141524, guid: 4cab4095d8a955649ab2d9f223004c08, type: 3}
+    - {fileID: 337643637, guid: 4cab4095d8a955649ab2d9f223004c08, type: 3}
+    - {fileID: -1295249457, guid: 4cab4095d8a955649ab2d9f223004c08, type: 3}
+    - {fileID: -1464665137, guid: 4cab4095d8a955649ab2d9f223004c08, type: 3}
+    - {fileID: 765305506, guid: 4cab4095d8a955649ab2d9f223004c08, type: 3}
 --- !u!82 &2357297209544205624
 AudioSource:
   m_ObjectHideFlags: 0

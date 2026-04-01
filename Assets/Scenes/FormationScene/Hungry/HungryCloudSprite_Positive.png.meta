@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7e01db16007d9d5478f8fb08d574638a
+guid: 4cab4095d8a955649ab2d9f223004c08
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -97,34 +97,34 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: messageImage_1774511985456_0
+      name: HungryCloudSprite_Positive_0
       rect:
         serializedVersion: 2
-        x: 85
-        y: 241
-        width: 97
-        height: 100
+        x: 12
+        y: 212
+        width: 171
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da1e64432de8b7e45a9a4f44241a6de3
-      internalID: 712412400
+      spriteID: 4d67ae2daa7717b429072cf4cb6554d3
+      internalID: -1464391800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: messageImage_1774511985456_1
+      name: HungryCloudSprite_Positive_1
       rect:
         serializedVersion: 2
-        x: 717
-        y: 199
-        width: 150
-        height: 127
+        x: 215
+        y: 212
+        width: 170
+        height: 177
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,8 +132,92 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8736855163b7a134d9c42658939727f5
-      internalID: 598004470
+      spriteID: 43c0ba568cbe8cb42983664420b1aeeb
+      internalID: 405141524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HungryCloudSprite_Positive_2
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 212
+        width: 173
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7202c23c5c0c3c74aadee4a49ed0182a
+      internalID: 337643637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HungryCloudSprite_Positive_3
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 8
+        width: 162
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5380be9cf4ed2ff46ad9c78cf04e32cd
+      internalID: -1295249457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HungryCloudSprite_Positive_4
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 8
+        width: 162
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c011c5214234df343bfa6ce30a11a203
+      internalID: -1464665137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HungryCloudSprite_Positive_5
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 8
+        width: 157
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2080d7bf790f1184d94e246f60baf9b5
+      internalID: 765305506
       vertices: []
       indices: 
       edges: []
@@ -149,8 +233,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      messageImage_1774511985456_0: 712412400
-      messageImage_1774511985456_1: 598004470
+      HungryCloudSprite_Positive_0: -1464391800
+      HungryCloudSprite_Positive_1: 405141524
+      HungryCloudSprite_Positive_2: 337643637
+      HungryCloudSprite_Positive_3: -1295249457
+      HungryCloudSprite_Positive_4: -1464665137
+      HungryCloudSprite_Positive_5: 765305506
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
