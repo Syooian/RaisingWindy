@@ -42,6 +42,8 @@ public class SpritesRunner : MonoBehaviour
     {
         int ID = 0;
 
+        yield return new WaitUntil(() => SR != null);
+
         while (true)
         {
             SR.sprite = Sprites[ID];

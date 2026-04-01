@@ -34,6 +34,7 @@ namespace FormationScene.Formation.Hungry
         {
             SpritesRunner.transform.localScale = Vector2.zero;
             Mode = HungryCloudMode.ToOutside;
+            SpritesRunner.Run();
         }
 
         /// <summary>
@@ -47,7 +48,6 @@ namespace FormationScene.Formation.Hungry
             this.StartPosition = StartPosition;
             this.RequirementResult = RequirementResult;
             SpritesRunner.Sprites = CloudSprites;
-            SpritesRunner.Run();
 
             SetMoveDirection();
         }
