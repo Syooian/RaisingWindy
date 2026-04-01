@@ -122,6 +122,16 @@ namespace FormationScene.Formation.Hungry
             HungryCloud.SetStart(transform.position, RequirementResult, CloudSprites);
             HungryCloud.gameObject.SetActive(true);
         }
+        /// <summary>
+        /// 關閉所有小積雲物件
+        /// </summary>
+        void CloseAllHungryCloud()
+        {
+            for (int a = 0; a < Ary_HungryCloud.Count; a++)
+            {
+                Ary_HungryCloud[a].gameObject.SetActive(false);
+            }
+        }
         #endregion
 
         /// <summary>
@@ -178,7 +188,11 @@ namespace FormationScene.Formation.Hungry
 
             //設定計時
             //TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(FormationController.RequirementResultNegative)));//肚子餓需求啟動倒數
-            TimeCounter.Main.StartCountdown(PlayTime, () => StartCoroutine(WaitEffect(TotalCloudResultScore >= 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative)));
+            TimeCounter.Main.StartCountdown(PlayTime, () =>
+            {
+                ResetController();
+                StartCoroutine(WaitEffect(TotalCloudResultScore > 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative));
+            });
 
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Surprise01, V =>
@@ -204,7 +218,7 @@ namespace FormationScene.Formation.Hungry
         IEnumerator WaitEffect(int RequirementResult)
         {
             TimeCounter.Main.StopCountdown();//肚子餓需求停止計時
-            TropicalCycloneBaby.Main.CleanClickEvent();//清除小颱風按鈕事件，避免經由倒數觸發後又能經由畫面點擊觸發一次
+            //TropicalCycloneBaby.Main.CleanClickEvent();//清除小颱風按鈕事件，避免經由倒數觸發後又能經由畫面點擊觸發一次
 
             EffectStruct Effect = new EffectStruct();
             string MessageKey = "";
@@ -249,6 +263,8 @@ namespace FormationScene.Formation.Hungry
             StopAllCoroutines();
             IsRunning = false;
             TotalCloudResultScore = 0;
+
+            CloseAllHungryCloud();
         }
     }
 }
