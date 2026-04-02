@@ -19,6 +19,31 @@ namespace FormationScene.Formation
         /// </summary>
         public static new T Main { get; private set; }
 
+        #region
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField]
+        protected ParticleGenerator ParticleGenerator;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public int GetParticleTotalScore()
+        {
+            return ParticleGenerator.TotalScore;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void SetParticleGeneratorAndRun()
+        {
+            ParticleGenerator.Run();
+        }
+        #endregion
+
         protected override void Awake()
         {
             base.Awake();

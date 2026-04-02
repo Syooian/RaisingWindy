@@ -190,17 +190,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &497369508 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 266808627724852781, guid: f73c66c6e930c4f4b9f0f3e56c86f3fa, type: 3}
-  m_PrefabInstance: {fileID: 3291753830578426902}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83a24218f74ec0e46920985df868bb2b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1287063662
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,10 +273,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 497369508}
-        m_TargetAssemblyTypeName: FormationScene.Formation.Hungry.HungryController,
-          Assembly-CSharp
-        m_MethodName: StartCreateHungryCloud
+      - m_Target: {fileID: 3291753830578426903}
+        m_TargetAssemblyTypeName: FormationScene.Formation.ParticleGenerator, Assembly-CSharp
+        m_MethodName: Run
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -755,6 +743,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f73c66c6e930c4f4b9f0f3e56c86f3fa, type: 3}
+--- !u!114 &3291753830578426903 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3192233768150357797, guid: f73c66c6e930c4f4b9f0f3e56c86f3fa, type: 3}
+  m_PrefabInstance: {fileID: 3291753830578426902}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb38cc4f39a1214e9dbc9a4a25628a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

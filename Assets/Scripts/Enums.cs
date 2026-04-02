@@ -189,9 +189,12 @@ public struct RiceCookerMessageBoxTransformDataLocalizationScreenPosition
 }
 
 
-namespace FormationScene.Formation.Hungry
+namespace FormationScene.Formation
 {
-    public enum HungryCloudMode
+    /// <summary>
+    /// 
+    /// </summary>
+    public enum ParticleMoveMode
     {
         /// <summary>
         /// 往外圍移動

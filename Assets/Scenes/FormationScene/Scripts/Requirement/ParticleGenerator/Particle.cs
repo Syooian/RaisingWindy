@@ -2,10 +2,14 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Events;
 
-namespace FormationScene.Formation.Hungry
+namespace FormationScene.Formation
 {
-    public class HungryCloud : MonoBehaviour
+    /// <summary>
+    /// 需求粒子
+    /// </summary>
+    public class Particle : MonoBehaviour
     {
         /// <summary>
         /// 原點位置
@@ -33,7 +37,7 @@ namespace FormationScene.Formation.Hungry
         private void OnEnable()
         {
             ImageRunner.transform.localScale = Vector2.zero;
-            Mode = HungryCloudMode.ToOutside;
+            Mode = ParticleMoveMode.ToOutside;
             ImageRunner.Run();
         }
 
@@ -42,12 +46,12 @@ namespace FormationScene.Formation.Hungry
         /// </summary>
         /// <param name="StartPosition">原點位置</param>
         /// <param name="RequirementResult">回饋值</param>
-        /// <param name="CloudSprites">小積雲圖</param>
-        public void SetStart(Vector2 StartPosition, int RequirementResult, Sprite[] CloudSprites)
+        /// <param name="ParticleSprites">粒子圖組</param>
+        public void SetStart(Vector2 StartPosition, int RequirementResult, Sprite[] ParticleSprites)
         {
             this.StartPosition = StartPosition;
             this.RequirementResult = RequirementResult;
-            ImageRunner.SetSeqSprite(CloudSprites);
+            ImageRunner.SetSeqSprite(ParticleSprites);
 
             SetMoveDirection();
         }
@@ -81,7 +85,7 @@ namespace FormationScene.Formation.Hungry
         /// <summary>
         /// 移動模式
         /// </summary>
-        HungryCloudMode Mode;
+        ParticleMoveMode Mode;
 
         Vector2 MousePosition;
 
@@ -90,13 +94,13 @@ namespace FormationScene.Formation.Hungry
         {
             switch (Mode)
             {
-                case HungryCloudMode.Dragging:
+                case ParticleMoveMode.Dragging:
                     {
                         MousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                         transform.position = new Vector3(MousePosition.x, MousePosition.y, transform.position.z);
                         break;
                     }
-                case HungryCloudMode.ToOutside:
+                case ParticleMoveMode.ToOutside:
                     {
                         if (Mathf.Abs(1 - ImageRunner.transform.localScale.x) > 0.1f)
                         {
@@ -114,7 +118,7 @@ namespace FormationScene.Formation.Hungry
                         }
                         break;
                     }
-                case HungryCloudMode.ToCenter:
+                case ParticleMoveMode.ToCenter:
                     {
                         Move();
 
@@ -127,7 +131,7 @@ namespace FormationScene.Formation.Hungry
                             gameObject.SetActive(false);
 
                             //通知主控器
-                            HungryController.Main.GetHungryCloudResult(RequirementResult);
+                            ParticleGenerator.Main.GetParticleResult(RequirementResult);
                         }
 
                         break;
@@ -157,7 +161,7 @@ namespace FormationScene.Formation.Hungry
 
         private void OnMouseDown()
         {
-            Mode = HungryCloudMode.Dragging;
+            Mode = ParticleMoveMode.Dragging;
         }
 
         private void OnMouseUp()
@@ -166,12 +170,12 @@ namespace FormationScene.Formation.Hungry
 
             if (Vector2.Distance(transform.position, StartPosition) < CenterLimitDistance)//當物件距離圓心小於中心極限距離時，物件將會以圓心為目標前進
             {
-                Mode = HungryCloudMode.ToCenter;
+                Mode = ParticleMoveMode.ToCenter;
                 InitDistanceToCenter = GetDistanceToCenter();
             }
             else
             {
-                Mode = HungryCloudMode.ToOutside;
+                Mode = ParticleMoveMode.ToOutside;
             }
         }
 

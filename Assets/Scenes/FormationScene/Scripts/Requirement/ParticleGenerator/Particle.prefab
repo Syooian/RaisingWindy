@@ -97,7 +97,7 @@ SpriteRenderer:
   m_Size: {x: 0.01, y: 0.01}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &8889440223140324635
@@ -112,7 +112,7 @@ GameObject:
   - component: {fileID: 630890602826420823}
   - component: {fileID: 5759298507930723800}
   m_Layer: 0
-  m_Name: HungryCloud
+  m_Name: Particle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

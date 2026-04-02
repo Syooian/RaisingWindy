@@ -35,14 +35,18 @@ namespace FormationScene.Formation
         {
             //如果IncludeNeutral為True，則回饋值有三種可能，分別是正回饋(1)、無回饋(0)和負回饋(-1)
 
-            int[] Result;
+            int[] Result = new int[] { RequirementResultPositive, RequirementResultNeutral, RequirementResultNegative };
 
-            if (IncludeNeutral)
-                Result = new int[] { RequirementResultPositive, RequirementResultNeutral, RequirementResultNegative };
-            else
-                Result = new int[] { RequirementResultPositive, RequirementResultNegative };
+            int RandomIndex = IncludeNeutral ? Random.Range(0, Result.Length) : (Random.Range(0, 2) * 2);
 
-            return Result[Random.Range(0, Result.Length)];
+            /* 
+             * (Random.Range(0, 2) * 2)
+             * 將隨機生成的值乘以 2。
+             * 如果 Random.Range(0, 2) 的結果是 0，則 0 * 2 = 0。
+             * 如果 Random.Range(0, 2) 的結果是 1，則 1 * 2 = 2。
+             */
+
+            return Result[RandomIndex];
         }
 
         /// <summary>
