@@ -49,7 +49,7 @@ namespace FormationScene.Formation.Hungry
             //TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(FormationController.RequirementResultNegative)));//肚子餓需求啟動倒數
             TimeCounter.Main.StartCountdown(PlayTime, () =>
             {
-                ResetController();
+                ParticleGenerator.Stop();
                 StartCoroutine(WaitEffect());
             });
 
@@ -64,6 +64,7 @@ namespace FormationScene.Formation.Hungry
                 //    StartCoroutine(WaitEffect());
                 //});
 
+                ResetController();
                 SetParticleGeneratorAndRun();
             });
         }
@@ -81,7 +82,7 @@ namespace FormationScene.Formation.Hungry
             string MessageKey = "";
             string Face = "";
 
-            int RequirementResult = FormationController.GetRequirementResult() > 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative;
+            int RequirementResult = ParticleGenerator.TotalScore > 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative;
 
             switch (RequirementResult)
             {

@@ -34,6 +34,13 @@ namespace FormationScene.Formation
             Co_CreateParticle = StartCoroutine(IE_CreateParticle());
         }
 
+        public void Stop()
+        {
+            StopAllCoroutines();
+            IsRunning = false;
+            CloseAllParticle();
+        }
+
         /// <summary>
         /// 粒子圖
         /// <para>依照負回饋[0], 無回饋[1], 正回饋的順序[2]的順序排列</para>
@@ -168,11 +175,9 @@ namespace FormationScene.Formation
         /// </summary>
         public void ResetController()
         {
-            StopAllCoroutines();
-            IsRunning = false;
-            TotalScore = 0;
+            Stop();
 
-            CloseAllParticle();
+            TotalScore = 0;
         }
     }
 }
