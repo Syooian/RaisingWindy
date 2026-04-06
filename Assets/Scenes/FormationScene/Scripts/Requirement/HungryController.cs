@@ -51,7 +51,7 @@ namespace FormationScene.Formation.Hungry
             {
                 ParticleGenerator.Stop();
                 StartCoroutine(WaitEffect());
-            });
+            }, true);
 
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Surprise01, V =>
