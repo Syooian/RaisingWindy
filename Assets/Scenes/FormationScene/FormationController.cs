@@ -176,6 +176,8 @@ namespace FormationScene.Formation
                 //設置預設的氣旋寶寶的表情
                 TropicalCycloneBaby.Main.SetFaceSprite("");
 
+                TimeCounter.Main.CloseTimeText();//一輪初始時關閉時間顯示
+
                 //yield return new WaitForSeconds(TimeBetweenRequire);
 
                 Debug.Log($"第{CurrentRequireTime + 1}次需求");
