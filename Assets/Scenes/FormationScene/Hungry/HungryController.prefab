@@ -148,6 +148,9 @@ MonoBehaviour:
   Prb_Particle: {fileID: 8889440223140324635, guid: dcb3d7a84e5cf1543ab6b91f07770d2a, type: 3}
   Radius: 3
   SpawnInterval: 0.3
+  SpawnSizeRange:
+    Min: 0.5
+    Max: 1.2
 --- !u!82 &2357297209544205624
 AudioSource:
   m_ObjectHideFlags: 0

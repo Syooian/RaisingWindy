@@ -87,7 +87,12 @@ namespace FormationScene.Formation
         /// 生成間隔
         /// </summary>
         [SerializeField, Header("生成間隔")]
-        float SpawnInterval = 0.5f;
+        float SpawnInterval = 0.3f;
+        /// <summary>
+        /// 生成尺寸範圍
+        /// </summary>
+        [SerializeField, Header("生成尺寸範圍")]
+        Range SpawnSizeRange = new Range(0.5f, 1.2f);
 
         /// <summary>
         /// 
@@ -125,6 +130,10 @@ namespace FormationScene.Formation
 
             var RequirementResult = FormationController.GetRequirementResult();
             Sprite[] CloudSprites = this.ParticleSprites[RequirementResult + 1].Sprites;//因為得到的值可能是-1, 0, 1，所以需要加1來對應陣列索引
+
+            //設置尺寸
+            float Size = Random.Range(SpawnSizeRange.Min, SpawnSizeRange.Max);
+            Particle.transform.localScale = Vector3.one * Size;
 
             //設置位置並啟用
             Particle.transform.position = Position;
