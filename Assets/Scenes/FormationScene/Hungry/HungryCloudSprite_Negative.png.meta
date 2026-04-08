@@ -100,10 +100,10 @@ TextureImporter:
       name: HungryCloudSprite_Negative_0
       rect:
         serializedVersion: 2
-        x: 49
-        y: 337
-        width: 214
-        height: 226
+        x: 36
+        y: 253
+        width: 162
+        height: 170
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -121,10 +121,10 @@ TextureImporter:
       name: HungryCloudSprite_Negative_1
       rect:
         serializedVersion: 2
-        x: 301
-        y: 337
-        width: 212
-        height: 226
+        x: 225
+        y: 252
+        width: 160
+        height: 171
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -142,10 +142,10 @@ TextureImporter:
       name: HungryCloudSprite_Negative_2
       rect:
         serializedVersion: 2
-        x: 544
-        y: 336
-        width: 210
-        height: 229
+        x: 407
+        y: 252
+        width: 159
+        height: 173
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -163,10 +163,10 @@ TextureImporter:
       name: HungryCloudSprite_Negative_3
       rect:
         serializedVersion: 2
-        x: 53
-        y: 54
-        width: 209
-        height: 238
+        x: 39
+        y: 40
+        width: 158
+        height: 179
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -184,10 +184,10 @@ TextureImporter:
       name: HungryCloudSprite_Negative_4
       rect:
         serializedVersion: 2
-        x: 300
-        y: 54
-        width: 214
-        height: 236
+        x: 224
+        y: 40
+        width: 162
+        height: 178
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,10 +205,10 @@ TextureImporter:
       name: HungryCloudSprite_Negative_5
       rect:
         serializedVersion: 2
-        x: 544
-        y: 51
-        width: 208
-        height: 241
+        x: 407
+        y: 37
+        width: 157
+        height: 183
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
