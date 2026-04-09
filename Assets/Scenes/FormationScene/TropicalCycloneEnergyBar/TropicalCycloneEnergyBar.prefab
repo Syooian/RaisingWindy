@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 1137102244371640625}
   - component: {fileID: 3234838050867127571}
   - component: {fileID: 5679033543077970362}
+  - component: {fileID: 2897542334591994774}
   m_Layer: 5
   m_Name: TropicalCycloneEnergyBar
   m_TagString: Untagged
@@ -151,3 +152,16 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2897542334591994774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4543239660060541351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3baf8030e38f5e24eb11406acfbf1ae9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Bar: {fileID: 1510657899070247692}
