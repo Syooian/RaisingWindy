@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.U2D;
@@ -6,7 +6,7 @@ using UnityEngine.U2D;
 public class EffectController : ControllerBase<EffectController>
 {
     /// <summary>
-    /// ­µ®Ä¼·©ñ¾¹
+    /// éŸ³æ•ˆæ’¥æ”¾å™¨
     /// </summary>
     AudioSource EffectAudioPlayer;
 
@@ -24,11 +24,11 @@ public class EffectController : ControllerBase<EffectController>
     // Update is called once per frame
     void Update()
     {
-
+        isImageRunning = ImageRunner.IsRunning;
     }
 
     /// <summary>
-    /// ³]¸m¯S®Ä
+    /// è¨­ç½®ç‰¹æ•ˆ
     /// </summary>
     /// <param name="EffectResource"></param>
     public void SetEffect(EffectStruct EffectResource)
@@ -40,7 +40,7 @@ public class EffectController : ControllerBase<EffectController>
     }
 
     /// <summary>
-    /// °õ¦æ¯S®Ä
+    /// åŸ·è¡Œç‰¹æ•ˆ
     /// </summary>
     public override void RunController()
     {
@@ -51,9 +51,11 @@ public class EffectController : ControllerBase<EffectController>
     }
 
     /// <summary>
-    /// ¬O§_¥¿¦b¶]¹Ï
+    /// æ˜¯å¦æ­£åœ¨è·‘åœ–
     /// </summary>
     public bool IsImageRunning { get { return ImageRunner.IsRunning; } }
+    [SerializeField]
+    bool isImageRunning;
 
     public override void ResetController()
     {

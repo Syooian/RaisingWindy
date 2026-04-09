@@ -19,9 +19,35 @@ namespace FormationScene.Formation
         /// </summary>
         public const int RequirementResultPositive = 1;
         /// <summary>
+        /// 動作無回饋
+        /// </summary>
+        public const int RequirementResultNeutral = 0;
+        /// <summary>
         /// 動作負回饋
         /// </summary>
         public const int RequirementResultNegative = -1;
+        /// <summary>
+        /// 隨機取得一次回饋值
+        /// </summary>
+        /// <param name="IncludeNeutral">包含無回饋值(0)</param>
+        /// <returns></returns>
+        public static int GetRequirementResult(bool IncludeNeutral = false)
+        {
+            //如果IncludeNeutral為True，則回饋值有三種可能，分別是正回饋(1)、無回饋(0)和負回饋(-1)
+
+            int[] Result = new int[] { RequirementResultPositive, RequirementResultNeutral, RequirementResultNegative };
+
+            int RandomIndex = IncludeNeutral ? Random.Range(0, Result.Length) : (Random.Range(0, 2) * 2);
+
+            /* 
+             * (Random.Range(0, 2) * 2)
+             * 將隨機生成的值乘以 2。
+             * 如果 Random.Range(0, 2) 的結果是 0，則 0 * 2 = 0。
+             * 如果 Random.Range(0, 2) 的結果是 1，則 1 * 2 = 2。
+             */
+
+            return Result[RandomIndex];
+        }
 
         /// <summary>
         /// 需求次數
@@ -78,7 +104,7 @@ namespace FormationScene.Formation
         /// 肚子餓
         /// </summary>
         [SerializeField]
-        HungryController HungryController;
+        Hungry.HungryController HungryController;
         /// <summary>
         /// 陪玩
         /// </summary>
@@ -149,6 +175,8 @@ namespace FormationScene.Formation
 
                 //設置預設的氣旋寶寶的表情
                 TropicalCycloneBaby.Main.SetFaceSprite("");
+
+                TimeCounter.Main.CloseTimeText();//一輪初始時關閉時間顯示
 
                 //yield return new WaitForSeconds(TimeBetweenRequire);
 

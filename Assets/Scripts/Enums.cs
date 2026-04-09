@@ -187,3 +187,26 @@ public struct RiceCookerMessageBoxTransformDataLocalizationScreenPosition
     /// </summary>
     public Vector2 ConfirmButtonPosition;
 }
+
+
+namespace FormationScene.Formation
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public enum ParticleMoveMode
+    {
+        /// <summary>
+        /// 往外圍移動
+        /// </summary>
+        ToOutside = 1,
+        /// <summary>
+        /// 被拖曳中
+        /// </summary>
+        Dragging,
+        /// <summary>
+        /// 往圓心
+        /// </summary>
+        ToCenter = -1
+    }
+}

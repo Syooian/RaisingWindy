@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace FormationScene.Formation
+namespace FormationScene.Formation.Hungry
 {
     public class HungryController : RequirementActionControllerBase<HungryController>
     {
@@ -23,6 +23,9 @@ namespace FormationScene.Formation
 
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         public override void RunController()
         {
             //設置訊息內容
@@ -43,7 +46,12 @@ namespace FormationScene.Formation
                 });
 
             //設定計時
-            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(0)));//肚子餓需求啟動倒數
+            //TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(FormationController.RequirementResultNegative)));//肚子餓需求啟動倒數
+            TimeCounter.Main.StartCountdown(PlayTime, () =>
+            {
+                ParticleGenerator.Stop();
+                StartCoroutine(WaitEffect());
+            }, true);
 
             //設定動作控制器
             SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Surprise01, V =>
@@ -51,62 +59,69 @@ namespace FormationScene.Formation
                 StopWaitVoiceStart();//飢餓需求停止等待開始語音
 
                 //民眾按小颱風
-                TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
-                {
-                    StartCoroutine(WaitEffect());
-                });
+                //TropicalCycloneBaby.Main.SetTropicalCycloneBabyClickEvent(() =>
+                //{
+                //    StartCoroutine(WaitEffect());
+                //});
+
+                ResetController();
+                SetParticleGeneratorAndRun();
             });
         }
 
         /// <summary>
         /// 等待特效
         /// </summary>
-        /// <param name="IsPositive">1=正回饋, 0=負回饋</param>
         /// <returns></returns>
-        IEnumerator WaitEffect(int IsPositive = -1)
+        IEnumerator WaitEffect()
         {
             TimeCounter.Main.StopCountdown();//肚子餓需求停止計時
-            TropicalCycloneBaby.Main.CleanClickEvent();//清除小颱風按鈕事件，避免經由倒數觸發後又能經由畫面點擊觸發一次
+            //TropicalCycloneBaby.Main.CleanClickEvent();//清除小颱風按鈕事件，避免經由倒數觸發後又能經由畫面點擊觸發一次
 
-            //決定此次要正回饋還是負回饋
-            if (IsPositive == -1)
-                IsPositive = Random.Range(0, 2);//1=True, 0=False
+            EffectStruct Effect = new EffectStruct();
+            string MessageKey = "";
+            string Face = "";
 
-            if (IsPositive == 1)//正回饋
+            int RequirementResult = ParticleGenerator.TotalScore > 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative;
+
+            switch (RequirementResult)
             {
-                EffectController.Main.SetEffect(PositiveEffect);
-                EffectController.Main.RunController();
-
-                //等待特效結束
-                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
-
-                CallFormationControllerWhenActionComplete(
-                    FormationController.RequirementResultPositive,
-                    PositiveMessageStringKey,
-                    CaptionMessageStringKey,
-                    PositiveMessageStringKey,
-                    TropicalCycloneBabyFaceSpriteFunctions.Funny01);
+                case FormationController.RequirementResultPositive://正回饋
+                    {
+                        Effect = PositiveEffect;
+                        MessageKey = PositiveMessageStringKey;
+                        Face = TropicalCycloneBabyFaceSpriteFunctions.Funny01;
+                        break;
+                    }
+                case FormationController.RequirementResultNegative://負回饋
+                    {
+                        Effect = NegativeEffect;
+                        MessageKey = NegativeMessageStringKey;
+                        Face = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey);
+                        break;
+                    }
             }
-            else//負回饋
-            {
-                EffectController.Main.SetEffect(NegativeEffect);
-                EffectController.Main.RunController();
 
-                //等待特效結束
-                yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+            EffectController.Main.SetEffect(Effect);
+            EffectController.Main.RunController();
 
-                CallFormationControllerWhenActionComplete(
-                    FormationController.RequirementResultNegative,
-                    NegativeMessageStringKey,
-                    CaptionMessageStringKey,
-                    NegativeMessageStringKey,
-                    TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey));
-            }
+            //等待特效結束
+            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+            CallFormationControllerWhenActionComplete(
+                FormationController.RequirementResultNegative,
+                MessageKey,
+                CaptionMessageStringKey,
+                MessageKey,
+                Face);
         }
 
         public override void ResetController()
         {
             // 實作邏輯或留空
+
+            StopAllCoroutines();
+            ParticleGenerator.ResetController();
         }
     }
 }

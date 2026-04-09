@@ -1,9 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.U2D;
 
+/// <summary>
+/// è·‘åºåˆ—åœ–
+/// </summary>
+[RequireComponent(typeof(SpriteRenderer))]
 public class ImageRunner : MonoBehaviour
 {
     /// <summary>
@@ -12,15 +16,22 @@ public class ImageRunner : MonoBehaviour
     [SerializeField]
     Sprite[] SeqSprites;
     /// <summary>
-    /// ´«¹Ï³t«×
+    /// æ›åœ–é€Ÿåº¦
     /// </summary>
-    [SerializeField, Header("´«¹Ï³t«×")]
+    [SerializeField, Header("æ›åœ–é€Ÿåº¦")]
     float Speed = 30;
     /// <summary>
-    /// ´`Àô¼·©ñ
+    /// å¾ªç’°æ’¥æ”¾
     /// </summary>
-    [SerializeField, Header("´`Àô¼·©ñ")]
+    [SerializeField, Header("å¾ªç’°æ’¥æ”¾")]
     bool Loop;
+
+    SpriteRenderer SR;
+
+    private void Awake()
+    {
+        SR = GetComponent<SpriteRenderer>();
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -30,7 +41,7 @@ public class ImageRunner : MonoBehaviour
 
     private void OnEnable()
     {
-        //´ú¸Õ
+        //æ¸¬è©¦
         //Run();
     }
 
@@ -44,7 +55,7 @@ public class ImageRunner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¥¿¦b¹B¦æ¹Ï¤ù
+    /// æ­£åœ¨é‹è¡Œåœ–ç‰‡
     /// </summary>
     public bool IsRunning { get; private set; }
 
@@ -69,26 +80,28 @@ public class ImageRunner : MonoBehaviour
 
         IsRunning = true;
 
+        yield return new WaitUntil(() => SR != null);
+
         while (true)
         {
-            GetComponent<SpriteRenderer>().sprite = SeqSprites[i];
+            SR.sprite = SeqSprites[i];
 
-            // µ¥«İ«ü©wªº®É¶¡¶¡¹j
+            // ç­‰å¾…æŒ‡å®šçš„æ™‚é–“é–“éš”
             yield return new WaitForSeconds(1.0f / Speed);
 
             i++;
 
-            // ¦pªG¨ì¹F³Ì«á¤@±i¹Ï¤ù
+            // å¦‚æœåˆ°é”æœ€å¾Œä¸€å¼µåœ–ç‰‡
             if (i >= SeqSprites.Length)
             {
                 if (Loop)
                 {
-                    // ´`Àô¼½©ñ¡A­«¸m¯Á¤Ş
+                    // å¾ªç’°æ’­æ”¾ï¼Œé‡ç½®ç´¢å¼•
                     i = 0;
                 }
                 else
                 {
-                    // «D´`Àô¼½©ñ¡Aµ²§ô¨óµ{
+                    // éå¾ªç’°æ’­æ”¾ï¼ŒçµæŸå”ç¨‹
                     IsRunning = false;
                     gameObject.SetActive(false);
                     yield break;
@@ -100,7 +113,8 @@ public class ImageRunner : MonoBehaviour
 
     void CleanSprite()
     {
-        GetComponent<SpriteRenderer>().sprite = null;
+        if (SR)
+            SR.sprite = null;
     }
 
     // Update is called once per frame

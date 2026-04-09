@@ -1,11 +1,12 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// �ɶ��p�ɾ�
+/// 時間計時器
 /// </summary>
 public class TimeCounter : MonoBehaviour
 {
@@ -15,25 +16,25 @@ public class TimeCounter : MonoBehaviour
     public static TimeCounter Main { get; private set; }
 
     /// <summary>
-    /// �˼Ʈɶ�
+    /// 倒數時間
     /// </summary>
     private float CountdownTime;
 
     /// <summary>
-    /// �˼Ƶ����ɰ��檺Action
+    /// 倒數結束時執行的Action
     /// </summary>
     private UnityAction OnCountdownComplete;
 
     /// <summary>
-    /// �O�_���b�˼�
+    /// 是否正在倒數
     /// </summary>
     private bool IsCountingDown;
 
     /// <summary>
-    /// �Ѿl�ɶ�
+    /// 剩餘時間
     /// </summary>
     public float RemainingTime { get; private set; }
-    [SerializeField, Header("�Ѿl�ɶ�")]
+    [SerializeField, Header("剩餘時間")]
     float remainingTime;
 
     private void Awake()
@@ -43,6 +44,12 @@ public class TimeCounter : MonoBehaviour
         else
             Main = this;
     }
+
+    /// <summary>
+    /// 時間文字
+    /// </summary>
+    [SerializeField, Header("時間文字")]
+    TextMeshProUGUI TimeText;
 
     // Update is called once per frame
     void Update()
@@ -55,44 +62,60 @@ public class TimeCounter : MonoBehaviour
             if (RemainingTime <= 0)
             {
                 IsCountingDown = false;
-                OnCountdownComplete?.Invoke(); // ����˼Ƶ�����Action
+                OnCountdownComplete?.Invoke(); // 執行倒數結束的Action
             }
+
+            if (TimeText)
+                TimeText.text = Mathf.Ceil(RemainingTime).ToString(); // 顯示剩餘時間（向上取整）
         }
     }
 
     /// <summary>
-    /// �Ұʭ˼ƭp��
+    /// 啟動倒數計時
     /// </summary>
-    /// <param name="Time">�˼Ʈɶ��]���^</param>
-    /// <param name="OnComplete">�˼Ƶ����ɰ��檺Action</param>
-    public void StartCountdown(float Time, UnityAction OnComplete)
+    /// <param name="Time">倒數時間（秒）</param>
+    /// <param name="OnComplete">倒數結束時執行的Action</param>
+    /// <param name="ShowTimeText">顯示時間文字</param>
+    public void StartCountdown(float Time, UnityAction OnComplete, bool ShowTimeText = false)
     {
-        Debug.Log($"�Ұʭ˼ƭp�ɡG{Time}��");
+        Debug.Log($"啟動倒數計時：{Time}秒");
 
         CountdownTime = Time;
         RemainingTime = Time;
         OnCountdownComplete = OnComplete;
         IsCountingDown = true;
+
+        if (ShowTimeText && TimeText)
+            TimeText.gameObject.SetActive(true);
     }
 
     /// <summary>
-    /// ���]�˼ƭp��
+    /// 重設倒數計時
     /// </summary>
     public void ResetCountdown()
     {
-        Debug.Log("���]�˼ƭp��");
+        Debug.Log("重設倒數計時");
 
         RemainingTime = CountdownTime;
         IsCountingDown = true;
     }
 
     /// <summary>
-    /// ����˼ƭp��
+    /// 停止倒數計時
     /// </summary>
     public void StopCountdown()
     {
-        Debug.Log("����˼ƭp��");
+        Debug.Log("停止倒數計時");
 
         IsCountingDown = false;
+    }
+
+    /// <summary>
+    /// 關閉時間文字
+    /// </summary>
+    public void CloseTimeText()
+    {
+        if (TimeText)
+            TimeText.gameObject.SetActive(false);
     }
 }
