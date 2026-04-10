@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeca0fda505fac74492a18962497919c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ParticleGenerator: {fileID: 8007000300764375663}
   MessageBoxPosition: {x: -490, y: 360}
   MessageBoxScale: 1
   PlayTime: 60
@@ -79,7 +80,6 @@ MonoBehaviour:
   NegativeEffect:
     Sprites: []
     Audio: {fileID: 0}
-  ParticleGenerator: {fileID: 0}
 --- !u!114 &8007000300764375663
 MonoBehaviour:
   m_ObjectHideFlags: 0
