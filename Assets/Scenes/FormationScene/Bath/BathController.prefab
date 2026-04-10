@@ -49,7 +49,7 @@ MonoBehaviour:
   ParticleGenerator: {fileID: 7281904196279943627}
   MessageBoxPosition: {x: -490, y: 360}
   MessageBoxScale: 1
-  PlayTime: 60
+  PlayTime: 30
   PositiveEffect:
     Sprites:
     - {fileID: 21300000, guid: 3d924530fee4a4040801853c1b44b902, type: 3}
