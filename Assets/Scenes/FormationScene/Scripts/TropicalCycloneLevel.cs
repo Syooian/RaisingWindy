@@ -18,5 +18,23 @@ public struct TropicalCycloneLevel
     /// 等級範圍
     /// </summary>
     [Header("等級範圍")]
-    public Range[] LevelRange;
+    public LevelRange[] LevelRange;
+}
+
+/// <summary>
+/// 
+/// </summary>
+[Serializable]
+public struct LevelRange
+{
+    /// <summary>
+    /// 等級範圍
+    /// </summary>
+    [Header("等級範圍")]
+    public Range Range;
+    /// <summary>
+    /// 該範圍對應氣旋圖
+    /// </summary>
+    [Header("該範圍對應氣旋圖")]
+    public Sprite Sprite;
 }
