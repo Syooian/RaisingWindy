@@ -183,6 +183,39 @@ MonoBehaviour:
   TimeBetweenRequire: 2
   RequirementMessageBoxWaittingTime: 2
   RequirementWaittingTime: 10
+  TropicalCyclonesLevel:
+  - TropicalCycloneType: 0
+    LevelRange:
+    - Min: 0
+      Max: 29
+    - Min: 30
+      Max: 69
+    - Min: 70
+      Max: 100
+  - TropicalCycloneType: 1
+    LevelRange:
+    - Min: 0
+      Max: 19
+    - Min: 20
+      Max: 39
+    - Min: 40
+      Max: 59
+    - Min: 60
+      Max: 79
+    - Min: 80
+      Max: 100
+  - TropicalCycloneType: 2
+    LevelRange:
+    - Min: 0
+      Max: 19
+    - Min: 20
+      Max: 39
+    - Min: 40
+      Max: 59
+    - Min: 60
+      Max: 79
+    - Min: 80
+      Max: 100
   Txt_Caption: {fileID: 0}
   BathController: {fileID: 8762319038218355321}
   HungryController: {fileID: 4403103045423073533}

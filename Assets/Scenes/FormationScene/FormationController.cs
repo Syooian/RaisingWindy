@@ -79,6 +79,57 @@ namespace FormationScene.Formation
         /// </summary>
         RequirementStruct RequirementCount;
 
+        #region 熱帶氣旋等級
+        /// <summary>
+        /// 滿分分數
+        /// </summary>
+        [SerializeField, Header("滿分分數"), Tooltip("熱帶氣旋等級的滿分分數")]
+        int MaxScore = 100;
+        /// <summary>
+        /// 當前分數
+        /// </summary>
+        [SerializeField, Header("當前分數")]
+        int CurrentScore;
+        /// <summary>
+        /// 熱帶氣旋等級
+        /// </summary>
+        [SerializeField, Header("熱帶氣旋等級")]
+        TropicalCycloneLevel[] TropicalCyclonesLevel;
+        /// <summary>
+        /// 取當前分數對應的熱帶氣旋等級
+        /// </summary>
+        /// <returns></returns>
+        int GetCurrentTropicalCycloneLevel()
+        {
+            //int LevelIndex = System.Array.FindIndex(TropicalCyclonesLevel, Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType);
+
+            var LevelRange = TropicalCyclonesLevel.FirstOrDefault(Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType).LevelRange;
+
+            if (LevelRange == null)
+            {
+                Debug.LogError($"找不到對應的熱帶氣旋等級，請確認熱帶氣旋等級設定是否有包含 {MainControl.TropicalCycloneType} 的設定");
+                return 0;
+            }
+
+            if (CurrentScore >= LevelRange[LevelRange.Length - 1].Min)
+            {
+                return TropicalCyclonesLevel.Length;
+            }
+            else if (CurrentScore >= 0)
+            {
+                for (int a = 0; a < LevelRange.Length; a++)
+                {
+                    if (CurrentScore >= LevelRange[a].Min && CurrentScore <= LevelRange[a].Max)
+                    {
+                        return a + 1;
+                    }
+                }
+            }
+
+            return 0;
+        }
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -366,6 +417,8 @@ namespace FormationScene.Formation
         public override void ResetController()
         {
             RequirementCount = new RequirementStruct();
+
+            CurrentScore = 0;
         }
     }
 }
