@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4287085802292118562}
   - component: {fileID: 175123418075822996}
+  - component: {fileID: 7281904196279943627}
   - component: {fileID: 844488818045723199}
   m_Layer: 0
   m_Name: BathController
@@ -45,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d6681bae46dc34cad9348e82b42130, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ParticleGenerator: {fileID: 0}
+  ParticleGenerator: {fileID: 7281904196279943627}
   MessageBoxPosition: {x: -490, y: 360}
   MessageBoxScale: 1
   PlayTime: 60
@@ -121,6 +122,34 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 2957effd2e4461641b99300f8145fb6a, type: 3}
     - {fileID: 21300000, guid: b6fdc2c69956d8146a614d3852bced8e, type: 3}
     Audio: {fileID: 8300000, guid: 16018a6bdee81de4a9a8fb9d0e9fcbc8, type: 3}
+--- !u!114 &7281904196279943627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2837707065172117906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb38cc4f39a1214e9dbc9a4a25628a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParticleSprites:
+  - Sprites:
+    - {fileID: -2088302108, guid: b508686f3ec744d4f9aaf557529e13ce, type: 3}
+    - {fileID: -497680858, guid: b508686f3ec744d4f9aaf557529e13ce, type: 3}
+    - {fileID: -1083062114, guid: b508686f3ec744d4f9aaf557529e13ce, type: 3}
+  - Sprites: []
+  - Sprites:
+    - {fileID: 723729906, guid: b508686f3ec744d4f9aaf557529e13ce, type: 3}
+    - {fileID: 2006315578, guid: b508686f3ec744d4f9aaf557529e13ce, type: 3}
+    - {fileID: -364863203, guid: b508686f3ec744d4f9aaf557529e13ce, type: 3}
+  Prb_Particle: {fileID: 8889440223140324635, guid: dcb3d7a84e5cf1543ab6b91f07770d2a, type: 3}
+  Radius: 3
+  SpawnInterval: 0.3
+  SpawnSizeRange:
+    Min: 0.5
+    Max: 1.2
 --- !u!82 &844488818045723199
 AudioSource:
   m_ObjectHideFlags: 0
