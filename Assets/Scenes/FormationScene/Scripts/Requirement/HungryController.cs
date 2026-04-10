@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace FormationScene.Formation.Hungry
 {
+    /// <summary>
+    /// 肚子餓需求控制器
+    /// </summary>
     public class HungryController : RequirementActionControllerBase<HungryController>
     {
         /*
@@ -50,14 +53,6 @@ namespace FormationScene.Formation.Hungry
 
             //設定動作控制器
             SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Surprise01);
-        }
-
-        public override void ResetController()
-        {
-            // 實作邏輯或留空
-
-            StopAllCoroutines();
-            ParticleGenerator.ResetController();
         }
     }
 }

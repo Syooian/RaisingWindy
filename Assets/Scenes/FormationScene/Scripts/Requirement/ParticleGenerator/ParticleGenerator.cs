@@ -1,6 +1,4 @@
-﻿using FormationScene.Formation;
-using FormationScene.Formation.Hungry;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 

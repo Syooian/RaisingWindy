@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8801576161186760967}
   - component: {fileID: 4007809376641581003}
+  - component: {fileID: 3624925360302907826}
   - component: {fileID: 6849793463962597289}
   m_Layer: 0
   m_Name: VerticalWindShearController
@@ -87,6 +88,25 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 2f0677e76fe4d7d43bbc859cee05fcf8, type: 3}
     - {fileID: 21300000, guid: eadf01f6fe80de7449e1a2a59424b59a, type: 3}
     Audio: {fileID: 8300000, guid: b4d1193560c1405498f5f80d042e4812, type: 3}
+--- !u!114 &3624925360302907826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7367314964220242528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb38cc4f39a1214e9dbc9a4a25628a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParticleSprites: []
+  Prb_Particle: {fileID: 8889440223140324635, guid: dcb3d7a84e5cf1543ab6b91f07770d2a, type: 3}
+  Radius: 3
+  SpawnInterval: 0.3
+  SpawnSizeRange:
+    Min: 0.5
+    Max: 1.2
 --- !u!82 &6849793463962597289
 AudioSource:
   m_ObjectHideFlags: 0
