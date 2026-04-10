@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace FormationScene.Formation.PlayWith
 {
     /// <summary>
-    /// ³­ª±±±¨î¾¹
+    /// é™ªç©æ§åˆ¶å™¨
     /// </summary>
     [RequireComponent(typeof(DrawCircleController))]
     public class PlayWithController : RequirementActionControllerBase<PlayWithController>
@@ -33,27 +33,30 @@ namespace FormationScene.Formation.PlayWith
 
         public override void RunController()
         {
-            //³]¸m°T®§¤º®e
+            //è¨­ç½®è¨Šæ¯å…§å®¹
             SetMessageStringKeys(
                 LocalizationFunctions.Phase3_Req_PlayWith,
                 LocalizationFunctions.Phase3_Caption_PlayWith,
                 new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
-                null);
+                null,
+                TropicalCycloneBabyFaceSpriteFunctions.Giggle01,
+                ""
+            );
 
-            //³]©w­p®É
-            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect()));//³­ª±»İ¨D±Ò°Ê­Ë¼Æ
+            //è¨­å®šè¨ˆæ™‚
+            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect()));//é™ªç©éœ€æ±‚å•Ÿå‹•å€’æ•¸
 
-            //³]©w°Ê§@±±¨î¾¹
-            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
+            //è¨­å®šå‹•ä½œæ§åˆ¶å™¨
+            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Funny01/*, V =>
             {
-                StopWaitVoiceStart();//³­ª±»İ¨D°±¤îµ¥«İ¶}©l»y­µ
+                StopWaitVoiceStart();//é™ªç©éœ€æ±‚åœæ­¢ç­‰å¾…é–‹å§‹èªéŸ³
 
                 DrawCircleController.RunController();
-            });
+            }*/);
         }
 
         /// <summary>
-        /// ¦¨¥\µe¶ê
+        /// æˆåŠŸç•«åœ“
         /// </summary>
         public void DrawCircleSuccess()
         {
@@ -63,17 +66,17 @@ namespace FormationScene.Formation.PlayWith
         }
 
         /// <summary>
-        /// µ¥«İ¯S®Ä
+        /// ç­‰å¾…ç‰¹æ•ˆ
         /// </summary>
         /// <returns></returns>
         IEnumerator WaitEffect()
         {
-            TimeCounter.Main.StopCountdown();//³­ª±»İ¨D°±¤î­p®É
+            TimeCounter.Main.StopCountdown();//é™ªç©éœ€æ±‚åœæ­¢è¨ˆæ™‚
 
             EffectController.Main.SetEffect(PositiveEffect);
             EffectController.Main.RunController();
 
-            //µ¥«İ¯S®Äµ²§ô
+            //ç­‰å¾…ç‰¹æ•ˆçµæŸ
             yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
             CallFormationControllerWhenActionComplete(
@@ -86,7 +89,7 @@ namespace FormationScene.Formation.PlayWith
 
         public override void ResetController()
         {
-            // ¹ê§@ÅŞ¿è©Î¯dªÅ
+            // å¯¦ä½œé‚è¼¯æˆ–ç•™ç©º
         }
     }
 }

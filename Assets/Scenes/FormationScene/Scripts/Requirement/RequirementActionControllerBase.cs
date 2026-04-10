@@ -19,31 +19,11 @@ namespace FormationScene.Formation
         /// </summary>
         public static new T Main { get; private set; }
 
-        #region
         /// <summary>
         /// 
         /// </summary>
         [SerializeField]
         protected ParticleGenerator ParticleGenerator;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public int GetParticleTotalScore()
-        {
-            return ParticleGenerator.TotalScore;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public void SetParticleGeneratorAndRun()
-        {
-            ParticleGenerator.Run();
-        }
-        #endregion
-
         protected override void Awake()
         {
             base.Awake();
@@ -122,7 +102,9 @@ namespace FormationScene.Formation
         /// <param name="CaptionMessageStringKey">提示說明</param>
         /// <param name="PositiveMessageStringKeys">正回饋</param>
         /// <param name="NegativeMessageStringKeys">負回饋</param>
-        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys)
+        /// <param name="NegativeFace">正回饋表情</param>
+        /// <param name="PositiveFace">負回饋表情</param>
+        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys, string PositiveFace, string NegativeFace)
         {
             this.RequestMessageStringKey = RequestMessageStringKey;
             this.CaptionMessageStringKey = CaptionMessageStringKey;
@@ -132,6 +114,9 @@ namespace FormationScene.Formation
                 NegativeMessageStringKey = NegativeMessageStringKeys[Random.Range(0, NegativeMessageStringKeys.Length)];
             else
                 NegativeMessageStringKey = null;
+
+            this.PositiveFace = PositiveFace;
+            this.NegativeFace = NegativeFace;
 
             //Debug.Log($"SetMessageStringKeys : RequestMessageStringKey={RequestMessageStringKey}, CaptionMessageStringKey={CaptionMessageStringKey}, PositiveMessageStringKey={PositiveMessageStringKey}, NegativeMessageStringKey={NegativeMessageStringKey}");
         }
@@ -151,19 +136,32 @@ namespace FormationScene.Formation
         /// 
         /// </summary>
         protected string NegativeMessageStringKey { get; private set; }
+        /// <summary>
+        /// 正回饋表情
+        /// </summary>
+        protected string PositiveFace { get; private set; }
+        /// <summary>
+        /// 負回饋表情
+        /// </summary>
+        protected string NegativeFace { get; private set; }
 
         /// <summary>
         /// 開始執行需求
         /// </summary>
-        /// <param name="FaceSpriteName"></param>
-        /// <param name="MessageEndAction">跳出訊息後點下畫面，訊息框關閉後要執行的事情(開始進行的操作)</param>
-        protected void SetActionController(string FaceSpriteName, UnityAction<bool> MessageEndAction)
+        /// <param name="StartFaceSpriteName">開始時的氣旋寶寶表情</param>
+        protected void SetActionControllerAndRun(string StartFaceSpriteName)
         {
             //設置氣旋寶寶表情
-            TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(StartFaceSpriteName);
 
             //顯示氣旋寶寶文句
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
+            {
+                StopWaitVoiceStart();//飢餓需求停止等待開始語音
+
+                ResetController();
+                ParticleGenerator.Run();
+            });
 
             //撥放訊息框彈出音效
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
@@ -176,6 +174,12 @@ namespace FormationScene.Formation
             VoicePlayer.Play();
 
             WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
+
+            TimeCounter.Main.StartCountdown(PlayTime, () =>
+            {
+                ParticleGenerator.Stop();
+                StartCoroutine(WaitEffect());
+            }, true);
         }
         /// <summary>
         /// 等待語音撥放完後，再等待一定秒數後關閉訊息框
@@ -219,6 +223,54 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField]
         protected EffectStruct NegativeEffect;
+
+        IEnumerator WaitEffect()
+        {
+            TimeCounter.Main.StopCountdown();
+
+            EffectStruct Effect = new EffectStruct();
+            string MessageKey = "";
+            string Face = "";
+
+            int RequirementResult = ParticleGenerator.TotalScore > 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative;
+
+            switch (RequirementResult)
+            {
+                case FormationController.RequirementResultPositive://正回饋
+                    {
+                        Effect = PositiveEffect;
+                        MessageKey = PositiveMessageStringKey;
+                        Face = PositiveFace;
+                        break;
+                    }
+                case FormationController.RequirementResultNegative://負回饋
+                    {
+                        Effect = NegativeEffect;
+                        MessageKey = NegativeMessageStringKey;
+                        Face = NegativeFace;
+                        break;
+                    }
+            }
+
+            EffectController.Main.SetEffect(Effect);
+            EffectController.Main.RunController();
+
+            //等待特效結束
+            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+            CallFormationControllerWhenActionComplete(
+                FormationController.RequirementResultNegative,
+                MessageKey,
+                CaptionMessageStringKey,
+                MessageKey,
+                Face);
+        }
         #endregion
+
+        public override void ResetController()
+        {
+            StopAllCoroutines();
+            ParticleGenerator.ResetController();
+        }
     }
 }

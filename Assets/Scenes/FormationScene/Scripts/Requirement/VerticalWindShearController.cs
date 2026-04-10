@@ -25,18 +25,21 @@ namespace FormationScene.Formation
                 LocalizationFunctions.Phase3_Req_VerticalWindShear,
                 LocalizationFunctions.Phase3_Caption_VerticalWindShear,
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
-                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
+                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 },
+                "",
+                TropicalCycloneBabyFaceSpriteFunctions.Faint01
+            );
 
             //設定計時
             //垂直風切怪不須計時，因為該操作本身就有失敗情況
 
             //設定動作控制器
-            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Scare01, V =>
+            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Scare01/*, V =>
             {
                 StopWaitVoiceStart();//垂直風切怪需求停止等待開始語音
 
                 TropicalCycloneBaby.Main.StartStretch();
-            });
+            }*/);
         }
 
         /// <summary>

@@ -40,13 +40,16 @@ namespace FormationScene.Formation
                     LocalizationFunctions.Phase3_Req_Bath_Negative1,
                     LocalizationFunctions.Phase3_Req_Bath_Negative2,
                     LocalizationFunctions.Phase3_Req_Bath_Negative3
-                });
+                },
+                TropicalCycloneBabyFaceSpriteFunctions.Giggle01,
+                TropicalCycloneBabyFaceSpriteFunctions.Pain01
+            );
 
             //設定計時
             TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect(0)));//洗澡需求啟動倒數
 
             //設定動作控制器
-            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Happy01, V =>
+            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Happy01/*, V =>
             {
                 StopWaitVoiceStart();//肚子餓需求停止等待開始語音
 
@@ -55,7 +58,7 @@ namespace FormationScene.Formation
                 {
                     StartCoroutine(WaitEffect());
                 });
-            });
+            }*/);
         }
 
         /// <summary>
