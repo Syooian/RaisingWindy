@@ -134,6 +134,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainControl
       objectReference: {fileID: 0}
+    - target: {fileID: 3570173286255166967, guid: b88b34e02c707e04e9c7619ecec784ac, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7387141446168452575, guid: b88b34e02c707e04e9c7619ecec784ac, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1407,7 +1411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1137102244371640625, guid: 371954615d62db64e91cdca2a813189b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 696
+      value: 555
       objectReference: {fileID: 0}
     - target: {fileID: 1137102244371640625, guid: 371954615d62db64e91cdca2a813189b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -2787,6 +2791,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3575324950065354540, guid: 42c58485877d4f749b99b59a7a0ab18d, type: 3}
   m_PrefabInstance: {fileID: 1285237147712994538}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1912565841 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2897542334591994774, guid: 371954615d62db64e91cdca2a813189b, type: 3}
+  m_PrefabInstance: {fileID: 1022345248}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3baf8030e38f5e24eb11406acfbf1ae9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1988073683
 GameObject:
   m_ObjectHideFlags: 0
@@ -3613,6 +3628,10 @@ PrefabInstance:
       propertyPath: Txt_Caption
       value: 
       objectReference: {fileID: 400326747}
+    - target: {fileID: 5925787863888627102, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
+      propertyPath: TropicalCycloneEnergyBar
+      value: 
+      objectReference: {fileID: 1912565841}
     - target: {fileID: 9159922735301953364, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
       propertyPath: m_Name
       value: FormationController
