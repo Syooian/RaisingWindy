@@ -209,7 +209,7 @@ public class CloudController : ControllerBase<CloudController>
 
         DrawCircleController.RunController();//聚攏開始
 
-        TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed);//聚攏開始
+        TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed, true);//聚攏開始
 
         CaptionImage.gameObject.SetActive(false);
     }
