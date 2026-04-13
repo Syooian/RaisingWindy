@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -11,7 +11,7 @@ public class LanguageControl : MonoBehaviour
     AsyncOperationHandle InitOperation;
 
     /// <summary>
-    /// »y¨¥¿ï¾Ü«ö¶s
+    /// èªè¨€é¸æ“‡æŒ‰éˆ•
     /// </summary>
     [SerializeField]
     GameObject[] LanguageButtons;
@@ -42,32 +42,34 @@ public class LanguageControl : MonoBehaviour
                 MainControl.Main.PlayButtonSound();
             });
         }
+
+        TimeCounter.Main.ResetTimeCounter();
     }
 
     /// <summary>
-    /// »y¨¥ªì©l¤Æ¦¨¥\
+    /// èªè¨€åˆå§‹åŒ–æˆåŠŸ
     /// </summary>
     /// <param name=""></param>
     void InitCompleted(AsyncOperationHandle Obj)
     {
-        Debug.Log("»y¨¥ªì©l¤Æ¦¨¥\");
+        Debug.Log("èªè¨€åˆå§‹åŒ–æˆåŠŸ");
 
         LanguageLocales = new Dictionary<string, Locale>();
 
         var Locales = LocalizationSettings.AvailableLocales.Locales;
         for (int a = 0; a < Locales.Count; a++)
         {
-            //Debug.Log($"»y¨¥ {a} : {Locales[a].LocaleName} ¡G {Locales[a].Identifier.Code}");
+            //Debug.Log($"èªè¨€ {a} : {Locales[a].LocaleName} ï¼š {Locales[a].Identifier.Code}");
 
             LanguageLocales.Add(Locales[a].Identifier.Code, Locales[a]);
         }
 
-        // ÄÀ©ñ¸ê·½
+        // é‡‹æ”¾è³‡æº
         InitOperation.Release();
     }
 
     /// <summary>
-    /// ¿ï¾Ü»y¨¥¨Ã¤Á´«³õ´º
+    /// é¸æ“‡èªè¨€ä¸¦åˆ‡æ›å ´æ™¯
     /// </summary>
     /// <param name="LanguageIdentifierCode"></param>
     public async void SetLanguageAndChangeScene(string LanguageIdentifierCode)
