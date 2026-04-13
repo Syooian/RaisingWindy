@@ -175,6 +175,8 @@ namespace FormationScene.Formation
             Debug.Log("接收到粒子回饋值 : " + Result);
 
             TotalScore += Result;
+
+            TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
         }
 
         /// <summary>
