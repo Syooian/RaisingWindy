@@ -193,6 +193,26 @@ namespace FormationScene.Formation
         public override void RunController()
         {
             StartCoroutine(IE_Run());
+
+            //開啟能量條物件
+            TropicalCycloneEnergyBar.ResetBar();
+            TropicalCycloneEnergyBar.gameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// 能量條物件
+        /// </summary>
+        [SerializeField, Header("能量條物件")]
+        TropicalCycloneEnergyBar TropicalCycloneEnergyBar;
+        /// <summary>
+        /// 設置能量條數值
+        /// </summary>
+        /// <param name="Result">1 or -1</param>
+        public void SetEnergyBar(int Result)
+        {
+            CurrentScore += Result;
+
+            TropicalCycloneEnergyBar.SetBarValue(MaxScore, CurrentScore);
         }
 
         /// <summary>

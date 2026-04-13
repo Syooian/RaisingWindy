@@ -34,5 +34,13 @@ namespace FormationScene
         {
             Bar.fillAmount = Value;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void ResetBar()
+        {
+            SetBarValue(0);
+        }
     }
 }

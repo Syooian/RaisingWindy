@@ -177,6 +177,8 @@ namespace FormationScene.Formation
             TotalScore += Result;
 
             TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
+
+            FormationController.Main.SetEnergyBar(Result);
         }
 
         /// <summary>
