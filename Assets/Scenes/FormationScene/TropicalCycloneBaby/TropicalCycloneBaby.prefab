@@ -50,7 +50,10 @@ MonoBehaviour:
   SwirlObject: {fileID: 6751741046596515848}
   SwirlInnerObject: {fileID: 7553546592280215808}
   FaceSpriteObject: {fileID: 116030076453419536}
+  SwirlStartScale: 0.5
+  SwirlScaleChangeValue: 0.02
   Speed: 30
+  SwirlScaleChangeTime: 0.2
   FaceSpriteAtlas: {fileID: 100100200, guid: cdd88485efbfeb248b7dfb64e84579b0, type: 3}
   BabyClickEvent:
     m_PersistentCalls:
@@ -61,7 +64,20 @@ MonoBehaviour:
   DecreaseStretchValue: 0.03
   StretchEndEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: FormationScene.Formation.VerticalWindShearController,
+          Assembly-CSharp
+        m_MethodName: GetResult
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!61 &3834590050201703701
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -123,7 +139,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2133196356763743466
 Transform:
   m_ObjectHideFlags: 0
@@ -222,7 +238,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6751741046596515848}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -62.25}
 --- !u!212 &5267243506955214354
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -290,7 +306,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6751741046596515848
 Transform:
   m_ObjectHideFlags: 0
@@ -301,7 +317,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7553546592280215808}

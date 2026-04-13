@@ -2516,34 +2516,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TropicalCycloneBaby
       objectReference: {fileID: 0}
-    - target: {fileID: 1020292334244381031, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4697445585484646372, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: StretchEndEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4697445585484646372, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
       propertyPath: StretchEndEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7245309228048637957}
-    - target: {fileID: 4697445585484646372, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: StretchEndEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4697445585484646372, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: StretchEndEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GetResult
-      objectReference: {fileID: 0}
-    - target: {fileID: 4697445585484646372, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: StretchEndEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: FormationScene.Formation.VerticalWindShearController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 4697445585484646372, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: StretchEndEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 7001990477784633530, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2582,14 +2558,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7001990477784633530, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7553546592280215808, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -62.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 8328089706963847394, guid: 42d8c222317ef4f45b6f3e4fcc9e5397, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
