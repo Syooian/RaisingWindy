@@ -19,6 +19,10 @@ MonoBehaviour:
     m_Key: Loading
     m_Metadata:
       m_Items: []
+  - m_Id: 11564250802814976
+    m_Key: ReturnToMenuButton
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 4399671865726992401
@@ -39,5 +43,9 @@ MonoBehaviour:
           m_TableCodes:
           - en-US
           - zh-TW
+        - m_KeyId: 11564250802814976
+          m_TableCodes:
+          - zh-TW
+          - en-US
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

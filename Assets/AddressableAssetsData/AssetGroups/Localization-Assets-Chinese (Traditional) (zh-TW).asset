@@ -575,6 +575,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f45417b71f3175344a47c26c7b7aeda3
+    m_Address: "\u5931\u6557\u4E0B\u65B9_\u56DE\u9996\u9801"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f70c5f23e73568b4192f16e54c0c1d0b
     m_Address: "Sota_\u963F\u76AE_\u9019\u6C34\u6EAB\u592A\u68D2\u4E86"
     m_ReadOnly: 1
