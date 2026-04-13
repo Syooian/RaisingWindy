@@ -85,8 +85,8 @@ public class TimeCounter : MonoBehaviour
         OnCountdownComplete = OnComplete;
         IsCountingDown = true;
 
-        if (ShowTimeText)
-            TimeText.gameObject.SetActive(TimeText);
+        if (TimeText)
+            TimeText.gameObject.SetActive(ShowTimeText);
     }
 
     /// <summary>
