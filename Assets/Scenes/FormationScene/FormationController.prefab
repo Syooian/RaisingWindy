@@ -181,7 +181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   RequireAmount: 10
   TimeBetweenRequire: 2
-  RequirementMessageBoxWaittingTime: 2
+  RequirementMessageBoxWaittingTime: 0
   RequirementWaittingTime: 10
   MaxScore: 100
   CurrentScore: 0

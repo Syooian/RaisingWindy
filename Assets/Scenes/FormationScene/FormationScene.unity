@@ -3613,10 +3613,6 @@ PrefabInstance:
       propertyPath: Txt_Caption
       value: 
       objectReference: {fileID: 400326747}
-    - target: {fileID: 6054109808533809836, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 9159922735301953364, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
       propertyPath: m_Name
       value: FormationController
