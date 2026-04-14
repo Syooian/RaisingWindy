@@ -91,19 +91,25 @@ namespace FormationScene.Formation
         [SerializeField, Header("當前分數")]
         int CurrentScore;
         /// <summary>
+        /// 上一個熱帶氣旋等級
+        /// </summary>
+        [SerializeField]
+        int LastTropicalCycloneLevel;
+        /// <summary>
         /// 熱帶氣旋等級
         /// </summary>
         [SerializeField, Header("熱帶氣旋等級")]
         TropicalCycloneLevel[] TropicalCyclonesLevel;
         /// <summary>
         /// 取當前分數對應的熱帶氣旋等級
+        /// <para>>=1</para>
         /// </summary>
         /// <returns></returns>
         int GetCurrentTropicalCycloneLevel()
         {
             //int LevelIndex = System.Array.FindIndex(TropicalCyclonesLevel, Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType);
 
-            var LevelRange = TropicalCyclonesLevel.FirstOrDefault(Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType).LevelRange;
+            var LevelRange = GetLevelRange();
 
             if (LevelRange == null)
             {
@@ -121,12 +127,38 @@ namespace FormationScene.Formation
                 {
                     if (CurrentScore >= LevelRange[a].Range.Min && CurrentScore <= LevelRange[a].Range.Max)
                     {
+                        Debug.Log($"當前分數 {CurrentScore} 對應的熱帶氣旋等級範圍: {LevelRange[a].Range.Min} - {LevelRange[a].Range.Max}, Level : {a + 1}");
                         return a + 1;
                     }
                 }
             }
 
             return 0;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        LevelRange[] GetLevelRange()
+        {
+            Debug.Log($"當前氣旋類型 : {MainControl.TropicalCycloneType}");
+
+            return TropicalCyclonesLevel.FirstOrDefault(Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType).LevelRange;
+        }
+
+        /// <summary>
+        /// 檢查當前分數對應的等級決定是否需要換氣旋寶寶的漩渦圖
+        /// </summary>
+        public void CheckTropicalCycloneLevel()
+        {
+            int CurrentLevel = GetCurrentTropicalCycloneLevel();
+            if (CurrentLevel != LastTropicalCycloneLevel)
+            {
+                // 更新氣旋寶寶的漩渦圖
+                TropicalCycloneBaby.Main.StartFadeIn(GetLevelRange()[CurrentLevel - 1].Sprite);
+                LastTropicalCycloneLevel = CurrentLevel;
+            }
         }
         #endregion
 
@@ -414,6 +446,8 @@ namespace FormationScene.Formation
             RequirementCount = new RequirementStruct();
 
             CurrentScore = 0;
+
+            LastTropicalCycloneLevel = 0;
         }
     }
 }

@@ -24,6 +24,12 @@ namespace FormationScene.Formation
         [SerializeField, Header("漩渦物件(內層)")]
         Transform SwirlInnerObject;
         /// <summary>
+        /// 漩渦物件(內層淡入)
+        /// <para>等級變動時淡入新的漩渦圖</para>
+        /// </summary>
+        [SerializeField]
+        Transform SwirlInnerFadeInObject;
+        /// <summary>
         /// 表情圖物件
         /// </summary>
         [SerializeField, Header("表情圖物件")]
@@ -178,6 +184,59 @@ namespace FormationScene.Formation
         }
         #endregion
 
+        #region 淡入控制
+        /// <summary>
+        /// 新漩渦圖淡入時間(秒)
+        /// </summary>
+        [SerializeField, Header("新漩渦圖淡入時間(秒)")]
+        float FadeInDuration = 1f;
+        /// <summary>
+        /// 開始淡入新的漩渦圖
+        /// </summary>
+        /// <param name="NewSwirlSprite"></param>
+        public void StartFadeIn(Sprite NewSwirlSprite)
+        {
+            var SR = SwirlInnerFadeInObject.GetComponent<SpriteRenderer>();
+            SR.sprite = NewSwirlSprite;
+            SR.color = new Color(SR.color.r, SR.color.g, SR.color.b, 0);
+
+            SwirlInnerFadeInObject.gameObject.SetActive(true);
+
+            StartCoroutine(IE_StartFadeIn(NewSwirlSprite));
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="NewSwirlSprite"></param>
+        /// <returns></returns>
+        IEnumerator IE_StartFadeIn(Sprite NewSwirlSprite)
+        {
+            float ElapsedTime = 0f; // 已經過的時間
+
+            var SR = SwirlInnerFadeInObject.GetComponent<SpriteRenderer>();
+
+            while (ElapsedTime < FadeInDuration)
+            {
+                // 計算當前縮放值
+                SR.color = Color.Lerp(
+                    new Color(SR.color.r, SR.color.g, SR.color.b, 0),
+                    new Color(SR.color.r, SR.color.g, SR.color.b, 1), ElapsedTime / FadeInDuration);
+
+                ElapsedTime += Time.deltaTime;
+
+                yield return null;
+            }
+
+            // 確保最終值精確為目標值
+            SR.color = new Color(SR.color.r, SR.color.g, SR.color.b, 1);
+
+            //把新的圖替換給主要的旋轉物件
+            SwirlInnerObject.GetComponent<SpriteRenderer>().sprite = NewSwirlSprite;
+
+            SwirlInnerFadeInObject.gameObject.SetActive(false);
+        }
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -300,6 +359,8 @@ namespace FormationScene.Formation
             ResetScale();
 
             FaceSpriteObject.gameObject.SetActive(false);
+
+            SwirlInnerFadeInObject.gameObject.SetActive(false);
         }
 
         void ResetScale()

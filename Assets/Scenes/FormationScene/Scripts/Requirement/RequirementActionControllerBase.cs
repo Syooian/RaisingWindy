@@ -249,6 +249,9 @@ namespace FormationScene.Formation
                 Effect = PositiveEffect;
                 MessageKey = PositiveMessageStringKey;
                 Face = PositiveFace;
+
+                //檢查熱帶氣旋等級
+                FormationController.Main.CheckTropicalCycloneLevel();
             }
             else//分數小於等於0，負回饋
             {
@@ -257,6 +260,9 @@ namespace FormationScene.Formation
                 Effect = NegativeEffect;
                 MessageKey = NegativeMessageStringKey;
                 Face = NegativeFace;
+
+                //檢查熱帶氣旋等級
+                FormationController.Main.CheckTropicalCycloneLevel();
             }
 
             EffectController.Main.SetEffect(Effect);
