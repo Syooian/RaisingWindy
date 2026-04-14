@@ -55,7 +55,7 @@ namespace FormationScene.Formation
         /// <param name="CaptionKey"></param>
         /// <param name="VoiceKey">撥放語音的Key</param>
         /// <param name="BabyFaceSpriteName"></param>
-        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
+        protected void CallFormationControllerWhenActionComplete(RequirementResult Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
             //顯示訊框
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
@@ -83,7 +83,7 @@ namespace FormationScene.Formation
         /// </summary>
         /// <param name="Result"></param>
         /// <returns></returns>
-        IEnumerator IE_WaitVoice(int Result)
+        IEnumerator IE_WaitVoice(RequirementResult Result)
         {
             yield return new WaitWhile(() => VoicePlayer.isPlaying);
 
@@ -232,24 +232,31 @@ namespace FormationScene.Formation
             string MessageKey = "";
             string Face = "";
 
-            int RequirementResult = ParticleGenerator.TotalScore > 0 ? FormationController.RequirementResultPositive : FormationController.RequirementResultNegative;
+            RequirementResult Result;
 
-            switch (RequirementResult)
+            if (ParticleGenerator.IsReceived == false)//沒有任一接收，直接判為GameOver
             {
-                case FormationController.RequirementResultPositive://正回饋
-                    {
-                        Effect = PositiveEffect;
-                        MessageKey = PositiveMessageStringKey;
-                        Face = PositiveFace;
-                        break;
-                    }
-                case FormationController.RequirementResultNegative://負回饋
-                    {
-                        Effect = NegativeEffect;
-                        MessageKey = NegativeMessageStringKey;
-                        Face = NegativeFace;
-                        break;
-                    }
+                Result = RequirementResult.Unplayed;
+
+                Effect = NegativeEffect;
+                MessageKey = NegativeMessageStringKey;
+                Face = NegativeFace;
+            }
+            else if (ParticleGenerator.TotalScore > 0)//分數>0，正回饋
+            {
+                Result = RequirementResult.Positive;
+
+                Effect = PositiveEffect;
+                MessageKey = PositiveMessageStringKey;
+                Face = PositiveFace;
+            }
+            else//分數小於等於0，負回饋
+            {
+                Result = RequirementResult.Negative;
+
+                Effect = NegativeEffect;
+                MessageKey = NegativeMessageStringKey;
+                Face = NegativeFace;
             }
 
             EffectController.Main.SetEffect(Effect);
@@ -259,7 +266,7 @@ namespace FormationScene.Formation
             yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
             CallFormationControllerWhenActionComplete(
-                FormationController.RequirementResultNegative,
+                Result,
                 MessageKey,
                 CaptionMessageStringKey,
                 MessageKey,

@@ -311,37 +311,12 @@ namespace FormationScene.Formation
         /// <summary>
         /// 動作控制器回傳回饋結果
         /// </summary>
-        /// <param name="Result">滿足度<para>正回饋+1, 負回饋-1</para></param>
-        public void SetRequirementResult(int Result)
+        /// <param name="Result">需求回饋結果<para></para></param>
+        public void SetRequirementResult(RequirementResult Result)
         {
             Debug.Log($"需求{PickedRequirement}回饋結果 : {Result}");
 
-            switch (PickedRequirement)
-            {
-                case Requirement.Hungry:
-                    RequirementCount.Hungry.Result += Result;
-                    break;
-                case Requirement.Bath:
-                    RequirementCount.Bath.Result += Result;
-                    break;
-                case Requirement.PlayWith:
-                    RequirementCount.PlayWith.Result += Result;
-                    break;
-                case Requirement.VerticalWindShear:
-                    if (Result == RequirementResultNegative)
-                    {
-                        Debug.Log("遇到垂直風切怪的負回饋，遊戲結束");
-
-                        WaittingForRequirementResult = RequirementResultWaitting.VerticalWindShearFailEnd;
-
-                        return;
-                    }
-
-                    RequirementCount.VerticalWindShear.Result += Result;
-                    break;
-            }
-
-            WaittingForRequirementResult = RequirementResultWaitting.None;
+            WaittingForRequirementResult = Result == RequirementResult.Unplayed ? RequirementResultWaitting.VerticalWindShearFailEnd : RequirementResultWaitting.None;
         }
 
         /// <summary>

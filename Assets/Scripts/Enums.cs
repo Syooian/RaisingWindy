@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FormationScene.Formation;
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -132,6 +133,29 @@ public enum Requirement
     VerticalWindShear
 }
 
+/// <summary>
+/// 需求操作結果
+/// </summary>
+public enum RequirementResult
+{
+    /// <summary>
+    /// 無操作
+    /// </summary>
+    Unplayed = -2,
+    /// <summary>
+    /// 負回饋
+    /// </summary>
+    Negative = FormationController.RequirementResultNegative,
+    /// <summary>
+    /// 普通
+    /// </summary>
+    Neutral = FormationController.RequirementResultNeutral,
+    /// <summary>
+    /// 正回饋
+    /// </summary>
+    Positive = FormationController.RequirementResultPositive
+}
+
 public enum RequirementResultWaitting
 {
     /// <summary>
@@ -143,7 +167,7 @@ public enum RequirementResultWaitting
     /// </summary>
     Waitting,
     /// <summary>
-    /// 遭遇垂直風切怪失敗
+    /// GameOver
     /// </summary>
     VerticalWindShearFailEnd
 }

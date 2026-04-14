@@ -163,6 +163,11 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 是否有接收
+        /// <para>只要有接收到一次即為True</para>
+        /// </summary>
+        public bool IsReceived { get; private set; }
+        /// <summary>
         /// 粒子回饋總分
         /// </summary>
         public int TotalScore { get; private set; }
@@ -175,6 +180,8 @@ namespace FormationScene.Formation
             Debug.Log("接收到粒子回饋值 : " + Result);
 
             TotalScore += Result;
+
+            IsReceived = true;
 
             TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
 
@@ -189,6 +196,8 @@ namespace FormationScene.Formation
             Stop();
 
             TotalScore = 0;
+
+            IsReceived = false;
         }
     }
 }
