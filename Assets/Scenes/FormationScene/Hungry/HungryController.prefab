@@ -97,7 +97,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: f6875906a45609e4881df4c7f860178f, type: 3}
     - {fileID: 21300000, guid: 253b6e771ad42854e95999dc3eb4a338, type: 3}
     - {fileID: 21300000, guid: 57d67f9cbb55a224a8faa9dd8b271b32, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: b130461f0d9d563489c6d83d640fdc50, type: 3}
   NegativeEffect:
     Sprites:
     - {fileID: 21300000, guid: 2b32c736f298b784e836fcf2be7a7d3d, type: 3}
@@ -116,7 +116,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: a13ac9d3a2e076746a9135910beab919, type: 3}
     - {fileID: 21300000, guid: f8e90f7fcd127a8498d69008f0f5f5c0, type: 3}
     - {fileID: 21300000, guid: 626d094a1ede0a246811f624ba14e282, type: 3}
-    Audio: {fileID: 0}
+    Audio: {fileID: 8300000, guid: 24408f6604250bc408297163e32e9fed, type: 3}
 --- !u!114 &3192233768150357797
 MonoBehaviour:
   m_ObjectHideFlags: 0
