@@ -43,12 +43,6 @@ public class CloudController : ControllerBase<CloudController>
     float AttractionSpeed = 1.0f;
 
     /// <summary>
-    /// 雲的圖
-    /// </summary>
-    [SerializeField, Header("雲的圖")]
-    Sprite[] Sp_CloudSprites;
-
-    /// <summary>
     /// 遊玩時數
     /// <para>秒</para>
     /// </summary>
@@ -245,7 +239,7 @@ public class CloudController : ControllerBase<CloudController>
             }
 
             //設定雲
-            Cloud.SetCloud(Sp_CloudSprites, CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
+            Cloud.SetCloud(CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
 
             //顯示雲的物件
             Cloud.gameObject.SetActive(true);

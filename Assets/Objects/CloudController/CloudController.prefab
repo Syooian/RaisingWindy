@@ -220,10 +220,10 @@ MonoBehaviour:
   CaptionImage: {fileID: 0}
   AttractionSpeed: 1
   Sp_CloudSprites:
-  - {fileID: 21300000, guid: 79842721acef9714abd819f5e267ff16, type: 3}
-  - {fileID: 21300000, guid: 05e9d9bb873a6ae4f80e65d08386f068, type: 3}
-  - {fileID: 21300000, guid: 379586dff20b781408520ccf887abdbe, type: 3}
-  - {fileID: 21300000, guid: 0475b82054a765d439a28f491021b8c2, type: 3}
+  - {fileID: 692572502, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
+  - {fileID: -1431551975, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
+  - {fileID: 1560268518, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
+  - {fileID: 415130446, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
   PlayingTime: 30
   MessageBoxWaittingTime: 5
   DrawCircleController: {fileID: 2823681602452730427}

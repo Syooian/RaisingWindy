@@ -39,10 +39,16 @@ public class ImageRunner : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// 物件開啟時自動跑圖
+    /// </summary>
+    [SerializeField, Header("物件開啟時自動跑圖")]
+    bool AutoRun;
+
     private void OnEnable()
     {
-        //測試
-        //Run();
+        if (AutoRun)
+            Run();
     }
 
     /// <summary>

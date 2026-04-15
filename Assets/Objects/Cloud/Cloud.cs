@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -6,32 +6,32 @@ using UnityEngine;
 public class Cloud : MonoBehaviour
 {
     /// <summary>
-    /// ·ÓµÛ¤¤¤ß±ÛÂàªº³t«×
+    /// ç…§è‘—ä¸­å¿ƒæ—‹è½‰çš„é€Ÿåº¦
     /// </summary>
-    [SerializeField, Header("·ÓµÛ¤¤¤ß±ÛÂàªº³t«×")]
+    [SerializeField, Header("ç…§è‘—ä¸­å¿ƒæ—‹è½‰çš„é€Ÿåº¦")]
     float MoveSpeed = 1.0f;
     /// <summary>
-    /// ¥Ø¼Ğ¦ì¸m
-    /// <para>¥@¬É®y¼Ğ</para>
+    /// ç›®æ¨™ä½ç½®
+    /// <para>ä¸–ç•Œåº§æ¨™</para>
     /// </summary>
     Vector3 TargetPosition;
 
     /// <summary>
-    /// ¶³ªº¹Ïªºª«¥ó
+    /// é›²çš„åœ–çš„ç‰©ä»¶
     /// </summary>
-    [SerializeField, Header("¶³ªº¹Ïªºª«¥ó")]
+    [SerializeField, Header("é›²çš„åœ–çš„ç‰©ä»¶")]
     SpriteRenderer Obj_CloudSprite;
 
     // Start is called before the first frame update
     void Start()
     {
-        // ¹w³]¥Ø¼Ğ¦ì¸m¬°·í«e¦ì¸m
+        // é è¨­ç›®æ¨™ä½ç½®ç‚ºç•¶å‰ä½ç½®
         //TargetPosition = transform.position;
     }
 
     private void OnEnable()
     {
-        //ª«¥ó¶}±Ò®É³]¸m¤@¦¸·í«e¦ì¸m¡AÁ×§K¦]¬°TargetPosition´İ¯d¤W¦¸ªº¦ì¸m¦Óµo¥Í¤£¨ó½Õªº²¾°Ê
+        //ç‰©ä»¶é–‹å•Ÿæ™‚è¨­ç½®ä¸€æ¬¡ç•¶å‰ä½ç½®ï¼Œé¿å…å› ç‚ºTargetPositionæ®˜ç•™ä¸Šæ¬¡çš„ä½ç½®è€Œç™¼ç”Ÿä¸å”èª¿çš„ç§»å‹•
         TargetPosition = transform.position;
     }
 
@@ -40,11 +40,11 @@ public class Cloud : MonoBehaviour
     {
         CountNewTargetPosition();
 
-        //²¾°Ê¨ì¥Ø¼Ğ¦ì¸m
+        //ç§»å‹•åˆ°ç›®æ¨™ä½ç½®
         transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
         //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
 
-        //¨Ï¥Î MoveTowards ¥­·Æ²¾°Ê§ïÅÜ¶ZÂ÷¶ê¤ßªº¶ZÂ÷¡A¦]¬°¦pªGª½±µ§ï°ÊDistanceToCenterªº¸Ü¡A·|¾É­P¶³ªº¦ì¸mÀş¶¡§ïÅÜ¡A³y¦¨¤£¨ó½Õªº²¾°Ê
+        //ä½¿ç”¨ MoveTowards å¹³æ»‘ç§»å‹•æ”¹è®Šè·é›¢åœ“å¿ƒçš„è·é›¢ï¼Œå› ç‚ºå¦‚æœç›´æ¥æ”¹å‹•DistanceToCenterçš„è©±ï¼Œæœƒå°è‡´é›²çš„ä½ç½®ç¬é–“æ”¹è®Šï¼Œé€ æˆä¸å”èª¿çš„ç§»å‹•
         if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f)
         {
             DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * (0.01f * DrawCircleController.CircleTime));
@@ -54,7 +54,7 @@ public class Cloud : MonoBehaviour
     Vector3 VC = Vector3.zero;
 
     /// <summary>
-    /// ³]©w¥Ø¼Ğ¦ì¸m©M³t«×
+    /// è¨­å®šç›®æ¨™ä½ç½®å’Œé€Ÿåº¦
     /// </summary>
     /// <param name="TargetPosition"></param>
     /// <param name="MoveSpeed"></param>
@@ -65,64 +65,61 @@ public class Cloud : MonoBehaviour
     }
 
     /// <summary>
-    /// ¶ZÂ÷¶ê¤ßªº¶ZÂ÷
+    /// è·é›¢åœ“å¿ƒçš„è·é›¢
     /// </summary>
     float DistanceToCenter;
     /// <summary>
-    /// ³]¸m¶³
+    /// è¨­ç½®é›²
     /// </summary>
-    /// <param name="CloudSprites">¶³ªº¹Ï</param>
-    /// <param name="DistanceRange">¶ZÂ÷¶ê¤ßªº¶ZÂ÷</param>
-    /// <param name="SizeRange">¥Í¦¨¤j¤pªº½d³ò</param>
-    /// <param name="SpeedRange">·ÓµÛ¤¤¤ß±ÛÂàªº³t«×</param>
-    public void SetCloud(Sprite[] CloudSprites, Range DistanceRange, Range SizeRange, Range SpeedRange)
+    /// <param name="DistanceRange">è·é›¢åœ“å¿ƒçš„è·é›¢</param>
+    /// <param name="SizeRange">ç”Ÿæˆå¤§å°çš„ç¯„åœ</param>
+    /// <param name="SpeedRange">ç…§è‘—ä¸­å¿ƒæ—‹è½‰çš„é€Ÿåº¦</param>
+    public void SetCloud(Range DistanceRange, Range SizeRange, Range SpeedRange)
     {
-        Obj_CloudSprite.sprite = CloudSprites[Random.Range(0, CloudSprites.Length)];
-
-        #region ³]©w¥X²{¦ì¸m
-        //ÀH¾÷«ü©w»P¶ê¤ßªº¶ZÂ÷
+        #region è¨­å®šå‡ºç¾ä½ç½®
+        //éš¨æ©ŸæŒ‡å®šèˆ‡åœ“å¿ƒçš„è·é›¢
         DistanceToCenter = Random.Range(DistanceRange.Min, DistanceRange.Max);
         NewDistanceToCenter = DistanceToCenter;
 
-        //ÀH¾÷«ü©w¤@­Ó¨¤«×
+        //éš¨æ©ŸæŒ‡å®šä¸€å€‹è§’åº¦
         CurrentAngle = Random.Range(0, 360);
 
-        //±N¶ZÂ÷©M¨¤«×Âà´«¬°¥@¬É®y¼Ğ
+        //å°‡è·é›¢å’Œè§’åº¦è½‰æ›ç‚ºä¸–ç•Œåº§æ¨™
         float Radians = CurrentAngle * Mathf.Deg2Rad;
         Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * DistanceToCenter, Mathf.Sin(Radians) * DistanceToCenter, transform.position.z);
 
-        //«ü©w¦ì¸m
+        //æŒ‡å®šä½ç½®
         transform.localPosition = RandomPosition;
         #endregion
 
-        //³]©w¤Ø¤o
+        //è¨­å®šå°ºå¯¸
         transform.localScale = Vector3.one * Random.Range(SizeRange.Min, SizeRange.Max);
 
-        //³]©w²¾°Ê³t«×
+        //è¨­å®šç§»å‹•é€Ÿåº¦
         MoveSpeed = Random.Range(SpeedRange.Min, SpeedRange.Max);
     }
 
     /// <summary>
-    /// ·í«e¨¤«×
+    /// ç•¶å‰è§’åº¦
     /// </summary>
     float CurrentAngle;
     /// <summary>
-    /// ­pºâ·sªº²¾°Ê¦ì¸m
+    /// è¨ˆç®—æ–°çš„ç§»å‹•ä½ç½®
     /// </summary>
     void CountNewTargetPosition()
     {
-        //­pºâ±ÛÂà¨¤«×
+        //è¨ˆç®—æ—‹è½‰è§’åº¦
         float AngleDelta = MoveSpeed * Time.deltaTime;
         switch (DrawCircleController.RotationDirection)
         {
-            case RotationDirection.Clockwise://¶¶®É°w±ÛÂà
+            case RotationDirection.Clockwise://é †æ™‚é‡æ—‹è½‰
                 AngleDelta = -AngleDelta;
                 break;
         }
 
         CurrentAngle += AngleDelta;
 
-        //­pºâ·sªº¦ì¸m
+        //è¨ˆç®—æ–°çš„ä½ç½®
         float Radians = CurrentAngle * Mathf.Deg2Rad;
         TargetPosition = new Vector3(
             transform.parent.position.x + Mathf.Cos(Radians) * DistanceToCenter,
@@ -132,15 +129,15 @@ public class Cloud : MonoBehaviour
     }
 
     /// <summary>
-    /// ·sªº¶ZÂ÷¶ê¤ßªº¶ZÂ÷
+    /// æ–°çš„è·é›¢åœ“å¿ƒçš„è·é›¢
     /// </summary>
     float NewDistanceToCenter;
     /// <summary>
-    /// ­pºâ»P¶ê¤ßªº·s¶ZÂ÷¡AÀHµÛ CircleTime ¼W¥[³vº¥¾aªñ¤¤¤ß
+    /// è¨ˆç®—èˆ‡åœ“å¿ƒçš„æ–°è·é›¢ï¼Œéš¨è‘— CircleTime å¢åŠ é€æ¼¸é è¿‘ä¸­å¿ƒ
     /// </summary>
     public void SetNewDistanceToCenter()
     {
-        //·sªº¥Ø¼Ğ¶ZÂ÷
+        //æ–°çš„ç›®æ¨™è·é›¢
         NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(DrawCircleController.CircleTime * 0.1f));
     }
 }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 79842721acef9714abd819f5e267ff16
+guid: 5f945a0b79aa87f4583c3bd0f570681d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -95,7 +95,91 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: "\u5C0F\u96F2\u7C07_0"
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 279
+        width: 244
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58ae6b417044d8c458ea9085956a99fd
+      internalID: 692572502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u5C0F\u96F2\u7C07_1"
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 270
+        width: 244
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdaab2ac9b718564c9b0c8343d3ad793
+      internalID: -1431551975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u5C0F\u96F2\u7C07_2"
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 38
+        width: 250
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5c27e252052564f8805279e5633db0
+      internalID: 1560268518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u5C0F\u96F2\u7C07_3"
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 31
+        width: 244
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc53dc07d5a327049920c28e75942e76
+      internalID: 415130446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +190,11 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "\u5C0F\u96F2\u7C07_0": 692572502
+      "\u5C0F\u96F2\u7C07_1": -1431551975
+      "\u5C0F\u96F2\u7C07_2": 1560268518
+      "\u5C0F\u96F2\u7C07_3": 415130446
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
