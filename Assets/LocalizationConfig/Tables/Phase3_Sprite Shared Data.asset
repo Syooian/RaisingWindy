@@ -107,6 +107,10 @@ MonoBehaviour:
     m_Key: Caption_VerticalWindShear
     m_Metadata:
       m_Items: []
+  - m_Id: 13621314492432384
+    m_Key: EnergyBar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 4399671781797134337
@@ -199,5 +203,9 @@ MonoBehaviour:
           m_TableCodes:
           - en-US
           - zh-TW
+        - m_KeyId: 13621314492432384
+          m_TableCodes:
+          - zh-TW
+          - en-US
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

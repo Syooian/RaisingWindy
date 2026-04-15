@@ -16,6 +16,12 @@ namespace FormationScene
         [SerializeField, Header("能量條物件")]
         Image Bar;
 
+        private void OnEnable()
+        {
+            //依據目前語言更換能量條底圖
+            GetComponent<Image>().sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase3_Sprite_TableName, "EnergyBar");
+        }
+
         /// <summary>
         /// 設定Bar的數值
         /// </summary>
