@@ -78,20 +78,6 @@ namespace FormationScene.Formation
         {
             //測試
             //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
-
-            //依選定的熱帶氣旋決定旋轉方向
-            switch (DrawCircleController.RotationDirection)
-            {
-                case RotationDirection.Clockwise:
-                    Direction = Vector3.back;
-
-                    //將圖片翻轉
-                    SwirlInnerObject.GetComponent<SpriteRenderer>().flipX = true;
-                    break;
-                case RotationDirection.CounterClockwise:
-                    Direction = Vector3.forward;
-                    break;
-            }
         }
 
         // Update is called once per frame
@@ -346,6 +332,20 @@ namespace FormationScene.Formation
             SwirlObject.gameObject.SetActive(true);
 
             FaceSpriteObject.gameObject.SetActive(true);
+
+            //依選定的熱帶氣旋決定旋轉方向
+            switch (DrawCircleController.RotationDirection)
+            {
+                case RotationDirection.Clockwise:
+                    Direction = Vector3.back;
+
+                    //將圖片翻轉
+                    SwirlInnerObject.GetComponent<SpriteRenderer>().flipX = true;
+                    break;
+                case RotationDirection.CounterClockwise:
+                    Direction = Vector3.forward;
+                    break;
+            }
         }
 
         public override void ResetController()
