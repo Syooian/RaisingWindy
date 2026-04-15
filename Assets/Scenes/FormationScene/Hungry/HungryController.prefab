@@ -83,22 +83,20 @@ MonoBehaviour:
     Audio: {fileID: 8300000, guid: b130461f0d9d563489c6d83d640fdc50, type: 3}
   NegativeEffect:
     Sprites:
-    - {fileID: 21300000, guid: 2b32c736f298b784e836fcf2be7a7d3d, type: 3}
-    - {fileID: 21300000, guid: cc4c17ce16b5c6d4d8783af1a17c0ca9, type: 3}
-    - {fileID: 21300000, guid: 9e91984bdaf6e9743a24eed647e7a7a7, type: 3}
-    - {fileID: 21300000, guid: 36ff99bea94b93649b935d996eeca02d, type: 3}
-    - {fileID: 21300000, guid: c8d2e0dd666deeb4a977664f78d17199, type: 3}
-    - {fileID: 21300000, guid: 3cf354943fc3d6e4da7bbb08c43cb9b1, type: 3}
-    - {fileID: 21300000, guid: 9a3cab9b85301954287393860c9ad6ac, type: 3}
-    - {fileID: 21300000, guid: 93c4b480bfa0ab64c9ea6004e94c896e, type: 3}
-    - {fileID: 21300000, guid: b784232d2fefeed4296ec8662965ce1b, type: 3}
-    - {fileID: 21300000, guid: a44399a3430935c49a5fcb2b0f432aac, type: 3}
-    - {fileID: 21300000, guid: c95bc5609a90a2f48b73f47d94f805c6, type: 3}
-    - {fileID: 21300000, guid: f73b381f84f737f4c880cf0be3a0d4b1, type: 3}
-    - {fileID: 21300000, guid: 5d9827919fafed340867a076ce5024aa, type: 3}
-    - {fileID: 21300000, guid: a13ac9d3a2e076746a9135910beab919, type: 3}
-    - {fileID: 21300000, guid: f8e90f7fcd127a8498d69008f0f5f5c0, type: 3}
-    - {fileID: 21300000, guid: 626d094a1ede0a246811f624ba14e282, type: 3}
+    - {fileID: 21300000, guid: ebe13c948cc725942a3fce0be51fe500, type: 3}
+    - {fileID: 21300000, guid: fb16becb5af87ee49ab9427c15eb1d18, type: 3}
+    - {fileID: 21300000, guid: c3840b0cff1b9294f949f6086b85b9ef, type: 3}
+    - {fileID: 21300000, guid: 99046e0a3eff5294fb8f3cc638ebcb8f, type: 3}
+    - {fileID: 21300000, guid: 51c2c1ba3fdcb7740a03a1beb7e29e1f, type: 3}
+    - {fileID: 21300000, guid: a4eb45dbfed7ce3449c8b279c42ef505, type: 3}
+    - {fileID: 21300000, guid: 71052b29ffd5af343b08424a63bea9f2, type: 3}
+    - {fileID: 21300000, guid: 645750ab50466f349abe501ea78a99c4, type: 3}
+    - {fileID: 21300000, guid: 38de58282bb2c614caf2cb5da807a7ee, type: 3}
+    - {fileID: 21300000, guid: d08fd6e6c981ef849bcb79f66c8782f5, type: 3}
+    - {fileID: 21300000, guid: 17cb32c21392d764ba726b4d04afe5b5, type: 3}
+    - {fileID: 21300000, guid: 2ba1e2d39b1414b44bf69f2e4a627c65, type: 3}
+    - {fileID: 21300000, guid: 079f999014d17c8458ad76219e41a8aa, type: 3}
+    - {fileID: 21300000, guid: e78d3902eba2f3e4da1dd1aedb54055e, type: 3}
     Audio: {fileID: 8300000, guid: 24408f6604250bc408297163e32e9fed, type: 3}
 --- !u!114 &3192233768150357797
 MonoBehaviour:
