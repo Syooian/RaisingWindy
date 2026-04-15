@@ -1,8 +1,9 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using GifImporter;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
-using UnityEngine.U2D;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace FormationScene.Formation
 {
@@ -33,7 +34,7 @@ namespace FormationScene.Formation
         /// 表情圖物件
         /// </summary>
         [SerializeField, Header("表情圖物件")]
-        SpriteRenderer FaceSpriteObject;
+        GifPlayer FaceSpriteObject;
 
         #region 數值
         /// <summary>
@@ -226,20 +227,47 @@ namespace FormationScene.Formation
         /// <summary>
         /// 
         /// </summary>
-        [SerializeField]
-        SpriteAtlas FaceSpriteAtlas;
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="SpriteName">帶入空字串的話直接返回預設表情(待機)</param>
-        public void SetFaceSprite(string SpriteName = null)
+        /// <param name="FaceName"></param>
+        public void SetFaceSprite(string FaceName = "")
         {
             //Debug.Log("SetFaceSprite : " + SpriteName);
 
-            if (string.IsNullOrEmpty(SpriteName))
-                FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(TropicalCycloneBabyFaceSpriteFunctions.Happy01);
+            StartCoroutine(LoadFaceSprite(FaceName));
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="FaceName"></param>
+        /// <returns></returns>
+        IEnumerator LoadFaceSprite(string FaceName)
+        {
+            Gif Face = null;
+
+            if (TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache.ContainsKey(FaceName))
+            {
+                Face = TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache[FaceName];
+            }
             else
-                FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(SpriteName);
+            {
+                AsyncOperationHandle<Gif> Handle = Addressables.LoadAssetAsync<Gif>(FaceName);
+                yield return Handle;
+                if (Handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    Face = Handle.Result;
+
+                    //把讀取到的資源放進快取內
+                    TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache[FaceName] = Face;
+
+                    //釋放
+                    Addressables.Release(Handle);
+                }
+                else
+                {
+                    Debug.LogError($"Failed to load face sprite: {FaceName}");
+                }
+            }
+
+            FaceSpriteObject.Gif = Face;
         }
 
         #region 點擊氣旋寶寶的點擊觸發事件

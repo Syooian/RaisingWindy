@@ -1,3 +1,4 @@
+ï»¿using GifImporter;
 using Newtonsoft.Json;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,22 +7,22 @@ using UnityEngine;
 namespace FormationScene.Formation
 {
     /// <summary>
-    /// ºŞ²z®ğ±ÛÄ_Ä_ªºªí±¡¹ïÀ³
+    /// ç®¡ç†æ°£æ—‹å¯¶å¯¶çš„è¡¨æƒ…å°æ‡‰
     /// </summary>
     public class TropicalCycloneBabyFaceSpriteFunctions : MonoBehaviour
     {
-        public const string Happy01 = "³ß_01";//¥ç¥Î§@¹w³]ªí±¡
-        public const string Surprise01 = "Åå³Y_01";
-        public const string Funny01 = "³r½ì_01";
-        public const string Angry01 = "¥Í®ğ_01";
-        public const string Scare01 = "À~¨ì_01";
-        public const string Giggle01 = "¶Ì¯º_01";
-        public const string Pain01 = "µh­W_01";
-        public const string Faint01 = "·w_01";
+        public const string Happy01 = "å–œ_01";//äº¦ç”¨ä½œé è¨­è¡¨æƒ…
+        public const string Surprise01 = "é©šè¨_01";
+        public const string Funny01 = "é€—è¶£_01";
+        public const string Angry01 = "ç”Ÿæ°£_01";
+        public const string Scare01 = "åš‡åˆ°_01";
+        public const string Giggle01 = "å‚»ç¬‘_01";
+        public const string Pain01 = "ç—›è‹¦_01";
+        public const string Faint01 = "æšˆ_01";
 
         /// <summary>
-        /// ªí±¡»P¤å¥»¹ïÀ³
-        /// <para>¿é¤J¤å¥»ªºKey«áªğ¦^¹ïÀ³ªºªí±¡¦WºÙ¡A¦pªG±a¤JªÅ¦r¦êªº¸Üª½±µªğ¦^¹w³]ªí±¡(«İ¾÷)</para>
+        /// è¡¨æƒ…èˆ‡æ–‡æœ¬å°æ‡‰
+        /// <para>è¼¸å…¥æ–‡æœ¬çš„Keyå¾Œè¿”å›å°æ‡‰çš„è¡¨æƒ…åç¨±ï¼Œå¦‚æœå¸¶å…¥ç©ºå­—ä¸²çš„è©±ç›´æ¥è¿”å›é è¨­è¡¨æƒ…(å¾…æ©Ÿ)</para>
         /// </summary>
         /// <param name="Key"></param>
         /// <returns></returns>
@@ -72,5 +73,10 @@ namespace FormationScene.Formation
                     return Happy01;
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public static Dictionary<string, Gif> FaceSpritesCache = new Dictionary<string, Gif>();
     }
 }
