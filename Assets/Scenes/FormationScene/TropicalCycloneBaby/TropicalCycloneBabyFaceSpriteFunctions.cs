@@ -11,6 +11,7 @@ namespace FormationScene.Formation
     /// </summary>
     public class TropicalCycloneBabyFaceSpriteFunctions : MonoBehaviour
     {
+        #region 對應的Asset名稱
         public const string Confortable01 = "舒服1";
         public const string Confortable02 = "舒服2";
         public const string Confortable03 = "舒服3";
@@ -49,6 +50,7 @@ namespace FormationScene.Formation
         public const string Hungry01 = "餓肚子1";
         public const string Hungry02 = "餓肚子2";
         public const string Hungry03 = "餓肚子3";
+        #endregion
 
         /// <summary>
         /// 表情與文本對應
