@@ -33,6 +33,16 @@ namespace FormationScene.Formation.PlayWith
                 ""
             );
 
+            #region 設置粒子圖
+            var ParticleSprites = GetComponent<PlayWithParticles>().GetParticleSprites();
+            ParticleGenerator.SetParticleSprites(new ParticleSpriteStruct[]
+            {
+                new ParticleSpriteStruct{Sprites=ParticleSprites.NegativeSprites },
+                new ParticleSpriteStruct(),
+                new ParticleSpriteStruct{Sprites=ParticleSprites.PositiveSprites }
+            });
+            #endregion
+
             //設定動作控制器
             SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Funny01);
         }

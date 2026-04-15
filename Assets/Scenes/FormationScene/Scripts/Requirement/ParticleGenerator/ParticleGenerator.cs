@@ -45,6 +45,14 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField]
         ParticleSpriteStruct[] ParticleSprites;
+        /// <summary>
+        /// 設粒子圖
+        /// </summary>
+        /// <param name="ParticleSprites"></param>
+        public void SetParticleSprites(ParticleSpriteStruct[] ParticleSprites)
+        {
+            this.ParticleSprites = ParticleSprites;
+        }
 
         #region 預製物管理
         /// <summary>
