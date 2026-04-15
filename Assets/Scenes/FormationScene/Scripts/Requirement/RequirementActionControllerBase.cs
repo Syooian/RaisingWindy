@@ -102,9 +102,7 @@ namespace FormationScene.Formation
         /// <param name="CaptionMessageStringKey">提示說明</param>
         /// <param name="PositiveMessageStringKeys">正回饋</param>
         /// <param name="NegativeMessageStringKeys">負回饋</param>
-        /// <param name="NegativeFace">正回饋表情</param>
-        /// <param name="PositiveFace">負回饋表情</param>
-        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys, string PositiveFace, string NegativeFace)
+        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys)
         {
             this.RequestMessageStringKey = RequestMessageStringKey;
             this.CaptionMessageStringKey = CaptionMessageStringKey;
@@ -115,8 +113,8 @@ namespace FormationScene.Formation
             else
                 NegativeMessageStringKey = null;
 
-            this.PositiveFace = PositiveFace;
-            this.NegativeFace = NegativeFace;
+            PositiveFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(PositiveFace);
+            NegativeFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeFace);
 
             //Debug.Log($"SetMessageStringKeys : RequestMessageStringKey={RequestMessageStringKey}, CaptionMessageStringKey={CaptionMessageStringKey}, PositiveMessageStringKey={PositiveMessageStringKey}, NegativeMessageStringKey={NegativeMessageStringKey}");
         }

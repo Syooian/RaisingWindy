@@ -28,13 +28,11 @@ namespace FormationScene.Formation
                 LocalizationFunctions.Phase3_Req_VerticalWindShear,
                 LocalizationFunctions.Phase3_Caption_VerticalWindShear,
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
-                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 },
-                "",
-                TropicalCycloneBabyFaceSpriteFunctions.Faint01
+                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 }
             );
 
             //設定動作控制器
-            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Scare01);
+            SetActionControllerAndRun("");
         }
     }
 }

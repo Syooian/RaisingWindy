@@ -46,13 +46,11 @@ namespace FormationScene.Formation.Hungry
                     LocalizationFunctions.Phase3_Req_Hungry_Negative1,
                     LocalizationFunctions.Phase3_Req_Hungry_Negative2,
                     LocalizationFunctions.Phase3_Req_Hungry_Negative3
-                },
-                TropicalCycloneBabyFaceSpriteFunctions.Funny01,
-                TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey)
+                }
             );
 
             //設定動作控制器
-            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Surprise01);
+            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Hungry02);
         }
     }
 }

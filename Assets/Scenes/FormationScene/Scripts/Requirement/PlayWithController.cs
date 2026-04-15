@@ -28,9 +28,7 @@ namespace FormationScene.Formation.PlayWith
                 LocalizationFunctions.Phase3_Req_PlayWith,
                 LocalizationFunctions.Phase3_Caption_PlayWith,
                 new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
-                null,
-                TropicalCycloneBabyFaceSpriteFunctions.Giggle01,
-                ""
+                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Negative1 }
             );
 
             #region 設置粒子圖
@@ -44,7 +42,7 @@ namespace FormationScene.Formation.PlayWith
             #endregion
 
             //設定動作控制器
-            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Funny01);
+            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Boring03);
         }
     }
 }

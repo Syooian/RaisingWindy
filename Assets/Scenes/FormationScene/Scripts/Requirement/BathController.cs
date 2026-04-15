@@ -43,13 +43,11 @@ namespace FormationScene.Formation
                     LocalizationFunctions.Phase3_Req_Bath_Negative1,
                     LocalizationFunctions.Phase3_Req_Bath_Negative2,
                     LocalizationFunctions.Phase3_Req_Bath_Negative3
-                },
-                TropicalCycloneBabyFaceSpriteFunctions.Giggle01,
-                TropicalCycloneBabyFaceSpriteFunctions.Pain01
+                }
             );
 
             //設定動作控制器
-            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Happy01);
+            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Unhappy01);
         }
     }
 }
