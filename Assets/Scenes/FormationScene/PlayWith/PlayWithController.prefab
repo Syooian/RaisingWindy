@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2408851990883897522}
   - component: {fileID: 8007000300764375663}
   - component: {fileID: 4459095763950682982}
+  - component: {fileID: 6005432474914265095}
   m_Layer: 0
   m_Name: PlayWithController
   m_TagString: Untagged
@@ -195,3 +196,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6005432474914265095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861738133708234007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a3eed4fa9a48914e947f63571dfce15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ClockwiseSprites:
+  - {fileID: 21300000, guid: a99a3009953c43d47af4409dacb880c5, type: 3}
+  - {fileID: 21300000, guid: 31923ffbc65ae9942bcccac4e4c8971a, type: 3}
+  - {fileID: 21300000, guid: 5868675362e43af4c90f9706924a9a30, type: 3}
+  CounterClockwiseSprites:
+  - {fileID: 21300000, guid: a5c94fcb938bdd846bac0127b340e7cf, type: 3}
+  - {fileID: 21300000, guid: bcb8d2e3e4a96f84abbcecf872beda3d, type: 3}
+  - {fileID: 21300000, guid: fa7df699a6470304097100bcc5f8f0dc, type: 3}
