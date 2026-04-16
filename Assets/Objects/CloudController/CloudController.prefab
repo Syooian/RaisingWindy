@@ -219,26 +219,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CaptionImage: {fileID: 0}
   AttractionSpeed: 1
-  Sp_CloudSprites:
-  - {fileID: 692572502, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
-  - {fileID: -1431551975, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
-  - {fileID: 1560268518, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
-  - {fileID: 415130446, guid: 5f945a0b79aa87f4583c3bd0f570681d, type: 3}
   PlayingTime: 30
   MessageBoxWaittingTime: 5
   DrawCircleController: {fileID: 2823681602452730427}
   CloudAmountRange:
-    Min: 0
-    Max: 0
+    Min: 20
+    Max: 40
   CloudToCenterRange:
     Min: 2
     Max: 5
   CloudSizeRange:
-    Min: 0
-    Max: 0
+    Min: 0.1
+    Max: 0.8
   CloudSpeedRange:
-    Min: 0
-    Max: 0
+    Min: 5
+    Max: 10
   CloudMinimumRange: 1
   GatherSuccessEffect:
     Sprites:
