@@ -50,13 +50,12 @@ MonoBehaviour:
   SwirlObject: {fileID: 6751741046596515848}
   SwirlInnerObject: {fileID: 7553546592280215808}
   SwirlInnerFadeInObject: {fileID: 4987384300586206407}
-  FaceSpriteObject: {fileID: 116030076453419536}
+  FaceSpriteObject: {fileID: 7232137729246209929}
   SwirlStartScale: 0.5
   SwirlScaleChangeValue: 0.02
   Speed: 30
   SwirlScaleChangeTime: 0.2
   FadeInDuration: 0.5
-  FaceSpriteAtlas: {fileID: 100100200, guid: cdd88485efbfeb248b7dfb64e84579b0, type: 3}
   BabyClickEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -135,6 +134,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2133196356763743466}
   - component: {fileID: 116030076453419536}
+  - component: {fileID: 7232137729246209929}
   m_Layer: 0
   m_Name: Face
   m_TagString: Untagged
@@ -206,9 +206,22 @@ SpriteRenderer:
   m_Size: {x: 36.629997, y: 36.629997}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7232137729246209929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020292334244381031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3f106a78e1aa142b294d8d1a41114b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Gif: {fileID: 0}
 --- !u!1 &1307459994980765753
 GameObject:
   m_ObjectHideFlags: 0
