@@ -35,6 +35,7 @@ namespace FormationScene.Formation
 
         public const string Accomplishment01 = "成就感1";
         public const string Accomplishment02 = "成就感2";
+        public const string Accomplishment03 = "成就感3";
 
         public const string Angry01 = "憤怒1";
         public const string Angry02 = "憤怒2";
@@ -119,6 +120,15 @@ namespace FormationScene.Formation
                     return Unconfortable03;
                 case LocalizationFunctions.Phase3_Req_Bath_Negative3:
                     return Unhappy02;
+                #endregion
+
+                #region 垂直風切
+                case LocalizationFunctions.Phase3_Req_VerticalWindShear:
+                    return Unconfortable02;
+                case LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1:
+                    return Happy03;
+                case LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1:
+                    return Unhappy03;
                 #endregion
                 #endregion
 

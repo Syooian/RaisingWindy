@@ -93,7 +93,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cb38cc4f39a1214e9dbc9a4a25628a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ParticleSprites: []
+  ParticleSprites:
+  - Sprites:
+    - {fileID: 21300000, guid: 6e5470f755f092349bdfc4810686c402, type: 3}
+  - Sprites: []
+  - Sprites:
+    - {fileID: 21300000, guid: e48ec738545f5d849946bff8259ec64e, type: 3}
   Prb_Particle: {fileID: 8889440223140324635, guid: dcb3d7a84e5cf1543ab6b91f07770d2a, type: 3}
   Radius: 3
   SpawnInterval: 0.3
