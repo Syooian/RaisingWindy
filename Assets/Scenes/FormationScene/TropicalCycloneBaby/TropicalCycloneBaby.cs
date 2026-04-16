@@ -388,6 +388,9 @@ namespace FormationScene.Formation
 
             FaceSpriteObject.gameObject.SetActive(false);
 
+            //預設表情
+            SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
+
             SwirlInnerFadeInObject.gameObject.SetActive(false);
         }
 
