@@ -42,7 +42,7 @@ namespace FormationScene.Formation.PlayWith
             #endregion
 
             //設定動作控制器
-            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Boring03);
+            SetActionControllerAndRun();
         }
     }
 }

@@ -50,7 +50,7 @@ namespace FormationScene.Formation.Hungry
             );
 
             //設定動作控制器
-            SetActionControllerAndRun(TropicalCycloneBabyFaceSpriteFunctions.Hungry02);
+            SetActionControllerAndRun();
         }
     }
 }

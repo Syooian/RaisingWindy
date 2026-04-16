@@ -146,11 +146,10 @@ namespace FormationScene.Formation
         /// <summary>
         /// 開始執行需求
         /// </summary>
-        /// <param name="StartFaceSpriteName">開始時的氣旋寶寶表情</param>
-        protected void SetActionControllerAndRun(string StartFaceSpriteName)
+        protected void SetActionControllerAndRun()
         {
             //設置氣旋寶寶表情
-            TropicalCycloneBaby.Main.SetFaceSprite(StartFaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(RequestMessageStringKey));
 
             //顯示氣旋寶寶文句
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
