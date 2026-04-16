@@ -351,7 +351,7 @@ namespace FormationScene.Formation
             Txt_Caption.text = "";
 
             //結算
-            ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
+            ResultCalculator.StartCalcResult(LastTropicalCycloneLevel);
         }
 
         /// <summary>
