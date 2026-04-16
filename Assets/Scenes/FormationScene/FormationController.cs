@@ -119,7 +119,7 @@ namespace FormationScene.Formation
 
             if (CurrentScore >= LevelRange[LevelRange.Length - 1].Range.Min)
             {
-                return TropicalCyclonesLevel.Length;
+                return LevelRange.Length;
             }
             else if (CurrentScore >= 0)
             {
