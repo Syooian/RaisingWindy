@@ -113,8 +113,8 @@ namespace FormationScene.Formation
             else
                 NegativeMessageStringKey = null;
 
-            PositiveFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(PositiveFace);
-            NegativeFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeFace);
+            PositiveFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(PositiveMessageStringKey);
+            NegativeFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey);
 
             //Debug.Log($"SetMessageStringKeys : RequestMessageStringKey={RequestMessageStringKey}, CaptionMessageStringKey={CaptionMessageStringKey}, PositiveMessageStringKey={PositiveMessageStringKey}, NegativeMessageStringKey={NegativeMessageStringKey}");
         }
