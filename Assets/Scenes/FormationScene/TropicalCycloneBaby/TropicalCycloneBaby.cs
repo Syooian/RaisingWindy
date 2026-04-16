@@ -55,14 +55,35 @@ namespace FormationScene.Formation
 
         #region 旋轉控制
         /// <summary>
-        /// 旋轉速度
+        /// 漩渦初始旋轉速度
         /// </summary>
-        [SerializeField, Header("旋轉速度")]
-        float Speed = 30;
+        [SerializeField, Header("漩渦初始旋轉速度")]
+        float SwirlStartRotateSpeed = 20;
+        /// <summary>
+        /// 漩渦當前旋轉速度
+        /// </summary>
+        [SerializeField, Header("漩渦當前旋轉速度")]
+        float SwirlCurrentRotateSpeed;
         /// <summary>
         /// 旋轉方向
         /// </summary>
         Vector3 Direction;
+        /// <summary>
+        /// 漩渦每次變動旋轉速度時改變的幅度
+        /// </summary>
+        [SerializeField, Header("漩渦每次變動旋轉速度時改變的幅度")]
+        float SwirlRotateChangeValue = 0.2f;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="PositiveOrNegative"></param>
+        public void ChangeRotateSpeed(int PositiveOrNegative)
+        {
+            if (SwirlCurrentRotateSpeed + (PositiveOrNegative * SwirlRotateChangeValue) < SwirlStartRotateSpeed)//旋轉速度不能小於初始旋轉速度
+                return;
+
+            SwirlCurrentRotateSpeed += PositiveOrNegative * SwirlRotateChangeValue;
+        }
         #endregion
 
         override protected void Awake()
@@ -85,7 +106,7 @@ namespace FormationScene.Formation
         void Update()
         {
             //旋轉
-            SwirlInnerObject.Rotate(Direction * Speed * Time.deltaTime);
+            SwirlInnerObject.Rotate(Direction * SwirlCurrentRotateSpeed * Time.deltaTime);
 
             if (IsStretching)
             {
@@ -401,6 +422,8 @@ namespace FormationScene.Formation
             SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
 
             SwirlInnerFadeInObject.gameObject.SetActive(false);
+
+            SwirlCurrentRotateSpeed = SwirlStartRotateSpeed;
         }
 
         void ResetScale()

@@ -257,6 +257,9 @@ namespace FormationScene.Formation
             //反映氣旋寶寶的尺寸
             TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
 
+            //反映氣旋寶寶的旋轉速度
+            TropicalCycloneBaby.Main.ChangeRotateSpeed(Result);
+
             //將分數反映到能量條上
             TropicalCycloneEnergyBar.SetBarValue(MaxScore, CurrentScore);
         }
