@@ -241,13 +241,23 @@ namespace FormationScene.Formation
         [SerializeField, Header("能量條物件")]
         TropicalCycloneEnergyBar TropicalCycloneEnergyBar;
         /// <summary>
-        /// 設置能量條數值
+        /// 設置分數
         /// </summary>
         /// <param name="Result">1 or -1</param>
-        public void SetEnergyBar(int Result)
+        public void SetScore(int Result)
         {
+            if (CurrentScore + Result > MaxScore || CurrentScore + Result < 0)
+            {
+                Debug.LogWarning($"當前分數 {CurrentScore} 已經達到上限或下限，無法再增加或減少分數");
+                return;
+            }
+
             CurrentScore += Result;
 
+            //反映氣旋寶寶的尺寸
+            TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
+
+            //將分數反映到能量條上
             TropicalCycloneEnergyBar.SetBarValue(MaxScore, CurrentScore);
         }
 

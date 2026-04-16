@@ -191,9 +191,7 @@ namespace FormationScene.Formation
 
             IsReceived = true;
 
-            TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
-
-            FormationController.Main.SetEnergyBar(Result);
+            FormationController.Main.SetScore(Result);
         }
 
         /// <summary>
