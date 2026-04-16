@@ -99,9 +99,9 @@ namespace FormationScene.Formation
                 case LocalizationFunctions.Phase3_Req_PlayWith:
                     return Boring03;
                 case LocalizationFunctions.Phase3_Req_PlayWith_Positive1:
-                    return Accomplishment01;
+                    return Accomplishment03;
                 case LocalizationFunctions.Phase3_Req_PlayWith_Negative1:
-                    return "";
+                    return Hungry03;
                 #endregion
 
                 #region 洗澡

@@ -153,6 +153,7 @@ namespace FormationScene.Formation
         public void CheckTropicalCycloneLevel()
         {
             int CurrentLevel = GetCurrentTropicalCycloneLevel();
+            Debug.Log($"當前熱帶氣旋等級 : {CurrentLevel}");
             if (CurrentLevel != LastTropicalCycloneLevel)
             {
                 // 更新氣旋寶寶的漩渦圖
@@ -229,6 +230,9 @@ namespace FormationScene.Formation
             //開啟能量條物件
             TropicalCycloneEnergyBar.ResetBar();
             TropicalCycloneEnergyBar.gameObject.SetActive(true);
+
+            //預設1級漩渦圖
+            TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
         }
 
         /// <summary>
@@ -447,7 +451,7 @@ namespace FormationScene.Formation
 
             CurrentScore = 0;
 
-            LastTropicalCycloneLevel = 0;
+            LastTropicalCycloneLevel = 1;
         }
     }
 }

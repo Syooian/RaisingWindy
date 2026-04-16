@@ -218,19 +218,28 @@ namespace FormationScene.Formation
             SR.color = new Color(SR.color.r, SR.color.g, SR.color.b, 1);
 
             //把新的圖替換給主要的旋轉物件
-            SwirlInnerObject.GetComponent<SpriteRenderer>().sprite = NewSwirlSprite;
+            SetSwirlSprite(NewSwirlSprite);
 
             SwirlInnerFadeInObject.gameObject.SetActive(false);
         }
         #endregion
 
         /// <summary>
+        /// 設置漩渦圖
+        /// </summary>
+        /// <param name="NewSwirlSprite"></param>
+        public void SetSwirlSprite(Sprite NewSwirlSprite)
+        {
+            SwirlInnerObject.GetComponent<SpriteRenderer>().sprite = NewSwirlSprite;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="FaceName"></param>
-        public void SetFaceSprite(string FaceName = "")
+        public void SetFaceSprite(string FaceName)
         {
-            //Debug.Log("SetFaceSprite : " + SpriteName);
+            Debug.Log("SetFaceSprite : " + FaceName);
 
             StartCoroutine(LoadFaceSprite(FaceName));
         }
