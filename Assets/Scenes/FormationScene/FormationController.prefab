@@ -179,12 +179,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 285332b5748469f4ba76349c5226d218, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RequireAmount: 10
+  RequireAmount: 5
   TimeBetweenRequire: 2
   RequirementMessageBoxWaittingTime: 0
   RequirementWaittingTime: 10
   MaxScore: 100
   CurrentScore: 0
+  LastTropicalCycloneLevel: 0
   TropicalCyclonesLevel:
   - TropicalCycloneType: 0
     LevelRange:
