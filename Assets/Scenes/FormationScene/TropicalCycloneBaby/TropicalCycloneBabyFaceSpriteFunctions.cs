@@ -169,7 +169,7 @@ namespace FormationScene.Formation
                 #endregion
 
                 default:
-                    return Speak01;
+                    return Boring02;
             }
         }
 
