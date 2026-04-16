@@ -75,6 +75,10 @@ MonoBehaviour:
     m_Key: Req_PlayWith
     m_Metadata:
       m_Items: []
+  - m_Id: 25556196495851520
+    m_Key: Req_PlayWith_Negative1
+    m_Metadata:
+      m_Items: []
   - m_Id: 11550581754822656
     m_Key: Req_PlayWith_Positive1
     m_Metadata:
@@ -183,5 +187,9 @@ MonoBehaviour:
           m_TableCodes:
           - zh-TW
           - en-US
+        - m_KeyId: 25556196495851520
+          m_TableCodes:
+          - en-US
+          - zh-TW
         m_TypeString: UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

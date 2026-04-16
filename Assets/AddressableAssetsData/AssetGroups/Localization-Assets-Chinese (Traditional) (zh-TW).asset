@@ -263,6 +263,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 782839621371b454ab819ec504d75dc7
+    m_Address: PlayWith_Negative1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7c066300d89fcd04887bfece4df57b3c
     m_Address: "Sota_\u963F\u76AE_\u4E0D\u8981\uFF0C\u9019\u6D77\u6C34"
     m_ReadOnly: 1
@@ -283,6 +289,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 818266c727f7e094a9dd2fd1a282fb0b
     m_Address: Caption_SuccessEnd_Typhoon_Strong
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 82d87bb40a4921947af827f86697fa78
+    m_Address: PlayWith_Negative1
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW

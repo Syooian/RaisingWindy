@@ -15,64 +15,28 @@ MonoBehaviour:
   m_TableCollectionName: Phase3_Sprite
   m_TableCollectionNameGuidString: d6e69711e3de7e64a9fcde93b8d2fed8
   m_Entries:
-  - m_Id: 4425153380352
-    m_Key: Req_Hungry
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4427485413376
-    m_Key: Req_Hungry_Positive1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4429314129920
-    m_Key: Req_Hungry_Positive2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4431092514816
-    m_Key: Req_Hungry_Positive3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4432824762368
-    m_Key: Req_Hungry_Negative1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4434582175744
-    m_Key: Req_Hungry_Negative2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4436360560640
-    m_Key: Req_Hungry_Negative3
+  - m_Id: 4458221273088
+    m_Key: Caption_Bath
     m_Metadata:
       m_Items: []
   - m_Id: 4438461906944
     m_Key: Caption_Hungry
     m_Metadata:
       m_Items: []
-  - m_Id: 4440324177920
-    m_Key: Req_PlayWith
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4442031259648
-    m_Key: Req_PlayWith_Positive1
-    m_Metadata:
-      m_Items: []
   - m_Id: 4444749168640
     m_Key: Caption_PlayWith
     m_Metadata:
       m_Items: []
+  - m_Id: 4462956642304
+    m_Key: Caption_VerticalWindShear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13621314492432384
+    m_Key: EnergyBar
+    m_Metadata:
+      m_Items: []
   - m_Id: 4447215419392
     m_Key: Req_Bath
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4449434206208
-    m_Key: Req_Bath_Positive1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4450960932864
-    m_Key: Req_Bath_Positive2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4452600905728
-    m_Key: Req_Bath_Positive3
     m_Metadata:
       m_Items: []
   - m_Id: 4454383484928
@@ -87,28 +51,68 @@ MonoBehaviour:
     m_Key: Req_Bath_Negative3
     m_Metadata:
       m_Items: []
-  - m_Id: 4458221273088
-    m_Key: Caption_Bath
+  - m_Id: 4449434206208
+    m_Key: Req_Bath_Positive1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450960932864
+    m_Key: Req_Bath_Positive2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4452600905728
+    m_Key: Req_Bath_Positive3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4425153380352
+    m_Key: Req_Hungry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4432824762368
+    m_Key: Req_Hungry_Negative1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4434582175744
+    m_Key: Req_Hungry_Negative2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4436360560640
+    m_Key: Req_Hungry_Negative3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427485413376
+    m_Key: Req_Hungry_Positive1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4429314129920
+    m_Key: Req_Hungry_Positive2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4431092514816
+    m_Key: Req_Hungry_Positive3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4440324177920
+    m_Key: Req_PlayWith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13979466090020864
+    m_Key: Req_PlayWith_Negative1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4442031259648
+    m_Key: Req_PlayWith_Positive1
     m_Metadata:
       m_Items: []
   - m_Id: 4459114659840
     m_Key: Req_VerticalWindShear
     m_Metadata:
       m_Items: []
-  - m_Id: 4460070961152
-    m_Key: Req_VerticalWindShear_Positive1
-    m_Metadata:
-      m_Items: []
   - m_Id: 4461111148544
     m_Key: Req_VerticalWindShear_Negative1
     m_Metadata:
       m_Items: []
-  - m_Id: 4462956642304
-    m_Key: Caption_VerticalWindShear
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13621314492432384
-    m_Key: EnergyBar
+  - m_Id: 4460070961152
+    m_Key: Req_VerticalWindShear_Positive1
     m_Metadata:
       m_Items: []
   m_Metadata:
@@ -204,6 +208,10 @@ MonoBehaviour:
           - en-US
           - zh-TW
         - m_KeyId: 13621314492432384
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 13979466090020864
           m_TableCodes:
           - zh-TW
           - en-US
