@@ -291,7 +291,7 @@ namespace FormationScene.Formation
                 Txt_Caption.text = "";
 
                 //設置預設的氣旋寶寶的表情
-                TropicalCycloneBaby.Main.SetFaceSprite("");
+                TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
 
                 TimeCounter.Main.CloseTimeText();//一輪初始時關閉時間顯示
 
