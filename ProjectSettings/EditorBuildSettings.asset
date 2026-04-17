@@ -14,9 +14,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FormationScene/FormationScene.unity
     guid: 41100aa7bec8df74e9c74d521601c5c8
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/LocaleTest.unity
     guid: bd79af11bc88c9e46be403571a3a58b9
+  - enabled: 0
+    path: Assets/Scenes/GIFTestScene/GIFTestScene.unity
+    guid: 50e3b34cf1f833545a9c266e773f24b0
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 782dd2f815ea9c14e85349bb68783c96, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: b95c8b988d57d71439bc3e2d94415d02, type: 2}

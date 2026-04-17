@@ -289,7 +289,7 @@ namespace FormationScene.Formation
                     TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache[FaceName] = Face;
 
                     //釋放
-                    Addressables.Release(Handle);
+                    //Addressables.Release(Handle);
                 }
                 else
                 {

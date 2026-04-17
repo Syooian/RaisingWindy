@@ -67,7 +67,7 @@ namespace GIFTestScene
                     GIFCache[Name] = GIF;
 
                     //釋放
-                    Addressables.Release(Handle);
+                    //Addressables.Release(Handle);
                 }
                 else
                 {
