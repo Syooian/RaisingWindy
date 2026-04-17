@@ -1701,6 +1701,54 @@ PrefabInstance:
       propertyPath: m_Name
       value: MessageBox_Sprite
       objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_fontSize
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1292
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 77
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 360
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1711,6 +1759,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2041772090805381494, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
   m_PrefabInstance: {fileID: 1102743088}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1102743090 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+  m_PrefabInstance: {fileID: 1102743088}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1166807454
 GameObject:
   m_ObjectHideFlags: 0
