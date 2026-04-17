@@ -91,5 +91,9 @@ MonoBehaviour:
           m_TableCodes:
           - en-US
           - zh-TW
+        - m_KeyId: 15118256007413760
+          m_TableCodes:
+          - en-US
+          - zh-TW
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
