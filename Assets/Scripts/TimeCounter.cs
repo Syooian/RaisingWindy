@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// 時間計時器
+/// 倒數計時器
 /// </summary>
 public class TimeCounter : MonoBehaviour
 {
@@ -78,15 +78,15 @@ public class TimeCounter : MonoBehaviour
     /// <param name="ShowTimeText">顯示時間文字</param>
     public void StartCountdown(float Time, UnityAction OnComplete, bool ShowTimeText = false)
     {
-        Debug.Log($"啟動倒數計時：{Time}秒");
+        Debug.Log($"啟動倒數計時：{Time}秒, 顯示時間文字：{ShowTimeText}");
 
         CountdownTime = Time;
         RemainingTime = Time;
         OnCountdownComplete = OnComplete;
         IsCountingDown = true;
 
-        if (ShowTimeText && TimeText)
-            TimeText.gameObject.SetActive(true);
+        if (TimeText)
+            TimeText.gameObject.SetActive(ShowTimeText);
     }
 
     /// <summary>
@@ -117,5 +117,14 @@ public class TimeCounter : MonoBehaviour
     {
         if (TimeText)
             TimeText.gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// 初始化倒數計時器
+    /// </summary>
+    public void ResetTimeCounter()
+    {
+        StopCountdown();
+        CloseTimeText();
     }
 }

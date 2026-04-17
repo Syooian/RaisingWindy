@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ using UnityEngine;
 /// 跑序列圖
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
+[Obsolete("這個腳本已過時，請改用ImageRunner")]
 public class SpritesRunner : MonoBehaviour
 {
     /// <summary>

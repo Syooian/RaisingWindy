@@ -1,13 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
 public class LocalizationFunctions : MonoBehaviour
 {
-    #region ²Ä¤@¶¥¬q
+    #region ç¬¬ä¸€éšæ®µ
     /// <summary>
-    /// ²Ä¤@¶¥¬qªí¦W
+    /// ç¬¬ä¸€éšæ®µè¡¨å
     /// </summary>
     public const string Phase1_TableName = "Phase1";
     /// <summary>
@@ -19,45 +19,45 @@ public class LocalizationFunctions : MonoBehaviour
     /// </summary>
     public const string Phase1_TableName_Voice = "Phase1_Voice";
 
-    #region ¼ö±a®ğ±Û¥Í¦¨°Ï°ì
+    #region ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸ
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G¥_¤Ó¥­¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šåŒ—å¤ªå¹³æ´‹
     /// </summary>
     public const string Phase1_TC_NorthPacific = "TC_NorthPacific";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G¦è¥_¤Ó¥­¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šè¥¿åŒ—å¤ªå¹³æ´‹
     /// </summary>
     public const string Phase1_TC_NorthWestPacific = "TC_NorthWestPacific";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡GªF«n¤Ó¥­¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šæ±å—å¤ªå¹³æ´‹
     /// </summary>
     public const string Phase1_TC_SouthEastPacific = "TC_SouthEastPacific";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G«n¤Ó¥­¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šå—å¤ªå¹³æ´‹
     /// </summary>
     public const string Phase1_TC_SouthPacific = "TC_SouthPacific";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G¥_¤j¦è¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šåŒ—å¤§è¥¿æ´‹
     /// </summary>
     public const string Phase1_TC_NorthAtlantic = "TC_NorthAtlantic";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G«n¤j¦è¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šå—å¤§è¥¿æ´‹
     /// </summary>
     public const string Phase1_TC_SouthAtlantic = "TC_SouthAtlantic";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G¦L«×¬v
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šå°åº¦æ´‹
     /// </summary>
     public const string Phase1_TC_Indian = "TC_Indian";
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì¡G¨ª¹D°Ï
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸï¼šèµ¤é“å€
     /// </summary>
     public const string Phase1_TC_Equator = "TC_Equator";
     #endregion
     #endregion
 
-    #region ²Ä¤G¶¥¬q
+    #region ç¬¬äºŒéšæ®µ
     /// <summary>
-    /// ²Ä¤G¶¥¬qªí¦W
+    /// ç¬¬äºŒéšæ®µè¡¨å
     /// </summary>
     public const string Phase2_TableName = "Phase2";
     /// <summary>
@@ -98,34 +98,34 @@ public class LocalizationFunctions : MonoBehaviour
     #endregion
 
     /// <summary>
-    /// »EÃl¶}©l
+    /// èšæ”é–‹å§‹
     /// </summary>
     public const string Phase2_Gather_Start = "Gather_Start";
     /// <summary>
-    /// »EÃl¶}©l»¡©ú¤å¦r
+    /// èšæ”é–‹å§‹èªªæ˜æ–‡å­—
     /// </summary>
     public const string Phase2_Gather_Start_Caption = "Gather_Start_Caption";
     /// <summary>
-    /// »EÃl¦¨¥\
+    /// èšæ”æˆåŠŸ
     /// </summary>
     public const string Phase2_Gather_Success = "Gather_Success";
     /// <summary>
-    /// »EÃl¥¢±Ñ«e¥b¤å¦r
+    /// èšæ”å¤±æ•—å‰åŠæ–‡å­—
     /// </summary>
     public const string Phase2_Gather_Failed_A = "Gather_Failed_A";
     /// <summary>
-    /// »EÃl¥¢±Ñ«á¥b¤å¦r
+    /// èšæ”å¤±æ•—å¾ŒåŠæ–‡å­—
     /// </summary>
     public const string Phase2_Gather_Failed_B = "Gather_Failed_B";
     /// <summary>
-    /// »EÃl¥¢±Ñ¤U¤è»¡©ú
+    /// èšæ”å¤±æ•—ä¸‹æ–¹èªªæ˜
     /// </summary>
     public const string Phase2_Gather_Failed_Caption = "Gather_Failed_Caption";
     #endregion
 
-    #region ²Ä¤T¶¥¬q
+    #region ç¬¬ä¸‰éšæ®µ
     /// <summary>
-    /// ²Ä¤T¶¥¬qªí¦W
+    /// ç¬¬ä¸‰éšæ®µè¡¨å
     /// </summary>
     public const string Phase3_TableName = "Phase3";
     /// <summary>
@@ -137,314 +137,318 @@ public class LocalizationFunctions : MonoBehaviour
     /// </summary>
     public const string Phase3_Voice_TableName = "Phase3_Voice";
 
-    #region ¨{¤l¾j
+    #region è‚šå­é¤“
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j­n¨D
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“è¦æ±‚
     /// </summary>
     public const string Phase3_Req_Hungry = "Req_Hungry";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j¥¿¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“æ­£å›é¥‹1
     /// </summary>
     public const string Phase3_Req_Hungry_Positive1 = "Req_Hungry_Positive1";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j¥¿¦^õX2
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“æ­£å›é¥‹2
     /// </summary>
     public const string Phase3_Req_Hungry_Positive2 = "Req_Hungry_Positive2";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j¥¿¦^õX3
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“æ­£å›é¥‹3
     /// </summary>
     public const string Phase3_Req_Hungry_Positive3 = "Req_Hungry_Positive3";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j­t¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“è² å›é¥‹1
     /// </summary>
     public const string Phase3_Req_Hungry_Negative1 = "Req_Hungry_Negative1";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j­t¦^õX2
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“è² å›é¥‹2
     /// </summary>
     public const string Phase3_Req_Hungry_Negative2 = "Req_Hungry_Negative2";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j­t¦^õX3
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“è² å›é¥‹3
     /// </summary>
     public const string Phase3_Req_Hungry_Negative3 = "Req_Hungry_Negative3";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¨{¤l¾j¾Ş§@»¡©ú
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶è‚šå­é¤“æ“ä½œèªªæ˜
     /// </summary>
     public const string Phase3_Caption_Hungry = "Caption_Hungry";
     #endregion
 
-    #region ³­ª±
+    #region é™ªç©
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_³­ª±­n¨D
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é™ªç©è¦æ±‚
     /// </summary>
     public const string Phase3_Req_PlayWith = "Req_PlayWith";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_³­ª±¥¿¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é™ªç©æ­£å›é¥‹1
     /// </summary>
     public const string Phase3_Req_PlayWith_Positive1 = "Req_PlayWith_Positive1";
     /// <summary>
-    /// ³­ª±¾Ş§@»¡©ú
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é™ªç©è² å›é¥‹1
+    /// </summary>
+    public const string Phase3_Req_PlayWith_Negative1 = "Req_PlayWith_Negative1";
+    /// <summary>
+    /// é™ªç©æ“ä½œèªªæ˜
     /// </summary>
     public const string Phase3_Caption_PlayWith = "Caption_PlayWith";
     #endregion
 
-    #region ¬~¾ş
+    #region æ´—æ¾¡
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş­n¨D
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡è¦æ±‚
     /// </summary>
     public const string Phase3_Req_Bath = "Req_Bath";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş¥¿¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡æ­£å›é¥‹1
     /// </summary>
     public const string Phase3_Req_Bath_Positive1 = "Req_Bath_Positive1";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş¥¿¦^õX2
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡æ­£å›é¥‹2
     /// </summary>
     public const string Phase3_Req_Bath_Positive2 = "Req_Bath_Positive2";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş¥¿¦^õX3
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡æ­£å›é¥‹3
     /// </summary>
     public const string Phase3_Req_Bath_Positive3 = "Req_Bath_Positive3";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş­t¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡è² å›é¥‹1
     /// </summary>
     public const string Phase3_Req_Bath_Negative1 = "Req_Bath_Negative1";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş­t¦^õX2
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡è² å›é¥‹2
     /// </summary>
     public const string Phase3_Req_Bath_Negative2 = "Req_Bath_Negative2";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş­t¦^õX3
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡è² å›é¥‹3
     /// </summary>
     public const string Phase3_Req_Bath_Negative3 = "Req_Bath_Negative3";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¬~¾ş¾Ş§@»¡©ú
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶æ´—æ¾¡æ“ä½œèªªæ˜
     /// </summary>
     public const string Phase3_Caption_Bath = "Caption_Bath";
     #endregion
 
-    #region ««ª½­·¤Á©Ç
+    #region å‚ç›´é¢¨åˆ‡æ€ª
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¾D¹J««ª½­·¤Á©Ç
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é­é‡å‚ç›´é¢¨åˆ‡æ€ª
     /// </summary>
     public const string Phase3_Req_VerticalWindShear = "Req_VerticalWindShear";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¾D¹J««ª½­·¤Á©Ç¥¿¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é­é‡å‚ç›´é¢¨åˆ‡æ€ªæ­£å›é¥‹1
     /// </summary>
     public const string Phase3_Req_VerticalWindShear_Positive1 = "Req_VerticalWindShear_Positive1";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¾D¹J««ª½­·¤Á©Ç­t¦^õX1
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é­é‡å‚ç›´é¢¨åˆ‡æ€ªè² å›é¥‹1
     /// </summary>
     public const string Phase3_Req_VerticalWindShear_Negative1 = "Req_VerticalWindShear_Negative1";
     /// <summary>
-    /// ¼ö±a®ğ±ÛÄ_Ä_¾D¹J««ª½­·¤Á©Ç¾Ş§@»¡©ú
+    /// ç†±å¸¶æ°£æ—‹å¯¶å¯¶é­é‡å‚ç›´é¢¨åˆ‡æ€ªæ“ä½œèªªæ˜
     /// </summary>
     public const string Phase3_Caption_VerticalWindShear = "Caption_VerticalWindShear";
     #endregion
     #endregion
 
-    #region µ²ºâ
+    #region çµç®—
     /// <summary>
-    /// µ²ºâªí¦W(»y­µ)
+    /// çµç®—è¡¨å(èªéŸ³)
     /// </summary>
     public const string ResultCalculation_Voice_TableName = "ResultCalculation_Voice";
     /// <summary>
-    /// µ²ºâªí¦W(¹Ï)
+    /// çµç®—è¡¨å(åœ–)
     /// </summary>
     public const string ResultCalculation_Sprite_TableName = "ResultCalculation_Sprites";
 
-    #region ®ğ±Û¨|¦¨¥¢±Ñ
+    #region æ°£æ—‹è‚²æˆå¤±æ•—
     /// <summary>
-    /// ®ğ±Û¨|¦¨¥¢±Ñ1
+    /// æ°£æ—‹è‚²æˆå¤±æ•—1
     /// </summary>
     public const string ResultCalculation_TC_FailEnd1 = "TC_FailEnd1";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¥¢±Ñ»¡©ú¤å¦r1
+    /// æ°£æ—‹è‚²æˆå¤±æ•—èªªæ˜æ–‡å­—1
     /// </summary>
     public const string ResultCalculation_Caption_FailEnd1 = "Caption_FailEnd1";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¥¢±Ñ2
+    /// æ°£æ—‹è‚²æˆå¤±æ•—2
     /// </summary>
     public const string ResultCalculation_TC_FailEnd2 = "TC_FailEnd2";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¥¢±Ñ»¡©ú¤å¦r2
+    /// æ°£æ—‹è‚²æˆå¤±æ•—èªªæ˜æ–‡å­—2
     /// </summary>
     public const string ResultCalculation_Caption_FailEnd2 = "Caption_FailEnd2";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¥¢±Ñ3
+    /// æ°£æ—‹è‚²æˆå¤±æ•—3
     /// </summary>
     public const string ResultCalculation_TC_FailEnd3 = "TC_FailEnd3";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¥¢±Ñ»¡©ú¤å¦r3
+    /// æ°£æ—‹è‚²æˆå¤±æ•—èªªæ˜æ–‡å­—3
     /// </summary>
     public const string ResultCalculation_Caption_FailEnd3 = "Caption_FailEnd3";
     #endregion
 
-    #region ®ğ±Û¨|¦¨¦¨¥\
+    #region æ°£æ—‹è‚²æˆæˆåŠŸ
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\ªí¦W(»y­µ)
+    /// æ°£æ—‹è‚²æˆæˆåŠŸè¡¨å(èªéŸ³)
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Voice_TableName = "ResultCalculation_CycloneSuccessEnd_Voice";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\ªí¦W(¹Ï)
+    /// æ°£æ—‹è‚²æˆæˆåŠŸè¡¨å(åœ–)
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Sprite_TableName = "ResultCalculation_CycloneSuccessEnd_Sprites";
 
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤@¯Å
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šä¸€ç´š
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C1 = "TC_SuccessEnd_C1";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤@¯Å»¡©ú¤å¦r
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šä¸€ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1 = "Caption_SuccessEnd_C1";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤G¯Å
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šäºŒç´š
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C2 = "TC_SuccessEnd_C2";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤G¯Å»¡©ú¤å¦r
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šäºŒç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2 = "Caption_SuccessEnd_C2";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤T¯Å
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šä¸‰ç´š
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C3 = "TC_SuccessEnd_C3";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤T¯Å»¡©ú¤å¦r
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šä¸‰ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3 = "Caption_SuccessEnd_C3";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¥|¯Å
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šå››ç´š
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C4 = "TC_SuccessEnd_C4";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¥|¯Å»¡©ú¤å¦r
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šå››ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4 = "Caption_SuccessEnd_C4";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤­¯Å
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šäº”ç´š
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_TC_SuccessEnd_C5 = "TC_SuccessEnd_C5";
     /// <summary>
-    /// ®ğ±Û¨|¦¨¦¨¥\¡G¤­¯Å»¡©ú¤å¦r
+    /// æ°£æ—‹è‚²æˆæˆåŠŸï¼šäº”ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5 = "Caption_SuccessEnd_C5";
     #endregion
 
-    #region Áü­·¨|¦¨¦¨¥\
+    #region é¢¶é¢¨è‚²æˆæˆåŠŸ
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\ªí¦W(»y­µ)
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸè¡¨å(èªéŸ³)
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Voice_TableName = "ResultCalculation_HurricaneSuccessEnd_Voice";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\ªí¦W(¹Ï)
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸè¡¨å(åœ–)
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Sprite_TableName = "ResultCalculation_HurricaneSuccessEnd_Sprites";
 
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤@¯Å
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šä¸€ç´š
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C1 = "TC_SuccessEnd_C1";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤@¯Å»¡©ú¤å¦r
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šä¸€ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1 = "Caption_SuccessEnd_C1";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤G¯Å
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šäºŒç´š
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C2 = "TC_SuccessEnd_C2";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤G¯Å»¡©ú¤å¦r
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šäºŒç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2 = "Caption_SuccessEnd_C2";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤T¯Å
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šä¸‰ç´š
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C3 = "TC_SuccessEnd_C3";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤T¯Å»¡©ú¤å¦r
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šä¸‰ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3 = "Caption_SuccessEnd_C3";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¥|¯Å
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šå››ç´š
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C4 = "TC_SuccessEnd_C4";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¥|¯Å»¡©ú¤å¦r
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šå››ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4 = "Caption_SuccessEnd_C4";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤­¯Å
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šäº”ç´š
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_TC_SuccessEnd_C5 = "TC_SuccessEnd_C5";
     /// <summary>
-    /// Áü­·¨|¦¨¦¨¥\¡G¤­¯Å»¡©ú¤å¦r
+    /// é¢¶é¢¨è‚²æˆæˆåŠŸï¼šäº”ç´šèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5 = "Caption_SuccessEnd_C5";
 
     #endregion
 
-    #region »ä­·¨|¦¨¦¨¥\
+    #region é¢±é¢¨è‚²æˆæˆåŠŸ
     /// <summary>
-    /// »ä­·¨|¦¨¦¨¥\ªí¦W(»y­µ)
+    /// é¢±é¢¨è‚²æˆæˆåŠŸè¡¨å(èªéŸ³)
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_Voice_TableName = "ResultCalculation_TyphoonSuccessEnd_Voice";
     /// <summary>
-    /// »ä­·¨|¦¨¦¨¥\ªí¦W(¹Ï)
+    /// é¢±é¢¨è‚²æˆæˆåŠŸè¡¨å(åœ–)
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_Sprite_TableName = "ResultCalculation_TyphoonSuccessEnd_Sprites";
 
     /// <summary>
-    /// »´«×»ä­·¨|¦¨¦¨¥\
+    /// è¼•åº¦é¢±é¢¨è‚²æˆæˆåŠŸ
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Mild = "TC_SuccessEnd_Typhoon_Mild";
     /// <summary>
-    /// »´«×»ä­·¨|¦¨¦¨¥\»¡©ú¤å¦r
+    /// è¼•åº¦é¢±é¢¨è‚²æˆæˆåŠŸèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild = "Caption_SuccessEnd_Typhoon_Mild";
     /// <summary>
-    /// ¤¤«×»ä­·¨|¦¨¦¨¥\
+    /// ä¸­åº¦é¢±é¢¨è‚²æˆæˆåŠŸ
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Moderate = "TC_SuccessEnd_Typhoon_Moderate";
     /// <summary>
-    /// ¤¤«×»ä­·¨|¦¨¦¨¥\»¡©ú¤å¦r
+    /// ä¸­åº¦é¢±é¢¨è‚²æˆæˆåŠŸèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate = "Caption_SuccessEnd_Typhoon_Moderate";
     /// <summary>
-    /// ±j¯P»ä­·¨|¦¨¦¨¥\
+    /// å¼·çƒˆé¢±é¢¨è‚²æˆæˆåŠŸ
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_TC_SuccessEnd_Typhoon_Strong = "TC_SuccessEnd_Typhoon_Strong";
     /// <summary>
-    /// ±j¯P»ä­·¨|¦¨¦¨¥\»¡©ú¤å¦r
+    /// å¼·çƒˆé¢±é¢¨è‚²æˆæˆåŠŸèªªæ˜æ–‡å­—
     /// </summary>
     public const string ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong = "Caption_SuccessEnd_Typhoon_Strong";
     #endregion
     #endregion
 
-    #region ¤½¥Î
+    #region å…¬ç”¨
     /// <summary>
-    /// ¤½¥Îªíªí¦W
+    /// å…¬ç”¨è¡¨è¡¨å
     /// </summary>
     public const string Public_TableName = "Public";
     /// <summary>
-    /// ¤½¥Îªíªí¦W(¹Ï)
+    /// å…¬ç”¨è¡¨è¡¨å(åœ–)
     /// </summary>
     public const string Public_Sprites_TableName = "Public_Sprites";
 
     /// <summary>
-    /// »ä­·¦WºÙ
+    /// é¢±é¢¨åç¨±
     /// </summary>
     public const string Public_TC_Typhoon = "TC_Typhoon";
     /// <summary>
-    /// Áü­·¦WºÙ
+    /// é¢¶é¢¨åç¨±
     /// </summary>
     public const string Public_TC_Hurricane = "TC_Hurricane";
     /// <summary>
-    /// ®ğ±Û¦WºÙ
+    /// æ°£æ—‹åç¨±
     /// </summary>
     public const string Public_TC_Cyclone = "TC_Cyclone";
     /// <summary>
-    /// Åª¨ú¤¤¤å¦r
+    /// è®€å–ä¸­æ–‡å­—
     /// </summary>
     public const string Public_Loading = "Loading";
     #endregion

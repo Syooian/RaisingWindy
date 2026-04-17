@@ -29,12 +29,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 078bbedec7b2fda4090cc87fc7bc14e2
-    m_Address: "\u98B1\u98A8\u6210\u529F"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0898d82b29a0d85408e626e9419b36de
     m_Address: Req_Bath_Negative2
     m_ReadOnly: 1
@@ -263,6 +257,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 782839621371b454ab819ec504d75dc7
+    m_Address: PlayWith_Negative1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7c066300d89fcd04887bfece4df57b3c
     m_Address: "Sota_\u963F\u76AE_\u4E0D\u8981\uFF0C\u9019\u6D77\u6C34"
     m_ReadOnly: 1
@@ -283,6 +283,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 818266c727f7e094a9dd2fd1a282fb0b
     m_Address: Caption_SuccessEnd_Typhoon_Strong
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 82d87bb40a4921947af827f86697fa78
+    m_Address: PlayWith_Negative1
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -329,6 +335,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 953ef27d995708f488bf8fe0c9f9e9e0
+    m_Address: "\u98B1\u98A8\u80FD\u91CFBar_\u5E95\u5716"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9a92bf91f43fe3e4cb514ced2f4ac4f4
     m_Address: "Sota_\u963F\u76AE_\u6211\u809A\u5B50\u597D\u9913\u5594"
     m_ReadOnly: 1
@@ -365,20 +377,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a6c79c74ee7735d4b8b9154df304f45d
-    m_Address: "\u98B6\u98A8\u6210\u529F"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: abbc00c9e62e1ec4aade8349b9435c86
     m_Address: Caption_FailEnd1
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ac301dd5a01c40242bd6d5f5567b5394
-    m_Address: "\u6C23\u65CB\u6210\u529F"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -589,6 +589,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fc96b80e34a84aa4fae0435060699550
     m_Address: "\u5370\u5EA6\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe8439ddd03b4644d8c47e3463e1673e
+    m_Address: "\u8F14\u52A9\u8AAA\u660E_\u7121title"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW

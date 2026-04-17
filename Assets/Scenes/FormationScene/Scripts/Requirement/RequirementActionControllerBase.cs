@@ -19,31 +19,11 @@ namespace FormationScene.Formation
         /// </summary>
         public static new T Main { get; private set; }
 
-        #region
         /// <summary>
         /// 
         /// </summary>
         [SerializeField]
         protected ParticleGenerator ParticleGenerator;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public int GetParticleTotalScore()
-        {
-            return ParticleGenerator.TotalScore;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public void SetParticleGeneratorAndRun()
-        {
-            ParticleGenerator.Run();
-        }
-        #endregion
-
         protected override void Awake()
         {
             base.Awake();
@@ -75,7 +55,7 @@ namespace FormationScene.Formation
         /// <param name="CaptionKey"></param>
         /// <param name="VoiceKey">撥放語音的Key</param>
         /// <param name="BabyFaceSpriteName"></param>
-        protected void CallFormationControllerWhenActionComplete(int Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
+        protected void CallFormationControllerWhenActionComplete(RequirementResult Result, string MessageKey, string CaptionKey, string VoiceKey, string BabyFaceSpriteName)
         {
             //顯示訊框
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
@@ -103,7 +83,7 @@ namespace FormationScene.Formation
         /// </summary>
         /// <param name="Result"></param>
         /// <returns></returns>
-        IEnumerator IE_WaitVoice(int Result)
+        IEnumerator IE_WaitVoice(RequirementResult Result)
         {
             yield return new WaitWhile(() => VoicePlayer.isPlaying);
 
@@ -133,6 +113,9 @@ namespace FormationScene.Formation
             else
                 NegativeMessageStringKey = null;
 
+            PositiveFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(PositiveMessageStringKey);
+            NegativeFace = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(NegativeMessageStringKey);
+
             //Debug.Log($"SetMessageStringKeys : RequestMessageStringKey={RequestMessageStringKey}, CaptionMessageStringKey={CaptionMessageStringKey}, PositiveMessageStringKey={PositiveMessageStringKey}, NegativeMessageStringKey={NegativeMessageStringKey}");
         }
         /// <summary>
@@ -151,19 +134,31 @@ namespace FormationScene.Formation
         /// 
         /// </summary>
         protected string NegativeMessageStringKey { get; private set; }
+        /// <summary>
+        /// 正回饋表情
+        /// </summary>
+        protected string PositiveFace { get; private set; }
+        /// <summary>
+        /// 負回饋表情
+        /// </summary>
+        protected string NegativeFace { get; private set; }
 
         /// <summary>
         /// 開始執行需求
         /// </summary>
-        /// <param name="FaceSpriteName"></param>
-        /// <param name="MessageEndAction">跳出訊息後點下畫面，訊息框關閉後要執行的事情(開始進行的操作)</param>
-        protected void SetActionController(string FaceSpriteName, UnityAction<bool> MessageEndAction)
+        protected void SetActionControllerAndRun()
         {
             //設置氣旋寶寶表情
-            TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);
+            TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(RequestMessageStringKey));
 
             //顯示氣旋寶寶文句
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: MessageEndAction);
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, RequestMessageStringKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
+            {
+                StopWaitVoiceStart();//飢餓需求停止等待開始語音
+
+                ResetController();
+                ParticleGenerator.Run();
+            });
 
             //撥放訊息框彈出音效
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
@@ -176,6 +171,12 @@ namespace FormationScene.Formation
             VoicePlayer.Play();
 
             WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
+
+            TimeCounter.Main.StartCountdown(PlayTime, () =>
+            {
+                ParticleGenerator.Stop();
+                StartCoroutine(WaitEffect());
+            }, true);
         }
         /// <summary>
         /// 等待語音撥放完後，再等待一定秒數後關閉訊息框
@@ -219,6 +220,67 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField]
         protected EffectStruct NegativeEffect;
+
+        IEnumerator WaitEffect()
+        {
+            TimeCounter.Main.StopCountdown();
+
+            EffectStruct Effect = new EffectStruct();
+            string MessageKey = "";
+            string Face = "";
+
+            RequirementResult Result;
+
+            if (ParticleGenerator.IsReceived == false)//沒有任一接收，直接判為GameOver
+            {
+                Result = RequirementResult.Unplayed;
+
+                Effect = NegativeEffect;
+                MessageKey = NegativeMessageStringKey;
+                Face = NegativeFace;
+            }
+            else if (ParticleGenerator.TotalScore > 0)//分數>0，正回饋
+            {
+                Result = RequirementResult.Positive;
+
+                Effect = PositiveEffect;
+                MessageKey = PositiveMessageStringKey;
+                Face = PositiveFace;
+
+                //檢查熱帶氣旋等級
+                FormationController.Main.CheckTropicalCycloneLevel();
+            }
+            else//分數小於等於0，負回饋
+            {
+                Result = RequirementResult.Negative;
+
+                Effect = NegativeEffect;
+                MessageKey = NegativeMessageStringKey;
+                Face = NegativeFace;
+
+                //檢查熱帶氣旋等級
+                FormationController.Main.CheckTropicalCycloneLevel();
+            }
+
+            EffectController.Main.SetEffect(Effect);
+            EffectController.Main.RunController();
+
+            //等待特效結束
+            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+            CallFormationControllerWhenActionComplete(
+                Result,
+                MessageKey,
+                CaptionMessageStringKey,
+                MessageKey,
+                Face);
+        }
         #endregion
+
+        public override void ResetController()
+        {
+            StopAllCoroutines();
+            ParticleGenerator.ResetController();
+        }
     }
 }

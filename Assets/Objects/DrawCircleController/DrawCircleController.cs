@@ -19,7 +19,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// 判斷畫圈的閾值
     /// </summary>
     [SerializeField, Header("判斷畫圈的閾值")]
-    float CircleThrehold = 50;
+    float CircleThrehold = 200;
     /// <summary>
     /// 圓的中心點
     /// </summary>
@@ -39,12 +39,12 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// 最小半徑
     /// </summary>
     [SerializeField, Header("最小半徑")]
-    float MinRadius = 10;
+    float MinRadius = 40;
     /// <summary>
     /// 成圓的點數最小限制
     /// </summary>
     [SerializeField, Header("成圓的點數最小限制")]
-    int MousePositionsMinimum = 10;
+    int MousePositionsMinimum = 40;
     /// <summary>
     /// 上一個點擊位置
     /// </summary>
@@ -147,6 +147,12 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
         ResetController();
 
         EnableDrawCircle = true;
+    }
+
+    public void Stop()
+    {
+        StopAllCoroutines();
+        EnableDrawCircle = false;
     }
 
     /// <summary>
@@ -332,7 +338,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// </summary>
     public override void ResetController()
     {
-        EnableDrawCircle = false;
+        Stop();
 
         CircleTime = 0;
 

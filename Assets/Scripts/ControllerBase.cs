@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Net.Mail;
 using UnityEngine;
@@ -16,13 +16,13 @@ public abstract class ControllerBase<T> : MonoBehaviour where T : ControllerBase
     }
 
     /// <summary>
-    /// °õ¦æ±±¨î¾¹
+    /// åŸ·è¡Œæ§åˆ¶å™¨
     /// </summary>
     public abstract void RunController();
 
     /// <summary>
-    /// ­«³]±±¨î¾¹
-    /// <para>«ì´_©Ò¦³ª«¥ó, ¼Æ­È³Ìªì©lªºª¬ºA</para>
+    /// é‡è¨­æ§åˆ¶å™¨
+    /// <para>æ¢å¾©æ‰€æœ‰ç‰©ä»¶, æ•¸å€¼æœ€åˆå§‹çš„ç‹€æ…‹</para>
     /// </summary>
     public abstract void ResetController();
 }

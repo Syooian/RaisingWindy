@@ -39,6 +39,18 @@ MonoBehaviour:
     m_Key: Gather_Start_Caption
     m_Metadata:
       m_Items: []
+  - m_Id: 27877455061712896
+    m_Key: Gather_Success_Hurricane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27877522342543360
+    m_Key: Gather_Success_Typhoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27877528403312640
+    m_Key: Gather_Success_Cyclone
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

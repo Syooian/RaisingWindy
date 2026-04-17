@@ -1,24 +1,14 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace FormationScene.Formation.PlayWith
 {
     /// <summary>
-    /// ≥≠™±±±®Óæπ
+    /// Èô™Áé©ÊéßÂà∂Âô®
     /// </summary>
-    [RequireComponent(typeof(DrawCircleController))]
     public class PlayWithController : RequirementActionControllerBase<PlayWithController>
     {
-        DrawCircleController DrawCircleController;
-
-        protected override void Awake()
-        {
-            base.Awake();
-
-            DrawCircleController = GetComponent<DrawCircleController>();
-        }
-
         // Start is called before the first frame update
         void Start()
         {
@@ -33,60 +23,26 @@ namespace FormationScene.Formation.PlayWith
 
         public override void RunController()
         {
-            //≥]∏m∞TÆß§∫Æe
+            //Ë®≠ÁΩÆË®äÊÅØÂÖßÂÆπ
             SetMessageStringKeys(
                 LocalizationFunctions.Phase3_Req_PlayWith,
                 LocalizationFunctions.Phase3_Caption_PlayWith,
                 new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
-                null);
+                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Negative1 }
+            );
 
-            //≥]©w≠pÆ…
-            TimeCounter.Main.StartCountdown(FormationController.Main.RequirementWaittingTime, () => StartCoroutine(WaitEffect()));//≥≠™±ª›®D±“∞ ≠Àº∆
-
-            //≥]©w∞ ß@±±®Óæπ
-            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Funny01, V =>
+            #region Ë®≠ÁΩÆÁ≤íÂ≠êÂúñ
+            var ParticleSprites = GetComponent<PlayWithParticles>().GetParticleSprites();
+            ParticleGenerator.SetParticleSprites(new ParticleSpriteStruct[]
             {
-                StopWaitVoiceStart();//≥≠™±ª›®D∞±§Óµ•´›∂}©lªy≠µ
-
-                DrawCircleController.RunController();
+                new ParticleSpriteStruct{Sprites=ParticleSprites.NegativeSprites },
+                new ParticleSpriteStruct(),
+                new ParticleSpriteStruct{Sprites=ParticleSprites.PositiveSprites }
             });
-        }
+            #endregion
 
-        /// <summary>
-        /// ¶®•\µe∂Í
-        /// </summary>
-        public void DrawCircleSuccess()
-        {
-            DrawCircleController.ResetController();
-
-            StartCoroutine(WaitEffect());
-        }
-
-        /// <summary>
-        /// µ•´›ØSÆƒ
-        /// </summary>
-        /// <returns></returns>
-        IEnumerator WaitEffect()
-        {
-            TimeCounter.Main.StopCountdown();//≥≠™±ª›®D∞±§Ó≠pÆ…
-
-            EffectController.Main.SetEffect(PositiveEffect);
-            EffectController.Main.RunController();
-
-            //µ•´›ØSÆƒµ≤ßÙ
-            yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
-
-            CallFormationControllerWhenActionComplete(
-                 FormationController.RequirementResultPositive,
-                 PositiveMessageStringKey,
-                 CaptionMessageStringKey,
-                 PositiveMessageStringKey,
-                 TropicalCycloneBabyFaceSpriteFunctions.Giggle01);
-        }
-
-        public override void ResetController()
-        {
-            // πÍß@≈ﬁøË©ŒØd™≈
+            //Ë®≠ÂÆöÂãï‰ΩúÊéßÂà∂Âô®
+            SetActionControllerAndRun();
         }
     }
 }

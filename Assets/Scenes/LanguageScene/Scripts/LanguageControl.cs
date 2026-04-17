@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -42,6 +42,8 @@ public class LanguageControl : MonoBehaviour
                 MainControl.Main.PlayButtonSound();
             });
         }
+
+        TimeCounter.Main.ResetTimeCounter();
     }
 
     /// <summary>

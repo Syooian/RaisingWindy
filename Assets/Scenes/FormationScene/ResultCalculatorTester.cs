@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ namespace FormationScene.Formation
         {
             MainControl.TropicalCycloneArea = TropicalCycloneArea;
 
-            FormationController.Main.GetComponent<ResultCalculator>().StartCalcResult(new RequirementStruct(), RequireAmount, Grade);
+            FormationController.Main.GetComponent<ResultCalculator>().StartCalcResult(Grade);
         }
     }
 }

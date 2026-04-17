@@ -1,51 +1,96 @@
+ï»¿using GifImporter;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
-using UnityEngine.U2D;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace FormationScene.Formation
 {
     /// <summary>
-    /// ¤p¼ö±a®ğ±Û
+    /// å°ç†±å¸¶æ°£æ—‹
     /// </summary>
     public class TropicalCycloneBaby : ControllerBase<TropicalCycloneBaby>
     {
         /// <summary>
-        /// ºx´õª«¥ó
-        /// <para>­t³d©Ô¦ù</para>
+        /// æ¼©æ¸¦ç‰©ä»¶
+        /// <para>è² è²¬æ‹‰ä¼¸</para>
         /// </summary>
-        [SerializeField, Header("ºx´õª«¥ó")]
+        [SerializeField, Header("æ¼©æ¸¦ç‰©ä»¶")]
         Transform SwirlObject;
         /// <summary>
-        /// ºx´õª«¥ó(¤º¼h)
-        /// <para>­t³d±ÛÂà</para>
+        /// æ¼©æ¸¦ç‰©ä»¶(å…§å±¤)
+        /// <para>è² è²¬æ—‹è½‰</para>
         /// </summary>
-        [SerializeField, Header("ºx´õª«¥ó(¤º¼h)")]
+        [SerializeField, Header("æ¼©æ¸¦ç‰©ä»¶(å…§å±¤)")]
         Transform SwirlInnerObject;
         /// <summary>
-        /// ªí±¡¹Ïª«¥ó
+        /// æ¼©æ¸¦ç‰©ä»¶(å…§å±¤æ·¡å…¥)
+        /// <para>ç­‰ç´šè®Šå‹•æ™‚æ·¡å…¥æ–°çš„æ¼©æ¸¦åœ–</para>
         /// </summary>
-        [SerializeField, Header("ªí±¡¹Ïª«¥ó")]
-        SpriteRenderer FaceSpriteObject;
+        [SerializeField]
+        Transform SwirlInnerFadeInObject;
+        /// <summary>
+        /// è¡¨æƒ…åœ–ç‰©ä»¶
+        /// </summary>
+        [SerializeField, Header("è¡¨æƒ…åœ–ç‰©ä»¶")]
+        GifPlayer FaceSpriteObject;
 
-        #region ±ÛÂà±±¨î
+        #region æ•¸å€¼
         /// <summary>
-        /// ±ÛÂà³t«×
+        /// æ¼©æ¸¦åˆå§‹å¤§å°
         /// </summary>
-        [SerializeField, Header("±ÛÂà³t«×")]
-        float Speed = 30;
+        [SerializeField, Header("æ¼©æ¸¦åˆå§‹å¤§å°")]
+        float SwirlStartScale = 0.5f;
         /// <summary>
-        /// ±ÛÂà¤è¦V
+        /// æ¼©æ¸¦æ¯æ¬¡è®Šå‹•å¤§å°æ™‚æ”¹è®Šçš„å¹…åº¦
+        /// </summary>
+        [SerializeField, Header("æ¼©æ¸¦æ¯æ¬¡è®Šå‹•å¤§å°æ™‚æ”¹è®Šçš„å¹…åº¦")]
+        float SwirlScaleChangeValue = 0.2f;
+        /// <summary>
+        /// æ¼©æ¸¦æ¯æ¬¡è®Šå‹•æ—‹è½‰é€Ÿåº¦æ™‚æ”¹è®Šçš„å¹…åº¦
+        /// </summary>
+        float SwirlSpeedChangeValue;
+        #endregion
+
+        #region æ—‹è½‰æ§åˆ¶
+        /// <summary>
+        /// æ¼©æ¸¦åˆå§‹æ—‹è½‰é€Ÿåº¦
+        /// </summary>
+        [SerializeField, Header("æ¼©æ¸¦åˆå§‹æ—‹è½‰é€Ÿåº¦")]
+        float SwirlStartRotateSpeed = 20;
+        /// <summary>
+        /// æ¼©æ¸¦ç•¶å‰æ—‹è½‰é€Ÿåº¦
+        /// </summary>
+        [SerializeField, Header("æ¼©æ¸¦ç•¶å‰æ—‹è½‰é€Ÿåº¦")]
+        float SwirlCurrentRotateSpeed;
+        /// <summary>
+        /// æ—‹è½‰æ–¹å‘
         /// </summary>
         Vector3 Direction;
+        /// <summary>
+        /// æ¼©æ¸¦æ¯æ¬¡è®Šå‹•æ—‹è½‰é€Ÿåº¦æ™‚æ”¹è®Šçš„å¹…åº¦
+        /// </summary>
+        [SerializeField, Header("æ¼©æ¸¦æ¯æ¬¡è®Šå‹•æ—‹è½‰é€Ÿåº¦æ™‚æ”¹è®Šçš„å¹…åº¦")]
+        float SwirlRotateChangeValue = 0.2f;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="PositiveOrNegative"></param>
+        public void ChangeRotateSpeed(int PositiveOrNegative)
+        {
+            if (SwirlCurrentRotateSpeed + (PositiveOrNegative * SwirlRotateChangeValue) < SwirlStartRotateSpeed)//æ—‹è½‰é€Ÿåº¦ä¸èƒ½å°æ–¼åˆå§‹æ—‹è½‰é€Ÿåº¦
+                return;
+
+            SwirlCurrentRotateSpeed += PositiveOrNegative * SwirlRotateChangeValue;
+        }
         #endregion
 
         override protected void Awake()
         {
             base.Awake();
 
-            SwirlObjectOriginalScaleY = SwirlObject.localScale.y;
+            //SwirlObjectOriginalScaleY = SwirlObject.localScale.y;
 
             ResetController();
         }
@@ -53,29 +98,15 @@ namespace FormationScene.Formation
         // Start is called before the first frame update
         void Start()
         {
-            //´ú¸Õ
+            //æ¸¬è©¦
             //DrawCircleController.SetRotationDirection(RotationDirection.Clockwise);
-
-            //¨Ì¿ï©wªº¼ö±a®ğ±Û¨M©w±ÛÂà¤è¦V
-            switch (DrawCircleController.RotationDirection)
-            {
-                case RotationDirection.Clockwise:
-                    Direction = Vector3.back;
-
-                    //±N¹Ï¤ùÂ½Âà
-                    SwirlInnerObject.GetComponent<SpriteRenderer>().flipX = true;
-                    break;
-                case RotationDirection.CounterClockwise:
-                    Direction = Vector3.forward;
-                    break;
-            }
         }
 
         // Update is called once per frame
         void Update()
         {
-            //±ÛÂà
-            SwirlInnerObject.Rotate(Direction * Speed * Time.deltaTime);
+            //æ—‹è½‰
+            SwirlInnerObject.Rotate(Direction * SwirlCurrentRotateSpeed * Time.deltaTime);
 
             if (IsStretching)
             {
@@ -84,13 +115,13 @@ namespace FormationScene.Formation
                     SwirlObject.localScale.y + StretchSpeed * Time.deltaTime,
                     SwirlObject.localScale.z);
 
-                if (SwirlObject.localScale.y > StretchMaximum)//¹F¨ì©Ô¦ù·¥­­­È¡A®ğ±ÛÄ_Ä_¦º©ó««ª½­·¤Á
+                if (SwirlObject.localScale.y > StretchMaximum)//é”åˆ°æ‹‰ä¼¸æ¥µé™å€¼ï¼Œæ°£æ—‹å¯¶å¯¶æ­»æ–¼å‚ç›´é¢¨åˆ‡
                 {
                     IsStretching = false;
                     //Debug.Log($"StretchEnd -1, {SwirlObject.localScale.y}, {StretchMaximum}");
                     StretchEndEvent.Invoke(FormationController.RequirementResultNegative);
                 }
-                else if (SwirlObject.localScale.y < SwirlObjectOriginalScaleY)//¹F¨ì­ì©l­È¡A®ğ±ÛÄ_Ä_«ì´_¥¿±`
+                else if (SwirlObject.localScale.y < SwirlObjectOriginalScaleY)//é”åˆ°åŸå§‹å€¼ï¼Œæ°£æ—‹å¯¶å¯¶æ¢å¾©æ­£å¸¸
                 {
                     IsStretching = false;
                     //Debug.Log($"StretchEnd 1, {SwirlObject.localScale.y}, {SwirlObjectOriginalScaleY}");
@@ -100,34 +131,184 @@ namespace FormationScene.Formation
             }
         }
 
+        #region å¤§å°æ§åˆ¶
         /// <summary>
         /// 
         /// </summary>
-        [SerializeField]
-        SpriteAtlas FaceSpriteAtlas;
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="SpriteName">±a¤JªÅ¦r¦êªº¸Üª½±µªğ¦^¹w³]ªí±¡(«İ¾÷)</param>
-        public void SetFaceSprite(string SpriteName = null)
+        /// <param name="PositiveOrNegative">è«‹å¸¶å…¥1æˆ–-1</param>
+        public void ChangeSwirlSize(int PositiveOrNegative)
         {
-            //Debug.Log("SetFaceSprite : " + SpriteName);
+            float NewScale = SwirlObject.localScale.x + (PositiveOrNegative * SwirlScaleChangeValue);
 
-            if (string.IsNullOrEmpty(SpriteName))
-                FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(TropicalCycloneBabyFaceSpriteFunctions.Happy01);
-            else
-                FaceSpriteObject.sprite = FaceSpriteAtlas.GetSprite(SpriteName);
+            if (NewScale < SwirlStartScale)
+                return;
+
+            SwirlNewScale = NewScale;
+
+            if (ChangeSwirlScaleCoroutine == null)
+                StartCoroutine(IE_ChangeSwirlScale());
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        float SwirlNewScale;
+        /// <summary>
+        /// æ¼©æ¸¦ç‰©ä»¶è®ŠåŒ–æ™‚é–“(ç§’)
+        /// </summary>
+        [SerializeField, Header("æ¼©æ¸¦ç‰©ä»¶è®ŠåŒ–æ™‚é–“(ç§’)")]
+        float SwirlScaleChangeTime = 0.2f;
+        /// <summary>
+        /// 
+        /// </summary>
+        Coroutine ChangeSwirlScaleCoroutine;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator IE_ChangeSwirlScale()
+        {
+            //ç›®æ¨™å°ºå¯¸
+            Vector3 TargetScale;
+            // è¨ˆç®—æ¯å¹€çš„å¢é‡
+            Vector3 ScaleChangePerSecond;
+
+            //Debug.Log($"ChangeSwirlSize Start, SwirlObject={SwirlObject.localScale.x}, NewScale={SwirlNewScale}, {SwirlObject.localScale.x - SwirlNewScale}");
+            while (Mathf.Abs(SwirlObject.localScale.x - SwirlNewScale) > 0.01f)
+            //while(true)
+            {
+                TargetScale = new Vector3(SwirlNewScale, SwirlNewScale, SwirlObject.localScale.z);
+
+                // è¨ˆç®—æ¯å¹€çš„å¢é‡
+                ScaleChangePerSecond = (TargetScale - SwirlObject.localScale) / SwirlScaleChangeTime;
+
+                // æ›´æ–° SwirlObject çš„å°ºå¯¸
+                SwirlObject.localScale += ScaleChangePerSecond * Time.deltaTime;
+
+                yield return null; // ç­‰å¾…ä¸‹ä¸€å¹€
+            }
+
+            //Debug.LogWarning($"ChangeSwirlSize End, NewScale={SwirlNewScale}");
+            ChangeSwirlScaleCoroutine = null;
+        }
+        #endregion
+
+        #region æ·¡å…¥æ§åˆ¶
+        /// <summary>
+        /// æ–°æ¼©æ¸¦åœ–æ·¡å…¥æ™‚é–“(ç§’)
+        /// </summary>
+        [SerializeField, Header("æ–°æ¼©æ¸¦åœ–æ·¡å…¥æ™‚é–“(ç§’)")]
+        float FadeInDuration = 1f;
+        /// <summary>
+        /// é–‹å§‹æ·¡å…¥æ–°çš„æ¼©æ¸¦åœ–
+        /// </summary>
+        /// <param name="NewSwirlSprite"></param>
+        public void StartFadeIn(Sprite NewSwirlSprite)
+        {
+            var SR = SwirlInnerFadeInObject.GetComponent<SpriteRenderer>();
+            SR.sprite = NewSwirlSprite;
+            SR.color = new Color(SR.color.r, SR.color.g, SR.color.b, 0);
+
+            SwirlInnerFadeInObject.gameObject.SetActive(true);
+
+            StartCoroutine(IE_StartFadeIn(NewSwirlSprite));
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="NewSwirlSprite"></param>
+        /// <returns></returns>
+        IEnumerator IE_StartFadeIn(Sprite NewSwirlSprite)
+        {
+            float ElapsedTime = 0f; // å·²ç¶“éçš„æ™‚é–“
+
+            var SR = SwirlInnerFadeInObject.GetComponent<SpriteRenderer>();
+
+            while (ElapsedTime < FadeInDuration)
+            {
+                // è¨ˆç®—ç•¶å‰ç¸®æ”¾å€¼
+                SR.color = Color.Lerp(
+                    new Color(SR.color.r, SR.color.g, SR.color.b, 0),
+                    new Color(SR.color.r, SR.color.g, SR.color.b, 1), ElapsedTime / FadeInDuration);
+
+                ElapsedTime += Time.deltaTime;
+
+                yield return null;
+            }
+
+            // ç¢ºä¿æœ€çµ‚å€¼ç²¾ç¢ºç‚ºç›®æ¨™å€¼
+            SR.color = new Color(SR.color.r, SR.color.g, SR.color.b, 1);
+
+            //æŠŠæ–°çš„åœ–æ›¿æ›çµ¦ä¸»è¦çš„æ—‹è½‰ç‰©ä»¶
+            SetSwirlSprite(NewSwirlSprite);
+
+            SwirlInnerFadeInObject.gameObject.SetActive(false);
+        }
+        #endregion
+
+        /// <summary>
+        /// è¨­ç½®æ¼©æ¸¦åœ–
+        /// </summary>
+        /// <param name="NewSwirlSprite"></param>
+        public void SetSwirlSprite(Sprite NewSwirlSprite)
+        {
+            SwirlInnerObject.GetComponent<SpriteRenderer>().sprite = NewSwirlSprite;
         }
 
-        #region ÂIÀ»®ğ±ÛÄ_Ä_ªºÂIÀ»Ä²µo¨Æ¥ó
         /// <summary>
-        /// ®ğ±ÛÄ_Ä_³QÂIÀ»«á­nÄ²µoªº¨Æ¥ó
-        /// <para>Ä²µo«á¸ÓÅÜ¼Æ·|³Q²MªÅ</para>
+        /// 
+        /// </summary>
+        /// <param name="FaceName"></param>
+        public void SetFaceSprite(string FaceName)
+        {
+            Debug.Log("SetFaceSprite : " + FaceName);
+
+            StartCoroutine(LoadFaceSprite(FaceName));
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="FaceName"></param>
+        /// <returns></returns>
+        IEnumerator LoadFaceSprite(string FaceName)
+        {
+            Gif Face = null;
+
+            if (TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache.ContainsKey(FaceName))
+            {
+                Face = TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache[FaceName];
+            }
+            else
+            {
+                AsyncOperationHandle<Gif> Handle = Addressables.LoadAssetAsync<Gif>(FaceName);
+                yield return Handle;
+                if (Handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    Face = Handle.Result;
+
+                    //æŠŠè®€å–åˆ°çš„è³‡æºæ”¾é€²å¿«å–å…§
+                    TropicalCycloneBabyFaceSpriteFunctions.FaceSpritesCache[FaceName] = Face;
+
+                    //é‡‹æ”¾
+                    Addressables.Release(Handle);
+                }
+                else
+                {
+                    Debug.LogError($"Failed to load face sprite: {FaceName}");
+                }
+            }
+
+            FaceSpriteObject.Gif = Face;
+        }
+
+        #region é»æ“Šæ°£æ—‹å¯¶å¯¶çš„é»æ“Šè§¸ç™¼äº‹ä»¶
+        /// <summary>
+        /// æ°£æ—‹å¯¶å¯¶è¢«é»æ“Šå¾Œè¦è§¸ç™¼çš„äº‹ä»¶
+        /// <para>è§¸ç™¼å¾Œè©²è®Šæ•¸æœƒè¢«æ¸…ç©º</para>
         /// </summary>
         [SerializeField]
         UnityEvent BabyClickEvent = new UnityEvent();
         /// <summary>
-        /// ³]¸m®ğ±ÛÄ_Ä_³QÂIÀ»«á­nÄ²µoªº¨Æ¥ó
+        /// è¨­ç½®æ°£æ—‹å¯¶å¯¶è¢«é»æ“Šå¾Œè¦è§¸ç™¼çš„äº‹ä»¶
         /// </summary>
         /// <param name="Action"></param>
         public void SetTropicalCycloneBabyClickEvent(UnityAction Action)
@@ -135,13 +316,13 @@ namespace FormationScene.Formation
             BabyClickEvent.AddListener(Action);
         }
         /// <summary>
-        /// //ÂIÀ»µe­±¤Wªº®ğ±ÛÄ_Ä_®ÉÄ²µo
+        /// //é»æ“Šç•«é¢ä¸Šçš„æ°£æ—‹å¯¶å¯¶æ™‚è§¸ç™¼
         /// </summary>
         public void OnMouseDown()
         {
             if (BabyClickEvent != null)
             {
-                //¦b«D±`¨u¨£ªºª¬ºA¤U¡A·Æ¹«ÂI¤Ó§Ö·|­Ë­PBabyClickEvent³QÄ²µo¨â¦¸¡A¶·ª`·N
+                //åœ¨éå¸¸ç½•è¦‹çš„ç‹€æ…‹ä¸‹ï¼Œæ»‘é¼ é»å¤ªå¿«æœƒå€’è‡´BabyClickEventè¢«è§¸ç™¼å…©æ¬¡ï¼Œé ˆæ³¨æ„
 
                 BabyClickEvent.Invoke();
                 BabyClickEvent.RemoveAllListeners();
@@ -157,7 +338,7 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// ²MªÅÂIÀ»¨Æ¥ó
+        /// æ¸…ç©ºé»æ“Šäº‹ä»¶
         /// </summary>
         public void CleanClickEvent()
         {
@@ -165,20 +346,20 @@ namespace FormationScene.Formation
         }
         #endregion
 
-        #region ©Ô¦ù±±¨î
+        #region æ‹‰ä¼¸æ§åˆ¶
         /// <summary>
-        /// ­ì©lY¶bªº­È
+        /// åŸå§‹Yè»¸çš„å€¼
         /// </summary>
         float SwirlObjectOriginalScaleY;
         /// <summary>
-        /// ©Ô¦ù³t«×
+        /// æ‹‰ä¼¸é€Ÿåº¦
         /// </summary>
-        [SerializeField, Header("©Ô¦ù³t«×")]
-        float StretchSpeed = 0.1f; // ©Ô¦ù´T«×
+        [SerializeField, Header("æ‹‰ä¼¸é€Ÿåº¦")]
+        float StretchSpeed = 0.1f; // æ‹‰ä¼¸å¹…åº¦
         /// <summary>
-        /// ©Ô¦ù·¥­­­È
+        /// æ‹‰ä¼¸æ¥µé™å€¼
         /// </summary>
-        [SerializeField, Header("©Ô¦ù·¥­­­È")]
+        [SerializeField, Header("æ‹‰ä¼¸æ¥µé™å€¼")]
         float StretchMaximum = 0.7f;
         /// <summary>
         /// 
@@ -186,22 +367,22 @@ namespace FormationScene.Formation
         [SerializeField]
         bool IsStretching = false;
         /// <summary>
-        /// ¨CÂIÀ»¤@¦¸®É´î¤Öªº©Ô¦ù­È
+        /// æ¯é»æ“Šä¸€æ¬¡æ™‚æ¸›å°‘çš„æ‹‰ä¼¸å€¼
         /// </summary>
         [SerializeField]
         float DecreaseStretchValue = 0.5f;
         /// <summary>
-        /// ¶}©l©Ô¦ù
+        /// é–‹å§‹æ‹‰ä¼¸
         /// </summary>
         public void StartStretch()
         {
             IsStretching = true;
         }
         /// <summary>
-        /// ©Ô¦ùµ²§ô¨Æ¥ó
-        /// <para>¦pªG±a¤J1¦^¶Ç¥¿¦^õX¡A-1ªí¥Ü­t¦^õX</para>
+        /// æ‹‰ä¼¸çµæŸäº‹ä»¶
+        /// <para>å¦‚æœå¸¶å…¥1å›å‚³æ­£å›é¥‹ï¼Œ-1è¡¨ç¤ºè² å›é¥‹</para>
         /// </summary>
-        [SerializeField, Header("©Ô¦ùµ²§ô¨Æ¥ó")]
+        [SerializeField, Header("æ‹‰ä¼¸çµæŸäº‹ä»¶")]
         UnityEvent<int> StretchEndEvent;
 
         public override void RunController()
@@ -209,19 +390,45 @@ namespace FormationScene.Formation
             SwirlObject.gameObject.SetActive(true);
 
             FaceSpriteObject.gameObject.SetActive(true);
+
+            //ä¾é¸å®šçš„ç†±å¸¶æ°£æ—‹æ±ºå®šæ—‹è½‰æ–¹å‘
+            switch (DrawCircleController.RotationDirection)
+            {
+                case RotationDirection.Clockwise:
+                    Direction = Vector3.back;
+
+                    //å°‡åœ–ç‰‡ç¿»è½‰
+                    SwirlInnerObject.GetComponent<SpriteRenderer>().flipX = true;
+                    break;
+                case RotationDirection.CounterClockwise:
+                    Direction = Vector3.forward;
+                    break;
+            }
         }
 
         public override void ResetController()
         {
+            StopAllCoroutines();
+
+            if (ChangeSwirlScaleCoroutine != null)
+                ChangeSwirlScaleCoroutine = null;
+
             SwirlObject.gameObject.SetActive(false);
             ResetScale();
 
             FaceSpriteObject.gameObject.SetActive(false);
+
+            //é è¨­è¡¨æƒ…
+            SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
+
+            SwirlInnerFadeInObject.gameObject.SetActive(false);
+
+            SwirlCurrentRotateSpeed = SwirlStartRotateSpeed;
         }
 
         void ResetScale()
         {
-            SwirlObject.localScale = new Vector3(SwirlObject.localScale.x, SwirlObjectOriginalScaleY, SwirlObject.localScale.z);
+            SwirlObject.transform.localScale = new Vector3(SwirlStartScale, SwirlStartScale, SwirlObject.transform.localScale.z);
         }
         #endregion
     }

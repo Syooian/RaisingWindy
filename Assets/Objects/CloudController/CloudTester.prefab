@@ -746,7 +746,7 @@ MonoBehaviour:
   Dd_TropicalCycloneArea: {fileID: 5945245062624953734}
   Txt_RotationDirection: {fileID: 5744686990543245840}
   Obj_MouseCenter: {fileID: 8272339343569996054}
-  Prb_Dot: {fileID: 1290579059554763703, guid: d4a9b85953ff5b544b03532112c44d64, type: 3}
+  IsAttracting: 0
 --- !u!1 &4832570394138388018
 GameObject:
   m_ObjectHideFlags: 0
@@ -1409,7 +1409,7 @@ MonoBehaviour:
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
+    m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\u65CB\u8F49\u65B9\u5411"

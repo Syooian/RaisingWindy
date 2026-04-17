@@ -79,6 +79,90 @@ namespace FormationScene.Formation
         /// </summary>
         RequirementStruct RequirementCount;
 
+        #region 熱帶氣旋等級
+        /// <summary>
+        /// 滿分分數
+        /// </summary>
+        [SerializeField, Header("滿分分數"), Tooltip("熱帶氣旋等級的滿分分數")]
+        int MaxScore = 100;
+        /// <summary>
+        /// 當前分數
+        /// </summary>
+        [SerializeField, Header("當前分數")]
+        int CurrentScore;
+        /// <summary>
+        /// 上一個熱帶氣旋等級
+        /// </summary>
+        [SerializeField]
+        int LastTropicalCycloneLevel;
+        /// <summary>
+        /// 熱帶氣旋等級
+        /// </summary>
+        [SerializeField, Header("熱帶氣旋等級")]
+        TropicalCycloneLevel[] TropicalCyclonesLevel;
+        /// <summary>
+        /// 取當前分數對應的熱帶氣旋等級
+        /// <para>>=1</para>
+        /// </summary>
+        /// <returns></returns>
+        int GetCurrentTropicalCycloneLevel()
+        {
+            //int LevelIndex = System.Array.FindIndex(TropicalCyclonesLevel, Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType);
+
+            var LevelRange = GetLevelRange();
+
+            if (LevelRange == null)
+            {
+                Debug.LogError($"找不到對應的熱帶氣旋等級，請確認熱帶氣旋等級設定是否有包含 {MainControl.TropicalCycloneType} 的設定");
+                return 0;
+            }
+
+            if (CurrentScore >= LevelRange[LevelRange.Length - 1].Range.Min)
+            {
+                return LevelRange.Length;
+            }
+            else if (CurrentScore >= 0)
+            {
+                for (int a = 0; a < LevelRange.Length; a++)
+                {
+                    if (CurrentScore >= LevelRange[a].Range.Min && CurrentScore <= LevelRange[a].Range.Max)
+                    {
+                        Debug.Log($"當前分數 {CurrentScore} 對應的熱帶氣旋等級範圍: {LevelRange[a].Range.Min} - {LevelRange[a].Range.Max}, Level : {a + 1}");
+                        return a + 1;
+                    }
+                }
+            }
+
+            return 0;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        LevelRange[] GetLevelRange()
+        {
+            Debug.Log($"當前氣旋類型 : {MainControl.TropicalCycloneType}");
+
+            return TropicalCyclonesLevel.FirstOrDefault(Level => Level.TropicalCycloneType == MainControl.TropicalCycloneType).LevelRange;
+        }
+
+        /// <summary>
+        /// 檢查當前分數對應的等級決定是否需要換氣旋寶寶的漩渦圖
+        /// </summary>
+        public void CheckTropicalCycloneLevel()
+        {
+            int CurrentLevel = GetCurrentTropicalCycloneLevel();
+            Debug.Log($"當前熱帶氣旋等級 : {CurrentLevel}");
+            if (CurrentLevel != LastTropicalCycloneLevel)
+            {
+                // 更新氣旋寶寶的漩渦圖
+                TropicalCycloneBaby.Main.StartFadeIn(GetLevelRange()[CurrentLevel - 1].Sprite);
+                LastTropicalCycloneLevel = CurrentLevel;
+            }
+        }
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -142,6 +226,42 @@ namespace FormationScene.Formation
         public override void RunController()
         {
             StartCoroutine(IE_Run());
+
+            //開啟能量條物件
+            TropicalCycloneEnergyBar.ResetBar();
+            TropicalCycloneEnergyBar.gameObject.SetActive(true);
+
+            //預設1級漩渦圖
+            TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
+        }
+
+        /// <summary>
+        /// 能量條物件
+        /// </summary>
+        [SerializeField, Header("能量條物件")]
+        TropicalCycloneEnergyBar TropicalCycloneEnergyBar;
+        /// <summary>
+        /// 設置分數
+        /// </summary>
+        /// <param name="Result">1 or -1</param>
+        public void SetScore(int Result)
+        {
+            if (CurrentScore + Result > MaxScore || CurrentScore + Result < 0)
+            {
+                Debug.LogWarning($"當前分數 {CurrentScore} 已經達到上限或下限，無法再增加或減少分數");
+                return;
+            }
+
+            CurrentScore += Result;
+
+            //反映氣旋寶寶的尺寸
+            TropicalCycloneBaby.Main.ChangeSwirlSize(Result);
+
+            //反映氣旋寶寶的旋轉速度
+            TropicalCycloneBaby.Main.ChangeRotateSpeed(Result);
+
+            //將分數反映到能量條上
+            TropicalCycloneEnergyBar.SetBarValue(MaxScore, CurrentScore);
         }
 
         /// <summary>
@@ -174,7 +294,7 @@ namespace FormationScene.Formation
                 Txt_Caption.text = "";
 
                 //設置預設的氣旋寶寶的表情
-                TropicalCycloneBaby.Main.SetFaceSprite("");
+                TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
 
                 TimeCounter.Main.CloseTimeText();//一輪初始時關閉時間顯示
 
@@ -234,43 +354,18 @@ namespace FormationScene.Formation
             Txt_Caption.text = "";
 
             //結算
-            ResultCalculator.StartCalcResult(RequirementCount, RequireAmount);
+            ResultCalculator.StartCalcResult(LastTropicalCycloneLevel);
         }
 
         /// <summary>
         /// 動作控制器回傳回饋結果
         /// </summary>
-        /// <param name="Result">滿足度<para>正回饋+1, 負回饋-1</para></param>
-        public void SetRequirementResult(int Result)
+        /// <param name="Result">需求回饋結果<para></para></param>
+        public void SetRequirementResult(RequirementResult Result)
         {
             Debug.Log($"需求{PickedRequirement}回饋結果 : {Result}");
 
-            switch (PickedRequirement)
-            {
-                case Requirement.Hungry:
-                    RequirementCount.Hungry.Result += Result;
-                    break;
-                case Requirement.Bath:
-                    RequirementCount.Bath.Result += Result;
-                    break;
-                case Requirement.PlayWith:
-                    RequirementCount.PlayWith.Result += Result;
-                    break;
-                case Requirement.VerticalWindShear:
-                    if (Result == RequirementResultNegative)
-                    {
-                        Debug.Log("遇到垂直風切怪的負回饋，遊戲結束");
-
-                        WaittingForRequirementResult = RequirementResultWaitting.VerticalWindShearFailEnd;
-
-                        return;
-                    }
-
-                    RequirementCount.VerticalWindShear.Result += Result;
-                    break;
-            }
-
-            WaittingForRequirementResult = RequirementResultWaitting.None;
+            WaittingForRequirementResult = Result == RequirementResult.Unplayed ? RequirementResultWaitting.VerticalWindShearFailEnd : RequirementResultWaitting.None;
         }
 
         /// <summary>
@@ -366,6 +461,10 @@ namespace FormationScene.Formation
         public override void ResetController()
         {
             RequirementCount = new RequirementStruct();
+
+            CurrentScore = 0;
+
+            LastTropicalCycloneLevel = 1;
         }
     }
 }

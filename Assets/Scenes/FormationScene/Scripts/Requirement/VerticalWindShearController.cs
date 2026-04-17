@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace FormationScene.Formation
 {
+    /// <summary>
+    /// 垂直風切需求控制器
+    /// </summary>
     public class VerticalWindShearController : RequirementActionControllerBase<VerticalWindShearController>
     {
         // Start is called before the first frame update
@@ -25,76 +28,11 @@ namespace FormationScene.Formation
                 LocalizationFunctions.Phase3_Req_VerticalWindShear,
                 LocalizationFunctions.Phase3_Caption_VerticalWindShear,
                 new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Positive1 },
-                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 });
-
-            //設定計時
-            //垂直風切怪不須計時，因為該操作本身就有失敗情況
+                new string[] { LocalizationFunctions.Phase3_Req_VerticalWindShear_Negative1 }
+            );
 
             //設定動作控制器
-            SetActionController(TropicalCycloneBabyFaceSpriteFunctions.Scare01, V =>
-            {
-                StopWaitVoiceStart();//垂直風切怪需求停止等待開始語音
-
-                TropicalCycloneBaby.Main.StartStretch();
-            });
-        }
-
-        /// <summary>
-        /// 接收操作結果
-        /// </summary>
-        /// <param name="Result"></param>
-        public void GetResult(int Result)
-        {
-            StartCoroutine(WaitEffect(Result));
-        }
-        /// <summary>
-        /// 等待特效
-        /// </summary>
-        /// <returns></returns>
-        IEnumerator WaitEffect(int Result)
-        {
-            switch (Result)
-            {
-                case FormationController.RequirementResultPositive:
-                    {
-                        EffectController.Main.SetEffect(PositiveEffect);
-                        EffectController.Main.RunController();
-
-                        //等待特效結束
-                        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
-
-                        CallFormationControllerWhenActionComplete(
-                            FormationController.RequirementResultPositive,
-                            PositiveMessageStringKey,
-                            CaptionMessageStringKey,
-                            PositiveMessageStringKey,
-                            "");
-
-                        break;
-                    }
-                case FormationController.RequirementResultNegative:
-                    {
-                        EffectController.Main.SetEffect(NegativeEffect);
-                        EffectController.Main.RunController();
-
-                        //等待特效結束
-                        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
-
-                        CallFormationControllerWhenActionComplete(
-                            FormationController.RequirementResultNegative,
-                            NegativeMessageStringKey,
-                            CaptionMessageStringKey,
-                            NegativeMessageStringKey,
-                            TropicalCycloneBabyFaceSpriteFunctions.Faint01);
-
-                        break;
-                    }
-            }
-        }
-
-        public override void ResetController()
-        {
-            // 實作邏輯或留空
+            SetActionControllerAndRun();
         }
     }
 }

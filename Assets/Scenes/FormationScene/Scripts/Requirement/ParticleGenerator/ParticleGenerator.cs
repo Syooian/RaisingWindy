@@ -1,6 +1,4 @@
-﻿using FormationScene.Formation;
-using FormationScene.Formation.Hungry;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -47,6 +45,14 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField]
         ParticleSpriteStruct[] ParticleSprites;
+        /// <summary>
+        /// 設粒子圖
+        /// </summary>
+        /// <param name="ParticleSprites"></param>
+        public void SetParticleSprites(ParticleSpriteStruct[] ParticleSprites)
+        {
+            this.ParticleSprites = ParticleSprites;
+        }
 
         #region 預製物管理
         /// <summary>
@@ -165,6 +171,11 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 是否有接收
+        /// <para>只要有接收到一次即為True</para>
+        /// </summary>
+        public bool IsReceived { get; private set; }
+        /// <summary>
         /// 粒子回饋總分
         /// </summary>
         public int TotalScore { get; private set; }
@@ -177,6 +188,10 @@ namespace FormationScene.Formation
             Debug.Log("接收到粒子回饋值 : " + Result);
 
             TotalScore += Result;
+
+            IsReceived = true;
+
+            FormationController.Main.SetScore(Result);
         }
 
         /// <summary>
@@ -187,6 +202,8 @@ namespace FormationScene.Formation
             Stop();
 
             TotalScore = 0;
+
+            IsReceived = false;
         }
     }
 }

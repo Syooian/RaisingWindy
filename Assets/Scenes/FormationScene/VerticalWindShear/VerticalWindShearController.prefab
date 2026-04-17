@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8801576161186760967}
   - component: {fileID: 4007809376641581003}
+  - component: {fileID: 3624925360302907826}
   - component: {fileID: 6849793463962597289}
   m_Layer: 0
   m_Name: VerticalWindShearController
@@ -45,48 +46,69 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10e5be5f29d5671499953899d04f05a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ParticleGenerator: {fileID: 0}
+  ParticleGenerator: {fileID: 3624925360302907826}
   MessageBoxPosition: {x: -490, y: 360}
   MessageBoxScale: 1
-  PlayTime: 60
+  PlayTime: 30
   PositiveEffect:
     Sprites:
-    - {fileID: 21300000, guid: 15a61d75634d01146afc27a2f321ea85, type: 3}
-    - {fileID: 21300000, guid: 26c681e0da78e1f4dbfc574018ef4c2e, type: 3}
-    - {fileID: 21300000, guid: d43414aaaf92f5248950d370fe000bbf, type: 3}
-    - {fileID: 21300000, guid: 35e9194ca20c36746bedabfde0eeab86, type: 3}
-    - {fileID: 21300000, guid: f2d667ee06a1d0e45b0a68246eb0760c, type: 3}
-    - {fileID: 21300000, guid: d04b40bef351b0f49be9568a07599caf, type: 3}
-    - {fileID: 21300000, guid: fc631bfe95abd6843a28162649c146bf, type: 3}
-    - {fileID: 21300000, guid: 667e70bb513c4b44b8ca150b7cd83112, type: 3}
-    - {fileID: 21300000, guid: 6b1481c3e6fa49641bbd41614c8a45aa, type: 3}
-    - {fileID: 21300000, guid: 19eb668c8020c604cb728c97d54c71b6, type: 3}
-    - {fileID: 21300000, guid: fed69b077808b5a4e8f364f11cf1ca08, type: 3}
-    - {fileID: 21300000, guid: 8ae4a6f9da9f17f49b60aeb48461cd33, type: 3}
-    - {fileID: 21300000, guid: 5067538ad8297714dbe69779e4cfc9bb, type: 3}
-    - {fileID: 21300000, guid: 541fe6ae85c97b94d961297faabd6b3d, type: 3}
-    - {fileID: 21300000, guid: 2f0677e76fe4d7d43bbc859cee05fcf8, type: 3}
-    - {fileID: 21300000, guid: eadf01f6fe80de7449e1a2a59424b59a, type: 3}
+    - {fileID: 21300000, guid: a24df6b04f59b1d46ae29165b4aee99a, type: 3}
+    - {fileID: 21300000, guid: 14e0255e9f66e82468e9b8794a8e2a3e, type: 3}
+    - {fileID: 21300000, guid: 20ca7d3168a27af448ba379e6b30d4a4, type: 3}
+    - {fileID: 21300000, guid: f40167ac92dff2c4aaf71a08ca437bba, type: 3}
+    - {fileID: 21300000, guid: fceb40d5a83e87c48832e819ad4c3b82, type: 3}
+    - {fileID: 21300000, guid: 4c553adbfa9b1cd49abc311b1c9297c4, type: 3}
+    - {fileID: 21300000, guid: 3d3e55c73b9ed664fb50eac180929c93, type: 3}
+    - {fileID: 21300000, guid: 127fae07b0b24b349a0a967c951d3fa1, type: 3}
+    - {fileID: 21300000, guid: 936890ac24ca7a5489b206fbd53f780c, type: 3}
+    - {fileID: 21300000, guid: 9c73b0ad44aa64044addb2e7b34bead6, type: 3}
     Audio: {fileID: 8300000, guid: b4d1193560c1405498f5f80d042e4812, type: 3}
   NegativeEffect:
     Sprites:
-    - {fileID: 21300000, guid: 15a61d75634d01146afc27a2f321ea85, type: 3}
-    - {fileID: 21300000, guid: 26c681e0da78e1f4dbfc574018ef4c2e, type: 3}
-    - {fileID: 21300000, guid: d43414aaaf92f5248950d370fe000bbf, type: 3}
-    - {fileID: 21300000, guid: 35e9194ca20c36746bedabfde0eeab86, type: 3}
-    - {fileID: 21300000, guid: f2d667ee06a1d0e45b0a68246eb0760c, type: 3}
-    - {fileID: 21300000, guid: d04b40bef351b0f49be9568a07599caf, type: 3}
-    - {fileID: 21300000, guid: fc631bfe95abd6843a28162649c146bf, type: 3}
-    - {fileID: 21300000, guid: 667e70bb513c4b44b8ca150b7cd83112, type: 3}
-    - {fileID: 21300000, guid: 6b1481c3e6fa49641bbd41614c8a45aa, type: 3}
-    - {fileID: 21300000, guid: 19eb668c8020c604cb728c97d54c71b6, type: 3}
-    - {fileID: 21300000, guid: fed69b077808b5a4e8f364f11cf1ca08, type: 3}
-    - {fileID: 21300000, guid: 8ae4a6f9da9f17f49b60aeb48461cd33, type: 3}
-    - {fileID: 21300000, guid: 5067538ad8297714dbe69779e4cfc9bb, type: 3}
-    - {fileID: 21300000, guid: 541fe6ae85c97b94d961297faabd6b3d, type: 3}
-    - {fileID: 21300000, guid: 2f0677e76fe4d7d43bbc859cee05fcf8, type: 3}
-    - {fileID: 21300000, guid: eadf01f6fe80de7449e1a2a59424b59a, type: 3}
-    Audio: {fileID: 8300000, guid: b4d1193560c1405498f5f80d042e4812, type: 3}
+    - {fileID: 21300000, guid: 2d94ba6994981d84b998ae40b1554469, type: 3}
+    - {fileID: 21300000, guid: b982292d6411ee7408f15f9a7b2fed65, type: 3}
+    - {fileID: 21300000, guid: 5ff47be20ff78c742a39b35942ccc3b5, type: 3}
+    - {fileID: 21300000, guid: d4ba2bd9392c20e44ba64b1a77843372, type: 3}
+    - {fileID: 21300000, guid: 552d2ac164df39e438d9aaf1dd1d996a, type: 3}
+    - {fileID: 21300000, guid: 47d31c48a1936d040a18ea151884c68b, type: 3}
+    - {fileID: 21300000, guid: 59faa0ea026cf114dabce745d3666433, type: 3}
+    - {fileID: 21300000, guid: 822be578b5cc034438180966ebb3df61, type: 3}
+    - {fileID: 21300000, guid: 32b575f0bf7fe3b4c832caa20cb34419, type: 3}
+    - {fileID: 21300000, guid: f5d7f7d4ef8fce241be8f33302ed5472, type: 3}
+    - {fileID: 21300000, guid: a9202071b852dd942a858cb621d0a5c0, type: 3}
+    - {fileID: 21300000, guid: d98913715cf8dca46b6c383caa28df9f, type: 3}
+    - {fileID: 21300000, guid: 9a0c408dc3883684fab2bcb593110df4, type: 3}
+    - {fileID: 21300000, guid: 455a5bb166f7d604d886098e44b0449f, type: 3}
+    - {fileID: 21300000, guid: edfa17d8b5d654c4d83c2a2dd03d0a5d, type: 3}
+    Audio: {fileID: 8300000, guid: e6dac5fa4f527fc4eaaa8b878aebce4d, type: 3}
+--- !u!114 &3624925360302907826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7367314964220242528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb38cc4f39a1214e9dbc9a4a25628a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParticleSprites:
+  - Sprites:
+    - {fileID: 21300000, guid: 7edbdc0ac44817b488a4ef5e7872cfc3, type: 3}
+    - {fileID: 21300000, guid: 72cbdcb2c203a6c4d885c096c2830b1b, type: 3}
+    - {fileID: 21300000, guid: a5444289a0ffbd842b75cbc9c14cc3f4, type: 3}
+  - Sprites: []
+  - Sprites:
+    - {fileID: 21300000, guid: c630925a98577ce4a97179a78278fdfc, type: 3}
+    - {fileID: 21300000, guid: 671405f43d4657f48a679bfe942873a4, type: 3}
+    - {fileID: 21300000, guid: 6f626f3f0e9f79241acc7a62484f541d, type: 3}
+  Prb_Particle: {fileID: 8889440223140324635, guid: dcb3d7a84e5cf1543ab6b91f07770d2a, type: 3}
+  Radius: 3
+  SpawnInterval: 0.3
+  SpawnSizeRange:
+    Min: 0.8
+    Max: 1.3
 --- !u!82 &6849793463962597289
 AudioSource:
   m_ObjectHideFlags: 0

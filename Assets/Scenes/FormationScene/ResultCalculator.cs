@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -12,13 +12,13 @@ namespace FormationScene.Formation
     public class ResultCalculator : MonoBehaviour
     {
         /// <summary>
-        /// º¡Á`¤À
+        /// æ»¿ç¸½åˆ†
         /// </summary>
-        [SerializeField, Header("º¡¤À")]
+        [SerializeField, Header("æ»¿åˆ†")]
         int MaximumScore = 100;
 
         /// <summary>
-        /// »y­µ¼·©ñ¾¹
+        /// èªéŸ³æ’¥æ”¾å™¨
         /// </summary>
         AudioSource VoicePlayer;
 
@@ -41,24 +41,24 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// »y­µµ¥«İ®É¶¡¡A¥ıµ¥«İ»y­µ¼·©ñ§¹«á¦Aµ¥«İªº®É¶¡¡A®É¶¡¨ì«á¦^¨ì»y¨¥¿ï³æ
+        /// èªéŸ³ç­‰å¾…æ™‚é–“ï¼Œå…ˆç­‰å¾…èªéŸ³æ’¥æ”¾å®Œå¾Œå†ç­‰å¾…çš„æ™‚é–“ï¼Œæ™‚é–“åˆ°å¾Œå›åˆ°èªè¨€é¸å–®
         /// </summary>
-        [SerializeField, Header("»y­µµ¥«İ®É¶¡")]
+        [SerializeField, Header("èªéŸ³ç­‰å¾…æ™‚é–“")]
         float VoiceWaittingTime = 10;
 
         /// <summary>
-        /// ««ª½­·¤Á©Ç¥¢±Ñµ²§½
+        /// å‚ç›´é¢¨åˆ‡æ€ªå¤±æ•—çµå±€
         /// </summary>
         public void VerticalWindShearFailEnd()
         {
-            //¸õ¥X´£¥Ü
+            //è·³å‡ºæç¤º
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3, EndAction: new UnityAction<bool>(Result =>
             {
-                //ÂI¤Uµe­±«á¸õ¦^»y¨¥¿ï³æ
+                //é»ä¸‹ç•«é¢å¾Œè·³å›èªè¨€é¸å–®
                 SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             }));
 
-            //¼·©ñ»y­µ
+            //æ’¥æ”¾èªéŸ³
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3);
             VoicePlayer.Play();
 
@@ -66,167 +66,125 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// ¶}©l¦¨ÁZµ²ºâ
+        /// æ˜¯å¦åœ¨é»ä¸‹ç•«é¢å¾Œå›åˆ°èªè¨€é¸å–®
+        /// </summary>
+        [SerializeField]
+        bool ReturnToLanguageScene = true;
+
+        /// <summary>
+        /// é–‹å§‹æˆç¸¾çµç®—
         /// </summary>
         /// <param name="Req"></param>
-        /// <param name="RequireAmount">»İ¨D¦¸¼Æ</param>
-        /// <param name="Grade">±j¨îÅã¥Üµ¥¯Å(´ú¸Õ¥Î)</param>
-        public void StartCalcResult(RequirementStruct Req, int RequireAmount, int Grade = -1)
+        /// <param name="RequireAmount">éœ€æ±‚æ¬¡æ•¸</param>
+        /// <param name="Grade">å¼·åˆ¶é¡¯ç¤ºç­‰ç´š(æ¸¬è©¦ç”¨)</param>
+        public void StartCalcResult(int TropicalCycloneLevel)
         {
-            //­pºâ¤À¯Å
-            int GradeAmount = 0;
-
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
+
+            Debug.Log($"ç†±å¸¶æ°£æ—‹åˆ†é¡ : {TropicalCycloneType.ToLocalizedString()}, ç­‰ç´š : {TropicalCycloneLevel}");
+
+            //å–è¨Šæ¯çš„Key
+            string MessageBoxSpriteTableKey = "", VoiceTableKey = "", CaptionKey = "", FaceSpriteName = "";
+
             switch (TropicalCycloneType)
             {
                 case TropicalCycloneType.Typhoon:
                     {
-                        //»ä­·¤À¦¨3­Óµ¥¯Å
-                        GradeAmount = 3;
+                        MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Sprite_TableName;
+                        VoiceTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Voice_TableName;
+                        switch (TropicalCycloneLevel)
+                        {
+                            case 1:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
+                                break;
+                            case 2:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
+                                break;
+                            case 3:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
+                                break;
+                        }
                         break;
                     }
                 case TropicalCycloneType.Hurricane:
+                    {
+                        MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Sprite_TableName;
+                        VoiceTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Voice_TableName;
+                        switch (TropicalCycloneLevel)
+                        {
+                            case 1:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
+                                break;
+                            case 2:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
+                                break;
+                            case 3:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
+                                break;
+                            case 4:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
+                                break;
+                            case 5:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
+                                break;
+                        }
+                        break;
+                    }
                 case TropicalCycloneType.Cyclone:
                     {
-                        //Áü­·©M®ğ±Û¤À¦¨5­Óµ¥¯Å
-                        GradeAmount = 5;
+                        MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Sprite_TableName;
+                        VoiceTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Voice_TableName;
+                        switch (TropicalCycloneLevel)
+                        {
+                            case 1:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
+                                break;
+                            case 2:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
+                                break;
+                            case 3:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
+                                break;
+                            case 4:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
+                                break;
+                            case 5:
+                                CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
+                                break;
+                        }
                         break;
                     }
             }
 
-            #region ­pºâÁ`¤À (»İ­n´«ºâ)
-            //°²¦pÁ`¤À¬°100¡A¥i¬O¹Cª±¦¸¼Æ¥u¦³10¦¸¡A¥ç§Y´Nºâ¨C¦¸³£¹F¦¨»İ¨D¡A¤]¥u¯à¹F¦¨10¤À¡A©Ò¥H­n§âÁ`¤À´«ºâ¦¨¤ñ¨Ò¡A¤~¯à¥¿½Tµû¤À
+            FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(CaptionKey);
 
-            // ­pºâ Req.CountResult »P RequireAmount ªº¤ñ¨Ò
-            float NormalizedScore = (float)Req.CountResult / RequireAmount;
-
-            // ±N¤ñ¨Ò´«ºâ¦¨ MaximumScore ªº½d³ò
-            int ResultTotalScore = Mathf.RoundToInt(NormalizedScore * MaximumScore);
-            #endregion
-
-            var ReturnToLanguageScene = true;
-
-            //­pºâ¨C­Óµ¥¯Åªº¤À¼Æ½d³ò
-            int ScorePerGrade = MaximumScore / GradeAmount;
-            if (Grade == -1)
-            {
-                Grade = Mathf.Clamp(ResultTotalScore / ScorePerGrade, 0, GradeAmount);
-            }
-            else//¹J¨ì´ú¸Õ¥Î³~®É¤£¸õ¦^»y¨¥¿ï³æ
-            {
-                ReturnToLanguageScene = false;
-            }
-
-            Debug.Log($"¼ö±a®ğ±Û¤ÀÃş : {TropicalCycloneType.ToLocalizedString()}, Á`¤À(Âà´««e) : {Req.CountResult}, Á`¤À(Âà´««á) : {ResultTotalScore}, ¨C­Óµ¥¯Åªº¤À¼Æ½d³ò : {ScorePerGrade}, ¤À¯Å : {Grade}");
-
-            //¨ú°T®§ªºKey
-            string MessageBoxSpriteTableKey = "", VoiceTableKey = "", CaptionKey = "", FaceSpriteName = "";
-            if (Grade == 0)//¨S¦³§Î¦¨¼ö±a®ğ±Û(Á`¤À¤£°÷)
-            {
-                MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_Sprite_TableName;
-                VoiceTableKey = LocalizationFunctions.ResultCalculation_Voice_TableName;
-                CaptionKey = LocalizationFunctions.ResultCalculation_Caption_FailEnd2;
-            }
-            else
-            {
-                switch (TropicalCycloneType)
-                {
-                    case TropicalCycloneType.Typhoon:
-                        {
-                            MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Sprite_TableName;
-                            VoiceTableKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Voice_TableName;
-                            switch (Grade)
-                            {
-                                case 1:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
-                                    break;
-                                case 2:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
-                                    break;
-                                case 3:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
-                                    break;
-                            }
-                            break;
-                        }
-                    case TropicalCycloneType.Hurricane:
-                        {
-                            MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Sprite_TableName;
-                            VoiceTableKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Voice_TableName;
-                            switch (Grade)
-                            {
-                                case 1:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
-                                    break;
-                                case 2:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
-                                    break;
-                                case 3:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
-                                    break;
-                                case 4:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
-                                    break;
-                                case 5:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
-                                    break;
-                            }
-                            break;
-                        }
-                    case TropicalCycloneType.Cyclone:
-                        {
-                            MessageBoxSpriteTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Sprite_TableName;
-                            VoiceTableKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Voice_TableName;
-                            switch (Grade)
-                            {
-                                case 1:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
-                                    break;
-                                case 2:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
-                                    break;
-                                case 3:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
-                                    break;
-                                case 4:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
-                                    break;
-                                case 5:
-                                    CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
-                                    break;
-                            }
-                            break;
-                        }
-                }
-            }
-
-            //¸õ¥X´£¥Ü
+            //è·³å‡ºæç¤º
             MessageBox_Sprite.Main.ShowMessage(MessageBoxSpriteTableKey, CaptionKey, EndAction: Result =>
             {
                 if (ReturnToLanguageScene)
                 {
-                    //ÂI¤Uµe­±«á¸õ¦^»y¨¥¿ï³æ
+                    //é»ä¸‹ç•«é¢å¾Œè·³å›èªè¨€é¸å–®
                     SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
                 }
             });
 
-            //¼·©ñ»y­µ
+            //æ’¥æ”¾èªéŸ³
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
             VoicePlayer.Play();
 
             StartCoroutine(IE_WaitVoice());
         }
         /// <summary>
-        /// µ¥«İ»y­µ¼·©ñ§¹²¦«á¦Aµ¥«İªº¨óµ{
+        /// ç­‰å¾…èªéŸ³æ’¥æ”¾å®Œç•¢å¾Œå†ç­‰å¾…çš„å”ç¨‹
         /// </summary>
         /// <returns></returns>
         IEnumerator IE_WaitVoice()
         {
-            yield return new WaitWhile(() => VoicePlayer.isPlaying);//µ¥«İ»y­µ¼·©ñ§¹
+            yield return new WaitWhile(() => VoicePlayer.isPlaying);//ç­‰å¾…èªéŸ³æ’¥æ”¾å®Œ
 
-            yield return new WaitForSeconds(VoiceWaittingTime);//µ¥«İ»y­µ¼·©ñ§¹«á¦Aµ¥«İªº®É¶¡
+            yield return new WaitForSeconds(VoiceWaittingTime);//ç­‰å¾…èªéŸ³æ’¥æ”¾å®Œå¾Œå†ç­‰å¾…çš„æ™‚é–“
 
-            MessageBox_Sprite.Main.CloseMessageBox(false);//Ãö³¬´£¥Ü(³s±aÄ²µo¦^»y¨¥¿ï³æ)
+            MessageBox_Sprite.Main.CloseMessageBox(false);//é—œé–‰æç¤º(é€£å¸¶è§¸ç™¼å›èªè¨€é¸å–®)
         }
     }
 }

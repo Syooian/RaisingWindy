@@ -43,12 +43,6 @@ public class CloudController : ControllerBase<CloudController>
     float AttractionSpeed = 1.0f;
 
     /// <summary>
-    /// 雲的圖
-    /// </summary>
-    [SerializeField, Header("雲的圖")]
-    Sprite[] Sp_CloudSprites;
-
-    /// <summary>
     /// 遊玩時數
     /// <para>秒</para>
     /// </summary>
@@ -209,9 +203,25 @@ public class CloudController : ControllerBase<CloudController>
 
         DrawCircleController.RunController();//聚攏開始
 
-        TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed);//聚攏開始
+        TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed, true);//聚攏開始
 
         CaptionImage.gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// 等待語音撥放結束後觸發事件
+    /// </summary>
+    /// <param name="Clip"></param>
+    /// <param name="EndAction"></param>
+    /// <returns></returns>
+    IEnumerator IE_WaitVoice(AudioClip Clip, UnityAction EndAction)
+    {
+        AudioSource.clip = Clip;
+        AudioSource.Play();
+
+        yield return new WaitWhile(() => AudioSource.isPlaying);
+
+        EndAction.Invoke();
     }
 
     /// <summary>
@@ -245,7 +255,7 @@ public class CloudController : ControllerBase<CloudController>
             }
 
             //設定雲
-            Cloud.SetCloud(Sp_CloudSprites, CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
+            Cloud.SetCloud(CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
 
             //顯示雲的物件
             Cloud.gameObject.SetActive(true);
@@ -345,6 +355,12 @@ public class CloudController : ControllerBase<CloudController>
 
         StartCoroutine(GatherSuccessWaitEffect(Key));
     }
+
+    /// <summary>
+    /// 訊息框文字物件
+    /// </summary>
+    [SerializeField, Header("訊息框文字物件")]
+    TMPro.TextMeshProUGUI MessageBoxText;
     /// <summary>
     /// 聚攏成功等待特效
     /// </summary>
@@ -360,21 +376,33 @@ public class CloudController : ControllerBase<CloudController>
 
         MessageBox_Sprite.Main.ShowMessage(
               LocalizationFunctions.Phase2_Sprite_TableName,
-              Key,
+              LocalizationFunctions.Phase2_Gather_Success,
               EndAction: (V) =>
               {
                   TimeCounter.Main.StopCountdown();//聚攏成功，玩家點下螢幕後跳至育成階段，停止計時
                   FormationScene.Formation.FormationController.Main.RunController();//玩家點下螢幕後跳至育成階段
-              });
 
-        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
-        AudioSource.Play();
+                  //手動關閉訊息框文字物件
+                  MessageBoxText.gameObject.SetActive(false);
+              }, EnableCloseAfterOpen: false);
 
-        TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
+        //手動開啟訊息框文字物件
+        MessageBoxText.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, Key);
+        MessageBoxText.gameObject.SetActive(true);
+
+        StartCoroutine(IE_WaitVoice(LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success),
+        () =>
         {
-            //Debug.Log("聚攏成功，計時觸發至育成階段");
-            MessageBox_Sprite.Main.CloseMessageBox(false);
-        });
+            //語音撥放結束後要做的事情
+
+            TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
+            {
+                //Debug.Log("聚攏成功，計時觸發至育成階段");
+                MessageBox_Sprite.Main.CloseMessageBox(false);
+            });
+
+            MessageBox_Sprite.Main.SetEnableClose();
+        }));
     }
 
     /// <summary>
