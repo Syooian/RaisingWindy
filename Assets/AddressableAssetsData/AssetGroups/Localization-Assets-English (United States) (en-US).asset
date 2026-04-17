@@ -119,12 +119,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 33b6d17d72ca07e46b0f904fe3aa16d1
-    m_Address: "\u98B1\u98A8\u6210\u529F_ENG"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3ad077309a11adf489836fc981ba629e
     m_Address: Req_Bath_Positive1
     m_ReadOnly: 1
@@ -145,12 +139,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 415b4833541afef48b8b5569e9f026bd
     m_Address: "\u98B1\u98A8\u5931\u6557_ENG"
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 418e882c8ce730f4ca6a5ad7f146cff4
-    m_Address: "\u98B6\u98A8\u6210\u529F_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -415,12 +403,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad34202c8ef1fe64f99cfb1b1994ec46
     m_Address: Req_Hungry_Positive3
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en-US
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ae00b40fa0b7cab4da9069dd938b1e76
-    m_Address: "\u6C23\u65CB\u6210\u529F_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

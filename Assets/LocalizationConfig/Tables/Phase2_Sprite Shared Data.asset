@@ -43,6 +43,10 @@ MonoBehaviour:
     m_Key: Gather_Start_Caption
     m_Metadata:
       m_Items: []
+  - m_Id: 15118256007413760
+    m_Key: Gather_Success
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 4399671725966491671
