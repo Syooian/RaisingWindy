@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
@@ -14,14 +14,14 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     public static T Main { get; private set; }
 
     /// <summary>
-    /// °T®§®Ø¥Dª«¥ó
+    /// è¨Šæ¯æ¡†ä¸»ç‰©ä»¶
     /// </summary>
-    [SerializeField, Header("°T®§®Ø¥Dª«¥ó")]
+    [SerializeField, Header("è¨Šæ¯æ¡†ä¸»ç‰©ä»¶")]
     GameObject MainObject;
     /// <summary>
-    /// °T®§®Ø¤å¦r
+    /// è¨Šæ¯æ¡†æ–‡å­—
     /// </summary>
-    [SerializeField, Header("°T®§®Ø¤å¦r")]
+    [SerializeField, Header("è¨Šæ¯æ¡†æ–‡å­—")]
     protected TextMeshProUGUI Text;
 
     protected virtual void Awake()
@@ -32,7 +32,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     }
 
     /// <summary>
-    /// ¤¹³\Ãö³¬°T®§®Ø
+    /// å…è¨±é—œé–‰è¨Šæ¯æ¡†
     /// </summary>
     bool EnableClose;
 
@@ -51,7 +51,7 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// </summary>
     protected MessageMode MessageMode { get; private set; }
     /// <summary>
-    /// µ²§ô°Ê§@
+    /// çµæŸå‹•ä½œ
     /// </summary>
     UnityAction<bool> EndAction;
 
@@ -66,7 +66,8 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// <param name="Message"></param>
     /// <param name="MessageMode"></param>
     /// <param name="EndAction"></param>
-    public async void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null)
+    /// <param name="EnableCloseAfterOpen">å…è¨±åœ¨è¨Šæ¯æ¡†æ‰“é–‹å¾Œé€éé»æ“Šç•«é¢ä¾†é—œé–‰è¨Šæ¯æ¡†ï¼Œå¦‚æœå¸¶å…¥Falseï¼Œå‰‡éœ€å…ˆé€éå‘¼å«<see cref="SetEnableClose"/>å¾Œæ‰èƒ½é—œé–‰</param>
+    public async void ShowMessage(string Message, MessageMode MessageMode = MessageMode.None, UnityAction<bool> EndAction = null, bool EnableCloseAfterOpen = true)
     {
         Text.text = Message;
         this.MessageMode = MessageMode;
@@ -78,25 +79,33 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 
         MainObject.SetActive(true);
 
-        //©µ¿ğ¥b¬íÄÁ¡AÁ×§K¤@¶}±Ò°T®§®Ø´N°¨¤WÃö³¬
-        await Task.Delay(500);
+        if (EnableCloseAfterOpen)
+        {
+            //å»¶é²åŠç§’é˜ï¼Œé¿å…ä¸€é–‹å•Ÿè¨Šæ¯æ¡†å°±é¦¬ä¸Šé—œé–‰
+            await Task.Delay(500);
 
-        EnableClose = true;
+            EnableClose = true;
+        }
     }
 
-    #region «ö¶s
     /// <summary>
-    /// «ö¶s
+    /// å…è¨±ä½¿ç”¨é»æ“Šç•«é¢é—œé–‰è¨Šæ¯æ¡†
     /// </summary>
-    [SerializeField, Header("«ö¶s")]
+    public void SetEnableClose() => EnableClose = true;
+
+    #region æŒ‰éˆ•
+    /// <summary>
+    /// æŒ‰éˆ•
+    /// </summary>
+    [SerializeField, Header("æŒ‰éˆ•")]
     protected RectTransform Btn_Confirm, Btn_Cancel;
     /// <summary>
-    /// ¨â­Ó«ö¶s¦P®É¥X²{®É°¾Â÷¤¤¤ßªº¶ZÂ÷
+    /// å…©å€‹æŒ‰éˆ•åŒæ™‚å‡ºç¾æ™‚åé›¢ä¸­å¿ƒçš„è·é›¢
     /// </summary>
-    [SerializeField, Header("¨â­Ó«ö¶s¦P®É¥X²{®É°¾Â÷¤¤¤ßªº¶ZÂ÷")]
+    [SerializeField, Header("å…©å€‹æŒ‰éˆ•åŒæ™‚å‡ºç¾æ™‚åé›¢ä¸­å¿ƒçš„è·é›¢")]
     float ButtonPositionX = 140;
     /// <summary>
-    /// ³]¸m«ö¶s±Ò³¬
+    /// è¨­ç½®æŒ‰éˆ•å•Ÿé–‰
     /// </summary>
     /// <param name="MessageMode"></param>
     void SetButton(MessageMode MessageMode)
@@ -121,9 +130,9 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     #endregion
 
     /// <summary>
-    /// Ãö³¬°T®§®Ø
+    /// é—œé–‰è¨Šæ¯æ¡†
     /// </summary>
-    /// <param name="ActionResult">Ãö³¬°T®§®Ø®É¶Ç»¼ªºµ²ªG</param>
+    /// <param name="ActionResult">é—œé–‰è¨Šæ¯æ¡†æ™‚å‚³éçš„çµæœ</param>
     public void CloseMessageBox(bool ActionResult)
     {
         CallEndAction(true, ActionResult);
@@ -131,17 +140,17 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="InvokeEndAction">Ãö³¬°T®§®Ø®É¬O§_Ä²µo¨Æ¥ó</param>
-    /// <param name="ActionResult">Ãö³¬°T®§®Ø®É¶Ç»¼ªºµ²ªG<para>·í<paramref name="InvokeEndAction"/>¬°False®É¦¹­ÈµL®Ä</para></param>
+    /// <param name="InvokeEndAction">é—œé–‰è¨Šæ¯æ¡†æ™‚æ˜¯å¦è§¸ç™¼äº‹ä»¶</param>
+    /// <param name="ActionResult">é—œé–‰è¨Šæ¯æ¡†æ™‚å‚³éçš„çµæœ<para>ç•¶<paramref name="InvokeEndAction"/>ç‚ºFalseæ™‚æ­¤å€¼ç„¡æ•ˆ</para></param>
     public void CloseMessageBox(bool InvokeEndAction, bool ActionResult = false)
     {
         CallEndAction(InvokeEndAction, ActionResult);
     }
     /// <summary>
-    /// «ö¶s©I¥sµ²§ô°Ê§@
+    /// æŒ‰éˆ•å‘¼å«çµæŸå‹•ä½œ
     /// </summary>
-    /// <param name="InvokeEndAction">Ãö³¬°T®§®Ø®É¬O§_Ä²µo¨Æ¥ó</param>
-    /// <param name="ActionResult">Ãö³¬°T®§®Ø®É¶Ç»¼ªºµ²ªG<para>·í<paramref name="InvokeEndAction"/>¬°False®É¦¹­ÈµL®Ä</para></param>
+    /// <param name="InvokeEndAction">é—œé–‰è¨Šæ¯æ¡†æ™‚æ˜¯å¦è§¸ç™¼äº‹ä»¶</param>
+    /// <param name="ActionResult">é—œé–‰è¨Šæ¯æ¡†æ™‚å‚³éçš„çµæœ<para>ç•¶<paramref name="InvokeEndAction"/>ç‚ºFalseæ™‚æ­¤å€¼ç„¡æ•ˆ</para></param>
     void CallEndAction(bool InvokeEndAction, bool ActionResult)
     {
         if (InvokeEndAction)
@@ -156,20 +165,20 @@ public abstract class MessageBox<T> : MonoBehaviour where T : MessageBox<T>
 }
 
 /// <summary>
-/// °T®§®Ø¼Ò¦¡
+/// è¨Šæ¯æ¡†æ¨¡å¼
 /// </summary>
 public enum MessageMode
 {
     /// <summary>
-    /// µL«ö¶s
+    /// ç„¡æŒ‰éˆ•
     /// </summary>
     None,
     /// <summary>
-    /// ½T»{&¨ú®ø
+    /// ç¢ºèª&å–æ¶ˆ
     /// </summary>
     Both,
     /// <summary>
-    /// ¥u¦³½T»{
+    /// åªæœ‰ç¢ºèª
     /// </summary>
     OnlyConfirm
 }
