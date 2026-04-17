@@ -1701,6 +1701,54 @@ PrefabInstance:
       propertyPath: m_Name
       value: MessageBox_Sprite
       objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_fontSize
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1292
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 77
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282542897532258555, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 360
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1711,6 +1759,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2041772090805381494, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
   m_PrefabInstance: {fileID: 1102743088}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1102743090 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6168836279774909656, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+  m_PrefabInstance: {fileID: 1102743088}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1166807454
 GameObject:
   m_ObjectHideFlags: 0
@@ -2333,7 +2392,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 15ccd0e83bef7ea459e071a2e7e97973, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -3465,6 +3524,10 @@ PrefabInstance:
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: MessageBoxText
+      value: 
+      objectReference: {fileID: 1102743090}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Txt_CircleTime
       value: 
       objectReference: {fileID: 316498583}
@@ -3475,30 +3538,6 @@ PrefabInstance:
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Clouds.Array.size
       value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
-      propertyPath: CloudSizeRange.Max
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
-      propertyPath: CloudSizeRange.Min
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
-      propertyPath: CloudSpeedRange.Max
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
-      propertyPath: CloudSpeedRange.Min
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
-      propertyPath: CloudAmountRange.Max
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
-      propertyPath: CloudAmountRange.Min
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Clouds.Array.data[0]

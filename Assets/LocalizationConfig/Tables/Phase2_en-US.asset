@@ -45,6 +45,18 @@ MonoBehaviour:
       screen to gather us and make us stronger!'
     m_Metadata:
       m_Items: []
+  - m_Id: 27877528403312640
+    m_Localized: Congratulations! A baby Cyclone is born!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27877522342543360
+    m_Localized: Congratulations! A baby Typhoon is born!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27877455061712896
+    m_Localized: Congratulations! A baby Hurricane is born!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

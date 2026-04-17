@@ -28,7 +28,8 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
     /// <param name="MessageBodyScale">訊息框尺寸</param>
     /// <param name="EndAction"></param>
     /// <param name="MessageMode">訊息框模式</param>
-    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null, MessageMode MessageMode = MessageMode.None)
+    /// <param name="EnableCloseAfterOpen">允許在訊息框打開後透過點擊畫面來關閉訊息框，如果帶入False，則需先透過呼叫<see cref="MessageBox{T}.SetEnableClose"/>後才能關閉</param>
+    public void ShowMessage(string TableName, string Key, Vector2? ScreenPosition = null, float MessageBodyScale = 1, UnityAction<bool> EndAction = null, MessageMode MessageMode = MessageMode.None, bool EnableCloseAfterOpen = true)
     {
         //Debug.Log($"TableName : {TableName}, Key : {Key}");
 
@@ -45,7 +46,7 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
         //重設一次尺寸
         MessageBody.GetComponent<Image>().SetNativeSize();
 
-        ShowMessage("", MessageMode, EndAction);
+        ShowMessage("", MessageMode, EndAction, EnableCloseAfterOpen);
     }
 
     /// <summary>

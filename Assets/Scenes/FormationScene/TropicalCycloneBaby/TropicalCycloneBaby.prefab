@@ -53,7 +53,9 @@ MonoBehaviour:
   FaceSpriteObject: {fileID: 7232137729246209929}
   SwirlStartScale: 0.5
   SwirlScaleChangeValue: 0.02
-  Speed: 30
+  SwirlStartRotateSpeed: 20
+  SwirlCurrentRotateSpeed: 0
+  SwirlRotateChangeValue: 0.5
   SwirlScaleChangeTime: 0.2
   FadeInDuration: 0.5
   BabyClickEvent:
@@ -151,8 +153,8 @@ Transform:
   m_GameObject: {fileID: 1020292334244381031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.35, z: -0.02}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.02}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7001990477784633530}
