@@ -339,6 +339,12 @@ public class CloudController : ControllerBase<CloudController>
 
         StartCoroutine(GatherSuccessWaitEffect(Key));
     }
+
+    /// <summary>
+    /// 訊息框文字物件
+    /// </summary>
+    [SerializeField, Header("訊息框文字物件")]
+    TMPro.TextMeshProUGUI MessageBoxText;
     /// <summary>
     /// 聚攏成功等待特效
     /// </summary>
@@ -354,12 +360,19 @@ public class CloudController : ControllerBase<CloudController>
 
         MessageBox_Sprite.Main.ShowMessage(
               LocalizationFunctions.Phase2_Sprite_TableName,
-              Key,
+              LocalizationFunctions.Phase2_Gather_Success,
               EndAction: (V) =>
               {
                   TimeCounter.Main.StopCountdown();//聚攏成功，玩家點下螢幕後跳至育成階段，停止計時
                   FormationScene.Formation.FormationController.Main.RunController();//玩家點下螢幕後跳至育成階段
+
+                  //手動關閉訊息框文字物件
+                  MessageBoxText.gameObject.SetActive(false);
               });
+
+        //手動開啟訊息框文字物件
+        MessageBoxText.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, Key);
+        MessageBoxText.gameObject.SetActive(true);
 
         AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
         AudioSource.Play();

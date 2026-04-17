@@ -3524,6 +3524,10 @@ PrefabInstance:
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: MessageBoxText
+      value: 
+      objectReference: {fileID: 1102743090}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Txt_CircleTime
       value: 
       objectReference: {fileID: 316498583}
