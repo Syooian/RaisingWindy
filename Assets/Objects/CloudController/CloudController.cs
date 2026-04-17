@@ -209,6 +209,22 @@ public class CloudController : ControllerBase<CloudController>
     }
 
     /// <summary>
+    /// 等待語音撥放結束後觸發事件
+    /// </summary>
+    /// <param name="Clip"></param>
+    /// <param name="EndAction"></param>
+    /// <returns></returns>
+    IEnumerator IE_WaitVoice(AudioClip Clip, UnityAction EndAction)
+    {
+        AudioSource.clip = Clip;
+        AudioSource.Play();
+
+        yield return new WaitWhile(() => AudioSource.isPlaying);
+
+        EndAction.Invoke();
+    }
+
+    /// <summary>
     /// 雲的預製物
     /// </summary>
     [SerializeField, Header("雲的預製物")]
@@ -368,20 +384,25 @@ public class CloudController : ControllerBase<CloudController>
 
                   //手動關閉訊息框文字物件
                   MessageBoxText.gameObject.SetActive(false);
-              });
+              }, EnableCloseAfterOpen: false);
 
         //手動開啟訊息框文字物件
         MessageBoxText.text = LocalizationFunctions.GetLocalizedString(LocalizationFunctions.Phase2_TableName, Key);
         MessageBoxText.gameObject.SetActive(true);
 
-        AudioSource.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success);
-        AudioSource.Play();
-
-        TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
+        StartCoroutine(IE_WaitVoice(LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase2_AssetTableName_Voice, LocalizationFunctions.Phase2_Gather_Success),
+        () =>
         {
-            //Debug.Log("聚攏成功，計時觸發至育成階段");
-            MessageBox_Sprite.Main.CloseMessageBox(false);
-        });
+            //語音撥放結束後要做的事情
+
+            TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
+            {
+                //Debug.Log("聚攏成功，計時觸發至育成階段");
+                MessageBox_Sprite.Main.CloseMessageBox(false);
+            });
+
+            MessageBox_Sprite.Main.SetEnableClose();
+        }));
     }
 
     /// <summary>
