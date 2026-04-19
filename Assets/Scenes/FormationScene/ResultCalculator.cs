@@ -166,7 +166,8 @@ namespace FormationScene.Formation
                     //點下畫面後跳回語言選單
                     SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
                 }
-            });
+            },
+            ScreenPosition: new Vector2(0, -340));
 
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
