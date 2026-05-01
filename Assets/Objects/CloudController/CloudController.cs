@@ -67,6 +67,8 @@ public class CloudController : ControllerBase<CloudController>
 
         AudioSource = GetComponent<AudioSource>();
         AudioSource.volume = MainControl.VoiceVolume;
+
+        ResetController();
     }
 
     /// <summary>
@@ -357,6 +359,12 @@ public class CloudController : ControllerBase<CloudController>
     }
 
     /// <summary>
+    /// 前往育成畫面按鈕
+    /// </summary>
+    [SerializeField]
+    Button ToFormationButton;
+
+    /// <summary>
     /// 訊息框文字物件
     /// </summary>
     [SerializeField, Header("訊息框文字物件")]
@@ -395,13 +403,29 @@ public class CloudController : ControllerBase<CloudController>
         {
             //語音撥放結束後要做的事情
 
-            TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
+            #region 使用倒數計時觸發
+            //TimeCounter.Main.StartCountdown(MessageBoxWaittingTime, () => //聚攏成功，計時觸發至育成階段
+            //{
+            //    //Debug.Log("聚攏成功，計時觸發至育成階段");
+            //    MessageBox_Sprite.Main.CloseMessageBox(false);
+            //});
+
+            //MessageBox_Sprite.Main.SetEnableClose();
+            #endregion
+
+            #region 使用按鈕觸發
+            //清除該按鈕上的所有事件，並加上前往育成階段的新事件
+            ToFormationButton.onClick.RemoveAllListeners();
+            ToFormationButton.onClick.AddListener(() =>
             {
                 //Debug.Log("聚攏成功，計時觸發至育成階段");
                 MessageBox_Sprite.Main.CloseMessageBox(false);
-            });
 
-            MessageBox_Sprite.Main.SetEnableClose();
+                //跳至育成階段後關閉按鈕，避免玩家重複點擊
+                ToFormationButton.gameObject.SetActive(false);
+            });
+            ToFormationButton.gameObject.SetActive(true);
+            #endregion
         }));
     }
 
@@ -422,6 +446,8 @@ public class CloudController : ControllerBase<CloudController>
         CaptionImage.gameObject.SetActive(false);
 
         Circle.gameObject.SetActive(false);
+
+        ToFormationButton.gameObject.SetActive(false);
 
         StopAllCoroutines();
     }
