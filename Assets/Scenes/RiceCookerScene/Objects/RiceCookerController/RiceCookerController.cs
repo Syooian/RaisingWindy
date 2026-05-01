@@ -80,6 +80,14 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
         EnableRiceCookerClick = true;
 
+        StartMainCountdown();
+    }
+
+    /// <summary>
+    /// 啟動主要倒數計時，閒置太久沒操作的話會回到語言選單
+    /// </summary>
+    void StartMainCountdown()
+    {
         TimeCounter.Main.StartCountdown(CountdownTime, () => SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene));//電鍋場景，等待口白撥放完後開始計時
     }
 
@@ -111,6 +119,10 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
         RiceCookerConfirmButton.gameObject.SetActive(false);
 
+        TimeCounter.Main.StopCountdown();//點下電鍋後停止倒數計時
+
+        Co_WaitRiceCookerVoiceTimeCoroutine = StartCoroutine(IE_WaitRiceCookerVoiceTime());//點下電鍋後開始等待電鍋語音撥放完後再等待的協程
+
         switch (TropicalCycloneArea)
         {
             //赤道區, 東南太平洋, 南大西洋無法形成熱帶氣旋，關掉訊息框重新選擇電鍋
@@ -124,13 +136,13 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     {
                         //Debug.Log("關閉提示框");
 
-                        TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋後彈出的訊息框
+                        StopCoroutine(Co_WaitRiceCookerVoiceTimeCoroutine);
 
                         //將電鍋語音淡出
                         RiceCookerVoiceFadeOut();
-                    });
 
-                    TimeCounter.Main.ResetCountdown();//點下無法形成熱帶氣旋的電鍋
+                        StartMainCountdown();
+                    });
 
                     break;
                 }
@@ -158,23 +170,16 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     {
                         //Debug.Log("進入場景");
 
+                        StopCoroutine(Co_WaitRiceCookerVoiceTimeCoroutine);
+
                         if (Result)//按下確認按鈕才進入聚攏場景
                             ToGatherScene();
-                        else
-                        {
-                            StopCoroutine(ToGatherSceneWaittingCoroutine);//按下取消按鈕停止等待進入聚攏場景的協程
-
-                            TimeCounter.Main.ResetCountdown();//點下可形成熱帶氣旋的電鍋後彈出的訊息框
-                        }
 
                         //將電鍋語音淡出
                         RiceCookerVoiceFadeOut();
+
+                        StartMainCountdown();
                     });
-
-                    //等待電鍋語音撥放完後進入聚攏場景
-                    ToGatherSceneWaittingCoroutine = StartCoroutine(IE_ToGatherSceneWaitting());
-
-                    TimeCounter.Main.StopCountdown();//點下可以形成熱帶氣旋的電鍋
 
                     #region 設定確認按鈕位置
                     RiceCookerConfirmButton.GetComponent<Image>().sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox, "RiceCookerConfirmButton");
@@ -195,19 +200,19 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
     #region 等待電鍋語音撥放完後進入聚攏畫面
     /// <summary>
-    /// 等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面
+    /// 等電鍋語音撥放完後再等待的秒數，時間到之後關閉訊息框
     /// </summary>
-    [SerializeField, Header("等電鍋語音撥放完後再等待的秒數，時間到之後進入聚攏畫面")]
-    float WaitRiceCookerVoiceTime = 1;
+    [SerializeField, Header("等電鍋語音撥放完後再等待的秒數，時間到之後關閉訊息框")]
+    float WaitRiceCookerVoiceTime = 20;
     /// <summary>
     /// 
     /// </summary>
-    Coroutine ToGatherSceneWaittingCoroutine;
+    Coroutine Co_WaitRiceCookerVoiceTimeCoroutine;
     /// <summary>
-    /// 等待電鍋語音撥放完後進入聚攏畫面
+    /// 等電鍋語音撥放完後再等待的秒數，時間到之後關閉訊息框
     /// </summary>
     /// <returns></returns>
-    IEnumerator IE_ToGatherSceneWaitting()
+    IEnumerator IE_WaitRiceCookerVoiceTime()
     {
         //等待電鍋語音撥放完
         yield return new WaitWhile(() => AudioPlayer.isPlaying);
@@ -215,7 +220,10 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
         //等待指定秒數
         yield return new WaitForSeconds(WaitRiceCookerVoiceTime);
 
-        ToGatherScene();
+        //關閉訊息框
+        MessageBox_Sprite.Main.CloseMessageBox(false);
+
+        StartMainCountdown();
     }
     #endregion
 

@@ -178,7 +178,7 @@ MonoBehaviour:
   ToGather: 1
   CountdownTime: 60
   RiceCookerConfirmButton: {fileID: 0}
-  WaitRiceCookerVoiceTime: 1
+  WaitRiceCookerVoiceTime: 20
   RiceCookerMessageBoxTransformData:
   - TropicalCycloneArea: 0
     ScreenPosition:
