@@ -382,6 +382,9 @@ public class CloudController : ControllerBase<CloudController>
         //等待特效結束
         yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
 
+        //關閉倒數計時顯示
+        TimeCounter.Main.CloseTimeText();
+
         MessageBox_Sprite.Main.ShowMessage(
               LocalizationFunctions.Phase2_Sprite_TableName,
               LocalizationFunctions.Phase2_Gather_Success,
@@ -418,7 +421,6 @@ public class CloudController : ControllerBase<CloudController>
             ToFormationButton.onClick.RemoveAllListeners();
             ToFormationButton.onClick.AddListener(() =>
             {
-                //Debug.Log("聚攏成功，計時觸發至育成階段");
                 MessageBox_Sprite.Main.CloseMessageBox(false);
 
                 //跳至育成階段後關閉按鈕，避免玩家重複點擊
