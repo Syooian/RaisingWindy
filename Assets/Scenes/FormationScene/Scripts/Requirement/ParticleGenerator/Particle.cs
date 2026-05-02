@@ -71,11 +71,6 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField, Header("外側極限距離")]
         float OutsideLimitDistance = 12;
-        /// <summary>
-        /// 中心極限距離，當物件距離圓心小於此距離時，物件將會以圓心為目標前進
-        /// </summary>
-        [SerializeField, Header("中心極限距離")]
-        float CenterLimitDistance = 3;
 
         /// <summary>
         /// 滑鼠放開當下距離圓心的距離
@@ -94,12 +89,6 @@ namespace FormationScene.Formation
         {
             switch (Mode)
             {
-                case ParticleMoveMode.Dragging:
-                    {
-                        MousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                        transform.position = new Vector3(MousePosition.x, MousePosition.y, transform.position.z);
-                        break;
-                    }
                 case ParticleMoveMode.ToOutside:
                     {
                         if (Mathf.Abs(1 - ImageRunner.transform.localScale.x) > 0.1f)
@@ -124,7 +113,8 @@ namespace FormationScene.Formation
 
                         //在物件座標到圓心的途中等距縮小到0
                         float Scale = Mathf.Clamp(GetDistanceToCenter() / InitDistanceToCenter, 0, 1);
-                        ImageRunner.transform.localScale *= Scale;
+                        //Debug.Log($"Scale : {Scale}, Current : {GetDistanceToCenter()}, Init : {InitDistanceToCenter}");
+                        ImageRunner.transform.localScale = Vector3.one * Scale;
 
                         if (GetDistanceToCenter() < 0.1f)//當物件距離圓心小於0.1f時，物件將會關閉
                         {
@@ -159,24 +149,12 @@ namespace FormationScene.Formation
             MoveDirection = (Vector2)transform.position - StartPosition;
         }
 
-        private void OnMouseDown()
-        {
-            Mode = ParticleMoveMode.Dragging;
-        }
 
         private void OnMouseUp()
         {
             SetMoveDirection();
-
-            if (Vector2.Distance(transform.position, StartPosition) < CenterLimitDistance)//當物件距離圓心小於中心極限距離時，物件將會以圓心為目標前進
-            {
-                Mode = ParticleMoveMode.ToCenter;
-                InitDistanceToCenter = GetDistanceToCenter();
-            }
-            else
-            {
-                Mode = ParticleMoveMode.ToOutside;
-            }
+            Mode = ParticleMoveMode.ToCenter;
+            InitDistanceToCenter = GetDistanceToCenter();
         }
 
         /// <summary>
