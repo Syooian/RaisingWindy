@@ -265,6 +265,12 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 進入第一次需求前的等待時間(秒)
+        /// </summary>
+        [SerializeField, Header("進入第一次需求前的等待時間(秒)")]
+        float WaittingFirstRequirementTime = 3;
+
+        /// <summary>
         /// 強制設定需求，會覆蓋當前抽到的需求，用於測試
         /// </summary>
         Requirement? ForcePickedRequirement;
@@ -287,7 +293,7 @@ namespace FormationScene.Formation
             //開啟氣旋寶寶物件
             TropicalCycloneBaby.Main.RunController();
 
-            yield return new WaitForSeconds(5);
+            yield return new WaitForSeconds(WaittingFirstRequirementTime);
 
             while (true)
             {
