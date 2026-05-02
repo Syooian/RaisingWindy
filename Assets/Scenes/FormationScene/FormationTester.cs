@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,7 +13,7 @@ namespace FormationScene.Formation
         // Start is called before the first frame update
         void Start()
         {
-            //±N»İ¨D°Ê§@ªº¨C­Ó¿ï¶µ³]©w¶i¤U©Ô¦¡¿ï³æ
+            //å°‡éœ€æ±‚å‹•ä½œçš„æ¯å€‹é¸é …è¨­å®šé€²ä¸‹æ‹‰å¼é¸å–®
             Dd_Action.options.Clear();
             foreach (var Area in System.Enum.GetValues(typeof(Requirement)))
             {
@@ -28,12 +28,12 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// ±j¨î³]©w»İ¨D
+        /// å¼·åˆ¶è¨­å®šéœ€æ±‚
         /// </summary>
         /// <param name="OnOff"></param>
         public void SetRequirement(bool OnOff)
         {
-            if (OnOff)//±Ò°Ê±j¨î³]©w
+            if (OnOff)//å•Ÿå‹•å¼·åˆ¶è¨­å®š
             {
                 FormationController.Main.ForceSetRequirement((Requirement)Dd_Action.value);
             }
@@ -45,8 +45,8 @@ namespace FormationScene.Formation
 
         public void GetRequirement()
         {
-            Requirement requirement = FormationController.Main.GetRequirement();
-            Debug.Log($"Àò±o»İ¨D : {requirement}");
+            var requirement = FormationController.Main.GetRequirement();
+            Debug.Log($"ç²å¾—éœ€æ±‚ : {requirement}");
         }
     }
 }

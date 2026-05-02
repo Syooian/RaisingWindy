@@ -53,7 +53,7 @@ namespace FormationScene.Formation
         /// 需求次數
         /// <para>決定會出現多少次的需求</para>
         /// </summary>
-        [SerializeField, Header("需求次數"), Tooltip("決定會出現多少次的需求")]
+        [SerializeField, Header("需求次數"), Tooltip("決定會出現多少次的需求"), System.Obsolete]
         int RequireAmount = 5;
 
         #region 時間控制
@@ -271,7 +271,7 @@ namespace FormationScene.Formation
         /// <summary>
         /// 當次抽到的需求，以變數記錄下來再等動作控制器回傳結果時使用
         /// </summary>
-        Requirement PickedRequirement;
+        Requirement? PickedRequirement;
         /// <summary>
         /// 是否正在等待需求結果回傳中
         /// </summary>
@@ -289,7 +289,7 @@ namespace FormationScene.Formation
 
             yield return new WaitForSeconds(5);
 
-            while (CurrentRequireTime < RequireAmount)
+            while (true)
             {
                 Txt_Caption.text = "";
 
@@ -305,50 +305,59 @@ namespace FormationScene.Formation
                 //抽一次需求
                 PickedRequirement = GetRequirement();
 
-                WaittingForRequirementResult = RequirementResultWaitting.None;
-
-                //顯示需求
-                switch (PickedRequirement)
+                if (PickedRequirement != null)
                 {
-                    case Requirement.Hungry:
-                        HungryController.RunController();
-                        break;
-                    case Requirement.Bath:
-                        BathController.RunController();
-                        break;
-                    case Requirement.PlayWith:
-                        PlayWithController.RunController();
-                        break;
-                    case Requirement.VerticalWindShear:
-                        VerticalWindShearController.RunController();
-                        break;
-                }
+                    WaittingForRequirementResult = RequirementResultWaitting.None;
 
-                //等待動作控制器回傳結果
-                WaittingForRequirementResult = RequirementResultWaitting.Waitting;
-                yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
+                    //顯示需求
+                    switch (PickedRequirement)
+                    {
+                        case Requirement.Hungry:
+                            HungryController.RunController();
+                            break;
+                        case Requirement.Bath:
+                            BathController.RunController();
+                            break;
+                        case Requirement.PlayWith:
+                            PlayWithController.RunController();
+                            break;
+                        case Requirement.VerticalWindShear:
+                            VerticalWindShearController.RunController();
+                            break;
+                    }
 
-                //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
-                if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
-                {
+                    //等待動作控制器回傳結果
+                    WaittingForRequirementResult = RequirementResultWaitting.Waitting;
+                    yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
+
+                    //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
+                    if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
+                    {
+                        yield return new WaitForSeconds(TimeBetweenRequire);
+
+                        ResultCalculator.VerticalWindShearFailEnd();
+
+                        Txt_Caption.text = "";
+
+                        //終止協程
+                        yield break;
+                    }
+
+                    //熱帶氣旋動作反應
+
+
+
+                    CurrentRequireTime++;
+                    Debug.Log($"完成第{CurrentRequireTime}次需求");
+
                     yield return new WaitForSeconds(TimeBetweenRequire);
-
-                    ResultCalculator.VerticalWindShearFailEnd();
-
-                    Txt_Caption.text = "";
-
-                    //終止協程
-                    yield break;
                 }
-
-                //熱帶氣旋動作反應
-
-
-
-                CurrentRequireTime++;
-                Debug.Log($"完成第{CurrentRequireTime}次需求");
-
-                yield return new WaitForSeconds(TimeBetweenRequire);
+                else
+                {
+                    //四種需求皆已完成
+                    Debug.Log("所有需求都已經達到上限，無法再抽取需求，結束培育階段");
+                    break;
+                }
             }
 
             Txt_Caption.text = "";
@@ -382,7 +391,7 @@ namespace FormationScene.Formation
         /// 取得需求
         /// </summary>
         /// <returns></returns>
-        public Requirement GetRequirement()
+        public Requirement? GetRequirement()
         {
             Requirement SelectedRequirement;
 
@@ -393,17 +402,26 @@ namespace FormationScene.Formation
             else
             {
                 //返回Requirement列舉的所有值
-                List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
+                //List<Requirement> AvailableRequirements = System.Enum.GetValues(typeof(Requirement)).Cast<Requirement>().ToList();
 
-                // 如果還沒出現過垂直風切怪，並且剩餘次數等於1，強制選擇垂直風切怪
-                if (RequirementCount.VerticalWindShear.Time < 1 && RequirementCount.CountTime == RequireAmount - 1)
+                List<Requirement> AvailableRequirements = new List<Requirement>();
+
+                if (RequirementCount.Hungry.Time < 1)
+                    AvailableRequirements.Add(Requirement.Hungry);
+                if (RequirementCount.Bath.Time < 1)
+                    AvailableRequirements.Add(Requirement.Bath);
+                if (RequirementCount.PlayWith.Time < 1)
+                    AvailableRequirements.Add(Requirement.PlayWith);
+                if (RequirementCount.VerticalWindShear.Time < 1)
+                    AvailableRequirements.Add(Requirement.VerticalWindShear);
+
+                if (AvailableRequirements.Count == 0)
                 {
-                    SelectedRequirement = Requirement.VerticalWindShear;
+                    Debug.LogWarning("所有需求都已經達到上限，無法再抽取需求");
+                    return null;
                 }
-                else//隨機選擇需求
-                {
-                    SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
-                }
+
+                SelectedRequirement = AvailableRequirements[Random.Range(0, AvailableRequirements.Count)];
             }
 
             // 更新需求次數
