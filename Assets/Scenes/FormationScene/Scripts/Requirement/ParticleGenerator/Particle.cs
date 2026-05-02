@@ -57,10 +57,31 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// 移動速度
+        /// 往外圍移動的速度
         /// </summary>
-        [SerializeField, Header("移動速度")]
-        float MoveSpeed = 2;
+        [SerializeField, Header("往外圍移動的速度")]
+        float MoveSpeedToOutside = 2;
+        /// <summary>
+        /// 往中心移動的速度
+        /// </summary>
+        [SerializeField, Header("往中心移動的速度")]
+        float MoveSpeedToCenter = 5;
+        float CurrentMoveSpeed
+        {
+            get
+            {
+                switch (Mode)
+                {
+                    case ParticleMoveMode.ToOutside:
+                        return MoveSpeedToOutside;
+                    case ParticleMoveMode.ToCenter:
+                        return MoveSpeedToCenter;
+                    default:
+                        return 0;
+                }
+            }
+        }
+
         /// <summary>
         /// 物件變大的速度
         /// </summary>
@@ -138,7 +159,7 @@ namespace FormationScene.Formation
         /// </summary>
         private void Move()
         {
-            transform.position += (Vector3)(MoveDirection.normalized * MoveSpeed * Time.deltaTime) * (int)Mode;
+            transform.position += (Vector3)(MoveDirection.normalized * CurrentMoveSpeed * Time.deltaTime) * (int)Mode;
         }
 
         /// <summary>
