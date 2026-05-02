@@ -336,12 +336,12 @@ namespace FormationScene.Formation
                     WaittingForRequirementResult = RequirementResultWaitting.Waitting;
                     yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
 
-                    //如果遇到垂直風切怪，只要有一次負回饋就結束遊戲
-                    if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd)
+                    //如果遇到GameOver或分數為0則直接結束
+                    if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd || CurrentScore <= 0)
                     {
                         yield return new WaitForSeconds(TimeBetweenRequire);
 
-                        ResultCalculator.VerticalWindShearFailEnd();
+                        ResultCalculator.GameOverEnd();
 
                         Txt_Caption.text = "";
 

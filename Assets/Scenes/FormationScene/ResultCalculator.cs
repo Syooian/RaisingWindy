@@ -47,19 +47,19 @@ namespace FormationScene.Formation
         float VoiceWaittingTime = 10;
 
         /// <summary>
-        /// 垂直風切怪失敗結局
+        /// 失敗結局
         /// </summary>
-        public void VerticalWindShearFailEnd()
+        public void GameOverEnd()
         {
             //跳出提示
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3, EndAction: new UnityAction<bool>(Result =>
+            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2, EndAction: new UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
                 SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
             }));
 
             //撥放語音
-            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd3);
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2);
             VoicePlayer.Play();
 
             StartCoroutine(IE_WaitVoice());
