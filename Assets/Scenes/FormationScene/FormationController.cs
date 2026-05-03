@@ -206,6 +206,12 @@ namespace FormationScene.Formation
         /// </summary>
         ResultCalculator ResultCalculator;
 
+        /// <summary>
+        /// 回到語言選單按鈕
+        /// </summary>
+        [SerializeField, Header("回到語言選單按鈕")]
+        GameObject ToLanguageSceneButton;
+
         // Start is called before the first frame update
         void Start()
         {
@@ -233,6 +239,9 @@ namespace FormationScene.Formation
 
             //預設1級漩渦圖
             TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
+
+            //開啟返回語言選單按鈕
+            ToLanguageSceneButton.SetActive(true);
         }
 
         /// <summary>
@@ -489,6 +498,8 @@ namespace FormationScene.Formation
             CurrentScore = 0;
 
             LastTropicalCycloneLevel = 1;
+
+            ToLanguageSceneButton.SetActive(false);
         }
     }
 }

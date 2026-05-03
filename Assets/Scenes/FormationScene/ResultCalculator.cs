@@ -55,7 +55,7 @@ namespace FormationScene.Formation
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2, EndAction: new UnityAction<bool>(Result =>
             {
                 //點下畫面後跳回語言選單
-                SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                ToLanguageScene();
             }));
 
             //撥放語音
@@ -164,7 +164,7 @@ namespace FormationScene.Formation
                 if (ReturnToLanguageScene)
                 {
                     //點下畫面後跳回語言選單
-                    SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                    ToLanguageScene();
                 }
             },
             ScreenPosition: new Vector2(0, -340));
@@ -186,6 +186,14 @@ namespace FormationScene.Formation
             yield return new WaitForSeconds(VoiceWaittingTime);//等待語音撥放完後再等待的時間
 
             MessageBox_Sprite.Main.CloseMessageBox(false);//關閉提示(連帶觸發回語言選單)
+        }
+
+        /// <summary>
+        /// 回到語言選單
+        /// </summary>
+        public void ToLanguageScene()
+        {
+            SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         }
     }
 }
