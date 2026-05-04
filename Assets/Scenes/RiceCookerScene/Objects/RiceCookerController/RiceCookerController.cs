@@ -121,7 +121,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
 
         TimeCounter.Main.StopCountdown();//點下電鍋後停止倒數計時
 
-        Co_WaitRiceCookerVoiceTimeCoroutine = StartCoroutine(IE_WaitRiceCookerVoiceTime());//點下電鍋後開始等待電鍋語音撥放完後再等待的協程
+        //Co_WaitRiceCookerVoiceTimeCoroutine = StartCoroutine(IE_WaitRiceCookerVoiceTime());//點下電鍋後開始等待電鍋語音撥放完後再等待的協程
 
         switch (TropicalCycloneArea)
         {
@@ -136,7 +136,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     {
                         //Debug.Log("關閉提示框");
 
-                        StopCoroutine(Co_WaitRiceCookerVoiceTimeCoroutine);
+                        //StopCoroutine(Co_WaitRiceCookerVoiceTimeCoroutine);
 
                         //將電鍋語音淡出
                         RiceCookerVoiceFadeOut();
@@ -170,7 +170,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     {
                         //Debug.Log("進入場景");
 
-                        StopCoroutine(Co_WaitRiceCookerVoiceTimeCoroutine);
+                        //StopCoroutine(Co_WaitRiceCookerVoiceTimeCoroutine);
 
                         if (Result)//按下確認按鈕才進入聚攏場景
                             ToGatherScene();
