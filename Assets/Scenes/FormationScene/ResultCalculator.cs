@@ -96,12 +96,15 @@ namespace FormationScene.Formation
                         {
                             case 1:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Mild;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Accomplishment01;
                                 break;
                             case 2:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Moderate;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.HappyDoubleEyes02;
                                 break;
                             case 3:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_TyphoonSuccessEnd_Caption_SuccessEnd_Typhoon_Strong;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.AngryDoubleEyes02;
                                 break;
                         }
                         break;
@@ -114,18 +117,23 @@ namespace FormationScene.Formation
                         {
                             case 1:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C1;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Speak01;
                                 break;
                             case 2:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C2;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Confortable01;
                                 break;
                             case 3:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C3;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Angry01;
                                 break;
                             case 4:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C4;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.HappyDoubleEyes01;
                                 break;
                             case 5:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_HurricaneSuccessEnd_Caption_SuccessEnd_C5;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.AngryDoubleEyes01;
                                 break;
                         }
                         break;
@@ -138,25 +146,30 @@ namespace FormationScene.Formation
                         {
                             case 1:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C1;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Speak01;
                                 break;
                             case 2:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C2;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Confortable03;
                                 break;
                             case 3:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C3;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.Angry03;
                                 break;
                             case 4:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C4;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.HappyDoubleEyes01;
                                 break;
                             case 5:
                                 CaptionKey = LocalizationFunctions.ResultCalculation_CycloneSuccessEnd_Caption_SuccessEnd_C5;
+                                FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.AngryDoubleEyes02;
                                 break;
                         }
                         break;
                     }
             }
 
-            FaceSpriteName = TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName(CaptionKey);
+            TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);//設定颱風寶寶的表情
 
             //跳出提示
             MessageBox_Sprite.Main.ShowMessage(MessageBoxSpriteTableKey, CaptionKey, EndAction: Result =>
