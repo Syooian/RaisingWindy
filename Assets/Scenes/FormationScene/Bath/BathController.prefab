@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ParticleGenerator: {fileID: 7281904196279943627}
   MessageBoxPosition: {x: -490, y: 360}
-  MessageBoxScale: 1
+  MessageBoxScale: 0.78
   PlayTime: 15
   PositiveEffect:
     Sprites:
