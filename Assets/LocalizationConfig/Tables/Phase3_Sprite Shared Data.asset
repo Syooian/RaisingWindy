@@ -92,7 +92,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4440324177920
-    m_Key: Req_PlayWith
+    m_Key: Req_PlayWith_Clockwise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21321742218821632
+    m_Key: Req_PlayWith_CounterClockwise
     m_Metadata:
       m_Items: []
   - m_Id: 13979466090020864
@@ -212,6 +216,10 @@ MonoBehaviour:
           - zh-TW
           - en-US
         - m_KeyId: 13979466090020864
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 21321742218821632
           m_TableCodes:
           - zh-TW
           - en-US

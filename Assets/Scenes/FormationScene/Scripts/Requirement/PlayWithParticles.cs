@@ -21,22 +21,39 @@ namespace FormationScene.Formation.PlayWith
         /// 依據目前是北半球或南半球，取得對應的粒子圖
         /// </summary>
         /// <returns></returns>
-        public ParticleSpritesStruct GetParticleSprites()
+        public PlayWithRotationDirectionResources GetResources()
         {
             switch (MainControl.RotationDirection)
             {
                 case RotationDirection.Clockwise:
-                    return new ParticleSpritesStruct { PositiveSprites = ClockwiseSprites, NegativeSprites = CounterClockwiseSprites };
+                    return new PlayWithRotationDirectionResources
+                    {
+                        RequestMessageStringKey = LocalizationFunctions.Phase3_Req_PlayWith_Clockwise,
+                        PositiveSprites = ClockwiseSprites,
+                        NegativeSprites = CounterClockwiseSprites
+                    };
                 case RotationDirection.CounterClockwise:
-                    return new ParticleSpritesStruct { PositiveSprites = CounterClockwiseSprites, NegativeSprites = ClockwiseSprites };
+                    return new PlayWithRotationDirectionResources
+                    {
+                        RequestMessageStringKey = LocalizationFunctions.Phase3_Req_PlayWith_CounterClockwise,
+                        PositiveSprites = CounterClockwiseSprites,
+                        NegativeSprites = ClockwiseSprites
+                    };
                 default:
                     return default;
             }
         }
     }
 
-    public struct ParticleSpritesStruct
+    /// <summary>
+    /// 
+    /// </summary>
+    public struct PlayWithRotationDirectionResources
     {
+        /// <summary>
+        /// 提示框Key
+        /// </summary>
+        public string RequestMessageStringKey;
         /// <summary>
         /// 負回饋的粒子圖
         /// </summary>

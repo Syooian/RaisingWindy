@@ -178,6 +178,14 @@ public class LocalizationFunctions : MonoBehaviour
     /// </summary>
     public const string Phase3_Req_PlayWith = "Req_PlayWith";
     /// <summary>
+    /// 熱帶氣旋寶寶陪玩要求(順時針方向)
+    /// </summary>
+    public const string Phase3_Req_PlayWith_Clockwise = "Req_PlayWith_Clockwise";
+    /// <summary>
+    /// 熱帶氣旋寶寶陪玩要求(逆時針方向)
+    /// </summary>
+    public const string Phase3_Req_PlayWith_CounterClockwise = "Req_PlayWith_CounterClockwise";
+    /// <summary>
     /// 熱帶氣旋寶寶陪玩正回饋1
     /// </summary>
     public const string Phase3_Req_PlayWith_Positive1 = "Req_PlayWith_Positive1";

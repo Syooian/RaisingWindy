@@ -98,6 +98,8 @@ namespace FormationScene.Formation
 
                 #region 陪玩
                 case LocalizationFunctions.Phase3_Req_PlayWith:
+                case LocalizationFunctions.Phase3_Req_PlayWith_Clockwise:
+                case LocalizationFunctions.Phase3_Req_PlayWith_CounterClockwise:
                     return Boring03;
                 case LocalizationFunctions.Phase3_Req_PlayWith_Positive1:
                     return Accomplishment03;
