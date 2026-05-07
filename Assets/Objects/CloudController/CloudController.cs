@@ -206,6 +206,7 @@ public class CloudController : ControllerBase<CloudController>
         DrawCircleController.RunController();//聚攏開始
 
         TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed, true);//聚攏開始
+        TimeCounterIcon.SetActive(true);
 
         CaptionImage.gameObject.SetActive(false);
     }
@@ -379,6 +380,12 @@ public class CloudController : ControllerBase<CloudController>
     Button ToFormationButton;
 
     /// <summary>
+    /// 倒數時間文字的底圖
+    /// </summary>
+    [SerializeField, Header("倒數時間文字的底圖")]
+    GameObject TimeCounterIcon;
+
+    /// <summary>
     /// 訊息框文字物件
     /// </summary>
     [SerializeField, Header("訊息框文字物件")]
@@ -398,6 +405,7 @@ public class CloudController : ControllerBase<CloudController>
 
         //關閉倒數計時顯示
         TimeCounter.Main.CloseTimeText();
+        TimeCounterIcon.SetActive(false);
 
         MessageBox_Sprite.Main.ShowMessage(
               LocalizationFunctions.Phase2_Sprite_TableName,
