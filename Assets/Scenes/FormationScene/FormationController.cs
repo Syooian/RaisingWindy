@@ -242,7 +242,16 @@ namespace FormationScene.Formation
 
             //開啟返回語言選單按鈕
             ToLanguageSceneButton.SetActive(true);
+
+            AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
+            AreaText.gameObject.SetActive(true);
         }
+
+        /// <summary>
+        /// 海域文字
+        /// </summary>
+        [SerializeField, Header("海域文字")]
+        TextTransfor AreaText;
 
         /// <summary>
         /// 能量條物件
@@ -500,6 +509,8 @@ namespace FormationScene.Formation
             LastTropicalCycloneLevel = 1;
 
             ToLanguageSceneButton.SetActive(false);
+
+            AreaText.gameObject.SetActive(false);
         }
     }
 }
