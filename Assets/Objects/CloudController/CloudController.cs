@@ -307,6 +307,13 @@ public class CloudController : ControllerBase<CloudController>
         if (!IsAttracting)
             return;
 
+        if (DrawCircleController.CircleTime == GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)
+        {
+            //加油，快成功了
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
+            CaptionImage.gameObject.SetActive(true);
+        }
+
         //任一雲是否已小於最小距離
         foreach (var Cloud in Ary_Clouds)
         {
@@ -318,6 +325,13 @@ public class CloudController : ControllerBase<CloudController>
             }
         }
     }
+
+    /// <summary>
+    /// 應援提示框出現次數
+    /// <para>當畫圓圈數到達此值時，出現應援提示框</para>
+    /// </summary>
+    [SerializeField, Header("應援提示框出現次數")]
+    int GatherSupportShowCount = 3;
 
     /// <summary>
     /// 畫圓次數增加
