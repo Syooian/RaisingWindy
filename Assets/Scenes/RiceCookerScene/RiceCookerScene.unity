@@ -1991,6 +1991,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 230
+      objectReference: {fileID: 0}
     - target: {fileID: 6033970697189247870, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
       propertyPath: m_Name
       value: MessageBox_Sprite
