@@ -1059,13 +1059,13 @@ RectTransform:
   - {fileID: 1253317022}
   - {fileID: 1059762363}
   - {fileID: 240384993}
+  - {fileID: 639730683}
+  - {fileID: 8132055031898764446}
   - {fileID: 1102743089}
   - {fileID: 1267602216}
   - {fileID: 1022345249}
   - {fileID: 922531701}
-  - {fileID: 639730683}
   - {fileID: 466692300}
-  - {fileID: 8132055031898764446}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
