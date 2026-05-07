@@ -250,7 +250,9 @@ MonoBehaviour:
   HungryController: {fileID: 4403103045423073533}
   PlayWithController: {fileID: 9119241418490226969}
   VerticalWindShearController: {fileID: 8568185783882864814}
+  ToLanguageSceneButton: {fileID: 0}
   TropicalCycloneEnergyBar: {fileID: 0}
+  WaittingFirstRequirementTime: 2
   MessageBoxPopUpAudio: {fileID: 8300000, guid: b92e475457f096e47943e86ad17af695, type: 3}
   EffectAudioPlayer: {fileID: 7951424228154687917}
 --- !u!114 &7480899976690004776
