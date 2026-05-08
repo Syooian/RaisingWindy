@@ -312,6 +312,9 @@ public class CloudController : ControllerBase<CloudController>
         {
             //加油，快成功了
             CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
+            CaptionImage.transform.localPosition = GatherSupportPosition;
+            CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
+            CaptionImage.SetNativeSize();
             CaptionImage.gameObject.SetActive(true);
         }
 
@@ -327,12 +330,24 @@ public class CloudController : ControllerBase<CloudController>
         }
     }
 
+    #region 應援提示框
     /// <summary>
     /// 應援提示框出現次數
     /// <para>當畫圓圈數到達此值時，出現應援提示框</para>
     /// </summary>
     [SerializeField, Header("應援提示框出現次數")]
     int GatherSupportShowCount = 3;
+    /// <summary>
+    /// 應援提示框出現位置
+    /// </summary>
+    [SerializeField, Header("應援提示框出現位置")]
+    Vector2 GatherSupportPosition = new Vector2(435, -383);
+    /// <summary>
+    /// 應援提示框尺寸
+    /// </summary>
+    [SerializeField, Header("應援提示框尺寸")]
+    float GatherSupportScale = 0.7f;
+    #endregion
 
     /// <summary>
     /// 畫圓次數增加
