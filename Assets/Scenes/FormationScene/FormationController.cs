@@ -202,12 +202,6 @@ namespace FormationScene.Formation
         #endregion
 
         /// <summary>
-        /// 結算控制器
-        /// </summary>
-        [SerializeField, Header("結算控制器")]
-        ResultCalculator ResultCalculator;
-
-        /// <summary>
         /// 回到語言選單按鈕
         /// </summary>
         [SerializeField, Header("回到語言選單按鈕")]
@@ -216,8 +210,6 @@ namespace FormationScene.Formation
         // Start is called before the first frame update
         void Start()
         {
-            ResultCalculator = GetComponent<ResultCalculator>();
-
             ResetController();
         }
 
@@ -360,7 +352,7 @@ namespace FormationScene.Formation
                     {
                         yield return new WaitForSeconds(TimeBetweenRequire);
 
-                        ResultCalculator.GameOverEnd();
+                        ResultCalculator.Main.GameOverEnd();
 
                         Txt_Caption.text = "";
 
@@ -391,7 +383,7 @@ namespace FormationScene.Formation
             AreaText.gameObject.SetActive(false);
 
             //結算
-            ResultCalculator.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
+            ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
         }
 
         /// <summary>

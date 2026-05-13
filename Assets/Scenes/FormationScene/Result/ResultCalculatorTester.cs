@@ -8,9 +8,9 @@ namespace FormationScene.Formation
     {
         [SerializeField]
         TropicalCycloneArea TropicalCycloneArea;
-        [SerializeField]
+        [SerializeField, Header("熱帶氣旋等級")]
         int TropicalCycloneLevel = 1;
-        [SerializeField]
+        [SerializeField, Header("結算特效等級")]
         int ResultEffectLevel = 1;
 
         private void Start()
@@ -25,7 +25,7 @@ namespace FormationScene.Formation
         {
             MainControl.TropicalCycloneArea = TropicalCycloneArea;
 
-            FormationController.Main.GetComponent<ResultCalculator>().StartCalcResult(TropicalCycloneLevel, ResultEffectLevel);
+            ResultCalculator.Main.StartCalcResult(TropicalCycloneLevel, ResultEffectLevel);
         }
     }
 }

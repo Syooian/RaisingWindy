@@ -11,7 +11,7 @@ namespace FormationScene.Formation
     /// <summary>
     /// 
     /// </summary>
-    public class ResultCalculator : MonoBehaviour
+    public class ResultCalculator : ControllerBase<ResultCalculator>
     {
         /// <summary>
         /// 滿總分
@@ -24,8 +24,10 @@ namespace FormationScene.Formation
         /// </summary>
         AudioSource VoicePlayer;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+
             VoicePlayer = GetComponent<AudioSource>();
             VoicePlayer.volume = MainControl.VoiceVolume;
         }
@@ -83,6 +85,11 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField, Header("循環特效物件")]
         ImageRunner LoopEffectImage;
+
+        public override void RunController()
+        {
+
+        }
 
         /// <summary>
         /// 開始成績結算
@@ -340,7 +347,7 @@ namespace FormationScene.Formation
         }
 
 
-        public void ResetController()
+        public override void ResetController()
         {
             InEffectImage.gameObject.SetActive(false);
             LoopEffectImage.gameObject.SetActive(false);
