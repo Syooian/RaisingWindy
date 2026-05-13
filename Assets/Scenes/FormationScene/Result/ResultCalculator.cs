@@ -100,6 +100,13 @@ namespace FormationScene.Formation
         [SerializeField, Header("颱風等級說明物件")]
         Image CaptionImage;
 
+        /// <summary>
+        /// 氣旋寶寶物件Y軸的值
+        /// <para>世界座標</para>
+        /// </summary>
+        [SerializeField, Header("氣旋寶寶物件Y軸的值")]
+        float TropicalCycloneBabyHeight = 1.3f;
+
         public override void RunController()
         {
 
@@ -131,6 +138,10 @@ namespace FormationScene.Formation
 
             //開始撥放轉場特效
             InEffectImage.gameObject.SetActive(true);
+
+            yield return new WaitForSeconds(2);//等待兩秒後，在背後抬高氣旋寶寶物件的Y軸
+            TropicalCycloneBaby.Main.transform.localPosition = new Vector3(TropicalCycloneBaby.Main.transform.localPosition.x, TropicalCycloneBabyHeight, TropicalCycloneBaby.Main.transform.localPosition.z);//設定氣旋寶寶的高度
+
             yield return new WaitUntil(() => InEffectImage.IsRunning == false);//等待轉場特效撥放完
 
             //開始撥放循環特效
