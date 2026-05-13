@@ -365,6 +365,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d348dd64ec08c54785d3b9cb3fd0dcc
+    m_Address: "\u7D50\u5C40\u7528_\u56DE\u9996\u9801"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9da4c9d64e92e6249bb2b9518d9412ac
     m_Address: TC_SuccessEnd_C3
     m_ReadOnly: 1
