@@ -78,6 +78,16 @@ namespace FormationScene.Formation
         /// <param name="ResultEffectLevel">結算特效等級</param>
         public void StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
         {
+            StartCoroutine(IE_StartCalcResult(TropicalCycloneLevel, ResultEffectLevel));
+        }
+
+        /// <summary>
+        /// 開始成績結算
+        /// </summary>
+        /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
+        /// <param name="ResultEffectLevel">結算特效等級</param>
+        IEnumerator IE_StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
+        {
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 等級 : {TropicalCycloneLevel}");
@@ -200,23 +210,102 @@ namespace FormationScene.Formation
             MessageBox_Sprite.Main.CloseMessageBox(false);//關閉提示(連帶觸發回語言選單)
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        const string MainLabel = "ResultEffect_L";
 
-        string GetLabel(int TropicalCycloneLevel)
+        /// <summary>
+        /// 載入特效素材
+        /// </summary>
+        /// <param name="ResultEffectLevel"></param>
+        /// <returns></returns>
+        IEnumerator LoadAssets(int ResultEffectLevel)
         {
-            switch (TropicalCycloneLevel)
+            AsyncOperationHandle<IList<Object>> MainHandle = Addressables.LoadAssetsAsync<Object>(MainLabel + ResultEffectLevel, null);
+            AsyncOperationHandle<IList<Sprite>> InHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{ResultEffectLevel}_In", null);
+            AsyncOperationHandle<IList<Sprite>> LoopHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{ResultEffectLevel}_Loop", null);
+
+            //等待載入完成
+            yield return MainHandle;
+            yield return InHandle;
+            yield return LoopHandle;
+
+            AudioClip EffectSound = null;
+            List<Sprite> InEffect = new List<Sprite>();
+            List<Sprite> LoopEffect = new List<Sprite>();
+
+            if (MainHandle.Status == AsyncOperationStatus.Succeeded)
             {
-                case 1:
-                    return "Mild";
-                case 2:
-                    return "Moderate";
-                case 3:
-                    return "Strong";
-                case 4:
-                    return "C4";
-                case 5:
-                    return "C5";
+                //Debug.Log($"載入特效成功，Label : {Label}");
+
+                // 遍歷加載的資源
+                foreach (var Assets in MainHandle.Result)
+                {
+                    Debug.Log($"載入的特效素材名稱 : {Assets.name}, 類型 : {Assets.GetType()}");
+
+                    if (Assets.GetType() == typeof(AudioClip))//特效的音效
+                    {
+                        EffectSound = Assets as AudioClip;
+                    }
+                }
+
+                //foreach (IResourceLocation Location in MainHandle.Result)
+                //{
+                //    Debug.Log($"載入的特效素材名稱 : {Location.PrimaryKey}");
+
+                //    if (Location.PrimaryKey == "Sound")
+                //    {
+                //        Addressables.LoadAssetAsync<AudioClip>(Location).Completed += (R) =>
+                //       {
+                //           EffectSound = R.Result;
+                //       };
+                //    }
+                //}
+
+                #region 測試
+                if (EffectSound != null)
+                {
+                    Debug.Log("AudioName : " + EffectSound.name);
+                }
+                #endregion
             }
-            return "";
+            else
+            {
+                Debug.LogError($"MainHandle 載入失敗");
+            }
+
+            if (InHandle.Status == AsyncOperationStatus.Succeeded)
+            {
+                InEffect.AddRange(InHandle.Result);
+
+                //for (int a = 0; a < InEffect.Count; a++)
+                //{
+                //    Debug.Log("InEffectSpriteName : " + InEffect[a].name);
+                //}
+
+                InEffectImage.SetSeqSprite(InEffect.ToArray());
+            }
+            else
+        {
+                Debug.LogError($"InHandle 載入失敗");
+            }
+
+            if (LoopHandle.Status == AsyncOperationStatus.Succeeded)
+            {
+                LoopEffect.AddRange(LoopHandle.Result);
+
+                //for (int a = 0; a < LoopEffect.Count; a++)
+                //{
+                //    Debug.Log("LoopEffectSpriteName : " + LoopEffect[a].name);
+                //}
+
+                LoopEffectImage.SetSeqSprite(LoopEffect.ToArray());
+            }
+            else
+            {
+                Debug.LogError($"LoopHandle 載入失敗");
+            }
         }
 
         /// <summary>
