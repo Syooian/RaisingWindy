@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ResultEffect
+  m_EditorClassIdentifier: 
+  m_GroupName: ResultEffect
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 692fbb8e78ec9b14387931b5413a837b
+  m_SerializeEntries:
+  - m_GUID: 7bb2004eca8026440af64ca20f132373
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L3
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90ab953c327dff742bb11a3848d8f570
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L1
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e84a495c08c42194897d360fbc2ce8f8
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L2
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: b6fe6e2246d61954ab1ee4e7a46c6f61, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b0fb76cb3c370684090b237228c5d233, type: 2}
+    - {fileID: 11400000, guid: a1df987d415cd18438aebc6bacb90c29, type: 2}
