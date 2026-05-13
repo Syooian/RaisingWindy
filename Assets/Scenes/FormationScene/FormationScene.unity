@@ -1165,7 +1165,7 @@ GameObject:
   - component: {fileID: 806343565}
   - component: {fileID: 806343568}
   m_Layer: 5
-  m_Name: Button (Legacy)
+  m_Name: Btn_CaleResultTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1299,8 +1299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TropicalCycloneArea: 0
-  RequireAmount: 10
-  Grade: 0
+  TropicalCycloneLevel: 1
   ResultEffectLevel: 1
 --- !u!224 &922531701 stripped
 RectTransform:
