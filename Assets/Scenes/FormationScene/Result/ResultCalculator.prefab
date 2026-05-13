@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaximumScore: 100
-  VoiceWaittingTime: 10
+  VoiceWaittingTime: 60
   ReturnToLanguageScene: 1
   InEffectImage: {fileID: 0}
   LoopEffectImage: {fileID: 0}
