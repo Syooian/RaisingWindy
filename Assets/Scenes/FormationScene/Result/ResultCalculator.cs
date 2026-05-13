@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
@@ -271,8 +272,9 @@ namespace FormationScene.Formation
             yield return LoopHandle;
 
             AudioClip EffectSound = null;
-            List<Sprite> InEffect = new List<Sprite>();
-            List<Sprite> LoopEffect = new List<Sprite>();
+
+            //Debug.LogWarning("全部Handle載入完成");
+            //yield break;
 
             if (MainHandle.Status == AsyncOperationStatus.Succeeded)
             {
@@ -316,14 +318,12 @@ namespace FormationScene.Formation
 
             if (InHandle.Status == AsyncOperationStatus.Succeeded)
             {
-                InEffect.AddRange(InHandle.Result);
-
                 //for (int a = 0; a < InEffect.Count; a++)
                 //{
                 //    Debug.Log("InEffectSpriteName : " + InEffect[a].name);
                 //}
 
-                InEffectImage.SetSeqSprite(InEffect.ToArray());
+                InEffectImage.SetSeqSprite(InHandle.Result.ToArray());
             }
             else
             {
@@ -332,14 +332,12 @@ namespace FormationScene.Formation
 
             if (LoopHandle.Status == AsyncOperationStatus.Succeeded)
             {
-                LoopEffect.AddRange(LoopHandle.Result);
-
                 //for (int a = 0; a < LoopEffect.Count; a++)
                 //{
                 //    Debug.Log("LoopEffectSpriteName : " + LoopEffect[a].name);
                 //}
 
-                LoopEffectImage.SetSeqSprite(LoopEffect.ToArray());
+                LoopEffectImage.SetSeqSprite(LoopHandle.Result.ToArray());
             }
             else
             {
