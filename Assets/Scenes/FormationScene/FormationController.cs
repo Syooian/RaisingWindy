@@ -379,8 +379,11 @@ namespace FormationScene.Formation
 
             Txt_Caption.text = "";
 
+            #region 關閉物件讓畫面只顯示結算的東西
             ToLanguageSceneButton.SetActive(false);
             AreaText.gameObject.SetActive(false);
+            TropicalCycloneEnergyBar.gameObject.SetActive(false);
+            #endregion
 
             //結算
             ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
