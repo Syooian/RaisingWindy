@@ -1,7 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
 
 namespace FormationScene.Formation
@@ -31,7 +33,7 @@ namespace FormationScene.Formation
         // Start is called before the first frame update
         void Start()
         {
-
+            ResetController();
         }
 
         // Update is called once per frame
@@ -72,6 +74,17 @@ namespace FormationScene.Formation
         bool ReturnToLanguageScene = true;
 
         /// <summary>
+        /// 轉場特效物件
+        /// </summary>
+        [SerializeField, Header("轉場特效物件")]
+        ImageRunner InEffectImage;
+        /// <summary>
+        /// 循環特效物件
+        /// </summary>
+        [SerializeField, Header("循環特效物件")]
+        ImageRunner LoopEffectImage;
+
+        /// <summary>
         /// 開始成績結算
         /// </summary>
         /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
@@ -91,6 +104,16 @@ namespace FormationScene.Formation
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 等級 : {TropicalCycloneLevel}");
+
+            //載入結算特效素材
+            yield return StartCoroutine(LoadAssets(ResultEffectLevel));
+
+            //開始撥放轉場特效
+            InEffectImage.gameObject.SetActive(true);
+            yield return new WaitUntil(() => InEffectImage.IsRunning == false);//等待轉場特效撥放完
+
+            //開始撥放循環特效
+            LoopEffectImage.gameObject.SetActive(true);
 
             //取訊息的Key
             string MessageBoxSpriteTableKey = "", VoiceTableKey = "", CaptionKey = "", FaceSpriteName = "";
@@ -287,7 +310,7 @@ namespace FormationScene.Formation
                 InEffectImage.SetSeqSprite(InEffect.ToArray());
             }
             else
-        {
+            {
                 Debug.LogError($"InHandle 載入失敗");
             }
 
@@ -314,6 +337,13 @@ namespace FormationScene.Formation
         public void ToLanguageScene()
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+        }
+
+
+        public void ResetController()
+        {
+            InEffectImage.gameObject.SetActive(false);
+            LoopEffectImage.gameObject.SetActive(false);
         }
     }
 }
