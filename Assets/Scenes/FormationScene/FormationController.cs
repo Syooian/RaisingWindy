@@ -204,6 +204,7 @@ namespace FormationScene.Formation
         /// <summary>
         /// 結算控制器
         /// </summary>
+        [SerializeField, Header("結算控制器")]
         ResultCalculator ResultCalculator;
 
         /// <summary>
@@ -385,6 +386,8 @@ namespace FormationScene.Formation
             }
 
             Txt_Caption.text = "";
+
+            ToLanguageSceneButton.SetActive(false);
 
             //結算
             ResultCalculator.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
