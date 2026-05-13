@@ -12,6 +12,8 @@ namespace FormationScene.Formation
         int RequireAmount = 10;
         [SerializeField]
         int Grade = 0;
+        [SerializeField]
+        int ResultEffectLevel = 1;
         /// <summary>
         /// 
         /// </summary>
@@ -19,7 +21,7 @@ namespace FormationScene.Formation
         {
             MainControl.TropicalCycloneArea = TropicalCycloneArea;
 
-            FormationController.Main.GetComponent<ResultCalculator>().StartCalcResult(Grade);
+            FormationController.Main.GetComponent<ResultCalculator>().StartCalcResult(Grade, ResultEffectLevel);
         }
     }
 }

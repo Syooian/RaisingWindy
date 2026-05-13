@@ -74,10 +74,9 @@ namespace FormationScene.Formation
         /// <summary>
         /// 開始成績結算
         /// </summary>
-        /// <param name="Req"></param>
-        /// <param name="RequireAmount">需求次數</param>
-        /// <param name="Grade">強制顯示等級(測試用)</param>
-        public void StartCalcResult(int TropicalCycloneLevel)
+        /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
+        /// <param name="ResultEffectLevel">結算特效等級</param>
+        public void StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
         {
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
 
@@ -199,6 +198,25 @@ namespace FormationScene.Formation
             yield return new WaitForSeconds(VoiceWaittingTime);//等待語音撥放完後再等待的時間
 
             MessageBox_Sprite.Main.CloseMessageBox(false);//關閉提示(連帶觸發回語言選單)
+        }
+
+
+        string GetLabel(int TropicalCycloneLevel)
+        {
+            switch (TropicalCycloneLevel)
+            {
+                case 1:
+                    return "Mild";
+                case 2:
+                    return "Moderate";
+                case 3:
+                    return "Strong";
+                case 4:
+                    return "C4";
+                case 5:
+                    return "C5";
+            }
+            return "";
         }
 
         /// <summary>
