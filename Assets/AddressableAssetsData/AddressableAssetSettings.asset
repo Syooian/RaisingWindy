@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: efe3e50c5aa7d9c47b2a44787c981ffc
   m_currentHash:
     serializedVersion: 2
-    Hash: 02b8fb3787299f0d790d30db75728972
+    Hash: 25670f3cbf44822afbd23c143cb1f6a9
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -104,6 +104,14 @@ MonoBehaviour:
     - ResultEffect_L1
     - ResultEffect_L2
     - ResultEffect_L3
+    - ResultEffect_L1_In
+    - In
+    - ResultEffect_L1_Loop
+    - Loop
+    - ResultEffect_L2_In
+    - ResultEffect_L2_Loop
+    - ResultEffect_L3_In
+    - ResultEffect_L3_Loop
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 54a7c94854b4390419db94b8ad99632b, type: 2}
