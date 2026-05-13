@@ -388,6 +388,7 @@ namespace FormationScene.Formation
             Txt_Caption.text = "";
 
             ToLanguageSceneButton.SetActive(false);
+            AreaText.gameObject.SetActive(false);
 
             //結算
             ResultCalculator.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
