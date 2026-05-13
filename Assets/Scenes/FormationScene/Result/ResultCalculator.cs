@@ -32,6 +32,12 @@ namespace FormationScene.Formation
             VoicePlayer.volume = MainControl.VoiceVolume;
         }
 
+        /// <summary>
+        /// 回到語言選單按鈕
+        /// </summary>
+        [SerializeField, Header("回到語言選單按鈕")]
+        GameObject ToLanguageSceneButton;
+
         // Start is called before the first frame update
         void Start()
         {
@@ -235,6 +241,8 @@ namespace FormationScene.Formation
         {
             yield return new WaitWhile(() => VoicePlayer.isPlaying);//等待語音撥放完
 
+            ToLanguageSceneButton.SetActive(true);//開啟回到語言選單按鈕
+
             yield return new WaitForSeconds(VoiceWaittingTime);//等待語音撥放完後再等待的時間
 
             MessageBox_Sprite.Main.CloseMessageBox(false);//關閉提示(連帶觸發回語言選單)
@@ -351,6 +359,7 @@ namespace FormationScene.Formation
         {
             InEffectImage.gameObject.SetActive(false);
             LoopEffectImage.gameObject.SetActive(false);
+            ToLanguageSceneButton.SetActive(false);
         }
     }
 }
