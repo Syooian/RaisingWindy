@@ -5,6 +5,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace FormationScene.Formation
 {
@@ -91,6 +92,12 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField, Header("循環特效物件")]
         ImageRunner LoopEffectImage;
+
+        /// <summary>
+        /// 颱風等級說明物件
+        /// </summary>
+        [SerializeField, Header("颱風等級說明物件")]
+        Image CaptionImage;
 
         public override void RunController()
         {
@@ -217,15 +224,9 @@ namespace FormationScene.Formation
             TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);//設定颱風寶寶的表情
 
             //跳出提示
-            MessageBox_Sprite.Main.ShowMessage(MessageBoxSpriteTableKey, CaptionKey, EndAction: Result =>
-            {
-                if (ReturnToLanguageScene)
-                {
-                    //點下畫面後跳回語言選單
-                    ToLanguageScene();
-                }
-            },
-            ScreenPosition: new Vector2(0, -340));
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(MessageBoxSpriteTableKey, CaptionKey);//設定颱風等級說明圖片
+            CaptionImage.SetNativeSize();
+            CaptionImage.gameObject.SetActive(true);
 
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
@@ -360,6 +361,7 @@ namespace FormationScene.Formation
             InEffectImage.gameObject.SetActive(false);
             LoopEffectImage.gameObject.SetActive(false);
             ToLanguageSceneButton.SetActive(false);
+            CaptionImage.gameObject.SetActive(false);
         }
     }
 }
