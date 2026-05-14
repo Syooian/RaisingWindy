@@ -146,13 +146,13 @@ namespace FormationScene.Formation
             InEffectImage.gameObject.SetActive(true);
             EffectSoundPlayer.Play();
 
-            yield return new WaitForSeconds(2);//等待兩秒後，在背後抬高氣旋寶寶物件的Y軸
+            yield return new WaitForSeconds(2);//等待兩秒後，在背後抬高氣旋寶寶物件的Y軸，並開啟循環特效背景
             TropicalCycloneBaby.Main.transform.localPosition = new Vector3(TropicalCycloneBaby.Main.transform.localPosition.x, TropicalCycloneBabyHeight, TropicalCycloneBaby.Main.transform.localPosition.z);//設定氣旋寶寶的高度
+            LoopEffectImage.gameObject.SetActive(true);
 
             yield return new WaitUntil(() => InEffectImage.IsRunning == false);//等待轉場特效撥放完
 
-            //開始撥放循環特效
-            LoopEffectImage.gameObject.SetActive(true);
+            //開始撥放循環特效音效
             EffectSoundPlayer.clip = LoopSound;
             EffectSoundPlayer.loop = true;
             EffectSoundPlayer.Play();
