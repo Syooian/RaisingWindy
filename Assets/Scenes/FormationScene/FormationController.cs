@@ -358,6 +358,9 @@ namespace FormationScene.Formation
                     {
                         yield return new WaitForSeconds(TimeBetweenRequire);
 
+                        //關閉物件讓畫面只顯示結算的東西
+                        ShowdownObjects();
+
                         ResultCalculator.Main.GameOverEnd();
 
                         Txt_Caption.text = "";
@@ -385,12 +388,8 @@ namespace FormationScene.Formation
 
             Txt_Caption.text = "";
 
-            #region 關閉物件讓畫面只顯示結算的東西
-            ToLanguageSceneButton.SetActive(false);
-            AreaText.gameObject.SetActive(false);
-            TropicalCycloneEnergyBar.gameObject.SetActive(false);
-            BGMPlayer.Stop();
-            #endregion
+            //關閉物件讓畫面只顯示結算的東西
+            ShowdownObjects();
 
             //結算
             ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
@@ -482,6 +481,18 @@ namespace FormationScene.Formation
             }
 
             Debug.Log(RequirementCount.ToString());
+        }
+
+        /// <summary>
+        /// 進入結算畫面前關閉物件
+        /// </summary>
+        void ShowdownObjects()
+        {
+            ToLanguageSceneButton.SetActive(false);
+            AreaText.gameObject.SetActive(false);
+            TropicalCycloneEnergyBar.gameObject.SetActive(false);
+            BGMPlayer.Stop();
+            TimeCounter.Main.CloseTimeText();
         }
 
         /// <summary>
