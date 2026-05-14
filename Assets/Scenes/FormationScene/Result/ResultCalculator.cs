@@ -329,12 +329,21 @@ namespace FormationScene.Formation
 
             if (InHandle.Status == AsyncOperationStatus.Succeeded)
             {
+                Sprite[] InEffectSprites = new Sprite[InHandle.Result.Count];
+
+                for (int a = 0; a < InHandle.Result.Count; a++)
+                {
+                    //Debug.Log("InEffectSpriteName : " + InHandle.Result[a].name);
+                    InEffectSprites[a] = InHandle.Result[a] as Sprite;
+                    yield return null;
+                }
+
                 //for (int a = 0; a < InEffect.Count; a++)
                 //{
                 //    Debug.Log("InEffectSpriteName : " + InEffect[a].name);
                 //}
 
-                InEffectImage.SetSeqSprite(InHandle.Result.ToArray());
+                InEffectImage.SetSeqSprite(InEffectSprites);
             }
             else
             {
@@ -343,12 +352,21 @@ namespace FormationScene.Formation
 
             if (LoopHandle.Status == AsyncOperationStatus.Succeeded)
             {
+                Sprite[] LoopEffectSprites = new Sprite[LoopHandle.Result.Count];
+
+                for (int a = 0; a < LoopHandle.Result.Count; a++)
+                {
+                    //Debug.Log($"LoopEffectSpriteName : {LoopHandle.Result[a].name}");
+                    LoopEffectSprites[a] = LoopHandle.Result[a] as Sprite;
+                    yield return null;
+                }
+
                 //for (int a = 0; a < LoopEffect.Count; a++)
                 //{
                 //    Debug.Log("LoopEffectSpriteName : " + LoopEffect[a].name);
                 //}
 
-                LoopEffectImage.SetSeqSprite(LoopHandle.Result.ToArray());
+                LoopEffectImage.SetSeqSprite(LoopEffectSprites);
             }
             else
             {
@@ -363,7 +381,6 @@ namespace FormationScene.Formation
         {
             SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
         }
-
 
         public override void ResetController()
         {
