@@ -328,6 +328,8 @@ namespace FormationScene.Formation
                 //抽一次需求
                 PickedRequirement = GetRequirement();
 
+                if()
+
                 if (PickedRequirement != null)
                 {
                     WaittingForRequirementResult = RequirementResultWaitting.None;
@@ -363,8 +365,6 @@ namespace FormationScene.Formation
 
                         ResultCalculator.Main.GameOverEnd();
 
-                        Txt_Caption.text = "";
-
                         //終止協程
                         yield break;
                     }
@@ -385,8 +385,6 @@ namespace FormationScene.Formation
                     break;
                 }
             }
-
-            Txt_Caption.text = "";
 
             //關閉物件讓畫面只顯示結算的東西
             ShowdownObjects();
@@ -493,6 +491,7 @@ namespace FormationScene.Formation
             TropicalCycloneEnergyBar.gameObject.SetActive(false);
             BGMPlayer.Stop();
             TimeCounter.Main.CloseTimeText();
+            Txt_Caption.text = "";
         }
 
         /// <summary>
