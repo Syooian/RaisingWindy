@@ -107,6 +107,12 @@ namespace FormationScene.Formation
         [SerializeField, Header("氣旋寶寶物件Y軸的值")]
         float TropicalCycloneBabyHeight = 1.3f;
 
+        /// <summary>
+        /// 特效音效撥放器
+        /// </summary>
+        [SerializeField, Header("特效音效撥放器")]
+        AudioSource EffectSoundPlayer;
+
         public override void RunController()
         {
 
@@ -138,6 +144,7 @@ namespace FormationScene.Formation
 
             //開始撥放轉場特效
             InEffectImage.gameObject.SetActive(true);
+            EffectSoundPlayer.Play();
 
             yield return new WaitForSeconds(2);//等待兩秒後，在背後抬高氣旋寶寶物件的Y軸
             TropicalCycloneBaby.Main.transform.localPosition = new Vector3(TropicalCycloneBaby.Main.transform.localPosition.x, TropicalCycloneBabyHeight, TropicalCycloneBaby.Main.transform.localPosition.z);//設定氣旋寶寶的高度
@@ -146,6 +153,9 @@ namespace FormationScene.Formation
 
             //開始撥放循環特效
             LoopEffectImage.gameObject.SetActive(true);
+            EffectSoundPlayer.clip = LoopSound;
+            EffectSoundPlayer.loop = true;
+            EffectSoundPlayer.Play();
 
             //取訊息的Key
             string MessageBoxSpriteTableKey = "", VoiceTableKey = "", CaptionKey = "", FaceSpriteName = "";
@@ -267,6 +277,12 @@ namespace FormationScene.Formation
         const string MainLabel = "ResultEffect_L";
 
         /// <summary>
+        /// 循環特效音效
+        /// </summary>
+        [SerializeField, Header("循環特效音效")]
+        AudioClip LoopSound;
+
+        /// <summary>
         /// 載入特效素材
         /// </summary>
         /// <param name="ResultEffectLevel"></param>
@@ -282,8 +298,6 @@ namespace FormationScene.Formation
             yield return InHandle;
             yield return LoopHandle;
 
-            AudioClip EffectSound = null;
-
             //Debug.LogWarning("全部Handle載入完成");
             //yield break;
 
@@ -298,7 +312,7 @@ namespace FormationScene.Formation
 
                     if (Assets.GetType() == typeof(AudioClip))//特效的音效
                     {
-                        EffectSound = Assets as AudioClip;
+                        EffectSoundPlayer.clip = Assets as AudioClip;
                     }
                 }
 
@@ -316,10 +330,10 @@ namespace FormationScene.Formation
                 //}
 
                 #region 測試
-                if (EffectSound != null)
-                {
-                    Debug.Log("AudioName : " + EffectSound.name);
-                }
+                //if (EffectSound != null)
+                //{
+                //    Debug.Log("AudioName : " + EffectSound.name);
+                //}
                 #endregion
             }
             else
