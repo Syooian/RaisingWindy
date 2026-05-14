@@ -138,25 +138,22 @@ namespace FormationScene.Formation
         /// 開始成績結算
         /// </summary>
         /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
-        /// <param name="ResultEffectLevel">結算特效等級</param>
-        public void StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
+        public void StartCalcResult(int TropicalCycloneLevel)
         {
-            StartCoroutine(IE_StartCalcResult(TropicalCycloneLevel, ResultEffectLevel));
+            StartCoroutine(IE_StartCalcResult(TropicalCycloneLevel));
         }
-
         /// <summary>
         /// 開始成績結算
         /// </summary>
         /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
-        /// <param name="ResultEffectLevel">結算特效等級</param>
-        IEnumerator IE_StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
+        IEnumerator IE_StartCalcResult(int TropicalCycloneLevel)
         {
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 等級 : {TropicalCycloneLevel}");
 
             //載入結算特效素材
-            yield return StartCoroutine(LoadAssets(ResultEffectLevel));
+            yield return new WaitUntil(() => AssetsLoaded == true);
 
             //開始撥放轉場特效
             InEffectImage.gameObject.SetActive(true);
@@ -286,22 +283,34 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        const string MainLabel = "ResultEffect_L";
-
-        /// <summary>
         /// 循環特效音效
         /// </summary>
         [SerializeField, Header("循環特效音效")]
         AudioClip LoopSound;
 
+        #region 素材載入
+        /// <summary>
+        /// 
+        /// </summary>
+        const string MainLabel = "ResultEffect_L";
+        /// <summary>
+        /// 特效素材是否已載入完成
+        /// </summary>
+        bool AssetsLoaded = false;
+        /// <summary>
+        /// 載入特效素材
+        /// </summary>
+        /// <param name="ResultEffectLevel"></param>
+        public void LoadAssets(int ResultEffectLevel)
+        {
+            StartCoroutine(IE_LoadAssets(ResultEffectLevel));
+        }
         /// <summary>
         /// 載入特效素材
         /// </summary>
         /// <param name="ResultEffectLevel"></param>
         /// <returns></returns>
-        IEnumerator LoadAssets(int ResultEffectLevel)
+        IEnumerator IE_LoadAssets(int ResultEffectLevel)
         {
             AsyncOperationHandle<IList<Object>> MainHandle = Addressables.LoadAssetsAsync<Object>(MainLabel + ResultEffectLevel, null);
             AsyncOperationHandle<IList<Sprite>> InHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{ResultEffectLevel}_In", null);
@@ -400,7 +409,10 @@ namespace FormationScene.Formation
             {
                 Debug.LogError($"LoopHandle 載入失敗");
             }
+
+            AssetsLoaded = true;
         }
+        #endregion
 
         /// <summary>
         /// 回到語言選單

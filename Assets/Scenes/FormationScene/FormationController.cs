@@ -282,12 +282,6 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
-        /// 進入第一次需求前的等待時間(秒)
-        /// </summary>
-        [SerializeField, Header("進入第一次需求前的等待時間(秒)")]
-        float WaittingFirstRequirementTime = 3;
-
-        /// <summary>
         /// 強制設定需求，會覆蓋當前抽到的需求，用於測試
         /// </summary>
         Requirement? ForcePickedRequirement;
@@ -310,10 +304,13 @@ namespace FormationScene.Formation
             //開啟氣旋寶寶物件
             TropicalCycloneBaby.Main.RunController();
 
-            yield return new WaitForSeconds(WaittingFirstRequirementTime);
+            //先抽取第一次的需求
+            PickedRequirement = GetRequirement();
 
             while (true)
             {
+                yield return new WaitForSeconds(TimeBetweenRequire);
+
                 Txt_Caption.text = "";
 
                 //設置預設的氣旋寶寶的表情
@@ -324,11 +321,6 @@ namespace FormationScene.Formation
                 //yield return new WaitForSeconds(TimeBetweenRequire);
 
                 Debug.Log($"第{CurrentRequireTime + 1}次需求");
-
-                //抽一次需求
-                PickedRequirement = GetRequirement();
-
-                if()
 
                 if (PickedRequirement != null)
                 {
@@ -376,13 +368,19 @@ namespace FormationScene.Formation
                     CurrentRequireTime++;
                     Debug.Log($"完成第{CurrentRequireTime}次需求");
 
-                    yield return new WaitForSeconds(TimeBetweenRequire);
-                }
-                else
-                {
-                    //四種需求皆已完成
-                    Debug.Log("所有需求都已經達到上限，無法再抽取需求，結束培育階段");
-                    break;
+                    //抽取下一次的需求
+                    PickedRequirement = GetRequirement();
+                    if (PickedRequirement == null)
+                    {
+                        Debug.Log("沒有可抽取的需求了，結束培育");
+
+                        //讓結算畫面先載入素材
+                        ResultCalculator.Main.LoadAssets(GetResultEffectLevel());
+
+                        yield return new WaitForSeconds(TimeBetweenRequire);
+
+                        break;
+                    }
                 }
             }
 
@@ -390,7 +388,16 @@ namespace FormationScene.Formation
             ShowdownObjects();
 
             //結算
-            ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
+            ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel);
+        }
+
+        /// <summary>
+        /// 取得結算特效等級
+        /// </summary>
+        /// <returns></returns>
+        int GetResultEffectLevel()
+        {
+            return GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel;
         }
 
         /// <summary>
