@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ResultEffect
+  m_EditorClassIdentifier: 
+  m_GroupName: ResultEffect
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 692fbb8e78ec9b14387931b5413a837b
+  m_SerializeEntries:
+  - m_GUID: 45cad136a24030d4281e8d1659f8f6c3
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L2/In
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L2_In
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46e7416ba0652194fb061d9be402ed2f
+    m_Address: Sound
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L2
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50c85c8911971b74eb82d70b885a4649
+    m_Address: Loop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L1_Loop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 533c001c14d99084ea0e3344e918482c
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L2/Loop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L2_Loop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 581fe31fa073eeb458373afbf7e8bf0b
+    m_Address: In
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L1_In
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c3f60e7077662e48af795bacd60eee0
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L3/In
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L3_In
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 799ef6c757a2a9846b2ff0ece07f925a
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L3/Loop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L3_Loop
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81bf9b2b442466242b86745493317cd0
+    m_Address: Assets/Scenes/FormationScene/Result/ResultCutscene/L3/Winning.mp3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L3
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c537a39bfbd584a4795f0aa28c35549c
+    m_Address: Sound
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ResultEffect_L1
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: b6fe6e2246d61954ab1ee4e7a46c6f61, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: b0fb76cb3c370684090b237228c5d233, type: 2}
+    - {fileID: 11400000, guid: a1df987d415cd18438aebc6bacb90c29, type: 2}

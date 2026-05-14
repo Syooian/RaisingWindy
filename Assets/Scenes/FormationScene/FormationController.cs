@@ -79,6 +79,12 @@ namespace FormationScene.Formation
         /// </summary>
         RequirementStruct RequirementCount;
 
+        /// <summary>
+        /// BGM撥放器
+        /// </summary>
+        [SerializeField, Header("BGM撥放器")]
+        AudioSource BGMPlayer;
+
         #region 熱帶氣旋等級
         /// <summary>
         /// 滿分分數
@@ -202,11 +208,6 @@ namespace FormationScene.Formation
         #endregion
 
         /// <summary>
-        /// 結算控制器
-        /// </summary>
-        ResultCalculator ResultCalculator;
-
-        /// <summary>
         /// 回到語言選單按鈕
         /// </summary>
         [SerializeField, Header("回到語言選單按鈕")]
@@ -215,8 +216,6 @@ namespace FormationScene.Formation
         // Start is called before the first frame update
         void Start()
         {
-            ResultCalculator = GetComponent<ResultCalculator>();
-
             ResetController();
         }
 
@@ -359,7 +358,7 @@ namespace FormationScene.Formation
                     {
                         yield return new WaitForSeconds(TimeBetweenRequire);
 
-                        ResultCalculator.GameOverEnd();
+                        ResultCalculator.Main.GameOverEnd();
 
                         Txt_Caption.text = "";
 
@@ -386,8 +385,15 @@ namespace FormationScene.Formation
 
             Txt_Caption.text = "";
 
+            #region 關閉物件讓畫面只顯示結算的東西
+            ToLanguageSceneButton.SetActive(false);
+            AreaText.gameObject.SetActive(false);
+            TropicalCycloneEnergyBar.gameObject.SetActive(false);
+            BGMPlayer.Stop();
+            #endregion
+
             //結算
-            ResultCalculator.StartCalcResult(LastTropicalCycloneLevel);
+            ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel, GetLevelRange()[LastTropicalCycloneLevel - 1].ResultEffectLevel);
         }
 
         /// <summary>

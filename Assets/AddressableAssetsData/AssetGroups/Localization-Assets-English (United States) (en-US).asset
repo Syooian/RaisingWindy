@@ -551,6 +551,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de744e66e69df7a44a10a071f754cb30
+    m_Address: "\u7D50\u5C40\u7528_\u56DE\u9996\u9801_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: deab2b40df1fcd844a89cecd468f62b3
     m_Address: Req_Bath_Positive3
     m_ReadOnly: 1
