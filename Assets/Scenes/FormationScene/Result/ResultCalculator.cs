@@ -74,6 +74,14 @@ namespace FormationScene.Formation
         }
 
         /// <summary>
+        /// 抬高氣旋寶寶物件的Y軸
+        /// </summary>
+        void RiseTropicalCycloneBaby()
+        {
+            TropicalCycloneBaby.Main.transform.localPosition = new Vector3(TropicalCycloneBaby.Main.transform.localPosition.x, TropicalCycloneBabyHeight, TropicalCycloneBaby.Main.transform.localPosition.z);//設定氣旋寶寶的高度
+        }
+
+        /// <summary>
         /// 是否在點下畫面後回到語言選單
         /// </summary>
         [SerializeField]
@@ -155,7 +163,7 @@ namespace FormationScene.Formation
             EffectSoundPlayer.Play();
 
             yield return new WaitForSeconds(2);//等待兩秒後，在背後抬高氣旋寶寶物件的Y軸，並開啟循環特效背景
-            TropicalCycloneBaby.Main.transform.localPosition = new Vector3(TropicalCycloneBaby.Main.transform.localPosition.x, TropicalCycloneBabyHeight, TropicalCycloneBaby.Main.transform.localPosition.z);//設定氣旋寶寶的高度
+            RiseTropicalCycloneBaby();
             LoopEffectImage.gameObject.SetActive(true);
 
             yield return new WaitUntil(() => InEffectImage.IsRunning == false);//等待轉場特效撥放完
