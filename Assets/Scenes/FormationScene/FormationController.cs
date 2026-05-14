@@ -79,6 +79,12 @@ namespace FormationScene.Formation
         /// </summary>
         RequirementStruct RequirementCount;
 
+        /// <summary>
+        /// BGM撥放器
+        /// </summary>
+        [SerializeField, Header("BGM撥放器")]
+        AudioSource BGMPlayer;
+
         #region 熱帶氣旋等級
         /// <summary>
         /// 滿分分數
@@ -383,6 +389,7 @@ namespace FormationScene.Formation
             ToLanguageSceneButton.SetActive(false);
             AreaText.gameObject.SetActive(false);
             TropicalCycloneEnergyBar.gameObject.SetActive(false);
+            BGMPlayer.Stop();
             #endregion
 
             //結算

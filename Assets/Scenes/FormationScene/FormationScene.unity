@@ -4935,6 +4935,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8582697499228877227}
     - target: {fileID: 5925787863888627102, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
+      propertyPath: BGMPlayer
+      value: 
+      objectReference: {fileID: 1403171393}
+    - target: {fileID: 5925787863888627102, guid: 4d692cb7371f0f94ab0a601ac730e01c, type: 3}
       propertyPath: Txt_Caption
       value: 
       objectReference: {fileID: 400326747}
