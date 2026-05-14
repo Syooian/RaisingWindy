@@ -64,11 +64,7 @@ namespace FormationScene.Formation
         public void GameOverEnd()
         {
             //跳出提示
-            MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2, EndAction: new UnityAction<bool>(Result =>
-            {
-                //點下畫面後跳回語言選單
-                ToLanguageScene();
-            }));
+            ShowCaptionImage(LocalizationFunctions.ResultCalculation_Sprite_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2);
 
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2);
@@ -99,6 +95,18 @@ namespace FormationScene.Formation
         /// </summary>
         [SerializeField, Header("颱風等級說明物件")]
         Image CaptionImage;
+
+        /// <summary>
+        /// 跳出提示
+        /// </summary>
+        /// <param name="MessageBoxSpriteTableKey"></param>
+        /// <param name="CaptionKey"></param>
+        void ShowCaptionImage(string MessageBoxSpriteTableKey, string CaptionKey)
+        {
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(MessageBoxSpriteTableKey, CaptionKey);//設定颱風等級說明圖片
+            CaptionImage.SetNativeSize();
+            CaptionImage.gameObject.SetActive(true);
+        }
 
         /// <summary>
         /// 氣旋寶寶物件Y軸的值
@@ -246,9 +254,7 @@ namespace FormationScene.Formation
             TropicalCycloneBaby.Main.SetFaceSprite(FaceSpriteName);//設定颱風寶寶的表情
 
             //跳出提示
-            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(MessageBoxSpriteTableKey, CaptionKey);//設定颱風等級說明圖片
-            CaptionImage.SetNativeSize();
-            CaptionImage.gameObject.SetActive(true);
+            ShowCaptionImage(MessageBoxSpriteTableKey, CaptionKey);
 
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(VoiceTableKey, CaptionKey);
