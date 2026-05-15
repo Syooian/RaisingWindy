@@ -347,8 +347,8 @@ namespace FormationScene.Formation
                     WaittingForRequirementResult = RequirementResultWaitting.Waitting;
                     yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
 
-                    //如果遇到GameOver或分數為0則直接結束
-                    if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd || CurrentScore <= 0)
+                    //如果遇到分數為0則直接結束(GameOver)
+                    if (CurrentScore <= 0)
                     {
                         yield return new WaitForSeconds(TimeBetweenRequire);
 
@@ -408,7 +408,7 @@ namespace FormationScene.Formation
         {
             Debug.Log($"需求{PickedRequirement}回饋結果 : {Result}");
 
-            WaittingForRequirementResult = Result == RequirementResult.Unplayed ? RequirementResultWaitting.VerticalWindShearFailEnd : RequirementResultWaitting.None;
+            WaittingForRequirementResult = RequirementResultWaitting.None;
         }
 
         /// <summary>
