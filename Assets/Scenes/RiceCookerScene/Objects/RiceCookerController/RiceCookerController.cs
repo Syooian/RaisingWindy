@@ -195,7 +195,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
-            EndAction: EndAction);
+            EndAction: EndAction,
+            EnableCloseAfterOpen: false);
     }
 
     #region 等待電鍋語音撥放完後進入聚攏畫面
