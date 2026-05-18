@@ -11,9 +11,9 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
 {
     /// <summary>
     /// 是否啟用畫圓
+    /// <para>是否啟用畫圓功能中</para>
     /// </summary>
-    [SerializeField, Header("是否啟用畫圓")]
-    bool EnableDrawCircle;
+    public bool EnableDrawCircle { get; private set; }
 
     /// <summary>
     /// 判斷畫圈的閾值
@@ -32,6 +32,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     List<Vector2> MousePoints = new List<Vector2>();
     /// <summary>
     /// 是否正在畫圈
+    /// <para>滑鼠點下正在畫圓中</para>
     /// </summary>
     [SerializeField]
     bool IsDrawingCircle = false;
@@ -51,9 +52,14 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     Vector3 LastMousePoint;
 
     /// <summary>
-    /// 畫圓的圈數
+    /// 總畫圓的圈數
     /// </summary>
     public static int CircleTime { get; private set; }
+    /// <summary>
+    /// 當下的畫圓圈數
+    /// <para>滑鼠放開時歸0</para>
+    /// </summary>
+    public static int CircleTimeOnDrawing { get; private set; }
     /// <summary>
     /// 滑鼠軌跡的中心點(世界座標)
     /// </summary>
@@ -112,6 +118,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
                 if (CircleDirection == RotationDirection)
                 {
                     CircleTime++;
+                    CircleTimeOnDrawing++;
                     CircleTimeIncreaseEvent.Invoke();
                 }
 
@@ -121,6 +128,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
         else if (Input.GetMouseButtonUp(0))
         {
             IsDrawingCircle = false;
+            CircleTimeOnDrawing = 0;
         }
     }
 
@@ -341,6 +349,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
         Stop();
 
         CircleTime = 0;
+        CircleTimeOnDrawing = 0;
 
         ResetMousePoints();
     }

@@ -25,9 +25,20 @@ public class CloudController : ControllerBase<CloudController>
      * */
 
     /// <summary>
-    /// 功能啟用中
+    /// 正在聚攏中
+    /// </summary>
+    [SerializeField, Header("正在聚攏中")]
+    bool isGathering;
+    /// <summary>
+    /// 功能啟用中 (正在聚攏中)
     /// </summary>
     public bool IsAttracting { get; private set; } = false;
+
+    /// <summary>
+    /// 畫圓控制器
+    /// </summary>
+    [SerializeField, Header("畫圓控制器")]
+    DrawCircleController DrawCircleController;
 
     /// <summary>
     /// 說明文字圖
@@ -312,10 +323,22 @@ public class CloudController : ControllerBase<CloudController>
     // Update is called once per frame
     void Update()
     {
+        isGathering = IsAttracting;
+
         if (!IsAttracting)
             return;
 
-        if (DrawCircleController.CircleTime == GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)
+        // 滑鼠放開時，關閉應援圖示並更新圈數
+        if (DrawCircleController.EnableDrawCircle)
+        {
+            if (Input.GetMouseButtonUp(0))
+            {
+                if (CaptionImage.gameObject.activeSelf)
+                {
+                    CaptionImage.gameObject.SetActive(false);
+                }
+            }
+            else if (DrawCircleController.CircleTimeOnDrawing >= GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)//當下畫圓圈數到達開啟值，顯示應援圖示
         {
             //加油，快成功了
             CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
@@ -323,6 +346,7 @@ public class CloudController : ControllerBase<CloudController>
             CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
             CaptionImage.SetNativeSize();
             CaptionImage.gameObject.SetActive(true);
+        }
         }
 
         //任一雲是否已小於最小距離
