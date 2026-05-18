@@ -242,8 +242,8 @@ namespace FormationScene.Formation
             //開啟返回語言選單按鈕
             ToLanguageSceneButton.SetActive(true);
 
-            AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
-            AreaText.gameObject.SetActive(true);
+            //AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
+            //AreaText.gameObject.SetActive(true);
         }
 
         /// <summary>
