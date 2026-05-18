@@ -65,10 +65,6 @@ public class CloudController : ControllerBase<CloudController>
     [SerializeField, Header("訊息框等待時間")]
     float MessageBoxWaittingTime = 5;
 
-    [SerializeField]
-    DrawCircleController DrawCircleController;
-
-
     AudioSource AudioSource;
 
     // Start is called before the first frame update
@@ -338,15 +334,24 @@ public class CloudController : ControllerBase<CloudController>
                     CaptionImage.gameObject.SetActive(false);
                 }
             }
-            else if (DrawCircleController.CircleTimeOnDrawing >= GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)//當下畫圓圈數到達開啟值，顯示應援圖示
-        {
-            //加油，快成功了
-            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
-            CaptionImage.transform.localPosition = GatherSupportPosition;
-            CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
-            CaptionImage.SetNativeSize();
-            CaptionImage.gameObject.SetActive(true);
-        }
+            else if (DrawCircleController.CircleCountOnDrawing >= GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)//當下畫圓圈數到達開啟值，顯示應援圖示或方向錯誤提示
+            {
+                if (!DrawCircleController.IsCorrectDirection)
+                {
+                    //旋轉方向錯誤提示
+                    CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support_WrongDirection);
+                }
+                else
+                {
+                    //應援提示
+                    CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
+                }
+
+                CaptionImage.transform.localPosition = GatherSupportPosition;
+                CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
+                CaptionImage.SetNativeSize();
+                CaptionImage.gameObject.SetActive(true);
+            }
         }
 
         //任一雲是否已小於最小距離
@@ -383,6 +388,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <summary>
     /// 畫圓次數增加
     /// </summary>
+    [System.Obsolete]
     public void CircleTimeIncrease()
     {
         foreach (var Cloud in Ary_Clouds)

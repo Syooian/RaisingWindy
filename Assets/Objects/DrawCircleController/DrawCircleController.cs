@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using Newtonsoft.Json.Linq;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -54,12 +55,16 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// <summary>
     /// 總畫圓的圈數
     /// </summary>
-    public static int CircleTime { get; private set; }
+    public static int TotalDrawnCircleCount { get; private set; }
     /// <summary>
     /// 當下的畫圓圈數
     /// <para>滑鼠放開時歸0</para>
     /// </summary>
-    public static int CircleTimeOnDrawing { get; private set; }
+    public static int CircleCountOnDrawing { get; private set; }
+    /// <summary>
+    /// 以正確方向畫圓時所畫的總圈數
+    /// </summary>
+    public static int TotalDrawnCircleCountOnCorrectDirection { get; private set; }
     /// <summary>
     /// 滑鼠軌跡的中心點(世界座標)
     /// </summary>
@@ -92,6 +97,9 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     // Update is called once per frame
     void Update()
     {
+        rotationDirection = RotationDirection;
+        rotationDirectionOnDrawing = RotationDirectionOnDrawing;
+
         if (!EnableDrawCircle)
             return;
 
@@ -114,13 +122,15 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
 
             if (IsCircleDrawn())
             {
-                var CircleDirection = DetermineCircleDirection();
-                if (CircleDirection == RotationDirection)
+                RotationDirectionOnDrawing = DetermineCircleDirection();
+
+                TotalDrawnCircleCount++;
+                CircleCountOnDrawing++;
+                if (IsCorrectDirection)
                 {
-                    CircleTime++;
-                    CircleTimeOnDrawing++;
-                    CircleTimeIncreaseEvent.Invoke();
+                    TotalDrawnCircleCountOnCorrectDirection++;
                 }
+                CircleTimeIncreaseEvent.Invoke();
 
                 ResetMousePoints();
             }
@@ -128,21 +138,43 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
         else if (Input.GetMouseButtonUp(0))
         {
             IsDrawingCircle = false;
-            CircleTimeOnDrawing = 0;
+            CircleCountOnDrawing = 0;
         }
     }
 
     /// <summary>
-    /// 旋轉方向
+    /// 畫圓方向
     /// </summary>
     public static RotationDirection RotationDirection { get; private set; }
     /// <summary>
-    /// 設置旋轉方向
+    /// 畫圓方向
+    /// </summary>
+    [SerializeField, Header("畫圓方向")]
+    RotationDirection rotationDirection;
+    /// <summary>
+    /// 設置畫圓方向
     /// </summary>
     /// <param name="RotationDirection"></param>
     public static void SetRotationDirection(RotationDirection RotationDirection)
     {
         DrawCircleController.RotationDirection = RotationDirection;
+    }
+    /// <summary>
+    /// 當下畫圓時的方向
+    /// </summary>
+    public static RotationDirection RotationDirectionOnDrawing { get; private set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    [SerializeField, Header("當下畫圓時的方向")]
+    RotationDirection rotationDirectionOnDrawing;
+
+    /// <summary>
+    /// 是否是正確畫圓的方向
+    /// </summary>
+    public static bool IsCorrectDirection
+    {
+        get { return RotationDirectionOnDrawing == RotationDirection; }
     }
 
     /// <summary>
@@ -348,8 +380,9 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     {
         Stop();
 
-        CircleTime = 0;
-        CircleTimeOnDrawing = 0;
+        TotalDrawnCircleCount = 0;
+        CircleCountOnDrawing = 0;
+        TotalDrawnCircleCountOnCorrectDirection = 0;
 
         ResetMousePoints();
     }

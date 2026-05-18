@@ -115,7 +115,7 @@ public class LocalizationFunctions : MonoBehaviour
     /// 
     /// <para>轉錯方向嘍！</para>
     /// </summary>
-    public const string Phase2_Gather_Support_WrongDirection = "Phase2_Gather_Support_WrongDirection";
+    public const string Phase2_Gather_Support_WrongDirection = "Gather_Support_WrongDirection";
     /// <summary>
     /// 聚攏成功
     /// </summary>

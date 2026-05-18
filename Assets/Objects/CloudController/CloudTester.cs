@@ -46,7 +46,7 @@ public class CloudTester : MonoBehaviour
     {
         if (CloudController.Main)
         {
-            Txt_CircleTime.text = DrawCircleController.CircleTime.ToString();
+            Txt_CircleTime.text = DrawCircleController.TotalDrawnCircleCount.ToString();
 
             Obj_MouseCenter.transform.position = DrawCircleController.MouseCircleWorldCenter;
 

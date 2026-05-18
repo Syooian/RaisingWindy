@@ -45,9 +45,9 @@ public class Cloud : MonoBehaviour
         //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
 
         //使用 MoveTowards 平滑移動改變距離圓心的距離，因為如果直接改動DistanceToCenter的話，會導致雲的位置瞬間改變，造成不協調的移動
-        if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f)
+        if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f && DrawCircleController.IsCorrectDirection)
         {
-            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * (0.01f * DrawCircleController.CircleTime));
+            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * (0.01f * DrawCircleController.TotalDrawnCircleCountOnCorrectDirection));
         }
     }
 
@@ -138,6 +138,6 @@ public class Cloud : MonoBehaviour
     public void SetNewDistanceToCenter()
     {
         //新的目標距離
-        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(DrawCircleController.CircleTime * 0.1f));
+        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(DrawCircleController.TotalDrawnCircleCountOnCorrectDirection * 0.1f));
     }
 }
