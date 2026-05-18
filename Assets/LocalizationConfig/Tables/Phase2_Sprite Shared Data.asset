@@ -55,6 +55,10 @@ MonoBehaviour:
     m_Key: ToFormation
     m_Metadata:
       m_Items: []
+  - m_Id: 26428303903686656
+    m_Key: Gather_Support_WrongDirection
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 4399671725966491671
@@ -108,6 +112,10 @@ MonoBehaviour:
           - zh-TW
           - en-US
         - m_KeyId: 22450300873998336
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 26428303903686656
           m_TableCodes:
           - zh-TW
           - en-US

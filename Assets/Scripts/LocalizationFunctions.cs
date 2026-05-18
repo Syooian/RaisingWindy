@@ -103,12 +103,19 @@ public class LocalizationFunctions : MonoBehaviour
     public const string Phase2_Gather_Start = "Gather_Start";
     /// <summary>
     /// 聚攏開始說明文字
+    /// <para>我們最喜歡轉圈圈一起跳舞了</para>
     /// </summary>
     public const string Phase2_Gather_Start_Caption = "Gather_Start_Caption";
     /// <summary>
     /// 聚攏應援
+    /// <para>加油！加油！我愈轉愈快，快成功了！</para>
     /// </summary>
     public const string Phase2_Gather_Support = "Gather_Support";
+    /// <summary>
+    /// 
+    /// <para>轉錯方向嘍！</para>
+    /// </summary>
+    public const string Phase2_Gather_Support_WrongDirection = "Phase2_Gather_Support_WrongDirection";
     /// <summary>
     /// 聚攏成功
     /// </summary>

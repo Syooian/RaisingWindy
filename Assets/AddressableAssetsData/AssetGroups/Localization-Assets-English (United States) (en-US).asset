@@ -593,6 +593,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7a0c5760f573c94395846ea06615ede
+    m_Address: "\u8F49\u932F\u65B9\u5411\u5695_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eade38bdbdd8feb4ab811dedfd935ee8
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u5317\u5927\u897F\u6D0B"
     m_ReadOnly: 1
