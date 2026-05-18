@@ -182,7 +182,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     });
 
                     #region 設定確認按鈕位置
-                    RiceCookerConfirmButton.GetComponent<Image>().sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox, "RiceCookerConfirmButton");
                     RiceCookerConfirmButton.anchoredPosition = Data.ConfirmButtonPosition;
                     RiceCookerConfirmButton.gameObject.SetActive(true);
                     #endregion
