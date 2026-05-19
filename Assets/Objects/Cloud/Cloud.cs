@@ -10,11 +10,21 @@ public class Cloud : MonoBehaviour
     /// </summary>
     [SerializeField, Header("照著中心旋轉的速度")]
     float MoveSpeed = 1.0f;
+
     /// <summary>
     /// 目標位置
     /// <para>世界座標</para>
     /// </summary>
     Vector3 TargetPosition;
+    /// <summary>
+    /// 初始與目標位置的距離
+    /// </summary>
+    float StartDistanceFromTargetPosition;
+    /// <summary>
+    /// 移動位置
+    /// <para>世界座標</para>
+    /// </summary>
+    Vector3 MovePosition;
 
     /// <summary>
     /// 雲的圖的物件
@@ -31,17 +41,19 @@ public class Cloud : MonoBehaviour
 
     private void OnEnable()
     {
+        StartDistanceFromTargetPosition = Vector2.Distance(transform.position, TargetPosition);
+
         //物件開啟時設置一次當前位置，避免因為TargetPosition殘留上次的位置而發生不協調的移動
-        TargetPosition = transform.position;
+        MovePosition = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-        CountNewTargetPosition();
+        CalculateNewMovePosition();
 
         //移動到目標位置
-        transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
+        transform.position = Vector3.MoveTowards(transform.position, MovePosition, Time.deltaTime * MoveSpeed);
         //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
 
         //使用 MoveTowards 平滑移動改變距離圓心的距離，因為如果直接改動DistanceToCenter的話，會導致雲的位置瞬間改變，造成不協調的移動
@@ -54,27 +66,17 @@ public class Cloud : MonoBehaviour
     Vector3 VC = Vector3.zero;
 
     /// <summary>
-    /// 設定目標位置和速度
-    /// </summary>
-    /// <param name="TargetPosition"></param>
-    /// <param name="MoveSpeed"></param>
-    public void SetTargetPosition(Vector3 TargetPosition, float MoveSpeed)
-    {
-        this.TargetPosition = TargetPosition;
-        this.MoveSpeed = MoveSpeed;
-    }
-
-    /// <summary>
     /// 距離圓心的距離
     /// </summary>
     float DistanceToCenter;
     /// <summary>
     /// 設置雲
     /// </summary>
+    /// <param name="TargetPosition">最終的目標位置<para>WorldPosition</para></param>
     /// <param name="DistanceRange">距離圓心的距離</param>
     /// <param name="SizeRange">生成大小的範圍</param>
     /// <param name="SpeedRange">照著中心旋轉的速度</param>
-    public void SetCloud(Range DistanceRange, Range SizeRange, Range SpeedRange)
+    public void SetCloud(Vector2 TargetPosition, Range DistanceRange, Range SizeRange, Range SpeedRange)
     {
         #region 設定出現位置
         //隨機指定與圓心的距離
@@ -97,6 +99,8 @@ public class Cloud : MonoBehaviour
 
         //設定移動速度
         MoveSpeed = Random.Range(SpeedRange.Min, SpeedRange.Max);
+
+        this.TargetPosition = TargetPosition;
     }
 
     /// <summary>
@@ -106,7 +110,7 @@ public class Cloud : MonoBehaviour
     /// <summary>
     /// 計算新的移動位置
     /// </summary>
-    void CountNewTargetPosition()
+    void CalculateNewMovePosition()
     {
         //計算旋轉角度
         float AngleDelta = MoveSpeed * Time.deltaTime;
@@ -121,7 +125,7 @@ public class Cloud : MonoBehaviour
 
         //計算新的位置
         float Radians = CurrentAngle * Mathf.Deg2Rad;
-        TargetPosition = new Vector3(
+        MovePosition = new Vector3(
             transform.parent.position.x + Mathf.Cos(Radians) * DistanceToCenter,
             transform.parent.position.y + Mathf.Sin(Radians) * DistanceToCenter,
             transform.position.z

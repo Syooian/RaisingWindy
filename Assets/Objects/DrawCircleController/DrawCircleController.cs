@@ -35,8 +35,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// 是否正在畫圈
     /// <para>滑鼠點下正在畫圓中</para>
     /// </summary>
-    [SerializeField]
-    bool IsDrawingCircle = false;
+    public bool IsDrawingCircle { get; private set; }
     /// <summary>
     /// 最小半徑
     /// </summary>
@@ -193,6 +192,7 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     {
         StopAllCoroutines();
         EnableDrawCircle = false;
+        IsDrawingCircle = false;
     }
 
     /// <summary>

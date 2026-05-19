@@ -272,7 +272,7 @@ public class CloudController : ControllerBase<CloudController>
             }
 
             //設定雲
-            Cloud.SetCloud(CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
+            Cloud.SetCloud(transform.position, CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
 
             //顯示雲的物件
             Cloud.gameObject.SetActive(true);
@@ -384,18 +384,6 @@ public class CloudController : ControllerBase<CloudController>
     [SerializeField, Header("應援提示框尺寸")]
     float GatherSupportScale = 0.7f;
     #endregion
-
-    /// <summary>
-    /// 畫圓次數增加
-    /// </summary>
-    [System.Obsolete]
-    public void CircleTimeIncrease()
-    {
-        foreach (var Cloud in Ary_Clouds)
-        {
-            Cloud.SetNewDistanceToCenter();
-        }
-    }
 
     /// <summary>
     /// 聚攏成功
