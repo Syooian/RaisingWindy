@@ -4787,6 +4787,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1524226049}
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CloudMinimumRange
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Clouds.Array.size
       value: 6
       objectReference: {fileID: 0}

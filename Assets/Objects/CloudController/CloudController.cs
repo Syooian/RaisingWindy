@@ -103,7 +103,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <para>需小於<see cref="CloudRange.Min"/></para>
     /// </summary>
     [SerializeField, Header("雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段")]
-    float CloudMinimumRange;
+    float CloudMinimumDistance = 0.5f;
 
     /// <summary>
     /// 聚攏成功的特效
@@ -354,16 +354,17 @@ public class CloudController : ControllerBase<CloudController>
             }
         }
 
-        //任一雲是否已小於最小距離
+        #region 任一積雲與中心的距離是否已小於最小距離
         foreach (var Cloud in Ary_Clouds)
         {
-            if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
+            if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumDistance)
             {
                 Debug.LogWarning("聚攏成功，進入下一階段");
 
                 GatherSuccess();
             }
         }
+        #endregion
     }
 
     #region 應援提示框

@@ -51,19 +51,31 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     /// </summary>
     Vector3 LastMousePoint;
 
+    #region 圈數紀錄
+    /* 一次的畫圓：
+     * 滑鼠點下到放開的過程中累積的圈數
+     */
+
     /// <summary>
     /// 總畫圓的圈數
     /// </summary>
-    public static int TotalDrawnCircleCount { get; private set; }
+    public static int TotalCircleCount { get; private set; }
     /// <summary>
-    /// 當下的畫圓圈數
+    /// 以正確方向畫圓時所畫的總圈數
+    /// </summary>
+    public static int TotalCircleCountOnCorrectDirection { get; private set; }
+    /// <summary>
+    /// 一次的畫圓圈數
     /// <para>滑鼠放開時歸0</para>
     /// </summary>
     public static int CircleCountOnDrawing { get; private set; }
     /// <summary>
-    /// 以正確方向畫圓時所畫的總圈數
+    /// 一次的畫圓且以正確方向時的圈數
+    /// <para>滑鼠放開時歸0</para>
     /// </summary>
-    public static int TotalDrawnCircleCountOnCorrectDirection { get; private set; }
+    public static int CircleCountOnDrawingAndCorrectDirection { get; private set; }
+    #endregion
+
     /// <summary>
     /// 滑鼠軌跡的中心點(世界座標)
     /// </summary>
@@ -119,25 +131,27 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
 
             SetPoint();
 
-            if (IsCircleDrawn())
+            if (IsCircleDrawn())//成圓
             {
                 RotationDirectionOnDrawing = DetermineCircleDirection();
 
-                TotalDrawnCircleCount++;
+                TotalCircleCount++;
                 CircleCountOnDrawing++;
-                if (IsCorrectDirection)
+                if (IsCorrectDirection)//正確方向
                 {
-                    TotalDrawnCircleCountOnCorrectDirection++;
+                    TotalCircleCountOnCorrectDirection++;
+                    CircleCountOnDrawingAndCorrectDirection++;
                 }
                 CircleTimeIncreaseEvent.Invoke();
 
                 ResetMousePoints();
             }
         }
-        else if (Input.GetMouseButtonUp(0))
+        else if (Input.GetMouseButtonUp(0))//滑鼠放開，結束一次畫圓
         {
             IsDrawingCircle = false;
             CircleCountOnDrawing = 0;
+            CircleCountOnDrawingAndCorrectDirection = 0;
         }
     }
 
@@ -380,9 +394,10 @@ public class DrawCircleController : ControllerBase<DrawCircleController>
     {
         Stop();
 
-        TotalDrawnCircleCount = 0;
+        TotalCircleCount = 0;
+        TotalCircleCountOnCorrectDirection = 0;
         CircleCountOnDrawing = 0;
-        TotalDrawnCircleCountOnCorrectDirection = 0;
+        CircleCountOnDrawingAndCorrectDirection = 0;
 
         ResetMousePoints();
     }
