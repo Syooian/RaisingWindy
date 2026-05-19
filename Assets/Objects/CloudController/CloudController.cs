@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using FormationScene.Formation;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -427,6 +428,12 @@ public class CloudController : ControllerBase<CloudController>
     GameObject TimeCounterIcon;
 
     /// <summary>
+    /// 熱帶氣旋寶寶出現到訊息框出現的等待時間
+    /// </summary>
+    [SerializeField, Header("熱帶氣旋寶寶出現到訊息框出現的等待時間")]
+    float TropicalCycloneBabyToMessageBoxWaittingTime = 2;
+
+    /// <summary>
     /// 訊息框文字物件
     /// </summary>
     [SerializeField, Header("訊息框文字物件")]
@@ -441,19 +448,23 @@ public class CloudController : ControllerBase<CloudController>
         EffectController.Main.SetEffect(GatherSuccessEffect);
         EffectController.Main.RunController();
 
-        //等待特效結束
-        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
-
         //關閉倒數計時顯示
         TimeCounter.Main.CloseTimeText();
         TimeCounterIcon.SetActive(false);
+
+        //等待特效結束
+        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+        //出現熱帶氣旋
+        FormationController.Main.ShowFirstTropicalCycloneBaby();
+
+        yield return new WaitForSeconds(TropicalCycloneBabyToMessageBoxWaittingTime);
 
         MessageBox_Sprite.Main.ShowMessage(
               LocalizationFunctions.Phase2_Sprite_TableName,
               LocalizationFunctions.Phase2_Gather_Success,
               EndAction: (V) =>
               {
-                  TimeCounter.Main.StopCountdown();//聚攏成功，玩家點下螢幕後跳至育成階段，停止計時
                   FormationScene.Formation.FormationController.Main.RunController();//玩家點下螢幕後跳至育成階段
 
                   //手動關閉訊息框文字物件

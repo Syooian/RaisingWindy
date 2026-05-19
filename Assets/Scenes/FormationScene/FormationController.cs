@@ -236,14 +236,21 @@ namespace FormationScene.Formation
             TropicalCycloneEnergyBar.ResetBar();
             TropicalCycloneEnergyBar.gameObject.SetActive(true);
 
-            //預設1級漩渦圖
-            TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
-
             //開啟返回語言選單按鈕
             ToLanguageSceneButton.SetActive(true);
 
             //AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
             //AreaText.gameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// 出現最初等級的熱帶氣旋
+        /// </summary>
+        public void ShowFirstTropicalCycloneBaby()
+        {
+            TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
+            TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
+            TropicalCycloneBaby.Main.RunController();
         }
 
         /// <summary>
@@ -300,9 +307,6 @@ namespace FormationScene.Formation
         IEnumerator IE_Run()
         {
             var CurrentRequireTime = 0;//當前的需求次數
-
-            //開啟氣旋寶寶物件
-            TropicalCycloneBaby.Main.RunController();
 
             //先抽取第一次的需求
             PickedRequirement = GetRequirement();
