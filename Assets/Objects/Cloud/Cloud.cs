@@ -42,6 +42,7 @@ public class Cloud : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        TrackCircleCountTimer();
         CalculateNewMovePosition();
 
         //移動到目標位置
@@ -59,6 +60,56 @@ public class Cloud : MonoBehaviour
     /// <para>只在OnEnable時設置一次</para>
     /// </summary>
     float DistanceToTargetOnStart;
+
+    #region 圈數停滯偵測
+    /// <summary>
+    /// 上一幀 Cloud 自身記錄的正確方向圈數
+    /// <para>不要用統一的變數，每個 Cloud 自身記錄自己的圈數，避免因為各自的Update時間不一樣導致錯誤判斷</para>
+    /// </summary>
+    int LastKnownCircleCount;
+    /// <summary>
+    /// 圈數停滯的累計時間（秒）
+    /// </summary>
+    float CircleCountStagnantTimer;
+    /// <summary>
+    /// 圈數是否已停滯超過閾值時間，停止往圓心移動
+    /// </summary>
+    [SerializeField]
+    bool IsCircleCountStagnant;
+
+    /// <summary>
+    /// 追蹤正確方向圈數是否在閾值時間內有增加
+    /// </summary>
+    void TrackCircleCountTimer()
+    {
+        if (!DrawCircleController.Main.IsDrawingCircle)
+        {
+            //未畫圈時重置狀態
+            CircleCountStagnantTimer = 0f;
+            IsCircleCountStagnant = false;
+            LastKnownCircleCount = 0;
+            return;
+        }
+
+        int CurrentCount = DrawCircleController.CircleCountOnDrawingAndCorrectDirection;
+        if (CurrentCount != LastKnownCircleCount)
+        {
+            //正確方向圈數本幀有增加，重置計時器
+            LastKnownCircleCount = CurrentCount;
+            CircleCountStagnantTimer = 0f;
+            IsCircleCountStagnant = false;
+        }
+        else
+        {
+            //圈數未增加，累計時間
+            CircleCountStagnantTimer += Time.deltaTime;
+            if (CircleCountStagnantTimer >= CloudController.Main.CloudMoveWaitCircleCountChangeTime)
+            {
+                IsCircleCountStagnant = true;
+            }
+        }
+    }
+    #endregion
 
     /// <summary>
     /// 設置雲
@@ -109,15 +160,16 @@ public class Cloud : MonoBehaviour
         if (DrawCircleController.Main != null
             && DrawCircleController.Main.IsDrawingCircle
             && DrawCircleController.CircleCountOnDrawing > 0
-            && DrawCircleController.IsCorrectDirection)
+            && DrawCircleController.IsCorrectDirection
+            && !IsCircleCountStagnant)
         {
-            //正在畫圈：朝圓心靠近，速度隨正確方向圈數增加
+            //正在畫圈且圈數在時限內有增加：朝圓心靠近，速度隨正確方向圈數增加
             float ApproachSpeed = MoveSpeed * (DrawCircleController.CircleCountOnDrawingAndCorrectDirection * 0.01f);
             DistanceToTarget = Mathf.MoveTowards(DistanceToTarget, 0f, Time.deltaTime * ApproachSpeed);
         }
         else
         {
-            //未畫圈：退回起始距離，速度 * 1
+            //未畫圈或圈數停滯：退回起始距離，速度 * 1
             DistanceToTarget = Mathf.MoveTowards(DistanceToTarget, DistanceToTargetOnStart, Time.deltaTime * MoveSpeed * 0.01f);
         }
 

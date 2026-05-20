@@ -371,6 +371,17 @@ public class CloudController : ControllerBase<CloudController>
     }
 
     /// <summary>
+    /// 小積雲移動等待圈數變化的時間
+    /// <para>小積雲在往目標移動時，如果超過一定時間圈數未變化，則停止往目標移動</para>
+    /// </summary>
+    [SerializeField, Header("小積雲移動等待圈數變化的時間")]
+    float cloudMoveWaitCircleCountChangeTime = 1;
+    /// <summary>
+    /// 小積雲移動等待圈數變化的時間
+    /// </summary>
+    public float CloudMoveWaitCircleCountChangeTime { get => cloudMoveWaitCircleCountChangeTime; }
+
+    /// <summary>
     /// 設置聚攏時說明文字圖物件要顯示應元或是旋轉方向錯誤提示
     /// </summary>
     void SetCaptionImageOnSupport()
