@@ -429,5 +429,15 @@ namespace FormationScene.Formation
             ToLanguageSceneButton.SetActive(false);
             CaptionImage.gameObject.SetActive(false);
         }
+
+        /// <summary>
+        /// 結算素材結構
+        /// </summary>
+        struct ResultEffect
+        {
+            public Sprite[] InEffectSprites;
+            public Sprite[] LoopEffectSprites;
+            public AudioClip EffectSound;
+        }
     }
 }
