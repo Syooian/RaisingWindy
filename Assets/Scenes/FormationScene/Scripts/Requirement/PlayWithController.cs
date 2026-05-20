@@ -23,23 +23,24 @@ namespace FormationScene.Formation.PlayWith
 
         public override void RunController()
         {
-            //設置訊息內容
-            SetMessageStringKeys(
-                LocalizationFunctions.Phase3_Req_PlayWith,
-                LocalizationFunctions.Phase3_Caption_PlayWith,
-                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
-                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Negative1 }
-            );
-
             #region 設置粒子圖
-            var ParticleSprites = GetComponent<PlayWithParticles>().GetParticleSprites();
+            var Resources = GetComponent<PlayWithParticles>().GetResources();
             ParticleGenerator.SetParticleSprites(new ParticleSpriteStruct[]
             {
-                new ParticleSpriteStruct{Sprites=ParticleSprites.NegativeSprites },
+                new ParticleSpriteStruct{Sprites=Resources.NegativeSprites },
                 new ParticleSpriteStruct(),
-                new ParticleSpriteStruct{Sprites=ParticleSprites.PositiveSprites }
+                new ParticleSpriteStruct{Sprites=Resources.PositiveSprites }
             });
             #endregion
+
+            //設置訊息內容
+            SetMessageStringKeys(
+                Resources.RequestMessageStringKey,
+                LocalizationFunctions.Phase3_Caption_PlayWith,
+                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Positive1 },
+                new string[] { LocalizationFunctions.Phase3_Req_PlayWith_Negative1 },
+                LocalizationFunctions.Phase3_Req_PlayWith
+            );
 
             //設定動作控制器
             SetActionControllerAndRun();

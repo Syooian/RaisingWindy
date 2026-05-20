@@ -31,7 +31,7 @@ namespace FormationScene.Formation
         public const string Unhappy02 = "不開心2";
         public const string Unhappy03 = "不開心3";
 
-        public const string Speak01 = "講話";
+        public const string Speak01 = "講話1";
 
         public const string Accomplishment01 = "成就感1";
         public const string Accomplishment02 = "成就感2";
@@ -98,6 +98,8 @@ namespace FormationScene.Formation
 
                 #region 陪玩
                 case LocalizationFunctions.Phase3_Req_PlayWith:
+                case LocalizationFunctions.Phase3_Req_PlayWith_Clockwise:
+                case LocalizationFunctions.Phase3_Req_PlayWith_CounterClockwise:
                     return Boring03;
                 case LocalizationFunctions.Phase3_Req_PlayWith_Positive1:
                     return Accomplishment03;

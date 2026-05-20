@@ -61,7 +61,7 @@ namespace FormationScene.Formation
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
-            });
+            }, EnableCloseAfterOpen: false);
 
             //撥放訊息框彈出音效
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
@@ -98,13 +98,15 @@ namespace FormationScene.Formation
         /// <summary>
         /// 設置訊息顯示內容的Key
         /// </summary>
-        /// <param name="RequestMessageStringKey">氣旋寶寶的台詞</param>
+        /// <param name="RequestMessageStringKey">氣旋寶寶需求訊息框圖的Key</param>
+        /// <param name="RequestMessageVoiceKey">氣旋寶寶需求語音的Key<para>帶入空值時直接使用<see cref="RequestMessageStringKey"/>的值</para></param>
         /// <param name="CaptionMessageStringKey">提示說明</param>
         /// <param name="PositiveMessageStringKeys">正回饋</param>
         /// <param name="NegativeMessageStringKeys">負回饋</param>
-        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys)
+        protected void SetMessageStringKeys(string RequestMessageStringKey, string CaptionMessageStringKey, string[] PositiveMessageStringKeys, string[] NegativeMessageStringKeys, string RequestMessageVoiceKey = "")
         {
             this.RequestMessageStringKey = RequestMessageStringKey;
+            this.RequestMessageVoiceKey = string.IsNullOrEmpty(RequestMessageVoiceKey) ? RequestMessageStringKey : RequestMessageVoiceKey;
             this.CaptionMessageStringKey = CaptionMessageStringKey;
             PositiveMessageStringKey = PositiveMessageStringKeys[Random.Range(0, PositiveMessageStringKeys.Length)];
 
@@ -119,9 +121,13 @@ namespace FormationScene.Formation
             //Debug.Log($"SetMessageStringKeys : RequestMessageStringKey={RequestMessageStringKey}, CaptionMessageStringKey={CaptionMessageStringKey}, PositiveMessageStringKey={PositiveMessageStringKey}, NegativeMessageStringKey={NegativeMessageStringKey}");
         }
         /// <summary>
-        /// 
+        /// 氣旋寶寶需求訊息框圖的Key
         /// </summary>
         protected string RequestMessageStringKey { get; private set; }
+        /// <summary>
+        /// 氣旋寶寶需求語音的Key
+        /// </summary>
+        protected string RequestMessageVoiceKey { get; private set; }
         /// <summary>
         /// 
         /// </summary>
@@ -158,7 +164,8 @@ namespace FormationScene.Formation
 
                 ResetController();
                 ParticleGenerator.Run();
-            });
+            },
+            EnableCloseAfterOpen: false);
 
             //撥放訊息框彈出音效
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
@@ -167,16 +174,10 @@ namespace FormationScene.Formation
             //FormationController.Main.SetCaptionMessage(CaptionMessageStringKey);
 
             //撥放語音開始語音
-            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageStringKey);
+            VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, RequestMessageVoiceKey);
             VoicePlayer.Play();
 
             WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
-
-            TimeCounter.Main.StartCountdown(PlayTime, () =>
-            {
-                ParticleGenerator.Stop();
-                StartCoroutine(WaitEffect());
-            }, true);
         }
         /// <summary>
         /// 等待語音撥放完後，再等待一定秒數後關閉訊息框
@@ -189,6 +190,12 @@ namespace FormationScene.Formation
             yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
 
             MessageBox_Sprite.Main.CloseMessageBox(true);
+
+            TimeCounter.Main.StartCountdown(PlayTime, () =>
+            {
+                ParticleGenerator.Stop();
+                StartCoroutine(WaitEffect());
+            }, true);
         }
         /// <summary>
         /// 

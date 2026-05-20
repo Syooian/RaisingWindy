@@ -103,8 +103,19 @@ public class LocalizationFunctions : MonoBehaviour
     public const string Phase2_Gather_Start = "Gather_Start";
     /// <summary>
     /// 聚攏開始說明文字
+    /// <para>我們最喜歡轉圈圈一起跳舞了</para>
     /// </summary>
     public const string Phase2_Gather_Start_Caption = "Gather_Start_Caption";
+    /// <summary>
+    /// 聚攏應援
+    /// <para>加油！加油！我愈轉愈快，快成功了！</para>
+    /// </summary>
+    public const string Phase2_Gather_Support = "Gather_Support";
+    /// <summary>
+    /// 
+    /// <para>轉錯方向嘍！</para>
+    /// </summary>
+    public const string Phase2_Gather_Support_WrongDirection = "Gather_Support_WrongDirection";
     /// <summary>
     /// 聚攏成功
     /// </summary>
@@ -177,6 +188,14 @@ public class LocalizationFunctions : MonoBehaviour
     /// 熱帶氣旋寶寶陪玩要求
     /// </summary>
     public const string Phase3_Req_PlayWith = "Req_PlayWith";
+    /// <summary>
+    /// 熱帶氣旋寶寶陪玩要求(順時針方向)
+    /// </summary>
+    public const string Phase3_Req_PlayWith_Clockwise = "Req_PlayWith_Clockwise";
+    /// <summary>
+    /// 熱帶氣旋寶寶陪玩要求(逆時針方向)
+    /// </summary>
+    public const string Phase3_Req_PlayWith_CounterClockwise = "Req_PlayWith_CounterClockwise";
     /// <summary>
     /// 熱帶氣旋寶寶陪玩正回饋1
     /// </summary>

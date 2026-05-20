@@ -389,6 +389,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9cf6f19ff63a71147956e21e5a5ceb6f
+    m_Address: "\u805A\u650F_\u78BA\u8A8D\u9032\u5165ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9dfd4dcbfbbcb784a8a9f316c3ecc5b9
     m_Address: "\u5931\u6557\u4E0B\u65B9_\u56DE\u9996\u9801_ENG"
     m_ReadOnly: 1
@@ -407,6 +413,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aacb16fad37768947bde9f61a8339119
+    m_Address: Req_PlayWith_CounterClockwise
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad34202c8ef1fe64f99cfb1b1994ec46
     m_Address: Req_Hungry_Positive3
     m_ReadOnly: 1
@@ -415,6 +427,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b1170210851133a4e996874d2d9be82b
     m_Address: "\u6771\u5357\u592A\u5E73\u6D0B_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b17baa30f617ca947862c46691ad3f87
+    m_Address: "\u52A0\u6CB9\u5FEB\u6210\u529F\u4E86_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -533,6 +551,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de744e66e69df7a44a10a071f754cb30
+    m_Address: "\u7D50\u5C40\u7528_\u56DE\u9996\u9801_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: deab2b40df1fcd844a89cecd468f62b3
     m_Address: Req_Bath_Positive3
     m_ReadOnly: 1
@@ -565,6 +589,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e5179531baca1ce4f892ad7403f497ba
     m_Address: TC_SuccessEnd_C1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7a0c5760f573c94395846ea06615ede
+    m_Address: "\u8F49\u932F\u65B9\u5411\u5695_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US

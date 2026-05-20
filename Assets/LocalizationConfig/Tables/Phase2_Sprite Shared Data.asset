@@ -47,6 +47,18 @@ MonoBehaviour:
     m_Key: Gather_Success
     m_Metadata:
       m_Items: []
+  - m_Id: 22426718424924160
+    m_Key: Gather_Support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22450300873998336
+    m_Key: ToFormation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26428303903686656
+    m_Key: Gather_Support_WrongDirection
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 4399671725966491671
@@ -95,5 +107,17 @@ MonoBehaviour:
           m_TableCodes:
           - en-US
           - zh-TW
+        - m_KeyId: 22426718424924160
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 22450300873998336
+          m_TableCodes:
+          - zh-TW
+          - en-US
+        - m_KeyId: 26428303903686656
+          m_TableCodes:
+          - zh-TW
+          - en-US
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

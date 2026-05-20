@@ -53,6 +53,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f2ae197b46bbf8439dfb62bdbe0ee0e
+    m_Address: "\u805A\u650F_\u78BA\u8A8D\u9032\u5165"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1183fccf2c9447c478264933ea42c2c7
     m_Address: "Sota_\u963F\u76AE_\u591A\u559D\u5E7E\u53E3"
     m_ReadOnly: 1
@@ -91,6 +97,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 26cc0b09f6d68ca4a99f6a1b9aa3b8c4
     m_Address: Loading
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 279839c335c328740bd0283aa44c9fde
+    m_Address: Req_PlayWith_CounterClockwise
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -353,6 +365,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d348dd64ec08c54785d3b9cb3fd0dcc
+    m_Address: "\u7D50\u5C40\u7528_\u56DE\u9996\u9801"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9da4c9d64e92e6249bb2b9518d9412ac
     m_Address: TC_SuccessEnd_C3
     m_ReadOnly: 1
@@ -373,6 +391,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a50d6ea01e06797488fe137c7bc208af
     m_Address: "\u6771\u5357\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa662e4799bc477419f63cb4601a781b
+    m_Address: "\u52A0\u6CB9\u5FEB\u6210\u529F\u4E86"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW
@@ -433,6 +457,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c317a764ecec0cd4cb67f756733d78f8
     m_Address: "\u5317\u592A\u5E73\u6D0B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-TW
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c676727f9e042a64089e4f878ac4d03d
+    m_Address: "\u8F49\u932F\u65B9\u5411\u5695"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-TW

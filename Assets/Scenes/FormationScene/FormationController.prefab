@@ -138,7 +138,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5128557242760563133}
   - component: {fileID: 5925787863888627102}
-  - component: {fileID: 7480899976690004776}
   - component: {fileID: 8968222112712566356}
   m_Layer: 0
   m_Name: FormationController
@@ -193,81 +192,83 @@ MonoBehaviour:
         Min: 0
         Max: 29
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
+      ResultEffectLevel: 1
     - Range:
         Min: 30
         Max: 69
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 2
     - Range:
         Min: 70
         Max: 100
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 3
   - TropicalCycloneType: 1
     LevelRange:
     - Range:
         Min: 0
         Max: 19
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
+      ResultEffectLevel: 1
     - Range:
         Min: 20
         Max: 39
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
+      ResultEffectLevel: 1
     - Range:
         Min: 40
         Max: 59
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 2
     - Range:
         Min: 60
         Max: 79
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 3
     - Range:
         Min: 80
         Max: 100
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 3
   - TropicalCycloneType: 2
     LevelRange:
     - Range:
         Min: 0
         Max: 19
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
+      ResultEffectLevel: 1
     - Range:
         Min: 20
         Max: 39
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
+      ResultEffectLevel: 1
     - Range:
         Min: 40
         Max: 59
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 2
     - Range:
         Min: 60
         Max: 79
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 3
     - Range:
         Min: 80
         Max: 100
       Sprite: {fileID: 21300000, guid: 8f69a9e0933b20441a9baf9530df4ce5, type: 3}
+      ResultEffectLevel: 3
   Txt_Caption: {fileID: 0}
   BathController: {fileID: 8762319038218355321}
   HungryController: {fileID: 4403103045423073533}
   PlayWithController: {fileID: 9119241418490226969}
   VerticalWindShearController: {fileID: 8568185783882864814}
+  ResultCalculator: {fileID: 0}
+  ToLanguageSceneButton: {fileID: 0}
+  AreaText: {fileID: 0}
   TropicalCycloneEnergyBar: {fileID: 0}
+  WaittingFirstRequirementTime: 2
   MessageBoxPopUpAudio: {fileID: 8300000, guid: b92e475457f096e47943e86ad17af695, type: 3}
   EffectAudioPlayer: {fileID: 7951424228154687917}
---- !u!114 &7480899976690004776
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9159922735301953364}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4221d1b635857654ca0f2499a4cded49, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MaximumScore: 100
-  VoiceWaittingTime: 10
-  ReturnToLanguageScene: 1
 --- !u!82 &8968222112712566356
 AudioSource:
   m_ObjectHideFlags: 0
