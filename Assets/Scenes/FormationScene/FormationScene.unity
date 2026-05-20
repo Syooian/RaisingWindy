@@ -4372,6 +4372,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AreaText
       objectReference: {fileID: 0}
+    - target: {fileID: 6775705070847181180, guid: ece32bfffb481f14f84abdd55b7e0856, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8320041406150296901, guid: ece32bfffb481f14f84abdd55b7e0856, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4604,7 +4608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3921106951255950837, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 480
+      value: 448.5
       objectReference: {fileID: 0}
     - target: {fileID: 3921106951255950837, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4782,6 +4786,10 @@ PrefabInstance:
       propertyPath: Obj_CircleCenter
       value: 
       objectReference: {fileID: 1524226049}
+    - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
+      propertyPath: CloudMinimumRange
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7523335729199154891, guid: 21bff61c28d113f4f8d9d9e6265a0161, type: 3}
       propertyPath: Clouds.Array.size
       value: 6

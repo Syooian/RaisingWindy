@@ -61,7 +61,7 @@ namespace FormationScene.Formation
             MessageBox_Sprite.Main.ShowMessage(LocalizationFunctions.Phase3_Sprite_TableName, MessageKey, MessageBoxPosition, MessageBoxScale, EndAction: V =>
             {
                 //留空，只讓訊息框可以關閉
-            });
+            }, EnableCloseAfterOpen: false);
 
             //撥放訊息框彈出音效
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
@@ -164,7 +164,8 @@ namespace FormationScene.Formation
 
                 ResetController();
                 ParticleGenerator.Run();
-            });
+            },
+            EnableCloseAfterOpen: false);
 
             //撥放訊息框彈出音效
             FormationController.Main.PlayMessageBoxPopUpEffectAudio();
@@ -177,12 +178,6 @@ namespace FormationScene.Formation
             VoicePlayer.Play();
 
             WaitVoiceCoroutine = StartCoroutine(IE_WaitVoiceStart());
-
-            TimeCounter.Main.StartCountdown(PlayTime, () =>
-            {
-                ParticleGenerator.Stop();
-                StartCoroutine(WaitEffect());
-            }, true);
         }
         /// <summary>
         /// 等待語音撥放完後，再等待一定秒數後關閉訊息框
@@ -195,6 +190,12 @@ namespace FormationScene.Formation
             yield return new WaitForSeconds(FormationController.Main.RequirementMessageBoxWaittingTime);
 
             MessageBox_Sprite.Main.CloseMessageBox(true);
+
+            TimeCounter.Main.StartCountdown(PlayTime, () =>
+            {
+                ParticleGenerator.Stop();
+                StartCoroutine(WaitEffect());
+            }, true);
         }
         /// <summary>
         /// 

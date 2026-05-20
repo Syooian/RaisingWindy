@@ -182,7 +182,6 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
                     });
 
                     #region 設定確認按鈕位置
-                    RiceCookerConfirmButton.GetComponent<Image>().sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox, "RiceCookerConfirmButton");
                     RiceCookerConfirmButton.anchoredPosition = Data.ConfirmButtonPosition;
                     RiceCookerConfirmButton.gameObject.SetActive(true);
                     #endregion
@@ -195,7 +194,8 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
             LocalizationFunctions.Phase1_TableName_RiceCookerMessageBox,
             Key,
             Data.ScreenPosition,
-            EndAction: EndAction);
+            EndAction: EndAction,
+            EnableCloseAfterOpen: false);
     }
 
     #region 等待電鍋語音撥放完後進入聚攏畫面

@@ -236,14 +236,21 @@ namespace FormationScene.Formation
             TropicalCycloneEnergyBar.ResetBar();
             TropicalCycloneEnergyBar.gameObject.SetActive(true);
 
-            //預設1級漩渦圖
-            TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
-
             //開啟返回語言選單按鈕
             ToLanguageSceneButton.SetActive(true);
 
-            AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
-            AreaText.gameObject.SetActive(true);
+            //AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
+            //AreaText.gameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// 出現最初等級的熱帶氣旋
+        /// </summary>
+        public void ShowFirstTropicalCycloneBaby()
+        {
+            TropicalCycloneBaby.Main.SetSwirlSprite(GetLevelRange()[GetCurrentTropicalCycloneLevel() - 1].Sprite);
+            TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.GetTropicalCycloneFaceName());
+            TropicalCycloneBaby.Main.RunController();
         }
 
         /// <summary>
@@ -301,9 +308,6 @@ namespace FormationScene.Formation
         {
             var CurrentRequireTime = 0;//當前的需求次數
 
-            //開啟氣旋寶寶物件
-            TropicalCycloneBaby.Main.RunController();
-
             //先抽取第一次的需求
             PickedRequirement = GetRequirement();
 
@@ -347,8 +351,8 @@ namespace FormationScene.Formation
                     WaittingForRequirementResult = RequirementResultWaitting.Waitting;
                     yield return new WaitWhile(() => WaittingForRequirementResult == RequirementResultWaitting.Waitting);
 
-                    //如果遇到GameOver或分數為0則直接結束
-                    if (WaittingForRequirementResult == RequirementResultWaitting.VerticalWindShearFailEnd || CurrentScore <= 0)
+                    //如果遇到分數為0則直接結束(GameOver)
+                    if (CurrentScore <= 0)
                     {
                         yield return new WaitForSeconds(TimeBetweenRequire);
 
@@ -408,7 +412,7 @@ namespace FormationScene.Formation
         {
             Debug.Log($"需求{PickedRequirement}回饋結果 : {Result}");
 
-            WaittingForRequirementResult = Result == RequirementResult.Unplayed ? RequirementResultWaitting.VerticalWindShearFailEnd : RequirementResultWaitting.None;
+            WaittingForRequirementResult = RequirementResultWaitting.None;
         }
 
         /// <summary>

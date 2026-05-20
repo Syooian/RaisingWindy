@@ -1746,6 +1746,7 @@ GameObject:
   - component: {fileID: 923474517}
   - component: {fileID: 923474519}
   - component: {fileID: 923474518}
+  - component: {fileID: 923474520}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -1810,6 +1811,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 923474516}
   m_CullTransparentMesh: 1
+--- !u!114 &923474520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923474516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 923474518}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1289170759}
+        m_TargetAssemblyTypeName: MessageBox`1[[MessageBox_Sprite, Assembly-CSharp
+        m_MethodName: CloseMessageBox
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &965064102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1993,7 +2050,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 230
+      value: 289
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 84
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 6033970697189247870, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
       propertyPath: m_Name
@@ -2005,13 +2074,43 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7768078363332324526, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 923474517}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4918758534126481639, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1850746296}
   m_SourcePrefab: {fileID: 100100000, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
 --- !u!224 &1289170758 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2041772090805381494, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
   m_PrefabInstance: {fileID: 1289170757}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1289170759 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1463773859524235181, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+  m_PrefabInstance: {fileID: 1289170757}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f8279eb0a52ab742bce43927b15c84a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &1289170760 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4918758534126481639, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+  m_PrefabInstance: {fileID: 1289170757}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1289170761 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8892580290398493078, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
+  m_PrefabInstance: {fileID: 1289170757}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289170760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1348028904
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2676,6 +2775,41 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3665636774881919730, guid: ddaca74ae9b42fb42a2ee2e6882476d9, type: 3}
   m_PrefabInstance: {fileID: 1289170757}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1850746296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289170760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f55fcc3768689a4f9cf863b8c11c618, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_LocalizedAssetReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:a36b8c895025b6b4492e8d9c931cbde8
+    m_TableEntryReference:
+      m_KeyId: 14159097824935936
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  m_UpdateAsset:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1289170761}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Image, UnityEngine.UI
+        m_MethodName: set_sprite
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2035765379
 GameObject:
   m_ObjectHideFlags: 0

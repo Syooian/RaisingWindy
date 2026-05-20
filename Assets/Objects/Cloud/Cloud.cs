@@ -10,11 +10,17 @@ public class Cloud : MonoBehaviour
     /// </summary>
     [SerializeField, Header("照著中心旋轉的速度")]
     float MoveSpeed = 1.0f;
+
     /// <summary>
     /// 目標位置
     /// <para>世界座標</para>
     /// </summary>
     Vector3 TargetPosition;
+    /// <summary>
+    /// 移動位置
+    /// <para>世界座標</para>
+    /// </summary>
+    Vector3 MovePosition;
 
     /// <summary>
     /// 雲的圖的物件
@@ -22,71 +28,109 @@ public class Cloud : MonoBehaviour
     [SerializeField, Header("雲的圖的物件")]
     SpriteRenderer Obj_CloudSprite;
 
-    // Start is called before the first frame update
     void Start()
     {
-        // 預設目標位置為當前位置
-        //TargetPosition = transform.position;
+
     }
 
     private void OnEnable()
     {
-        //物件開啟時設置一次當前位置，避免因為TargetPosition殘留上次的位置而發生不協調的移動
-        TargetPosition = transform.position;
+        DistanceToTargetOnStart = Vector2.Distance(transform.position, TargetPosition);
+        MovePosition = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-        CountNewTargetPosition();
+        TrackCircleCountTimer();
+        CalculateNewMovePosition();
 
         //移動到目標位置
-        transform.position = Vector3.MoveTowards(transform.position, TargetPosition, Time.deltaTime * MoveSpeed);
-        //transform.position = Vector3.SmoothDamp(transform.position, TargetPosition, ref VC, MoveSpeed);
-
-        //使用 MoveTowards 平滑移動改變距離圓心的距離，因為如果直接改動DistanceToCenter的話，會導致雲的位置瞬間改變，造成不協調的移動
-        if (Mathf.Abs(NewDistanceToCenter - DistanceToCenter) > 0.01f)
-        {
-            DistanceToCenter = Mathf.MoveTowards(DistanceToCenter, NewDistanceToCenter, Time.deltaTime * MoveSpeed * (0.01f * DrawCircleController.CircleTime));
-        }
+        transform.position = Vector3.MoveTowards(transform.position, MovePosition, Time.deltaTime * MoveSpeed);
     }
 
     Vector3 VC = Vector3.zero;
 
     /// <summary>
-    /// 設定目標位置和速度
+    /// 距離目標的距離
     /// </summary>
-    /// <param name="TargetPosition"></param>
-    /// <param name="MoveSpeed"></param>
-    public void SetTargetPosition(Vector3 TargetPosition, float MoveSpeed)
-    {
-        this.TargetPosition = TargetPosition;
-        this.MoveSpeed = MoveSpeed;
-    }
+    float DistanceToTarget;
+    /// <summary>
+    /// 初始距離目標的距離
+    /// <para>只在OnEnable時設置一次</para>
+    /// </summary>
+    float DistanceToTargetOnStart;
+
+    #region 圈數停滯偵測
+    /// <summary>
+    /// 上一幀 Cloud 自身記錄的正確方向圈數
+    /// <para>不要用統一的變數，每個 Cloud 自身記錄自己的圈數，避免因為各自的Update時間不一樣導致錯誤判斷</para>
+    /// </summary>
+    int LastKnownCircleCount;
+    /// <summary>
+    /// 圈數停滯的累計時間（秒）
+    /// </summary>
+    float CircleCountStagnantTimer;
+    /// <summary>
+    /// 圈數是否已停滯超過閾值時間，停止往圓心移動
+    /// </summary>
+    [SerializeField]
+    bool IsCircleCountStagnant;
 
     /// <summary>
-    /// 距離圓心的距離
+    /// 追蹤正確方向圈數是否在閾值時間內有增加
     /// </summary>
-    float DistanceToCenter;
+    void TrackCircleCountTimer()
+    {
+        if (!DrawCircleController.Main.IsDrawingCircle)
+        {
+            //未畫圈時重置狀態
+            CircleCountStagnantTimer = 0f;
+            IsCircleCountStagnant = false;
+            LastKnownCircleCount = 0;
+            return;
+        }
+
+        int CurrentCount = DrawCircleController.CircleCountOnDrawingAndCorrectDirection;
+        if (CurrentCount != LastKnownCircleCount)
+        {
+            //正確方向圈數本幀有增加，重置計時器
+            LastKnownCircleCount = CurrentCount;
+            CircleCountStagnantTimer = 0f;
+            IsCircleCountStagnant = false;
+        }
+        else
+        {
+            //圈數未增加，累計時間
+            CircleCountStagnantTimer += Time.deltaTime;
+            if (CircleCountStagnantTimer >= CloudController.Main.CloudMoveWaitCircleCountChangeTime)
+            {
+                IsCircleCountStagnant = true;
+            }
+        }
+    }
+    #endregion
+
     /// <summary>
     /// 設置雲
     /// </summary>
+    /// <param name="TargetPosition">最終的目標位置<para>WorldPosition</para></param>
     /// <param name="DistanceRange">距離圓心的距離</param>
     /// <param name="SizeRange">生成大小的範圍</param>
     /// <param name="SpeedRange">照著中心旋轉的速度</param>
-    public void SetCloud(Range DistanceRange, Range SizeRange, Range SpeedRange)
+    public void SetCloud(Vector2 TargetPosition, Range DistanceRange, Range SizeRange, Range SpeedRange)
     {
         #region 設定出現位置
         //隨機指定與圓心的距離
-        DistanceToCenter = Random.Range(DistanceRange.Min, DistanceRange.Max);
-        NewDistanceToCenter = DistanceToCenter;
+        DistanceToTarget = Random.Range(DistanceRange.Min, DistanceRange.Max);
+        DistanceToTargetOnStart = DistanceToTarget;
 
         //隨機指定一個角度
         CurrentAngle = Random.Range(0, 360);
 
         //將距離和角度轉換為世界座標
         float Radians = CurrentAngle * Mathf.Deg2Rad;
-        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * DistanceToCenter, Mathf.Sin(Radians) * DistanceToCenter, transform.position.z);
+        Vector3 RandomPosition = new Vector3(Mathf.Cos(Radians) * DistanceToTarget, Mathf.Sin(Radians) * DistanceToTarget, transform.position.z);
 
         //指定位置
         transform.localPosition = RandomPosition;
@@ -97,18 +141,39 @@ public class Cloud : MonoBehaviour
 
         //設定移動速度
         MoveSpeed = Random.Range(SpeedRange.Min, SpeedRange.Max);
+
+        this.TargetPosition = TargetPosition;
     }
 
     /// <summary>
     /// 當前角度
     /// </summary>
     float CurrentAngle;
+
     /// <summary>
     /// 計算新的移動位置
+    /// <para>同時處理旋轉角度更新、距離圓心的距離更新，以及最終世界座標計算</para>
     /// </summary>
-    void CountNewTargetPosition()
+    void CalculateNewMovePosition()
     {
-        //計算旋轉角度
+        // ── 1. 更新距離圓心的距離 ──────────────────────────────────────
+        if (DrawCircleController.Main != null
+            && DrawCircleController.Main.IsDrawingCircle
+            && DrawCircleController.CircleCountOnDrawing > 0
+            && DrawCircleController.IsCorrectDirection
+            && !IsCircleCountStagnant)
+        {
+            //正在畫圈且圈數在時限內有增加：朝圓心靠近，速度隨正確方向圈數增加
+            float ApproachSpeed = MoveSpeed * (DrawCircleController.CircleCountOnDrawingAndCorrectDirection * 0.01f);
+            DistanceToTarget = Mathf.MoveTowards(DistanceToTarget, 0f, Time.deltaTime * ApproachSpeed);
+        }
+        else
+        {
+            //未畫圈或圈數停滯：退回起始距離，速度 * 1
+            DistanceToTarget = Mathf.MoveTowards(DistanceToTarget, DistanceToTargetOnStart, Time.deltaTime * MoveSpeed * 0.01f);
+        }
+
+        // ── 2. 更新旋轉角度 ───────────────────────────────────────────
         float AngleDelta = MoveSpeed * Time.deltaTime;
         switch (DrawCircleController.RotationDirection)
         {
@@ -116,14 +181,14 @@ public class Cloud : MonoBehaviour
                 AngleDelta = -AngleDelta;
                 break;
         }
-
         CurrentAngle += AngleDelta;
 
-        //計算新的位置
+        // ── 3. 以當前角度 + 距離計算世界座標 ──────────────────────────
+        // 退到起始距離時，目標點為圓心往外 DistanceToTargetOnStart 的軌道座標
         float Radians = CurrentAngle * Mathf.Deg2Rad;
-        TargetPosition = new Vector3(
-            transform.parent.position.x + Mathf.Cos(Radians) * DistanceToCenter,
-            transform.parent.position.y + Mathf.Sin(Radians) * DistanceToCenter,
+        MovePosition = new Vector3(
+            transform.parent.position.x + Mathf.Cos(Radians) * DistanceToTarget,
+            transform.parent.position.y + Mathf.Sin(Radians) * DistanceToTarget,
             transform.position.z
         );
     }
@@ -138,6 +203,6 @@ public class Cloud : MonoBehaviour
     public void SetNewDistanceToCenter()
     {
         //新的目標距離
-        NewDistanceToCenter = Mathf.Lerp(DistanceToCenter, 0, Mathf.Clamp01(DrawCircleController.CircleTime * 0.1f));
+        NewDistanceToCenter = Mathf.Lerp(DistanceToTarget, 0, Mathf.Clamp01(DrawCircleController.TotalCircleCountOnCorrectDirection * 0.1f));
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using FormationScene.Formation;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -25,9 +26,20 @@ public class CloudController : ControllerBase<CloudController>
      * */
 
     /// <summary>
-    /// 功能啟用中
+    /// 正在聚攏中
+    /// </summary>
+    [SerializeField, Header("正在聚攏中")]
+    bool isGathering;
+    /// <summary>
+    /// 功能啟用中 (正在聚攏中)
     /// </summary>
     public bool IsAttracting { get; private set; } = false;
+
+    /// <summary>
+    /// 畫圓控制器
+    /// </summary>
+    [SerializeField, Header("畫圓控制器")]
+    DrawCircleController DrawCircleController;
 
     /// <summary>
     /// 說明文字圖
@@ -53,10 +65,6 @@ public class CloudController : ControllerBase<CloudController>
     /// </summary>
     [SerializeField, Header("訊息框等待時間")]
     float MessageBoxWaittingTime = 5;
-
-    [SerializeField]
-    DrawCircleController DrawCircleController;
-
 
     AudioSource AudioSource;
 
@@ -96,7 +104,7 @@ public class CloudController : ControllerBase<CloudController>
     /// <para>需小於<see cref="CloudRange.Min"/></para>
     /// </summary>
     [SerializeField, Header("雲距離圓心的最小距離，任一雲的距離小於此距離後進入到下一階段")]
-    float CloudMinimumRange;
+    float CloudMinimumDistance = 0.5f;
 
     /// <summary>
     /// 聚攏成功的特效
@@ -110,10 +118,27 @@ public class CloudController : ControllerBase<CloudController>
     EffectStruct GatherFailedEffect;
 
     /// <summary>
-    /// 旋轉方向指示圖
+    /// 旋轉方向指示圖物件
     /// </summary>
-    [SerializeField]
+    [SerializeField, Header("旋轉方向指示圖物件")]
     SpriteRenderer Circle;
+    /// <summary>
+    /// 顯示旋轉方向指示圖
+    /// </summary>
+    void ShowCircle()
+    {
+        //設定旋轉方向指示
+        switch (MainControl.RotationDirection)
+        {
+            case RotationDirection.CounterClockwise://逆時針
+                Circle.flipX = true;
+                break;
+            case RotationDirection.Clockwise://順時針
+                Circle.flipX = false;
+                break;
+        }
+        Circle.gameObject.SetActive(true);
+    }
 
     /// <summary>
     /// 聚攏開始
@@ -128,18 +153,6 @@ public class CloudController : ControllerBase<CloudController>
         }
 
         CreateCloud();
-
-        //設定旋轉方向指示
-        switch (MainControl.RotationDirection)
-        {
-            case RotationDirection.CounterClockwise://逆時針
-                Circle.flipX = true;
-                break;
-            case RotationDirection.Clockwise://順時針
-                Circle.flipX = false;
-                break;
-        }
-        Circle.gameObject.SetActive(true);
 
         //我們最喜歡轉圈圈一起跳舞了！快畫圈圈把我們聚在一起，讓我們力量更強大！
         CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Start_Caption);
@@ -205,6 +218,8 @@ public class CloudController : ControllerBase<CloudController>
 
         DrawCircleController.RunController();//聚攏開始
 
+        ShowCircle();//顯示旋轉方向指示圖
+
         TimeCounter.Main.StartCountdown(PlayingTime, GatherFailed, true);//聚攏開始
         TimeCounterIcon.SetActive(true);
 
@@ -258,7 +273,7 @@ public class CloudController : ControllerBase<CloudController>
             }
 
             //設定雲
-            Cloud.SetCloud(CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
+            Cloud.SetCloud(transform.position, CloudToCenterRange, CloudSizeRange, CloudSpeedRange);
 
             //顯示雲的物件
             Cloud.gameObject.SetActive(true);
@@ -302,32 +317,99 @@ public class CloudController : ControllerBase<CloudController>
         }
     }
 
+    /// <summary>
+    /// 畫圓的方向是否正確
+    /// <para>紀錄畫園方向，以便在<see cref="DrawCircleController"/>的<see cref="DrawCircleController.IsCorrectDirection"/>發生改變時讓這裡改變提示框的圖</para>
+    /// </summary>
+    bool? IsCorrectDirection;
+
+    /// <summary>
+    /// 測試開關，是否允許進入到聚攏成功流程
+    /// </summary>
+    [SerializeField, Header("測試開關，是否允許進入到聚攏成功流程")]
+    bool ToGatherSuccess = true;
+
     // Update is called once per frame
     void Update()
     {
+        isGathering = IsAttracting;
+
         if (!IsAttracting)
             return;
 
-        if (DrawCircleController.CircleTime == GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)
+        // 滑鼠放開時，關閉應援圖示並更新圈數
+        if (DrawCircleController.EnableDrawCircle)
         {
-            //加油，快成功了
-            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
-            CaptionImage.transform.localPosition = GatherSupportPosition;
-            CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
-            CaptionImage.SetNativeSize();
-            CaptionImage.gameObject.SetActive(true);
-        }
-
-        //任一雲是否已小於最小距離
-        foreach (var Cloud in Ary_Clouds)
-        {
-            if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumRange)
+            if (Input.GetMouseButtonUp(0))
             {
-                Debug.LogWarning("聚攏成功，進入下一階段");
+                if (CaptionImage.gameObject.activeSelf)
+                {
+                    CaptionImage.gameObject.SetActive(false);
+                }
+            }
 
-                GatherSuccess();
+            if (Input.GetMouseButton(0))
+            {
+                SetCaptionImageOnSupport();
             }
         }
+
+        #region 任一積雲與中心的距離是否已小於最小距離
+        if (ToGatherSuccess)
+        {
+            foreach (var Cloud in Ary_Clouds)
+            {
+                if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumDistance)
+                {
+                    Debug.LogWarning("聚攏成功，進入下一階段");
+
+                    GatherSuccess();
+                }
+            }
+        }
+        #endregion
+    }
+
+    /// <summary>
+    /// 小積雲移動等待圈數變化的時間
+    /// <para>小積雲在往目標移動時，如果超過一定時間圈數未變化，則停止往目標移動</para>
+    /// </summary>
+    [SerializeField, Header("小積雲移動等待圈數變化的時間")]
+    float cloudMoveWaitCircleCountChangeTime = 1;
+    /// <summary>
+    /// 小積雲移動等待圈數變化的時間
+    /// </summary>
+    public float CloudMoveWaitCircleCountChangeTime { get => cloudMoveWaitCircleCountChangeTime; }
+
+    /// <summary>
+    /// 設置聚攏時說明文字圖物件要顯示應元或是旋轉方向錯誤提示
+    /// </summary>
+    void SetCaptionImageOnSupport()
+    {
+        // 紀錄的旋轉方向與畫圓控制器內的旋轉方向相同，或是提示物件已在開啟狀態，不往下執行
+        if (IsCorrectDirection == DrawCircleController.IsCorrectDirection && !CaptionImage.gameObject.activeSelf)
+            return;
+        // 畫圓圈數未到達顯示應援提示框的次數前，也不顯示提示框
+        if (DrawCircleController.CircleCountOnDrawing < GatherSupportShowCount)
+            return;
+
+        IsCorrectDirection = DrawCircleController.IsCorrectDirection;
+
+        if (!DrawCircleController.IsCorrectDirection)
+        {
+            //旋轉方向錯誤提示
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support_WrongDirection);
+        }
+        else
+        {
+            //應援提示
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
+        }
+
+        CaptionImage.transform.localPosition = GatherSupportPosition;
+        CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
+        CaptionImage.SetNativeSize();
+        CaptionImage.gameObject.SetActive(true);
     }
 
     #region 應援提示框
@@ -348,17 +430,6 @@ public class CloudController : ControllerBase<CloudController>
     [SerializeField, Header("應援提示框尺寸")]
     float GatherSupportScale = 0.7f;
     #endregion
-
-    /// <summary>
-    /// 畫圓次數增加
-    /// </summary>
-    public void CircleTimeIncrease()
-    {
-        foreach (var Cloud in Ary_Clouds)
-        {
-            Cloud.SetNewDistanceToCenter();
-        }
-    }
 
     /// <summary>
     /// 聚攏成功
@@ -401,6 +472,12 @@ public class CloudController : ControllerBase<CloudController>
     GameObject TimeCounterIcon;
 
     /// <summary>
+    /// 熱帶氣旋寶寶出現到訊息框出現的等待時間
+    /// </summary>
+    [SerializeField, Header("熱帶氣旋寶寶出現到訊息框出現的等待時間")]
+    float TropicalCycloneBabyToMessageBoxWaittingTime = 2;
+
+    /// <summary>
     /// 訊息框文字物件
     /// </summary>
     [SerializeField, Header("訊息框文字物件")]
@@ -415,19 +492,23 @@ public class CloudController : ControllerBase<CloudController>
         EffectController.Main.SetEffect(GatherSuccessEffect);
         EffectController.Main.RunController();
 
-        //等待特效結束
-        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
-
         //關閉倒數計時顯示
         TimeCounter.Main.CloseTimeText();
         TimeCounterIcon.SetActive(false);
+
+        //等待特效結束
+        yield return new WaitWhile(() => EffectController.Main.IsImageRunning);
+
+        //出現熱帶氣旋
+        FormationController.Main.ShowFirstTropicalCycloneBaby();
+
+        yield return new WaitForSeconds(TropicalCycloneBabyToMessageBoxWaittingTime);
 
         MessageBox_Sprite.Main.ShowMessage(
               LocalizationFunctions.Phase2_Sprite_TableName,
               LocalizationFunctions.Phase2_Gather_Success,
               EndAction: (V) =>
               {
-                  TimeCounter.Main.StopCountdown();//聚攏成功，玩家點下螢幕後跳至育成階段，停止計時
                   FormationScene.Formation.FormationController.Main.RunController();//玩家點下螢幕後跳至育成階段
 
                   //手動關閉訊息框文字物件
