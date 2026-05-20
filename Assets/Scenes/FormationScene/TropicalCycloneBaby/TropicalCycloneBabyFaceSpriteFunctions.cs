@@ -31,7 +31,7 @@ namespace FormationScene.Formation
         public const string Unhappy02 = "不開心2";
         public const string Unhappy03 = "不開心3";
 
-        public const string Speak01 = "講話";
+        public const string Speak01 = "講話1";
 
         public const string Accomplishment01 = "成就感1";
         public const string Accomplishment02 = "成就感2";
