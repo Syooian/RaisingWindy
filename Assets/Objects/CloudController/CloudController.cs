@@ -317,6 +317,18 @@ public class CloudController : ControllerBase<CloudController>
         }
     }
 
+    /// <summary>
+    /// 畫圓的方向是否正確
+    /// <para>紀錄畫園方向，以便在<see cref="DrawCircleController"/>的<see cref="DrawCircleController.IsCorrectDirection"/>發生改變時讓這裡改變提示框的圖</para>
+    /// </summary>
+    bool? IsCorrectDirection;
+
+    /// <summary>
+    /// 測試開關，是否允許進入到聚攏成功流程
+    /// </summary>
+    [SerializeField, Header("測試開關，是否允許進入到聚攏成功流程")]
+    bool ToGatherSuccess = true;
+
     // Update is called once per frame
     void Update()
     {
@@ -335,37 +347,58 @@ public class CloudController : ControllerBase<CloudController>
                     CaptionImage.gameObject.SetActive(false);
                 }
             }
-            else if (DrawCircleController.CircleCountOnDrawing >= GatherSupportShowCount && CaptionImage.gameObject.activeSelf == false)//當下畫圓圈數到達開啟值，顯示應援圖示或方向錯誤提示
-            {
-                if (!DrawCircleController.IsCorrectDirection)
-                {
-                    //旋轉方向錯誤提示
-                    CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support_WrongDirection);
-                }
-                else
-                {
-                    //應援提示
-                    CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
-                }
 
-                CaptionImage.transform.localPosition = GatherSupportPosition;
-                CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
-                CaptionImage.SetNativeSize();
-                CaptionImage.gameObject.SetActive(true);
+            if (Input.GetMouseButton(0))
+            {
+                SetCaptionImageOnSupport();
             }
         }
 
         #region 任一積雲與中心的距離是否已小於最小距離
-        foreach (var Cloud in Ary_Clouds)
+        if (ToGatherSuccess)
         {
-            if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumDistance)
+            foreach (var Cloud in Ary_Clouds)
             {
-                Debug.LogWarning("聚攏成功，進入下一階段");
+                if (Vector2.Distance(Cloud.transform.position, transform.position) < CloudMinimumDistance)
+                {
+                    Debug.LogWarning("聚攏成功，進入下一階段");
 
-                GatherSuccess();
+                    GatherSuccess();
+                }
             }
         }
         #endregion
+    }
+
+    /// <summary>
+    /// 設置聚攏時說明文字圖物件要顯示應元或是旋轉方向錯誤提示
+    /// </summary>
+    void SetCaptionImageOnSupport()
+    {
+        // 紀錄的旋轉方向與畫圓控制器內的旋轉方向相同，或是提示物件已在開啟狀態，不往下執行
+        if (IsCorrectDirection == DrawCircleController.IsCorrectDirection && !CaptionImage.gameObject.activeSelf)
+            return;
+        // 畫圓圈數未到達顯示應援提示框的次數前，也不顯示提示框
+        if (DrawCircleController.CircleCountOnDrawing < GatherSupportShowCount)
+            return;
+
+        IsCorrectDirection = DrawCircleController.IsCorrectDirection;
+
+        if (!DrawCircleController.IsCorrectDirection)
+        {
+            //旋轉方向錯誤提示
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support_WrongDirection);
+        }
+        else
+        {
+            //應援提示
+            CaptionImage.sprite = LocalizationFunctions.GetLocalizedSprite(LocalizationFunctions.Phase2_Sprite_TableName, LocalizationFunctions.Phase2_Gather_Support);
+        }
+
+        CaptionImage.transform.localPosition = GatherSupportPosition;
+        CaptionImage.transform.localScale = Vector3.one * GatherSupportScale;
+        CaptionImage.SetNativeSize();
+        CaptionImage.gameObject.SetActive(true);
     }
 
     #region 應援提示框
