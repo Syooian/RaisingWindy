@@ -25,7 +25,7 @@ namespace FormationScene.Formation
         {
             MainControl.TropicalCycloneArea = TropicalCycloneArea;
 
-            ResultCalculator.Main.LoadAssets(ResultEffectLevel);
+            ResultCalculator.Main.LoadAssets();
 
             ResultCalculator.Main.StartCalcResult(TropicalCycloneLevel);
         }
