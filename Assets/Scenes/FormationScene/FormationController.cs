@@ -241,6 +241,9 @@ namespace FormationScene.Formation
 
             //AreaText.TextObject.text = MainControl.TropicalCycloneArea.ToLocalizedString();
             //AreaText.gameObject.SetActive(true);
+
+            //讓結算畫面先載入素材
+            ResultCalculator.Main.LoadAssets();
         }
 
         /// <summary>
@@ -377,9 +380,6 @@ namespace FormationScene.Formation
                     if (PickedRequirement == null)
                     {
                         Debug.Log("沒有可抽取的需求了，結束培育");
-
-                        //讓結算畫面先載入素材
-                        ResultCalculator.Main.LoadAssets(GetResultEffectLevel());
 
                         yield return new WaitForSeconds(TimeBetweenRequire);
 

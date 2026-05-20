@@ -155,6 +155,8 @@ namespace FormationScene.Formation
             //載入結算特效素材
             yield return new WaitUntil(() => AssetsLoaded == true);
 
+            SetAssets(TropicalCycloneLevel);
+
             //開始撥放轉場特效
             InEffectImage.gameObject.SetActive(true);
             EffectSoundPlayer.Play();
@@ -298,119 +300,138 @@ namespace FormationScene.Formation
         /// </summary>
         bool AssetsLoaded = false;
         /// <summary>
+        /// 特效素材陣列，0 : 特效等級1, 1 : 特效等級2, 2 : 特效等級3
+        /// </summary>
+        ResultEffect[] ResultEffectAssets = new ResultEffect[3];
+        /// <summary>
+        /// 保留 Handle 以維持資源的參考計數，待 OnDestroy 時釋放
+        /// </summary>
+        readonly List<AsyncOperationHandle> ActiveHandles = new List<AsyncOperationHandle>();
+        /// <summary>
         /// 載入特效素材
         /// </summary>
-        /// <param name="ResultEffectLevel"></param>
-        public void LoadAssets(int ResultEffectLevel)
+        public void LoadAssets()
         {
-            StartCoroutine(IE_LoadAssets(ResultEffectLevel));
+            StartCoroutine(IE_LoadAssets());
         }
         /// <summary>
         /// 載入特效素材
         /// </summary>
-        /// <param name="ResultEffectLevel"></param>
         /// <returns></returns>
-        IEnumerator IE_LoadAssets(int ResultEffectLevel)
+        IEnumerator IE_LoadAssets()
         {
-            AsyncOperationHandle<IList<Object>> MainHandle = Addressables.LoadAssetsAsync<Object>(MainLabel + ResultEffectLevel, null);
-            AsyncOperationHandle<IList<Sprite>> InHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{ResultEffectLevel}_In", null);
-            AsyncOperationHandle<IList<Sprite>> LoopHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{ResultEffectLevel}_Loop", null);
+            for (int a = 0; a < ResultEffectAssets.Length; a++)
+            {
+                ResultEffectAssets[a] = new ResultEffect();
 
-            //等待載入完成
-            yield return MainHandle;
-            yield return InHandle;
-            yield return LoopHandle;
+                AsyncOperationHandle<IList<Object>> MainHandle = Addressables.LoadAssetsAsync<Object>(MainLabel + (a + 1), null);
+                AsyncOperationHandle<IList<Sprite>> InHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{a + 1}_In", null);
+                AsyncOperationHandle<IList<Sprite>> LoopHandle = Addressables.LoadAssetsAsync<Sprite>($"{MainLabel}{a + 1}_Loop", null);
+
+                //等待載入完成
+                yield return MainHandle;
+                yield return InHandle;
+                yield return LoopHandle;
+
+                if (MainHandle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    //Debug.Log($"載入特效成功，Label : {Label}");
+
+                    // 遍歷加載的資源
+                    foreach (var Assets in MainHandle.Result)
+                    {
+                        Debug.Log($"載入的特效素材名稱 : {Assets.name}, 類型 : {Assets.GetType()}");
+
+                        if (Assets.GetType() == typeof(AudioClip))//特效的音效
+                        {
+                            ResultEffectAssets[a].EffectSound = Assets as AudioClip;
+                        }
+                    }
+
+                    #region 測試
+                    //if (EffectSound != null)
+                    //{
+                    //    Debug.Log("AudioName : " + EffectSound.name);
+                    //}
+                    #endregion
+
+                    ActiveHandles.Add(MainHandle);
+                }
+                else
+                {
+                    Debug.LogError($"MainHandle 載入失敗");
+
+                    MainHandle.Release();
+                }
+
+                if (InHandle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    ResultEffectAssets[a].InEffectSprites = new Sprite[InHandle.Result.Count];
+
+                    for (int b = 0; b < InHandle.Result.Count; b++)
+                    {
+                        //Debug.Log("InEffectSpriteName : " + InHandle.Result[b].name);
+                        ResultEffectAssets[a].InEffectSprites[b] = InHandle.Result[b] as Sprite;
+                        yield return null;
+                    }
+
+                    //for (int a = 0; a < InEffect.Count; a++)
+                    //{
+                    //    Debug.Log("InEffectSpriteName : " + InEffect[a].name);
+                    //}
+
+                    ActiveHandles.Add(InHandle);
+                }
+                else
+                {
+                    Debug.LogError($"InHandle 載入失敗");
+
+                    InHandle.Release();
+                }
+
+                if (LoopHandle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    ResultEffectAssets[a].LoopEffectSprites = new Sprite[LoopHandle.Result.Count];
+
+                    for (int b = 0; b < LoopHandle.Result.Count; b++)
+                    {
+                        //Debug.Log($"LoopEffectSpriteName : {LoopHandle.Result[b].name}");
+                        ResultEffectAssets[a].LoopEffectSprites[b] = LoopHandle.Result[b] as Sprite;
+                        yield return null;
+                    }
+
+                    //for (int b = 0; b < LoopEffect.Count; b++)
+                    //{
+                    //    Debug.Log("LoopEffectSpriteName : " + LoopEffect[b].name);
+                    //}
+
+                    ActiveHandles.Add(LoopHandle);
+                }
+                else
+                {
+                    Debug.LogError($"LoopHandle 載入失敗");
+
+                    LoopHandle.Release();
+                }
+
+                yield return null;
+            }
 
             //Debug.LogWarning("全部Handle載入完成");
             //yield break;
 
-            if (MainHandle.Status == AsyncOperationStatus.Succeeded)
-            {
-                //Debug.Log($"載入特效成功，Label : {Label}");
-
-                // 遍歷加載的資源
-                foreach (var Assets in MainHandle.Result)
-                {
-                    Debug.Log($"載入的特效素材名稱 : {Assets.name}, 類型 : {Assets.GetType()}");
-
-                    if (Assets.GetType() == typeof(AudioClip))//特效的音效
-                    {
-                        EffectSoundPlayer.clip = Assets as AudioClip;
-                    }
-                }
-
-                //foreach (IResourceLocation Location in MainHandle.Result)
-                //{
-                //    Debug.Log($"載入的特效素材名稱 : {Location.PrimaryKey}");
-
-                //    if (Location.PrimaryKey == "Sound")
-                //    {
-                //        Addressables.LoadAssetAsync<AudioClip>(Location).Completed += (R) =>
-                //       {
-                //           EffectSound = R.Result;
-                //       };
-                //    }
-                //}
-
-                #region 測試
-                //if (EffectSound != null)
-                //{
-                //    Debug.Log("AudioName : " + EffectSound.name);
-                //}
-                #endregion
-            }
-            else
-            {
-                Debug.LogError($"MainHandle 載入失敗");
-            }
-
-            if (InHandle.Status == AsyncOperationStatus.Succeeded)
-            {
-                Sprite[] InEffectSprites = new Sprite[InHandle.Result.Count];
-
-                for (int a = 0; a < InHandle.Result.Count; a++)
-                {
-                    //Debug.Log("InEffectSpriteName : " + InHandle.Result[a].name);
-                    InEffectSprites[a] = InHandle.Result[a] as Sprite;
-                    yield return null;
-                }
-
-                //for (int a = 0; a < InEffect.Count; a++)
-                //{
-                //    Debug.Log("InEffectSpriteName : " + InEffect[a].name);
-                //}
-
-                InEffectImage.SetSeqSprite(InEffectSprites);
-            }
-            else
-            {
-                Debug.LogError($"InHandle 載入失敗");
-            }
-
-            if (LoopHandle.Status == AsyncOperationStatus.Succeeded)
-            {
-                Sprite[] LoopEffectSprites = new Sprite[LoopHandle.Result.Count];
-
-                for (int a = 0; a < LoopHandle.Result.Count; a++)
-                {
-                    //Debug.Log($"LoopEffectSpriteName : {LoopHandle.Result[a].name}");
-                    LoopEffectSprites[a] = LoopHandle.Result[a] as Sprite;
-                    yield return null;
-                }
-
-                //for (int a = 0; a < LoopEffect.Count; a++)
-                //{
-                //    Debug.Log("LoopEffectSpriteName : " + LoopEffect[a].name);
-                //}
-
-                LoopEffectImage.SetSeqSprite(LoopEffectSprites);
-            }
-            else
-            {
-                Debug.LogError($"LoopHandle 載入失敗");
-            }
-
             AssetsLoaded = true;
+        }
+
+        /// <summary>
+        /// 將指定的等級的特效素材設定到特效物件上
+        /// </summary>
+        /// <param name="ResultLevel">特效等級</param>
+        void SetAssets(int ResultLevel)
+        {
+            EffectSoundPlayer.clip = ResultEffectAssets[ResultLevel - 1].EffectSound;
+            InEffectImage.SetSeqSprite(ResultEffectAssets[ResultLevel - 1].InEffectSprites);
+            LoopEffectImage.SetSeqSprite(ResultEffectAssets[ResultLevel - 1].LoopEffectSprites);
         }
         #endregion
 
@@ -428,6 +449,16 @@ namespace FormationScene.Formation
             LoopEffectImage.gameObject.SetActive(false);
             ToLanguageSceneButton.SetActive(false);
             CaptionImage.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            #region 釋放資源
+            for (int a = 0; a < ActiveHandles.Count; a++)
+            {
+                ActiveHandles[a].Release();
+            }
+            #endregion
         }
 
         /// <summary>
