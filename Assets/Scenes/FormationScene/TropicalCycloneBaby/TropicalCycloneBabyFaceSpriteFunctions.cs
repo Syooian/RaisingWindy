@@ -109,7 +109,7 @@ namespace FormationScene.Formation
 
                 #region 洗澡
                 case LocalizationFunctions.Phase3_Req_Bath:
-                    return Unhappy01;
+                    return Speak01;
                 case LocalizationFunctions.Phase3_Req_Bath_Positive1:
                     return Confortable02;
                 case LocalizationFunctions.Phase3_Req_Bath_Positive2:
