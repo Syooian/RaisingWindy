@@ -217,11 +217,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 032b257877057bb489ac4b0cc695cd7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isGathering: 0
+  DrawCircleController: {fileID: 2823681602452730427}
   CaptionImage: {fileID: 0}
   AttractionSpeed: 1
   PlayingTime: 30
   MessageBoxWaittingTime: 5
-  DrawCircleController: {fileID: 2823681602452730427}
   CloudAmountRange:
     Min: 20
     Max: 40
@@ -234,7 +235,7 @@ MonoBehaviour:
   CloudSpeedRange:
     Min: 5
     Max: 10
-  CloudMinimumRange: 1
+  CloudMinimumDistance: 0.5
   GatherSuccessEffect:
     Sprites:
     - {fileID: 21300000, guid: 3847e8dd485dec74c9f1f6d1df6889c2, type: 3}
@@ -258,6 +259,15 @@ MonoBehaviour:
     Audio: {fileID: 0}
   Circle: {fileID: 6833295317619681850}
   Prb_Cloud: {fileID: 3873206001317659690, guid: d00c72889ffbe8d4c8d3a891a6ad92fc, type: 3}
+  ToGatherSuccess: 1
+  cloudMoveWaitCircleCountChangeTime: 1
+  GatherSupportShowCount: 1
+  GatherSupportPosition: {x: 435, y: -383}
+  GatherSupportScale: 0.7
+  ToFormationButton: {fileID: 0}
+  TimeCounterIcon: {fileID: 0}
+  TropicalCycloneBabyToMessageBoxWaittingTime: 2
+  MessageBoxText: {fileID: 0}
 --- !u!114 &2823681602452730427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,13 +280,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cc8c8f28e83fc14c9b1f1a06376e605, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EnableDrawCircle: 0
   CircleThrehold: 200
   MousePoints: []
-  IsDrawingCircle: 0
   MinRadius: 40
   MousePositionsMinimum: 40
   ShowCircleLine: 0
+  rotationDirection: 0
+  rotationDirectionOnDrawing: 0
   CircleTimeIncreaseEvent:
     m_PersistentCalls:
       m_Calls:
