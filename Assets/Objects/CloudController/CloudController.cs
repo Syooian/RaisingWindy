@@ -502,6 +502,9 @@ public class CloudController : ControllerBase<CloudController>
         //出現熱帶氣旋
         FormationController.Main.ShowFirstTropicalCycloneBaby();
 
+        //設置氣旋寶寶表情
+        TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.Speak01);
+
         yield return new WaitForSeconds(TropicalCycloneBabyToMessageBoxWaittingTime);
 
         MessageBox_Sprite.Main.ShowMessage(
