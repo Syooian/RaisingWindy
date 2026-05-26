@@ -233,8 +233,8 @@ MonoBehaviour:
     Min: 0.1
     Max: 0.8
   CloudSpeedRange:
-    Min: 5
-    Max: 10
+    Min: 6
+    Max: 11
   CloudMinimumDistance: 0.5
   GatherSuccessEffect:
     Sprites:
