@@ -76,6 +76,9 @@ namespace FormationScene.Formation
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.Phase3_Voice_TableName, VoiceKey);
             VoicePlayer.Play();
 
+            //關閉倒數計時文字
+            TimeCounter.Main.CloseTimeText();
+
             StartCoroutine(IE_WaitVoice(Result));
         }
         /// <summary>
