@@ -6,9 +6,9 @@ using UnityEngine;
 public class Cloud : MonoBehaviour
 {
     /// <summary>
-    /// 照著中心旋轉的速度
+    /// 移動速度
     /// </summary>
-    [SerializeField, Header("照著中心旋轉的速度")]
+    [SerializeField, Header("移動速度")]
     float MoveSpeed = 1.0f;
 
     /// <summary>
@@ -174,7 +174,7 @@ public class Cloud : MonoBehaviour
         }
 
         // ── 2. 更新旋轉角度 ───────────────────────────────────────────
-        float AngleDelta = MoveSpeed * Time.deltaTime;
+        float AngleDelta = GetAngleMoveSpeed() * Time.deltaTime;
         switch (DrawCircleController.RotationDirection)
         {
             case RotationDirection.Clockwise://順時針旋轉
@@ -191,6 +191,22 @@ public class Cloud : MonoBehaviour
             transform.parent.position.y + Mathf.Sin(Radians) * DistanceToTarget,
             transform.position.z
         );
+    }
+
+    /// <summary>
+    /// 取得圍繞中心旋轉的速度
+    /// </summary>
+    /// <returns></returns>
+    float GetAngleMoveSpeed()
+    {
+        if (DrawCircleController.TotalCircleCountOnCorrectDirection == 0)
+        {
+            return MoveSpeed;
+        }
+        else
+        {
+            return MoveSpeed + ((DrawCircleController.TotalCircleCountOnCorrectDirection + 1) * 0.5f);
+        }
     }
 
     /// <summary>

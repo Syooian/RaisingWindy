@@ -414,10 +414,10 @@ public class CloudController : ControllerBase<CloudController>
 
     #region 應援提示框
     /// <summary>
-    /// 應援提示框出現次數
+    /// 應援提示框出現條件圈數
     /// <para>當畫圓圈數到達此值時，出現應援提示框</para>
     /// </summary>
-    [SerializeField, Header("應援提示框出現次數")]
+    [SerializeField, Header("應援提示框出現條件圈數")]
     int GatherSupportShowCount = 3;
     /// <summary>
     /// 應援提示框出現位置
@@ -501,6 +501,9 @@ public class CloudController : ControllerBase<CloudController>
 
         //出現熱帶氣旋
         FormationController.Main.ShowFirstTropicalCycloneBaby();
+
+        //設置氣旋寶寶表情
+        TropicalCycloneBaby.Main.SetFaceSprite(TropicalCycloneBabyFaceSpriteFunctions.Speak01);
 
         yield return new WaitForSeconds(TropicalCycloneBabyToMessageBoxWaittingTime);
 
