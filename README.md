@@ -1,4 +1,5 @@
 # 風子養成記 (Raising Windy : The Journey of a Tropical Cyclone)
+![LanguageScene](Readme/LanguageScene.jpg)
 
 ## 使用套件
 ### 多語言
