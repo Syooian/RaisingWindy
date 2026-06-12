@@ -191,12 +191,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-TW
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 591cd8e0298f7b449a132ccc76cb16ef
-    m_Address: Caption_FailEnd3
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-zh-TW
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5c639e7d875113143ab8b670203fc99f
     m_Address: Req_VerticalWindShear_Negative1
     m_ReadOnly: 1

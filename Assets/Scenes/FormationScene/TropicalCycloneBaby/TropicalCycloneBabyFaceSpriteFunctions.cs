@@ -140,8 +140,8 @@ namespace FormationScene.Formation
                     return Unhappy03;
                 case LocalizationFunctions.ResultCalculation_Caption_FailEnd2:
                     return Unconfortable01;
-                case LocalizationFunctions.ResultCalculation_Caption_FailEnd3:
-                    return Hungry03;
+                //case LocalizationFunctions.ResultCalculation_Caption_FailEnd3:
+                //    return Hungry03;
                 #endregion
 
                 #region 颱風育成成功

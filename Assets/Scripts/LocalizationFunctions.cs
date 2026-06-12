@@ -282,6 +282,7 @@ public class LocalizationFunctions : MonoBehaviour
     public const string ResultCalculation_TC_FailEnd1 = "TC_FailEnd1";
     /// <summary>
     /// 氣旋育成失敗說明文字1
+    /// <para>風子能量耗盡，已化作天使。下次挑戰請避開冷水與風切怪喔！</para>
     /// </summary>
     public const string ResultCalculation_Caption_FailEnd1 = "Caption_FailEnd1";
     /// <summary>
@@ -290,16 +291,20 @@ public class LocalizationFunctions : MonoBehaviour
     public const string ResultCalculation_TC_FailEnd2 = "TC_FailEnd2";
     /// <summary>
     /// 氣旋育成失敗說明文字2
+    /// <para>環境不適合生存，風子已減弱消散。想養出又強又大的風子，記得餵它熱熱的水氣喔！</para>
     /// </summary>
     public const string ResultCalculation_Caption_FailEnd2 = "Caption_FailEnd2";
     /// <summary>
     /// 氣旋育成失敗3
     /// </summary>
-    public const string ResultCalculation_TC_FailEnd3 = "TC_FailEnd3";
+    //[System.Obsolete("已廢棄，請勿使用", true)]
+    //public const string ResultCalculation_TC_FailEnd3 = "TC_FailEnd3";
     /// <summary>
     /// 氣旋育成失敗說明文字3
+    /// <para>風切怪太厲害了，把我吹得東倒西歪。雖然我沒辦法長大，但我現在是飛得最快的風子天使喔！我先回首頁等你了，掰掰！</para>
     /// </summary>
-    public const string ResultCalculation_Caption_FailEnd3 = "Caption_FailEnd3";
+    //[System.Obsolete("已廢棄，請勿使用", true)]
+    //public const string ResultCalculation_Caption_FailEnd3 = "Caption_FailEnd3";
     #endregion
 
     #region 氣旋育成成功
