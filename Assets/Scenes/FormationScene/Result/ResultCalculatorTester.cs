@@ -27,7 +27,7 @@ namespace FormationScene.Formation
 
             ResultCalculator.Main.LoadAssets();
 
-            ResultCalculator.Main.StartCalcResult(TropicalCycloneLevel);
+            ResultCalculator.Main.StartCalcResult(TropicalCycloneLevel, ResultEffectLevel);
         }
     }
 }

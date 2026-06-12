@@ -38,8 +38,8 @@ public struct LevelRange
     [Header("該範圍對應氣旋圖")]
     public Sprite Sprite;
     /// <summary>
-    /// 此等級範圍所使用的特效等級
+    /// 此等級範圍所使用的結算特效等級
     /// </summary>
-    [Header("此等級範圍所使用的特效等級")]
+    [Header("此等級範圍所使用的結算特效等級")]
     public int ResultEffectLevel;
 }

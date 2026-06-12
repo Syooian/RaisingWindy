@@ -182,6 +182,7 @@ MonoBehaviour:
   TimeBetweenRequire: 2
   RequirementMessageBoxWaittingTime: 0
   RequirementWaittingTime: 10
+  BGMPlayer: {fileID: 0}
   MaxScore: 100
   CurrentScore: 0
   LastTropicalCycloneLevel: 0
@@ -214,7 +215,7 @@ MonoBehaviour:
         Min: 20
         Max: 39
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
-      ResultEffectLevel: 1
+      ResultEffectLevel: 2
     - Range:
         Min: 40
         Max: 59
@@ -241,7 +242,7 @@ MonoBehaviour:
         Min: 20
         Max: 39
       Sprite: {fileID: 21300000, guid: a04b7e047a82a1a4aab0af4db60117ea, type: 3}
-      ResultEffectLevel: 1
+      ResultEffectLevel: 2
     - Range:
         Min: 40
         Max: 59
@@ -262,11 +263,9 @@ MonoBehaviour:
   HungryController: {fileID: 4403103045423073533}
   PlayWithController: {fileID: 9119241418490226969}
   VerticalWindShearController: {fileID: 8568185783882864814}
-  ResultCalculator: {fileID: 0}
   ToLanguageSceneButton: {fileID: 0}
   AreaText: {fileID: 0}
   TropicalCycloneEnergyBar: {fileID: 0}
-  WaittingFirstRequirementTime: 2
   MessageBoxPopUpAudio: {fileID: 8300000, guid: b92e475457f096e47943e86ad17af695, type: 3}
   EffectAudioPlayer: {fileID: 7951424228154687917}
 --- !u!82 &8968222112712566356

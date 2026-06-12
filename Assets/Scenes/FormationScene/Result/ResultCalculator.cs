@@ -138,15 +138,17 @@ namespace FormationScene.Formation
         /// 開始成績結算
         /// </summary>
         /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
-        public void StartCalcResult(int TropicalCycloneLevel)
+        /// <param name="ResultEffectLevel">結算特效等級</param>
+        public void StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
         {
-            StartCoroutine(IE_StartCalcResult(TropicalCycloneLevel));
+            StartCoroutine(IE_StartCalcResult(TropicalCycloneLevel, ResultEffectLevel));
         }
         /// <summary>
         /// 開始成績結算
         /// </summary>
         /// <param name="TropicalCycloneLevel">熱帶氣旋等級</param>
-        IEnumerator IE_StartCalcResult(int TropicalCycloneLevel)
+        /// <param name="ResultEffectLevel">結算特效等級</param>
+        IEnumerator IE_StartCalcResult(int TropicalCycloneLevel, int ResultEffectLevel)
         {
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
 
@@ -155,7 +157,7 @@ namespace FormationScene.Formation
             //載入結算特效素材
             yield return new WaitUntil(() => AssetsLoaded == true);
 
-            SetAssets(TropicalCycloneLevel);
+            SetResultEffectAssets(ResultEffectLevel);
 
             //開始撥放轉場特效
             InEffectImage.gameObject.SetActive(true);
@@ -426,12 +428,12 @@ namespace FormationScene.Formation
         /// <summary>
         /// 將指定的等級的特效素材設定到特效物件上
         /// </summary>
-        /// <param name="ResultLevel">特效等級</param>
-        void SetAssets(int ResultLevel)
+        /// <param name="ResultEffectLevel">結算特效等級</param>
+        void SetResultEffectAssets(int ResultEffectLevel)
         {
-            EffectSoundPlayer.clip = ResultEffectAssets[ResultLevel - 1].EffectSound;
-            InEffectImage.SetSeqSprite(ResultEffectAssets[ResultLevel - 1].InEffectSprites);
-            LoopEffectImage.SetSeqSprite(ResultEffectAssets[ResultLevel - 1].LoopEffectSprites);
+            EffectSoundPlayer.clip = ResultEffectAssets[ResultEffectLevel - 1].EffectSound;
+            InEffectImage.SetSeqSprite(ResultEffectAssets[ResultEffectLevel - 1].InEffectSprites);
+            LoopEffectImage.SetSeqSprite(ResultEffectAssets[ResultEffectLevel - 1].LoopEffectSprites);
         }
         #endregion
 

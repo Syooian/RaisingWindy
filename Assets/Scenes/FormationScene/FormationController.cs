@@ -392,7 +392,7 @@ namespace FormationScene.Formation
             ShowdownObjects();
 
             //結算
-            ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel);
+            ResultCalculator.Main.StartCalcResult(LastTropicalCycloneLevel, GetResultEffectLevel());
         }
 
         /// <summary>

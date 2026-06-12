@@ -12,3 +12,38 @@
 
 **正式編譯前請先關閉該物件。**
 ![圖](Readme/螢幕擷取畫面%202026-02-10%20232512.jpg "icon")
+
+# 結算時的特效對應
+<table>
+    <tr>
+        <td></td>
+        <td><b>熱帶氣旋等級</td><td><b>特效等級</td>
+    </tr>
+    <tr>
+        <td>颱風</td><td style="text-align: center">輕度(1)</td><td rowspan="3" style="text-align: center">1</td>
+    </tr>
+    <tr>
+        <td>颶風</td><td style="text-align: center">1</td>
+    </tr>
+    <tr>
+        <td>氣旋</td><td style="text-align: center">1</td>
+    </tr>
+    <tr>
+        <td>颱風</td><td style="text-align: center">中度(2)</td><td rowspan="3" style="text-align: center">2</td>
+    </tr>
+    <tr>
+        <td>颶風</td><td style="text-align: center">2~3</td>
+    </tr>
+    <tr>
+        <td>氣旋</td><td style="text-align: center">2~3</td>
+    </tr>
+        <tr>
+        <td>颱風</td><td style="text-align: center">強烈(3)</td><td rowspan="3" style="text-align: center">3</td>
+    </tr>
+    <tr>
+        <td>颶風</td><td style="text-align: center">4~5</td>
+    </tr>
+    <tr>
+        <td>氣旋</td><td style="text-align: center">4~5</td>
+    </tr>
+</table>
