@@ -2367,8 +2367,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 9d348dd64ec08c54785d3b9cb3fd0dcc, type: 3}
     - target: {fileID: 401079497120156455, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -24.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 401079497120156455, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -32.69
+      objectReference: {fileID: 0}
+    - target: {fileID: 401079497120156455, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 47.5
+      value: -3.550003
+      objectReference: {fileID: 0}
+    - target: {fileID: 401079497120156455, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 7.459999
       objectReference: {fileID: 0}
     - target: {fileID: 1067842577679155135, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -2404,11 +2416,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3921106951255950837, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 500
+      value: 412
       objectReference: {fileID: 0}
     - target: {fileID: 3921106951255950837, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 130
+      value: 112
       objectReference: {fileID: 0}
     - target: {fileID: 3921106951255950837, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2464,7 +2476,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5804122804956376751, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 29243391440462850, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
@@ -2487,13 +2499,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1252223661 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 175500730873868265, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1938795812510706389, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
   m_PrefabInstance: {fileID: 1252223658}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1252223660}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1252223662
@@ -2505,23 +2517,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 1252223660}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f55fcc3768689a4f9cf863b8c11c618, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_LocalizedAssetReference:
+  m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:2b3decbe1cf103e4f86e7c0fc31de3d3
+      m_TableCollectionName: GUID:7b58fb9826d13e249b3cc655586522ea
     m_TableEntryReference:
-      m_KeyId: 22937305328254976
+      m_KeyId: 34459468791152640
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
-  m_UpdateAsset:
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1252223661}
-        m_TargetAssemblyTypeName: UnityEngine.UI.Image, UnityEngine.UI
-        m_MethodName: set_sprite
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2531,6 +2545,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1253317021
 GameObject:
   m_ObjectHideFlags: 0
@@ -4273,6 +4290,10 @@ PrefabInstance:
     - target: {fileID: 8014791654645707109, guid: 0aacdb522987070488784c4431205b55, type: 3}
       propertyPath: m_Name
       value: ToFormationButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 8014791654645707109, guid: 0aacdb522987070488784c4431205b55, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
