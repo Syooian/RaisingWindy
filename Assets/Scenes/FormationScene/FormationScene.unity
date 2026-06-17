@@ -4552,6 +4552,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: a4c6b5c2df5641d47b07c471a2668a93, type: 3}
     - target: {fileID: 401079497120156455, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -149
+      objectReference: {fileID: 0}
+    - target: {fileID: 401079497120156455, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 47.5
       objectReference: {fileID: 0}
@@ -4562,6 +4566,26 @@ PrefabInstance:
     - target: {fileID: 1067842577679155135, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ToLanguageScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 1938795812510706389, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_text
+      value: Return to Homepage
+      objectReference: {fileID: 0}
+    - target: {fileID: 1938795812510706389, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_fontSize
+      value: 30.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1938795812510706389, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 1938795812510706389, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 1938795812510706389, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3921106951255950837, guid: a6980605333ccfb449bc095da00de0a8, type: 3}
       propertyPath: m_Pivot.x
