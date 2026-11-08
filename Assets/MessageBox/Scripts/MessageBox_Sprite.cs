@@ -24,7 +24,7 @@ public class MessageBox_Sprite : MessageBox<MessageBox_Sprite>
     /// </summary>
     /// <param name="TableName"></param>
     /// <param name="Key"></param>
-    /// <param name="ScreenPosition"></param>
+    /// <param name="ScreenPosition">訊息框主體物件的位置</param>
     /// <param name="MessageBodyScale">訊息框尺寸</param>
     /// <param name="EndAction"></param>
     /// <param name="MessageMode">訊息框模式</param>

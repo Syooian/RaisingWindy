@@ -383,6 +383,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en-US
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b9a5aad3c7b45b43913e52219064533
+    m_Address: "\u7E7C\u7E8C\u904A\u6232\u6309\u9215_ENG"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cf6f19ff63a71147956e21e5a5ceb6f
     m_Address: "\u805A\u650F_\u78BA\u8A8D\u9032\u5165ENG"
     m_ReadOnly: 1
@@ -415,6 +421,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad34202c8ef1fe64f99cfb1b1994ec46
     m_Address: Req_Hungry_Positive3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae90e885f1abfcb4889c0e401cae6cef
+    m_Address: ToLanguageScene_BG
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
@@ -613,6 +625,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fd8f7a225a9c63142a3dd2458c27e633
     m_Address: "Inworld_inworld-tts-1.5-max_Hana_\u8D64\u9053\u5340"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fda7db5feaeaab1489733f9df34482c5
+    m_Address: "\u96E2\u958B\u904A\u6232\u6309\u7D10_ENG"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en-US
