@@ -437,13 +437,35 @@ namespace FormationScene.Formation
         }
         #endregion
 
+        #region 回到語言選單確認
         /// <summary>
         /// 回到語言選單
         /// </summary>
         public void ToLanguageScene()
         {
-            SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+            /*
+             * 哪個按鈕呼叫此Function?
+             * 
+             * Scene : FormationScene
+             * GameObject : ToLanguageSceneButton_FormationController
+             * 
+             */
+
+            MessageBox_ToLanguageScene.ShowMessage("", MessageMode: MessageMode.Both, EndAction: (Check) =>
+            {
+                if (Check)//點下確認回到語言選單畫面
+                {
+                    SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                }
+            });
         }
+
+        /// <summary>
+        /// 回到語言選單畫面確認畫面
+        /// </summary>
+        [SerializeField, Header("回到語言選單畫面確認畫面")]
+        MessageBox_Standard MessageBox_ToLanguageScene;
+        #endregion
 
         public override void ResetController()
         {
