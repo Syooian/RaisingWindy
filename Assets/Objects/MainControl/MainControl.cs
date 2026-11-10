@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,18 +10,18 @@ public class MainControl : MonoBehaviour
     public static MainControl Main;
 
     /// <summary>
-    /// Äá¼v¾÷­ì©l¤j¤p
+    /// æ”å½±æ©ŸåŸå§‹å¤§å°
     /// </summary>
     public float CameraOriginalSize;
 
     /// <summary>
-    /// »y­µ­µ¶q
+    /// èªéŸ³éŸ³é‡
     /// </summary>
     [SerializeField, Range(0, 1)]
     float voiceVolume = 1;
     /// <summary>
-    /// »y­µ­µ¶q
-    /// <para>·íMainControl¥¼«Ø¥ß®Éª½±µªğ¦^1</para>
+    /// èªéŸ³éŸ³é‡
+    /// <para>ç•¶MainControlæœªå»ºç«‹æ™‚ç›´æ¥è¿”å›1</para>
     /// </summary>
     public static float VoiceVolume
     {
@@ -51,15 +51,20 @@ public class MainControl : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ö±a®ğ±Û¥Í¦¨°Ï°ì
+    /// æš«åœ
+    /// </summary>
+    public static bool OnPause;
+
+    /// <summary>
+    /// ç†±å¸¶æ°£æ—‹ç”Ÿæˆå€åŸŸ
     /// </summary>
     public static TropicalCycloneArea TropicalCycloneArea;
     /// <summary>
-    /// ¼ö±a®ğ±ÛÃş«¬
+    /// ç†±å¸¶æ°£æ—‹é¡å‹
     /// </summary>
     public static TropicalCycloneType TropicalCycloneType => Functions.GetTropicalCycloneType(TropicalCycloneArea);
     /// <summary>
-    /// ¼ö±a®ğ±Û±ÛÂà¤è¦V
+    /// ç†±å¸¶æ°£æ—‹æ—‹è½‰æ–¹å‘
     /// </summary>
     public static RotationDirection RotationDirection => DrawCircleController.RotationDirection;
 
@@ -76,7 +81,7 @@ public class MainControl : MonoBehaviour
 
     }
 
-    #region «ö¶s­µ®Ä¼·©ñ
+    #region æŒ‰éˆ•éŸ³æ•ˆæ’¥æ”¾
     /// <summary>
     /// 
     /// </summary>

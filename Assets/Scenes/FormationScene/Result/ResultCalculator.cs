@@ -457,7 +457,11 @@ namespace FormationScene.Formation
                 {
                     SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
                 }
+
+                MainControl.OnPause = false;
             });
+
+            MainControl.OnPause = true;
         }
 
         /// <summary>

@@ -538,6 +538,8 @@ namespace FormationScene.Formation
             ToLanguageSceneButton.SetActive(false);
 
             AreaText.gameObject.SetActive(false);
+
+            MainControl.OnPause = false;
         }
     }
 }
