@@ -310,5 +310,7 @@ public class RiceCookerController : ControllerBase<RiceCookerController>
     public override void ResetController()
     {
         StopAllCoroutines();
+
+        MainControl.OnPause = false;
     }
 }
