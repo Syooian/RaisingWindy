@@ -54,7 +54,7 @@ public class TimeCounter : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (IsCountingDown)
+        if (IsCountingDown && !MainControl.OnPause)
         {
             RemainingTime -= Time.deltaTime;
             remainingTime = RemainingTime;
