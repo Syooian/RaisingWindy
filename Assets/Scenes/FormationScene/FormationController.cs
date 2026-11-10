@@ -316,7 +316,14 @@ namespace FormationScene.Formation
 
             while (true)
             {
-                yield return new WaitForSeconds(TimeBetweenRequire);
+                float WaitTime = TimeBetweenRequire;
+                while (WaitTime >= 0)
+                {
+                    if (!MainControl.OnPause)
+                        WaitTime -= Time.deltaTime;
+
+                    yield return null;
+                }
 
                 Txt_Caption.text = "";
 
