@@ -26,6 +26,11 @@ namespace FormationScene.Formation
         /// </summary>
         AudioSource VoicePlayer;
 
+        /// <summary>
+        /// True : 正在結算階段
+        /// </summary>
+        bool IsEnd;
+
         protected override void Awake()
         {
             base.Awake();
@@ -69,6 +74,8 @@ namespace FormationScene.Formation
             //撥放語音
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2);
             VoicePlayer.Play();
+
+            IsEnd = true;
 
             MessageBox_ToLanguageScene.CloseMessageBox(false);
 
@@ -155,6 +162,8 @@ namespace FormationScene.Formation
             var TropicalCycloneType = Functions.GetTropicalCycloneType(MainControl.TropicalCycloneArea);
 
             Debug.Log($"熱帶氣旋分類 : {TropicalCycloneType.ToLocalizedString()}, 等級 : {TropicalCycloneLevel}");
+
+            IsEnd = true;
 
             //載入結算特效素材
             yield return new WaitUntil(() => AssetsLoaded == true);
@@ -453,17 +462,24 @@ namespace FormationScene.Formation
              * 
              */
 
-            MessageBox_ToLanguageScene.ShowMessage("", MessageMode: MessageMode.Both, EndAction: (Check) =>
+            if (!IsEnd)
             {
-                if (Check)//點下確認回到語言選單畫面
+                MessageBox_ToLanguageScene.ShowMessage("", MessageMode: MessageMode.Both, EndAction: (Check) =>
                 {
-                    SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
-                }
+                    if (Check)//點下確認回到語言選單畫面
+                    {
+                        SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+                    }
 
-                MainControl.OnPause = false;
-            });
+                    MainControl.OnPause = false;
+                });
 
-            MainControl.OnPause = true;
+                MainControl.OnPause = true;
+            }
+            else//在結算階段，直接回到語言選單畫面
+            {
+                SceneManager.LoadSceneAsync(SceneManagerController.LanguageScene);
+            }
         }
 
         /// <summary>
@@ -479,6 +495,8 @@ namespace FormationScene.Formation
             LoopEffectImage.gameObject.SetActive(false);
             ToLanguageSceneButton.SetActive(false);
             CaptionImage.gameObject.SetActive(false);
+
+            IsEnd = false;
         }
 
         private void OnDestroy()
