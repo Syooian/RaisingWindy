@@ -65,6 +65,15 @@ public class MessageBox_Standard : MonoBehaviour
     /// 
     /// </summary>
     /// <param name="ActionResult"></param>
+    public void CloseMessageBox(bool ActionResult)
+    {
+        CallEndAction(ActionResult);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ActionResult"></param>
     public void CallEndAction(bool ActionResult)
     {
         EndAction?.Invoke(ActionResult);

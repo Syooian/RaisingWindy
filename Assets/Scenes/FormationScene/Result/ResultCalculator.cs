@@ -70,6 +70,8 @@ namespace FormationScene.Formation
             VoicePlayer.clip = LocalizationFunctions.GetLocalizedAudio(LocalizationFunctions.ResultCalculation_Voice_TableName, LocalizationFunctions.ResultCalculation_Caption_FailEnd2);
             VoicePlayer.Play();
 
+            MessageBox_ToLanguageScene.CloseMessageBox(false);
+
             StartCoroutine(IE_WaitVoice());
         }
 
